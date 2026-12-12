@@ -1,0 +1,51 @@
+# vectorTectonic · Ein Ozean entsteht
+
+Ein interaktiver JavaScript-Prototyp mit Three.js. Auf einer Kugel entwickeln sich ein Ozeanbecken und die Gebirge an den Außenrändern. Über **Simulation** veränderst du die Bewegung der Platten während des Laufs. Die [Ausarbeitung zu den fünf Modellfragen](../docs/erster-aufbruch.md) erklärt die Quellen, die Gleichungen und die Grenzen des Versuchs.
+
+## Globus öffnen
+
+Öffne **vectorTectonic.html** aus diesem Ordner in einem aktuellen Browser. Die gebaute Datei funktioniert direkt per Doppelklick, auch offline. Nur die externen Links im Quellenfenster brauchen eine Internetverbindung.
+
+## Ein Experiment
+
+1. Starte bei 0 Mio. Jahren mit dem geschlossenen Kontinent. Es gibt noch keine Gebirgsgürtel. Mit **Abspielen** oder dem Zeitregler lässt sich der Lauf verfolgen. Bei 1× vergehen vier Mio. Modelljahre pro Sekunde.
+2. Öffne **Simulation**. Springe zu 50 Mio. Jahren und drücke bei Noria auf **Stopp**. Gehe weiter auf 80. Talas wandert weiter, während vor Noria die Subduktion ruht. Die Gebirgsfläche auf Noria nimmt ab.
+3. Drücke bei Noria **Start** und beobachte den erneuten Aufbau. Die Regler verändern die Geschwindigkeit am Äquator der Drehachse. Das Wiedergabetempo unten rechts lässt die Modellrechnung unverändert.
+4. Klicke auf eine farbige Markierung über der Zeitachse oder auf ein Ereignis im Protokoll, um zum genauen Zeitpunkt zu springen. Auch nach dem Zurückspulen bleiben spätere Eingaben erhalten. **Rückgängig** widerruft den letzten Eingriff. **Zurücksetzen** entfernt alle Eingriffe, **Zum Anfang** setzt nur die Uhr auf null.
+5. Mit **Lauf** speicherst du eine eigene HTML-Datei. Sie enthält das Modell, die aktuelle Zeit und alle Eingriffe einschließlich späterer Änderungen. Öffne sie offline und probiere einen anderen Verlauf. Die Kamera, die ausgewählte Probe und die Liste der rückgängig zu machenden Änderungen werden dabei zurückgesetzt.
+
+## Die Karte erkunden
+
+1. Klicke im Protokoll auf **Gebirgsbildung beginnt**. Die Kamera folgt der ersten betroffenen Stelle und zeigt die lokale Breite. Ziehe am Globus, um die Verfolgung zu lösen. Für eine andere Stelle wähle eine ockerfarbene Gebirgsfläche. **Zum ersten Aufbau hier** springt zu dem Zeitpunkt, an dem der Gürtel diese Stelle erstmals erfasst hat. Spule zurück, um den vorherigen Kontinentalrand zu sehen.
+2. Drehe die Kugel durch Ziehen. Zoome mit Mausrad, zwei Fingern oder **+** und **−**. Das Fadenkreuz zentriert das Becken.
+3. Klicke in den farbigen Ozeanboden zwischen heller Kontinentkante und rot markiertem Rücken. **Zur Entstehung** bringt die ausgewählte Probe zum damaligen Rücken. Vor diesem Zeitpunkt ist sie ausgeblendet. Die feine Markierung über der Zeitleiste zeigt ihre Geburt.
+4. Wechsle zwischen **Kruste** und **Platten**. Die Auswahl bleibt erhalten. Wähle eine rote Achse, einen gelben Versatz und eine gestrichelte Spur, um die unterschiedliche Bedeutung zu sehen. Bei enger Ansicht hilft Zoomen. Blende die Plattengrenzen aus, um Kruste direkt unter einem Symbol auszuwählen.
+5. Wähle **Nordbucht**. Die beiden Beschriftungen führen zur Spreizung am Nordkap und zum Graben vor der Bucht. Blende **Ausgangslage** ein und ziehe am Zeitregler. Die gestrichelten Umrisse zeigen die früheren Positionen. Bei einer Probe auf der roten Linie zeigt **Weg seit Start** ihre Wanderung.
+6. Wähle am Anfang einen Punkt im dunklen Meer dicht vor einem blauen Graben. **Zum Abtauchen** springt zum letzten sichtbaren Zeitpunkt, sofern der Graben die Probe im Szenario erreicht. Der hellere alte Boden zwischen Graben und Kontinent bewegt sich mit der oberen Platte.
+7. Die Augensymbole schalten die Kartenebenen. Auf kleinen Bildschirmen öffnet das Stapelsymbol die Liste. Das Buch öffnet Erläuterungen und Quellen.
+8. **SVG** speichert die aktuelle Ansicht einschließlich der eingeblendeten Ebenen. Die Plattengruppen enthalten editierbare Vektorpfade. Der Export zeigt den sichtbaren Ausschnitt. Die Kugel selbst bleibt im HTML drehbar.
+
+Zwei Beispielansichten ohne Eingriffe nach 70 Mio. Jahren liegen als [Globus.svg](Globus.svg) und [Nordbucht.svg](Nordbucht.svg) bei. In der Nordbucht markiert der rote Punkt die Achse bei 66° Eulerbreite. Seit dem Aufbruch hat sie dort rund 190 km zurückgelegt.
+
+Die Farben der jungen Streifen zeigen das mittlere Alter seit der Bildung. Der ältere Boden hat kein bekanntes Alter. Die Außenplatte dient als ruhender Bezug. Rift, Kratone, Gräben und gemeinsame Drehachse sind Anfangsbedingungen. Die [Gebirgsgürtel](../docs/erster-aufbruch.md#wie-entstehen-gebirge-ohne-vorgezeichnete-flächen) folgen aus der örtlichen Annäherung am Graben, dem Abstand zum Kontinent und dem bisherigen Verlauf. Die Brauntöne markieren stärker verformte Teile. Die Modellregeln sind illustrativ. Höhen, Küsten, Kollisionen und die Geometrie in der Tiefe bleiben offen.
+
+**Tastatur.** Mit Tab den Globus fokussieren. Die Pfeiltasten drehen, + und − zoomen, Pos1 zentriert und Eingabe wählt die Mitte. Leertaste startet oder pausiert auf dem Globus. Esc schließt Auswahlen oder Dialoge.
+
+## Aus dem Quellcode bauen
+
+Die Einzeldatei ist ein lokales Build-Ergebnis. Falls sie fehlt, führe im Ordner `globus` mit einer aktuellen Node.js-Version und npm Folgendes aus.
+
+```sh
+npm ci
+npm test
+npm run build
+open vectorTectonic.html
+```
+
+Der letzte Befehl öffnet unter macOS den Standardbrowser. [build.mjs](build.mjs) bündelt JavaScript, Three.js mit Lizenz und CSS in einer Datei. Die [HTML-Vorlage](src/index.html) enthält Platzhalter und wird erst beim Bauen ausführbar.
+
+## Prüfen und ändern
+
+- [Szenario](src/scenario.js) enthält Bruchabschnitte, Außenränder und Kratone. [Simulation](src/simulation.js) verarbeitet Antriebsänderungen und den bisherigen Zustand. [Gebirgsbildung](src/orogeny.js) berechnet den Aufbau und die Abtragung in den lokalen Querschnitten. [Geometrie](src/geometry.js) und [Modell](src/model.js) liefern Rotationen, Materialbahnen, Flächen und Proben.
+- [Projektion](src/projection.js) bildet die Kugel mit Three.js ab und behandelt den Horizont. [Oberfläche](src/surface.js) und [Beschriftung](src/illustration.js) zeichnen die Flächen und Symbole als SVG. [Globussteuerung](src/globe.js), [Eingriffe und Diagramm](src/controls.js), [Export](src/download.js) und [Bedienung](src/app.js) verknüpfen die Benutzeraktionen mit dem Modell.
+- `npm test` prüft die [Ereignisgeschichte](test/simulation.test.js), das [Becken](test/model.test.js), die [Außenränder](test/margins.test.js) und die [Projektion](test/projection.test.js) ohne Browser. `npm run test:ui` baut neu und prüft die [Bedienung in Chromium](test/globus.browser.js). Falls Chromium für Playwright fehlt, installiere den passenden Browser einmal mit `npx playwright install chromium --only-shell`. Der Test nutzt die lokale HTML-Datei ohne Webserver. Mit installiertem Playwright-WebKit prüft `BROWSER=webkit npm run test:ui` dieselben Abläufe in WebKit.

@@ -1,0 +1,208 @@
+import { Quaternion } from 'three'
+import { RADIUS, ridges, axes, transforms, north, south } from './scenario.js'
+import { across, area, contains, coordinates, cut, point, pole, relativeMotion } from './geometry.js'
+import { baseline } from './simulation.js'
+import { mountainAt, rangesFor } from './orogeny.js'
+
+export { area, basis, contains, coordinates, point, pole } from './geometry.js'
+export const rotation = (side,t,run=baseline) => new Quaternion().setFromAxisAngle(pole,run.turn(side,t))
+
+export function section(u) {
+  if (Math.abs(u) >= 1 - 1e-14) return null // no unique longitude at a pole
+  const index = u < south ? ridges.length : u >= north ? ridges.length+1
+    : ridges.findIndex(r => u < r.at(-1)[1])
+  return { index, ...cut(axes[index],u) }
+}
+
+
+// Velocities in km/Myr, numerically equal to mm/yr.
+function separation(run,t) {
+  const [west,east]=run.at(t).plates
+  return west.speed+east.speed
+}
+
+export function motion(p,tangent,t,run=baseline) {
+  return relativeMotion(p,tangent,separation(run,t))
+}
+
+export function atRidge(u,t,run=baseline) {
+  const slice=section(u)
+  return slice && {index:slice.index,...across(slice,u,run.turn(0,t),separation(run,t))}
+}
+
+export function atTrench(side,u,t,run=baseline) {
+  if (Math.abs(u)>=1-1e-14) return null
+  const p=run.at(t).plates.find(p=>p.side===side)
+  return across(cut(p.fragment.trench,u),u,run.turn(side,t),-p.speed)
+}
+
+export function snapshot(t,run=baseline) {
+  const state=run.stateAt(t)
+  const center=(state.plates[0].turn+state.plates[1].turn)/2
+  const plates=state.plates.map(p=>{
+    const {side,turn,fragment}=p
+    const trench=fragment.trench.map(([x,u])=>[x+turn,u])
+    const swept=turn ? [...fragment.trench,...trench.slice().reverse()] : []
+    const ranges=rangesFor(p.samples)
+    const mountainArea=ranges.reduce((a,r)=>r.level===0 ? a+area(r.ring) : a,0)
+    // Each isochron is stored in material coordinates on its own plate.
+    const edge=e=>({birth:e.birth,offset:-side*e.half})
+    const bands=state.seams.map((s,i)=>({
+      id:(side<0?'N':'T')+String(i+1).padStart(2,'0'),side,
+      older:edge(s.older),younger:edge(s.younger),
+      outer:turn-side*s.older.half,
+      inner:i===state.seams.length-1 ? center : turn-side*s.younger.half
+    }))
+    return {...p,trench,swept,bands,ranges,mountainArea,consumedArea:area(swept)}
+  })
+  // Unwrap the outer plate at the eastern trench. The seam at ±π then
+  // lies strictly inside this connected plate for the entire scenario.
+  const [west,east]=plates
+  const exterior=[...east.trench,...west.trench.map(([x,u])=>[x+2*Math.PI,u]).reverse()]
+  return {t,run,plates,exterior,center,connected:state.connected,events:state.events,
+    axisDistance:state.axisDistance,opening:state.opening,spreading:west.speed+east.speed>0,
+    basinArea:state.opening*(north-south)*RADIUS**2,
+    formedArea:state.opening*2*RADIUS**2,
+    consumedArea:west.consumedArea+east.consumedArea}
+}
+
+// A vector ring for one part of a band. At a transform, adjoining segments
+// end on the same small circle, with different offsets along that circle.
+export function bandRing(band, segment) {
+  const path = axes[segment]
+  const edge = shift => path.map(([lon, u]) => [lon + shift, u])
+  return [...edge(band.outer), ...edge(band.inner).reverse()]
+}
+
+export function scars(frame) {
+  return transforms.map(([a, b]) => {
+    const west = Math.min(a[0], b[0]), east = Math.max(a[0], b[0]), u = a[1]
+    return {
+      active: [[west + frame.center, u], [east + frame.center, u]],
+      traces: [
+        [[west + frame.plates[0].turn, u], [west + frame.center, u]],
+        [[east + frame.center, u], [east + frame.plates[1].turn, u]]
+      ]
+    }
+  })
+}
+
+
+// Motion is constant inside a deposit, even if a drive changed mid-band.
+function formedAt(band,distance) {
+  const lo=Math.abs(band.older.offset),hi=Math.abs(band.younger.offset)
+  if (distance<=lo+1e-12) return band.older.birth
+  if (distance>=hi-1e-12) return band.younger.birth
+  return band.older.birth+(band.younger.birth-band.older.birth)*(distance-lo)/(hi-lo)
+}
+
+// Identify a symbol independently of its underlying material. The small
+// pick radius is in unit-sphere chord lengths and scales with zoom.
+export function boundaryAt(frame, p, radius) {
+  const [lon,u] = coordinates(p)
+  const slice = section(u)
+  let hit = null, best = radius
+  function consider(probe) {
+    const d = p.distanceTo(track(probe, frame.t,frame.run))
+    if (d < best) {
+      best = d
+      hit = probe
+    }
+  }
+  if (!slice) return null
+  consider({kind:'ridge', segment:slice.index, u, local:slice.lon, side:0})
+  for (const {fragment,side} of frame.plates) {
+    consider({kind:'trench', u, local:cut(fragment.trench,u).lon, side})
+  }
+  for (const [segment,{active,traces}] of scars(frame).entries()) {
+    const [[a,v],[b]] = active
+    const x = Math.max(a, Math.min(b, lon))
+    consider({kind:'transform', segment, local:x - frame.center, u:v, side:0})
+    for (const [i, [[start],[end]]] of traces.entries()) {
+      if (lon <= start || lon >= end) continue
+      const {side,turn} = frame.plates[i]
+      const b0 = Math.abs(lon-(side < 0 ? start : end))
+      consider({kind:'trace', segment, local:lon-turn, u:v, side, birth:frame.run.reached(0,b0)})
+    }
+  }
+  return hit
+}
+
+export function boundaryMotion(probe,t,run=baseline) {
+  if (probe.kind==='ridge') return atRidge(probe.u,t,run)
+  if (probe.kind==='trench') return atTrench(probe.side,probe.u,t,run)
+  const p=track(probe,t,run)
+  return motion(p,pole.clone().cross(p).normalize(),t,run)
+}
+
+// A selected point may have entered a growing belt, left it through erosion
+// and re-entered later. Between drive events the local outline only grows or
+// only shrinks. Search the first growing interval that covered the point, then
+// bisect *that* interval against the same polygon used for drawing and picking.
+export function firstDeformation(frame,probe) {
+  const {side,local,u}=probe, {run,t}=frame
+  const i=side<0 ? 0 : 1
+  const covered = time => rangesFor(run.stateAt(time).plates[i].samples).some(
+    r=>r.level===0 && contains(r.ring,local,u))
+  for (const [j,state] of run.checkpoints.entries()) {
+    if (state.t>=t) break
+    if (!state.plates[i].speed) continue
+    let lo=state.t, hi=Math.min(t,run.checkpoints[j+1]?.t ?? t)
+    if (!covered(hi)) continue
+    while (hi-lo>1e-8) {
+      const mid=(lo+hi)/2
+      if (covered(mid)) hi=mid
+      else lo=mid
+    }
+    return hi
+  }
+  return null
+}
+
+// Look up an actual material point in its birth band. Tracking stores its
+// local coordinate, so after selection the position follows the plate.
+export function inspect(frame, p) {
+  const [lon, u] = coordinates(p)
+  const slice = section(u)
+  if (!slice) return { kind:'pole', local:0, u:Math.sign(u), side:0 }
+  if (frame.t > 0) {
+    const delta = lon - slice.lon - frame.center
+    // At an isochron choose the younger interval, at the axis the east
+    // side. Snap only roundoff-sized discrepancies from the sphere inverse.
+    const eps = 1e-12
+    const plate = frame.plates[delta < -eps ? 0 : 1]
+    const distance = Math.abs(delta)
+    const band = plate.bands.find((b,i) => distance <= Math.abs(b.outer - frame.center) + eps &&
+      (i === plate.bands.length - 1 || distance > Math.abs(b.inner - frame.center) + eps))
+    if (band) {
+      const local = lon - plate.turn
+      const birth = formedAt(band,Math.abs(local-slice.lon))
+      // At the last rim before a pause the speed comes from the interval
+      // that formed the rock, even when the current rate is already zero.
+      const normal=atRidge(u,band.older.birth,frame.run).normal
+      return { kind: 'ocean', side: plate.side, local, u, id: band.id, segment: slice.index, birth, normal }
+    }
+  }
+  const plate = frame.plates[lon < slice.lon + frame.center ? 0 : 1]
+  const {fragment,side,turn} = plate
+  const front = cut(fragment.trench,u).lon
+  const distance = side * (lon - front)
+  if (distance > side * turn) {
+    // The undated outer ocean stays fixed until its actual trench crossing.
+    const arrival = frame.run.reached(side,distance)
+    return { kind:'exterior', side:0, toward:side, local:lon, u, arrival }
+  }
+  const local = lon - turn
+  const kind = !contains(fragment.ring,local,u) ? 'inherited'
+    : contains(fragment.craton,local,u) ? 'craton' : 'continent'
+  const belt = kind === 'continent' && Boolean(mountainAt(plate,local,u))
+  return { kind, side, local, u, belt }
+}
+
+export function track(probe,t,run=baseline) {
+  if (!probe || (probe.birth != null && probe.birth > t + 1e-8)) return null
+  const p = point([probe.local, probe.u])
+  if (probe.arrival != null && t > probe.arrival + 1e-8) return null
+  if (probe.kind === 'exterior' || probe.kind === 'pole') return p
+  return p.applyQuaternion(rotation(probe.side,t,run))
+}

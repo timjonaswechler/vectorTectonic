@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1017">
+  <title>Ein Ozean entsteht · vectorTectonic</title>
+  <style>/*STYLE*/</style>
+</head>
+<body>
+  <svg class="definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="adjust" viewBox="0 0 24 24"><path d="M3 6h5m5 0h8M3 12h10m5 0h3M3 18h3m5 0h10"/><circle cx="10.5" cy="6" r="2"/><circle cx="15.5" cy="12" r="2"/><circle cx="8.5" cy="18" r="2"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="locate" viewBox="0 0 24 24"><path d="M12 22S4.5 14 4.5 9.5a7.5 7.5 0 1 1 15 0C19.5 14 12 22 12 22Z"/><circle cx="12" cy="9.5" r="2.8"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v14"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.6"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/><circle cx="12" cy="12" r="1.5"/></symbol>
+    <symbol id="start" viewBox="0 0 24 24"><path d="M5 5v14" stroke-width="2.3"/><path fill="currentColor" d="M18 5 8 12l10 7Z"/></symbol>
+    <symbol id="go" viewBox="0 0 24 24"><path fill="currentColor" d="M7.5 4.5 20 12 7.5 19.5Z"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8.5 5.5v13m7-13v13"/></symbol>
+    <symbol id="stack" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></symbol>
+    <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12 12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="off" viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12 12 27 2 12ZM4 21 20 3"/></symbol>
+    <symbol id="movement" viewBox="0 0 24 24"><path d="m6 8-4 4 4 4m-4-4h8m8-4 4 4-4 4m4-4h-8"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="m8 10 4 4 4-4"/></symbol>
+    <symbol id="pointer" viewBox="0 0 24 24"><path d="m4 3 6 17 2.5-7.5L20 10Zm9 10 7 7"/></symbol>
+  </svg>
+
+  <div id="app">
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 36 36" aria-hidden="true" class="mark">
+          <circle cx="18" cy="18" r="15.7"/><path d="M4 11c5.8-1 6.7 2.8 12.2 1.5l4.6-8.9M2.5 17c3.5-1.6 6.6-1.1 10.1 1L17 17l3.6-6 5.6-.6 3.2-3.1M4 24l5-2.6 6.8 1.5 5.6-2 3.6-5.8 8-1.6M7.8 29.5l4.7-2.2 5 1.1L24 25l3.8-5.5 5.6.1M19 33.6l8.4-5.4 4-5"/>
+        </svg>
+        <span>vector<span>Tectonic</span></span>
+      </div>
+      <div class="modes" role="group" aria-label="Kartenansicht">
+        <button id="crust" aria-pressed="true">Kruste</button>
+        <button id="plates" aria-pressed="false">Platten</button>
+      </div>
+      <nav aria-label="Ansicht">
+        <button id="save" aria-label="Ansicht als SVG speichern" title="Ansicht als SVG speichern"><svg><use href="#download"/></svg><span>SVG</span></button>
+        <button id="knowledge" aria-label="Modell &amp; Quellen"><svg><use href="#book"/></svg><span>Modell &amp; Quellen</span></button>
+        <button id="layerOpen" class="only-narrow" aria-label="Kartenebenen" aria-controls="layers" aria-expanded="false"><svg><use href="#stack"/></svg></button>
+        <button id="fullscreen" class="square" title="Vollbild" aria-label="Vollbild"><svg><use href="#expand"/></svg></button>
+      </nav>
+    </header>
+
+    <main>
+      <section id="stage" aria-label="Drehbarer Globus">
+        <div class="halo"></div>
+        <svg id="globe" xmlns="http://www.w3.org/2000/svg" tabindex="0" role="application" aria-label="Tektonischer Globus. Ziehen oder Pfeiltasten zum Drehen, Plus und Minus zum Zoomen. Klicken oder Eingabe für den Mittelpunkt. Pos1 zentriert die Ansicht."></svg>
+        <div class="places experiment">
+          <button id="openSim" aria-controls="simulation" aria-expanded="false"><svg><use href="#adjust"/></svg>Simulation<span hidden id="editCount"></span></button>
+        </div>
+        <div class="places destinations">
+          <button hidden id="return"><svg><use href="#target"/></svg>Zur Übersicht</button>
+          <button id="bay" title="Zur Nordbucht von Noria"><svg><use href="#locate"/></svg>Nordbucht</button>
+        </div>
+        <div class="tools">
+          <button id="in" class="square" aria-label="Vergrößern" title="Vergrößern (+)"><svg><use href="#plus"/></svg></button>
+          <button id="out" class="square" aria-label="Verkleinern" title="Verkleinern (−)"><svg><use href="#minus"/></svg></button>
+          <button id="center" class="square" aria-label="Ansicht zentrieren" title="Ansicht zentrieren (Pos1)"><svg><use href="#target"/></svg></button>
+        </div>
+        <div class="hint"><svg><use href="#pointer"/></svg><span>Ziehen zum Drehen</span><i></i><span>Klicken zum Erkunden</span></div>
+        <div id="fatal" hidden>Der Globus konnte nicht geladen werden. Öffne die vollständige HTML-Datei in einem aktuellen Browser.</div>
+      </section>
+
+      <aside class="guide">
+        <section id="simulation" hidden aria-labelledby="simTitle">
+          <div class="row heading">
+            <h2 id="simTitle">Simulation</h2>
+            <button id="saveRun" title="Lauf als eigene HTML-Datei speichern" aria-label="Lauf als HTML speichern"><svg><use href="#download"/></svg> Lauf</button>
+            <button id="closeSim" class="square" title="Zur Karte" aria-label="Steuerung schließen"><svg><use href="#close"/></svg></button>
+          </div>
+          <p>Änderungen wirken ab dem gewählten Zeitpunkt. Die Regler zeigen die Geschwindigkeit am Euleräquator.</p>
+          <div id="drives"></div>
+          <section id="growth">
+            <div class="row"><h3>Gebirgsfläche</h3><span>Mio. km²</span></div>
+            <div id="growthValues" class="row"></div>
+            <svg id="growthChart" role="img" aria-label="Gebirgsfläche im Zeitverlauf" viewBox="0 0 280 100"></svg>
+          </section>
+          <section id="history">
+            <h3>Ereignisse <small>in Mio. Jahren</small></h3>
+            <div id="events"></div>
+          </section>
+          <div id="simActions" class="row">
+            <button id="undo" disabled>Rückgängig</button>
+            <button id="clear" disabled>Zurücksetzen</button>
+          </div>
+        </section>
+        <div id="intro">
+          <div class="eyebrow"><i></i>Plattentektonik</div>
+          <h1>Ein Ozean <br>entsteht</h1>
+          <p id="description"></p>
+        </div>
+        <div id="layers">
+          <div class="row heading"><h2>Kartenebenen</h2><button id="layerClose" class="square only-narrow" aria-label="Ebenen schließen"><svg><use href="#close"/></svg></button></div>
+          <div id="switches"></div>
+          <div class="material-key">
+            <div id="landKey" class="key"><i class="swatch land"></i>Kontinentale Kruste</div>
+            <div id="oldKey" class="key"><i class="swatch old"></i>Älterer Ozeanboden</div>
+            <div class="key"><svg viewBox="0 0 22 16" aria-hidden="true"><path d="M1 12h20M2 12l4-7 4 7m2 0 4-7 4 7" fill="#8dc6ff" stroke="#8dc6ff"/></svg>Subduktion</div>
+          </div>
+        </div>
+        <div id="ageKey">
+          <button class="row" data-layer="age" aria-pressed="true" title="Altersfarben ein- oder ausblenden">
+            <span>Krustenalter <small>in Mio. Jahren</small></span><svg class="visibility"><use href="#eye"/></svg>
+          </button>
+          <div class="spectrum"></div>
+          <div class="ticks"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+        </div>
+        <div id="plateKey" hidden>
+          <div class="key"><i class="swatch noria"></i>Noria</div>
+          <div class="key"><i class="swatch talas"></i>Talas</div>
+          <div class="key"><i class="swatch outer"></i>Außenplatte</div>
+        </div>
+        <section id="details" aria-label="Krustenprobe" hidden>
+        <div class="row heading">
+          <div class="eyebrow"><i></i><span id="detailType"></span></div>
+          <button id="dismiss" class="square" title="Auswahl aufheben (Esc)" aria-label="Auswahl aufheben"><svg><use href="#close"/></svg></button>
+        </div>
+        <h2 id="detailName" aria-live="polite"></h2>
+        <p id="detailText"></p>
+        <dl id="values"></dl>
+        <button id="birth" hidden>Zur Entstehung</button>
+        </section>
+      </aside>
+    </main>
+
+    <footer>
+      <div class="player">
+        <button class="square" id="restart" title="Zum Anfang" aria-label="Zum Anfang"><svg><use href="#start"/></svg></button>
+        <button id="play" title="Abspielen (Leertaste)" aria-label="Abspielen"><svg><use href="#go"/></svg></button>
+      </div>
+      <div class="time"><output for="time" id="year">0</output><span>Mio. Jahre</span><small>seit Aufbruch</small></div>
+      <div class="track">
+        <div id="born" hidden></div>
+        <div id="interventions" role="group" aria-label="Zu einem Eingriff springen"></div>
+        <input id="time" type="range" min="0" step="0.1" max="100" value="0" aria-label="Millionen Jahre seit dem Aufbruch">
+        <div class="ticks" aria-hidden="true"><span>0</span><span>20</span><span>40</span><span>60</span><span>80</span><span>100</span></div>
+      </div>
+      <label class="speed"><select id="speed" aria-label="Wiedergabetempo" title="Wiedergabetempo">
+        <option value=".25">0,25×</option><option value=".5">0,5×</option><option selected value="1">1×</option><option value="2">2×</option><option value="4">4×</option>
+      </select><svg><use href="#arrow"/></svg></label>
+    </footer>
+  </div>
+
+  <dialog id="info" aria-labelledby="infoTitle">
+    <form method="dialog"><button class="square" aria-label="Schließen" autofocus><svg><use href="#close"/></svg></button></form>
+    <div class="eyebrow"><i></i>vectorTectonic</div>
+    <h2 id="infoTitle">Kontinentaufbruch</h2>
+    <p>Zu Beginn ist der Kontinent noch geschlossen. Ziehe am Globus, zoome mit dem Mausrad oder zwei Fingern und wähle eine Stelle, um ihre Geschichte zu verfolgen.</p>
+    <h3>Ein Experiment mit zwei Platten</h3>
+    <p>Öffne <strong>Simulation</strong>. Springe auf 50 Mio. Jahre und stoppe Noria. Gehe weiter auf 80. Talas bewegt sich weiter. Vor Noria ruht der Graben und der dortige Gebirgsgürtel wird schmaler. Starte Noria wieder und beobachte, was vom früheren Gebirge erhalten bleibt.</p>
+    <p>Die Regler verändern die Bewegung ab dem gewählten Zeitpunkt. Die Werte gelten am Äquator der Drehachse. Bei höheren Breiten liegen die lokalen Geschwindigkeiten darunter. Das Tempo unten rechts ändert nur die Wiedergabe.</p>
+    <p>Klicke auf ein Ereignis oder eine farbige Markierung über der Zeitachse, um zu diesem Zeitpunkt zu springen. Beim Zurückspulen bleiben spätere Eingriffe erhalten. <strong>Rückgängig</strong> widerruft den letzten Eingriff. <strong>Zurücksetzen</strong> entfernt alle Eingriffe, <strong>Zum Anfang</strong> setzt die Uhr auf null.</p>
+    <h3>1 · Was bewegt sich?</h3>
+    <p>Noria und Talas drehen sich um dieselbe geneigte Achse. Die Außenplatte dient als ruhender Bezug. Wechsle zu <strong>Platten</strong>, um zu sehen, welche Gebiete zusammen wandern. Ein Kontinentalrand trennt zwei Krustenarten. Die Lage einer Küste würde erst ein Höhenmodell zeigen.</p>
+    <h3>2 · Was passiert an der Nordbucht?</h3>
+    <p>Wähle <strong>Nordbucht</strong> und klicke auf die Beschriftungen. Vor der Bucht schiebt sich Noria über die alte Ozeanplatte. Die <b class="blue">blauen Zacken</b> zeigen zur oberen Platte. In der Bucht wandert älterer Boden mit beiden Flanken weiter. Auf der anderen Seite der Landspitze wächst neuer Ozeanboden.</p>
+    <p>Schalte <strong>Ausgangslage</strong> ein. Die gestrichelten Konturen zeigen die Positionen zu Beginn. Nach einer Pause kannst du im Ozean weiterhin die älteren Streifen verfolgen. Sie werden auch bei ruhender Spreizung älter.</p>
+    <h3>3 · Wie bewegt sich der Rücken?</h3>
+    <p>Das Rift verläuft zwischen den grünen Kratonen. Die <b class="coral">roten Abschnitte</b> setzen sich jenseits der beiden Kontinentenden im Meer fort. Der Rücken wandert mit der mittleren Bewegung beider Platten. An ihm wächst auf jeder Seite gleich viel Kruste. Die Pfeile zeigen die Bewegung relativ zur jeweiligen Grenze.</p>
+    <p>Wähle einen roten Abschnitt. <strong>Weg seit Start</strong> misst seine Wanderung auf der Kugel. Die Geschwindigkeiten messen die Relativbewegung der beiden Platten. An den <b class="gold">gelben Versätzen</b> gleiten sie seitlich aneinander vorbei. Die feinen gestrichelten Fortsetzungen sind ältere Bruchzonen.</p>
+    <h3>4 · Woher kommt der Boden und wann taucht er ab?</h3>
+    <p>Jeder Farbstreifen umfasst bis zu fünf Mio. Jahre. Die Farbe steht für sein mittleres Alter. Klicke hinein und wähle <strong>Zur Entstehung</strong>, um die Probe mit ihrem genauen Geburtszeitpunkt zum Rücken zurückzuverfolgen.</p>
+    <p>Für den blauen Ozeanboden außerhalb der Streifen ist das Alter unbekannt. Wähle zu Beginn einen Punkt knapp vor einem Graben. Wenn ihn der Graben innerhalb von 100 Mio. Jahren erreicht, bringt dich <strong>Zum Abtauchen</strong> an den letzten sichtbaren Zeitpunkt der Probe.</p>
+    <h3>5 · Wie entstehen die Gebirge?</h3>
+    <p>Der Globus startet ohne Gebirgsgürtel. Entlang jedes Grabens summiert das Modell die Annäherung quer zur Grenze. Wenn sie lokal den Abstand zum Kontinentalrand erreicht, beginnt dort der sichtbare Aufbau. Die ockerfarbenen Flächen wachsen zusammen, die dunkleren Flächen zeigen stärkere Verformung. Die Fläche im Diagramm zählt überlagerte Farbstufen nur einmal.</p>
+    <p>Klicke im Protokoll auf <strong>Gebirgsbildung beginnt</strong>. Die Kamera folgt der ersten betroffenen Stelle und zeigt die dortige Breite. Ziehen am Globus löst die Verfolgung. <strong>Zur Übersicht</strong> zeigt wieder das ganze Becken.</p>
+    <p>Wähle einen Gürtel und dann <strong>Zum ersten Aufbau hier</strong>. Der Zeitpunkt gilt für die gewählte Stelle. Bei ruhender Subduktion nimmt die Verformung im Modell allmählich ab. Setzt die Bewegung wieder ein, wächst der Gürtel aus seinem verbliebenen Zustand weiter.</p>
+    <h3>6 · Wie speichere ich einen Lauf?</h3>
+    <p>Unter <strong>Simulation → Lauf</strong> erhältst du eine eigene HTML-Datei mit dem aktuellen Zeitpunkt und allen Eingriffen. Öffne sie offline, um das Experiment fortzusetzen oder einen anderen Verlauf zu testen.</p>
+    <p><strong>SVG</strong> speichert den aktuellen Ausschnitt mit allen sichtbaren Ebenen. Die Gruppen Noria und Talas enthalten geschlossene Pfade für die Krustenflächen. Beim Zoomen wird die Kugel neu projiziert.</p>
+    <h3>Annahmen und Quellen</h3>
+    <p>Fiktives Beispiel auf einer Kugel mit 6.371 km Radius. Vorgegeben sind die anfänglichen Krustenflächen, das Rift, die Gräben, eine gemeinsame Drehachse und die Bewegungsrichtungen. Das Modell berechnet die Krustenbilanz und die Verformungsflächen aus der Bewegung. Die Regeln für den Beginn, die Breite und den Rückgang der Gebirge sind eigene Vereinfachungen. Tiefen, Gebirgshöhen, Kollisionen und Mantelkräfte bleiben offen.</p>
+    <ul>
+      <li><a href="https://worldbuildingpasta.blogspot.com/2020/01/an-apple-pie-from-scratch-part-va.html" target="_blank" rel="noopener">Worldbuilding Pasta · Part Va</a> – aktive und passive Ränder</li>
+      <li><a href="https://worldbuildingpasta.blogspot.com/2020/06/an-apple-pie-from-scratch-part-v.html" target="_blank" rel="noopener">Worldbuilding Pasta · GPlates-Anleitung</a> – wandernde Rücken, Gräben vor Buchten und Gebirgsgürtel</li>
+      <li><a href="https://pubs.usgs.gov/publication/70198471" target="_blank" rel="noopener">Garzione et al. 2017</a> – räumlich und zeitlich unterschiedlicher Aufbau des zentralen Andenplateaus</li>
+      <li><a href="https://gplates.github.io/GPlates/pygplates/stable/primer/pygplates_primer_velocities.html" target="_blank" rel="noopener">GPlates · Geschwindigkeiten</a> und <a href="https://www.gplates.org/docs/user-manual/Flowlines/" target="_blank" rel="noopener">Materialbahnen</a></li>
+      <li><a href="https://scholars.duke.edu/publication/1057307" target="_blank" rel="noopener">Carbotte et al.</a> – Segmentierung der Rücken</li>
+      <li><a href="https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2019.00039/full" target="_blank" rel="noopener">Hensen et al.</a> – Transformstörungen und Bruchzonen</li>
+      <li><a href="https://zenodo.org/records/6782543" target="_blank" rel="noopener">Seton et al.</a> – Krustenalter und Spreizungsraten</li>
+    </ul>
+    <p class="shortcuts">Pfeiltasten drehen den fokussierten Globus. Eingabe wählt die Mitte. Leertaste startet oder pausiert, Esc schließt die Auswahl.</p>
+  </dialog>
+  <script type="application/json" id="experiment">{"t":0,"changes":[]}</script>
+  <script>/*CODE*/</script>
+</body>
+</html>
