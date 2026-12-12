@@ -11,16 +11,17 @@ export function download(source,type,name) {
 }
 
 // Keep the original application shell, before any controls or projected
-// geometry have been produced. Only the time and the drive inputs vary.
+// geometry have been produced. Store inputs and the chosen material ID.
 // Reopening a saved copy runs the exact same solver, also for future edits.
 export function experimentFile() {
   const shell=document.documentElement.cloneNode(true)
   const data=shell.querySelector('#experiment')
-  const {t,changes}=JSON.parse(data.textContent)
-  function save(frame) {
-    data.textContent=JSON.stringify({t:frame.t,changes:frame.run.changes})
+  const {t,changes,watch,showLoss}=JSON.parse(data.textContent)
+  function save(frame,layers) {
+    const selection=layers.watch ? {watch:layers.watch,showLoss:layers.showLoss} : {}
+    data.textContent=JSON.stringify({t:frame.t,changes:frame.run.changes,...selection})
     download('<!DOCTYPE html>\n'+shell.outerHTML,'text/html',
       'vectorTectonic-Lauf-'+frame.t.toFixed(1)+'-Mio-Jahre.html')
   }
-  return {t,changes,save}
+  return {t,changes,watch,showLoss,save}
 }

@@ -281,7 +281,7 @@ dialog ul { padding-left: 1.25em; line-height: 1.85 }
   #details:has(dl:not(:empty)) p { display: none }
   #details dl { padding-top: 7px; margin-top: 7px; gap: 3px 8px; font-size: 11px; grid-template-columns: auto 1fr auto 1fr }
   #details dd { text-align: left; white-space: nowrap }
-  #details dt:nth-of-type(5), #details dd:nth-of-type(5) { display:none }
+  #details dt:nth-of-type(n+5), #details dd:nth-of-type(n+5) { display:none }
   #birth { margin-top: 5px; padding: 5px }
   footer { gap: 18px; min-height: 83px; padding: 0 var(--pad) }
   #play { width: 43px; height: 43px }
@@ -450,4 +450,149 @@ dialog ul { padding-left: 1.25em; line-height: 1.85 }
   #growth { padding-top: 3px; margin-top: 2px }
   #events, #events button { height: 29px; min-height: 29px }
   .drive .row + .row { margin-top: 3px }
+}
+
+/* Follow one material identity through contact, splitting and final loss. */
+.observing:not(.steering) .guide > :not(#tracker):not(#layers.open), .observing #bay { display: none !important }
+#tracker { width:100%; max-height:calc(100% - 24px); overflow:auto; scrollbar-width:thin }
+#tracker h2 { font:28px/1.1 var(--serif); color:#fff5e3; letter-spacing:-.025em }
+#tracker h3 { font-weight:550; font-size:14px; color:#eaf0f3 }
+#tracker .square { width:32px; height:32px; border:1px solid var(--line); color:#ff9e76 }
+#tracker .square svg { width:17px }
+#stripChoices { gap:8px; margin:15px 0 7px }
+#stripChoices select { font-size:13px; font-weight:500; border:1px solid var(--line); border-radius:8px; background:var(--panel); padding:8px; min-width:0 }
+#sector { flex:1; color:#dae8f0 }
+#strip { color:#82ebdb; font-family:var(--mono) }
+#tracker p { font-size:13px; line-height:1.55 }
+#tracker small, #tracker #sourceAge { font-size:12px; color:var(--muted); line-height:1.45; font-weight:400 }
+#inventory, #stripHistory, #trenchTotal { padding-top:18px; border-top:1px solid var(--line); margin-top:19px }
+#fraction { color:#7ee9d9; font-size:36px; font-weight:510; line-height:1.22; letter-spacing:-.04em }
+#partCount { color:#ccdae3; font-size:13px }
+#areaBar, .lostRock { background:repeating-linear-gradient(-45deg,#513c36 0 3px,#ed986a 3px 4.5px,#513c36 4.5px 7px) }
+#areaBar { border-radius:3px; height:12px; margin:10px 0 14px; overflow:hidden }
+#areaBar span { display:block; height:100%; width:var(--remaining) }
+#areaBar span, .liveRock { background:#44d7c2 }
+#inventory .quantity { color:#c7d7e3; font-size:13px; font-variant-numeric:tabular-nums; min-height:32px; gap:4px }
+#inventory .quantity > span { display:inline-flex; align-items:center; gap:7px }
+#inventory .quantity i { display:inline-block; height:11px; width:15px; border-radius:2px }
+#inventory .quantity output { font:inherit; font-weight:500; letter-spacing:0; color:#f3f5f6; white-space:nowrap }
+#inventory .total { border-top:1px solid var(--line); margin-top:5px; padding-top:6px; color:var(--muted) }
+#showLoss svg { width:15px; height:15px }
+#showLoss[aria-pressed=false] { opacity:1 }
+#showLoss[aria-pressed=false] i { opacity:.4 }
+#stripTimes { margin-top:7px }
+#stripTimes button { width:100%; justify-content:flex-start; min-height:34px; font-size:13px; gap:10px; text-align:left; color:#d5e0e9 }
+#stripTimes time { color:#ff9e76; text-align:right; width:38px; font:12px var(--mono) }
+#stripTimes button::before { content:''; width:7px; height:7px; border-radius:100%; border:1px solid var(--muted); margin-left:3px }
+#stripTimes button.reached::before { border-color:#ff956b; background:#ff956b }
+#stripTimes button:hover:not(:disabled) { background:#ffffff0f }
+#stripContext { min-height:83px; margin-top:10px }
+#stripInfo { text-wrap:pretty }
+#watchPoint, #followStrip { font-size:12px; background:#68d5c51a; color:#86e9db; margin-top:8px; padding:7px; width:100% }
+.sampleActions { display:flex; gap:7px; align-items:stretch }
+.sampleActions #followStrip { margin-top:14px }
+.sampleActions:has(#followStrip:not([hidden])) > button { font-size:12px; margin-top:9px; padding:7px 4px }
+#trenchTotal { align-items:flex-start; gap:6px; color:var(--muted); font-size:12px; padding-top:11px; margin-top:6px }
+#trenchTotal strong { font-weight:500; color:#dae8f3; white-space:nowrap }
+@media(min-width:861px) {
+  .observing:not(.steering) .only-narrow { display:inline-flex !important }
+  .observing .guide:has(#layers.open) #tracker { display:none }
+  .observing #layers.open { width:100%; overflow:auto; max-height:100% }
+}
+@media(min-width:861px) and (max-width:1090px) {
+  .modes { gap:18px; left:48% }
+  nav #knowledge span { display:none }
+}
+@media(min-width:861px) and (max-height:850px) {
+  #tracker h2 { font-size:24px }
+  #stripChoices { margin:9px 0 6px }
+  #inventory, #stripHistory { margin-top:12px; padding-top:11px }
+  #fraction { font-size:30px }
+  #inventory .quantity, #stripTimes button { min-height:29px; font-size:12px }
+  #stripContext { min-height:66px; margin-top:7px }
+  #tracker p { font-size:12px; line-height:1.45 }
+  #areaBar { margin:7px 0 9px }
+}
+@media(min-width:861px) and (max-height:715px) {
+  #tracker { max-height:calc(100% - 12px) }
+  #trenchTotal { display:none }
+  #inventory, #stripHistory { margin-top:8px; padding-top:7px }
+  #inventory .quantity, #stripTimes button { min-height:26px }
+  #stripContext { min-height:0 }
+  #stripChoices select { padding:5px }
+  #stripTimes { margin-top:4px }
+  #inventory .total { padding-top:3px; margin-top:3px }
+}
+@media(min-width:861px) and (max-height:630px) {
+  #tracker h2 { font-size:22px }
+  #stripChoices { margin:5px 0 }
+  #tracker #stripInfo { font-size:11px; line-height:1.35 }
+  #stripContext { margin-top:5px }
+  #inventory, #stripHistory { margin-top:6px; padding-top:5px }
+}
+@media(max-width:860px) {
+  .modes { gap:14px }
+  nav #knowledge span { display:none }
+  .observing:not(.steering) #stage { inset:206px 0 8px }
+  #tracker { position:absolute; inset:0 var(--pad) auto; width:auto; padding-top:8px; max-height:200px }
+  #tracker .heading { position:absolute; right:0; top:8px; width:auto }
+  #tracker h2,#trenchTotal,#stripHistory h3,#tracker #sourceAge,#tracker #stripInfo { display:none }
+  #stripChoices { margin:0; width:calc(100% - 40px); gap:6px }
+  #stripChoices select { padding:5px; height:32px }
+  #inventory, #stripHistory { margin:5px 0 0; padding:0; border-top:0 }
+  #inventory { display:grid; grid-template-columns:1fr 1fr; column-gap:12px }
+  #inventory > .row:first-child,#areaBar { grid-column:1/-1 }
+  #fraction { font-size:22px }
+  #partCount { font-size:12px }
+  #areaBar { height:8px; margin:3px 0 }
+  #inventory .total { display:none }
+  #inventory .quantity { font-size:11px; min-height:29px; padding:2px 0 }
+  #inventory .quantity > span { gap:5px }
+  #stripTimes { display:flex; align-items:stretch; margin:0; gap:5px }
+  #stripTimes button { display:flex; flex:1; flex-direction:column; justify-content:center; gap:2px; min-height:38px; text-align:center; font-size:11px; line-height:1.15; background:#b4e5ff0d }
+  #stripTimes time { text-align:center; width:auto }
+  #stripTimes button::before { display:none }
+  #stripTimes button.reached { box-shadow:inset 0 -2px #ff956b }
+  #stripContext { margin:0; min-height:0 }
+  #watchPoint { padding:4px; margin-top:4px }
+  .sampleActions:has(#followStrip:not([hidden])) > button { font-size:11px; margin-top:4px; padding:5px 3px }
+}
+@media(max-width:570px) {
+  .brand > span { display:none }
+  .modes { gap:13px }
+  #inventory .quantity { flex-direction:column; align-items:flex-start; gap:1px; min-height:35px }
+  #showLoss { align-items:flex-end!important }
+}
+@media(max-width:415px) {
+  :root { --pad:14px }
+  nav button,nav button#knowledge { width:30px; padding:0 }
+  .modes { gap:10px }
+  .modes button { font-size:12px }
+}
+@media(max-width:355px) {
+  .brand { display:none }
+  .modes { gap:8px }
+  #stripTimes button { font-size:10px }
+}
+@media(max-width:860px) and (max-height:560px) and (orientation:landscape) {
+  .observing:not(.steering) #stage,
+  main:has(#details:not([hidden]) #followStrip:not([hidden])) #stage { inset:0 0 0 245px }
+  #details:has(#followStrip:not([hidden])) { max-width:214px }
+  .guide:has(#details:not([hidden]) #followStrip:not([hidden])) :is(#ageKey,#plateKey) { display:none }
+  .sampleActions:has(#followStrip:not([hidden])) > button { padding:5px 1px; white-space:nowrap }
+  #tracker { inset:0 auto 0 10px; width:227px; max-height:100% }
+  #inventory .quantity { flex-direction:column; align-items:flex-start; gap:1px; min-height:35px }
+  #showLoss { align-items:flex-end!important }
+  #stripTimes button { padding:4px; font-size:10px }
+  #tracker #sourceAge { display:block; font-size:11px; margin-top:4px }
+}
+@media(max-width:860px) and (max-height:405px) and (orientation:landscape) {
+  #tracker #sourceAge { display:none }
+  #tracker { padding-top:3px }
+  #tracker .heading { top:3px }
+  #watchPoint { font-size:10px; padding:2px }
+}
+@media(max-width:860px) and (min-height:570px) {
+  #tracker:not(:has(#watchPoint:not([hidden]))) #sourceAge { display:block; position:absolute; bottom:3px; left:0; font-size:11px }
+  #tracker { height:194px }
 }

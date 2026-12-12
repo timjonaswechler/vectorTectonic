@@ -1,4 +1,5 @@
 import { createControls } from './controls.js'
+import { createTracker } from './tracker.js'
 import { Simulation } from './simulation.js'
 import { experimentFile } from './download.js'
 import { mountainAt } from './orogeny.js'
@@ -12,7 +13,7 @@ const number = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 1 })
 const fmt = value => number.format(value)
 const years = value => fmt(value) + ' Mio. J.'
 const size = value => fmt(value / 1e6) + ' Mio. km²'
-const layers = { origin: false, edges: true, belts: true, motion: true, cores: true, grid: true, labels: true, age: true, plates: false }
+const layers = { watch:null, showLoss:true, origin: false, edges: true, belts: true, motion: true, cores: true, grid: true, labels: true, age: true, plates: false }
 const icon = name => '<svg aria-hidden="true"><use href="#' + name + '"/></svg>'
 const switches = [
   ['edges', 'Plattengrenzen', '<svg aria-hidden="true" viewBox="0 0 24 20"><path stroke="#ff8052" stroke-width="2.8" d="M2 14l6-3 2-5m5 5 7-5"/><path stroke="#ffda80" stroke-width="2.8" d="m10 6 5 5"/></svg>'],
@@ -30,9 +31,12 @@ el('switches').innerHTML = switches.map(([key, title, symbol]) =>
 let frame = snapshot(experiment.t,new Simulation(experiment.changes))
 let probe = null, playing = false, previous = 0, queued = false
 let globe
+let lastStrip
+const tracker=createTracker({initial:frame,layers,choose:followStrip,seek,invalidate})
 
 function simulationOpen(open) {
-  if (open) choose(null)
+  if (open && !layers.watch) choose(null)
+  else if (open) showLayers(false)
   el('simulation').hidden=!open
   el('app').classList.toggle('steering',open)
   el('openSim').setAttribute('aria-expanded',open)
@@ -43,10 +47,14 @@ const controls=createControls({
   open:simulationOpen, seek,
   focus(side) {
     if (!layers.belts) document.querySelector('[data-layer="belts"]').click()
+    choose(null)
     globe.showUplift(side)
   },
   apply(run,t) {
     frame=snapshot(t,run)
+    // An exterior sample has a fixed position. Its future arrival, however,
+    // depends on the new drive history, including pauses and undo.
+    if (probe?.kind==='exterior') probe={...probe,arrival:run.reached(probe.toward,probe.distance,{crossing:true})}
     previous=0
     invalidate()
     return frame
@@ -98,7 +106,10 @@ function render(now) {
         ? 'An den aktiven Rändern wachsen Gebirge. Ocker zeigt ihre Ausdehnung, Braun die stärker verformten Bereiche.'
         : 'Am roten Rücken wächst neuer Ozeanboden. Vor den blauen Zacken taucht alter Boden ab.'
   controls(frame)
-  if (probe) describe()
+  if (layers.watch) {
+    tracker(frame,probe)
+    markTime()
+  } else if (probe) describe()
   globe?.draw(frame, layers, probe)
   if (playing) invalidate()
 }
@@ -132,6 +143,15 @@ function choose(position, radius) {
     simulationOpen(false)
   }
   showLayers(false)
+  if (layers.watch && position) {
+    const picked=inspect(frame,position)
+    if (picked.kind==='exterior' && picked.id) followStrip(picked.id,picked,false)
+    else {
+      probe=null
+      invalidate()
+    }
+    return
+  }
   probe = position ? (layers.edges && boundaryAt(frame, position, radius)) || inspect(frame, position) : null
   el('details').hidden = !probe
   if (!probe) el('born').hidden=true
@@ -156,6 +176,7 @@ function describe() {
   const plate = frame.plates.find(p => p.side === side)
   const mountain = kind==='continent' && layers.belts && mountainAt(plate,probe.local,u)
   const values = []
+  el('followStrip').hidden=kind!=='exterior' || !id
   let heading, name, text
   if (mountain && probe.uplift===undefined) probe.uplift=firstDeformation(frame,probe)
   markTime()
@@ -231,13 +252,17 @@ function describe() {
     values.push(['Platte',plate.fragment.name],['Alter','Unbekannt'],['Fläche dieses Bodens',size(area(plate.fragment.inherited))])
   } else if (kind === 'exterior') {
     const gone = arrival != null && frame.t > arrival+1e-8
-    heading = 'Außenplatte'
+    heading = 'Außenplatte'+(id ? ' · '+id : '')
     name = gone ? 'Abgetaucht' : 'Alter Ozeanboden'
     const target = frame.plates.find(p => p.side===probe.toward).fragment.name
     text = gone ? 'Die Probe ist unter '+target+' abgetaucht. Spule zurück, um den früheren Boden zu sehen.'
-      : arrival == null ? 'Die Außenplatte ruht im gewählten Bezugssystem. Keiner der Gräben erreicht diese Probe in 100 Mio. Jahren.'
+      : arrival == null ? 'Die Außenplatte ruht im gewählten Bezugssystem. Diese Probe bleibt bis zum Ende des Laufs an der Oberfläche.'
       : 'Die Probe bleibt an ihrem Ort, bis der Graben von '+target+' sie erreicht. Dann taucht sie unter der Platte ab.'
     if (arrival != null) values.push(['Abtauchen',years(arrival)],['Unter',target])
+    const material=frame.plates.find(p=>p.side===probe.toward).incoming.find(m=>m.source.id===id)
+    const age=probe.formed==null?'Unbekannt':years(Math.min(frame.t,arrival??Infinity)-probe.formed)
+    values.push([gone?'Alter beim Abtauchen':'Alter der Probe',age])
+    if (material) values.push(['Rest des Streifens',size(material.remainingArea)])
     values.push(['Neu gebildet',size(frame.formedArea)],['Abgetaucht gesamt',size(frame.consumedArea)])
   } else if (kind === 'pole') {
     heading = 'Drehachse'
@@ -260,7 +285,33 @@ function describe() {
   el('values').innerHTML = values.map(([k,v]) => '<dt>'+k+'</dt><dd>'+v+'</dd>').join('')
 }
 
+function followStrip(id,selection=null,center=true) {
+  const item=frame.plates.flatMap(p=>p.incoming).find(m=>m.source.id===id)
+  if (!item) return
+  simulationOpen(false)
+  showLayers(false)
+  probe=selection
+  el('details').hidden=true
+  el('tracker').hidden=false
+  el('app').classList.add('observing')
+  el('subduction').setAttribute('aria-pressed',true)
+  el('crust').setAttribute('aria-pressed',false)
+  el('plates').setAttribute('aria-pressed',false)
+  layers.plates=false
+  lastStrip=layers.watch=id
+  if (center) globe.locateStrip(item.source)
+  invalidate()
+}
+
 function chooseMap(plates) {
+  if (layers.watch) {
+    layers.watch=null
+    el('tracker').hidden=true
+    el('app').classList.remove('observing')
+    el('subduction').setAttribute('aria-pressed',false)
+    choose(null)
+    globe.homeView()
+  }
   layers.plates = plates
   el('crust').setAttribute('aria-pressed', !plates)
   el('plates').setAttribute('aria-pressed', plates)
@@ -270,6 +321,13 @@ function chooseMap(plates) {
   el('oldKey').hidden = plates
   invalidate()
 }
+el('subduction').onclick = () => {
+  const selected=probe?.kind==='exterior'?probe:null
+  const west=frame.plates[0].incoming.filter(m=>m.source.index && m.source.sector===2)
+  const next=west.find(m=>m.parts.length)??west[0]
+  followStrip(selected?.id??lastStrip??next.source.id,selected)
+}
+el('followStrip').onclick=()=>followStrip(probe.id,probe)
 el('plates').onclick = () => chooseMap(true)
 el('crust').onclick = () => chooseMap(false)
 
@@ -294,7 +352,7 @@ el('bay').onclick = () => {
 }
 el('saveRun').onclick = () => {
   play(false)
-  experiment.save(frame)
+  experiment.save(frame,layers)
 }
 el('save').onclick = () => {
   play(false)
@@ -330,6 +388,7 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
     if (!el('simulation').hidden) simulationOpen(false)
     else if (el('layers').classList.contains('open')) showLayers(false)
+    else if (layers.watch) chooseMap(false)
     else choose(null)
   }
   if (e.code === 'Space' && !e.target.matches('button, select')) {
@@ -341,7 +400,10 @@ document.addEventListener('visibilitychange', () => { previous = 0 })
 
 try {
   globe = createGlobe(el('stage'), choose, invalidate)
-  if (experiment.changes.length) simulationOpen(true)
+  if (experiment.watch) {
+    followStrip(experiment.watch)
+    if (experiment.showLoss===false) el('showLoss').click()
+  } else if (experiment.changes.length) simulationOpen(true)
 } catch (error) {
   el('fatal').hidden = false
   console.error(error)

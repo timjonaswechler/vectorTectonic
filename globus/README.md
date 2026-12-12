@@ -6,13 +6,22 @@ Ein interaktiver JavaScript-Prototyp mit Three.js. Auf einer Kugel entwickeln si
 
 Öffne **vectorTectonic.html** aus diesem Ordner in einem aktuellen Browser. Die gebaute Datei funktioniert direkt per Doppelklick, auch offline. Nur die externen Links im Quellenfenster brauchen eine Internetverbindung.
 
-## Ein Experiment
+## Einen Streifen abtauchen lassen
+
+1. Öffne **Subduktion**. Wähle **Noria · Nord** und **W3-01**. Die Ansicht zeigt die ganze Ausgangsfläche des Streifens. Klicke auf **Erster Kontakt** und dann auf **Erste Teilung**.
+2. Schiebe den Zeitregler ohne Eingriffe auf 50 Mio. Jahre. Zwei türkise Reste liegen noch an der Oberfläche. Die Schraffur zeigt den bereits abgetauchten Teil an seinem früheren Ort. Mit dem Auge neben **Abgetaucht** lässt sie sich ausblenden. [Diese Ansicht als SVG](Subduktion.svg)
+3. Spule auf 20 Mio. Jahre zurück. Stoppe Noria unter **Simulation** und wechsle über das Kreuz wieder zum Streifen. Bei stillstehendem Graben bleibt die Restfläche konstant. Starte Noria bei 30 Mio. Jahren wieder. Die erste Teilung verschiebt sich von 44,1 auf 54,1 Mio. Jahre.
+4. Klicke auf ein Stück im Meer, um eine einzelne Probe zu verfolgen. Ihr Abtauchen kann der letzten Restfläche um viele Millionen Jahre vorausgehen. Im Modus **Kruste** erreichst du dieselbe Ansicht über **Streifen verfolgen**.
+
+Die [Modellbeschreibung zur Subduktion](../docs/subduktion.md) erklärt, wie der Graben die Polygone schneidet, wie die Fragmente ihre Herkunft behalten und was die Zahlen im Export bedeuten.
+
+## Gebirgsbildung und Plattenbewegung
 
 1. Starte bei 0 Mio. Jahren mit dem geschlossenen Kontinent. Es gibt noch keine Gebirgsgürtel. Mit **Abspielen** oder dem Zeitregler lässt sich der Lauf verfolgen. Bei 1× vergehen vier Mio. Modelljahre pro Sekunde.
 2. Öffne **Simulation**. Springe zu 50 Mio. Jahren und drücke bei Noria auf **Stopp**. Gehe weiter auf 80. Talas wandert weiter, während vor Noria die Subduktion ruht. Die Gebirgsfläche auf Noria nimmt ab.
 3. Drücke bei Noria **Start** und beobachte den erneuten Aufbau. Die Regler verändern die Geschwindigkeit am Äquator der Drehachse. Das Wiedergabetempo unten rechts lässt die Modellrechnung unverändert.
 4. Klicke auf eine farbige Markierung über der Zeitachse oder auf ein Ereignis im Protokoll, um zum genauen Zeitpunkt zu springen. Auch nach dem Zurückspulen bleiben spätere Eingaben erhalten. **Rückgängig** widerruft den letzten Eingriff. **Zurücksetzen** entfernt alle Eingriffe, **Zum Anfang** setzt nur die Uhr auf null.
-5. Mit **Lauf** speicherst du eine eigene HTML-Datei. Sie enthält das Modell, die aktuelle Zeit und alle Eingriffe einschließlich späterer Änderungen. Öffne sie offline und probiere einen anderen Verlauf. Die Kamera, die ausgewählte Probe und die Liste der rückgängig zu machenden Änderungen werden dabei zurückgesetzt.
+5. Mit **Lauf** speicherst du eine eigene HTML-Datei. Sie enthält das Modell, die aktuelle Zeit und alle Eingriffe einschließlich späterer Änderungen. Öffne sie offline und probiere einen anderen Verlauf. Der gewählte Krustenstreifen und die Sichtbarkeit der Schraffur bleiben erhalten. Die Kamera, die einzelne Probe und die Liste der rückgängig zu machenden Änderungen werden zurückgesetzt.
 
 ## Die Karte erkunden
 
@@ -27,7 +36,7 @@ Ein interaktiver JavaScript-Prototyp mit Three.js. Auf einer Kugel entwickeln si
 
 Zwei Beispielansichten ohne Eingriffe nach 70 Mio. Jahren liegen als [Globus.svg](Globus.svg) und [Nordbucht.svg](Nordbucht.svg) bei. In der Nordbucht markiert der rote Punkt die Achse bei 66° Eulerbreite. Seit dem Aufbruch hat sie dort rund 190 km zurückgelegt.
 
-Die Farben der jungen Streifen zeigen das mittlere Alter seit der Bildung. Der ältere Boden hat kein bekanntes Alter. Die Außenplatte dient als ruhender Bezug. Rift, Kratone, Gräben und gemeinsame Drehachse sind Anfangsbedingungen. Die [Gebirgsgürtel](../docs/erster-aufbruch.md#wie-entstehen-gebirge-ohne-vorgezeichnete-flächen) folgen aus der örtlichen Annäherung am Graben, dem Abstand zum Kontinent und dem bisherigen Verlauf. Die Brauntöne markieren stärker verformte Teile. Die Modellregeln sind illustrativ. Höhen, Küsten, Kollisionen und die Geometrie in der Tiefe bleiben offen.
+Die Farben der jungen Streifen zeigen das mittlere Alter seit der Bildung. Auf der Außenplatte stehen die nummerierten blauen Streifen für eine angenommene frühere Spreizung. Die Bereiche A und B sowie der alte Boden auf den Kontinentalplatten haben kein bekanntes Alter. Die Außenplatte dient als ruhender Bezug. Rift, Kratone, Gräben und gemeinsame Drehachse sind Anfangsbedingungen. Die [Gebirgsgürtel](../docs/erster-aufbruch.md#wie-entstehen-gebirge-ohne-vorgezeichnete-flächen) folgen aus der örtlichen Annäherung am Graben, dem Abstand zum Kontinent und dem bisherigen Verlauf. Die Brauntöne markieren stärker verformte Teile. Die Modellregeln sind illustrativ. Höhen, Küsten, Kollisionen und die Geometrie in der Tiefe bleiben offen.
 
 **Tastatur.** Mit Tab den Globus fokussieren. Die Pfeiltasten drehen, + und − zoomen, Pos1 zentriert und Eingabe wählt die Mitte. Leertaste startet oder pausiert auf dem Globus. Esc schließt Auswahlen oder Dialoge.
 
@@ -46,6 +55,6 @@ Der letzte Befehl öffnet unter macOS den Standardbrowser. [build.mjs](build.mjs
 
 ## Prüfen und ändern
 
-- [Szenario](src/scenario.js) enthält Bruchabschnitte, Außenränder und Kratone. [Simulation](src/simulation.js) verarbeitet Antriebsänderungen und den bisherigen Zustand. [Gebirgsbildung](src/orogeny.js) berechnet den Aufbau und die Abtragung in den lokalen Querschnitten. [Geometrie](src/geometry.js) und [Modell](src/model.js) liefern Rotationen, Materialbahnen, Flächen und Proben.
-- [Projektion](src/projection.js) bildet die Kugel mit Three.js ab und behandelt den Horizont. [Oberfläche](src/surface.js) und [Beschriftung](src/illustration.js) zeichnen die Flächen und Symbole als SVG. [Globussteuerung](src/globe.js), [Eingriffe und Diagramm](src/controls.js), [Export](src/download.js) und [Bedienung](src/app.js) verknüpfen die Benutzeraktionen mit dem Modell.
-- `npm test` prüft die [Ereignisgeschichte](test/simulation.test.js), das [Becken](test/model.test.js), die [Außenränder](test/margins.test.js) und die [Projektion](test/projection.test.js) ohne Browser. `npm run test:ui` baut neu und prüft die [Bedienung in Chromium](test/globus.browser.js). Falls Chromium für Playwright fehlt, installiere den passenden Browser einmal mit `npx playwright install chromium --only-shell`. Der Test nutzt die lokale HTML-Datei ohne Webserver. Mit installiertem Playwright-WebKit prüft `BROWSER=webkit npm run test:ui` dieselben Abläufe in WebKit.
+- [Szenario](src/scenario.js) enthält Bruchabschnitte, Außenränder und Kratone. [Simulation](src/simulation.js) verarbeitet Antriebsänderungen und den bisherigen Zustand. [Subduktion](src/subduction.js) schneidet die Außenplatte und ordnet jedem Rest seine Entstehung und seinen Vorgänger zu. [Gebirgsbildung](src/orogeny.js) berechnet den Aufbau und die Abtragung in den lokalen Querschnitten. [Geometrie](src/geometry.js) und [Modell](src/model.js) liefern Rotationen, Materialbahnen, Flächen und Proben.
+- [Projektion](src/projection.js) bildet die Kugel mit Three.js ab und behandelt den Horizont. [Oberfläche](src/surface.js) und [Beschriftung](src/illustration.js) zeichnen die Flächen und Symbole als SVG. [Globussteuerung](src/globe.js), [Eingriffe und Diagramm](src/controls.js), [Streifenverfolgung](src/tracker.js), [Export](src/download.js) und [Bedienung](src/app.js) verknüpfen die Benutzeraktionen mit dem Modell.
+- `npm test` prüft die [Ereignisgeschichte](test/simulation.test.js), das [Becken](test/model.test.js), die [Außenränder](test/margins.test.js), den [Verbrauch der Krustenpolygone](test/subduction.test.js) und die [Projektion](test/projection.test.js) ohne Browser. `npm run test:ui` baut neu und prüft die [Bedienung in Chromium](test/globus.browser.js) einschließlich [Streifen, Eingriffen und Export](test/subduction.browser.js). Falls Chromium für Playwright fehlt, installiere den passenden Browser einmal mit `npx playwright install chromium --only-shell`. Der Test nutzt die lokale HTML-Datei ohne Webserver. Mit installiertem Playwright-WebKit prüft `BROWSER=webkit npm run test:ui` dieselben Abläufe in WebKit.

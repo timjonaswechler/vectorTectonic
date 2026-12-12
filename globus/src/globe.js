@@ -1,6 +1,7 @@
 import { Quaternion, Vector3 } from 'three'
 import { CENTER_LAT, DEG, chart } from './scenario.js'
-import { basis } from './model.js'
+import { basis, point } from './model.js'
+import { cut } from './geometry.js'
 import { createSurface } from './surface.js'
 import { projection } from './projection.js'
 import { download } from './download.js'
@@ -51,6 +52,18 @@ export function createGlobe(stage, onInspect, invalidate) {
     focusSide=0
     orientation.copy(facing(-29,58,-16))
     setZoom(2.15,null,true)
+  }
+  // Keep the entire original footprint in frame, even once none of its
+  // material remains. Camera placement depends only on the chosen geometry.
+  function locateStrip(source) {
+    focusSide=0
+    const lat=(Math.asin(source.south)+Math.asin(source.north))/2
+    const u=Math.sin(lat)
+    const lon=(cut(source.near,u).lon+cut(source.far,u).lon)/2
+    const center=point([lon,u])
+    const dot=Math.max(0,Math.min(...source.original.ring.map(v=>center.dot(point(v)))))
+    orientation.copy(facing(lon/DEG,lat/DEG,0))
+    setZoom(Math.min(3,.8/Math.sqrt(1-dot*dot)))
   }
   function showUplift(side) {
     focusSide=side
@@ -159,5 +172,5 @@ export function createGlobe(stage, onInspect, invalidate) {
   })
   new ResizeObserver(resize).observe(stage)
   resize()
-  return { draw, save, homeView, northView, showUplift, get north() { return north }, zoomBy: factor => setZoom(zoom*factor) }
+  return { draw, save, homeView, northView, locateStrip, showUplift, get north() { return north }, zoomBy: factor => setZoom(zoom*factor) }
 }

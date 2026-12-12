@@ -41,6 +41,7 @@
       <div class="modes" role="group" aria-label="Kartenansicht">
         <button id="crust" aria-pressed="true">Kruste</button>
         <button id="plates" aria-pressed="false">Platten</button>
+        <button id="subduction" aria-pressed="false" aria-controls="tracker">Subduktion</button>
       </div>
       <nav aria-label="Ansicht">
         <button id="save" aria-label="Ansicht als SVG speichern" title="Ansicht als SVG speichern"><svg><use href="#download"/></svg><span>SVG</span></button>
@@ -93,6 +94,39 @@
             <button id="clear" disabled>Zurücksetzen</button>
           </div>
         </section>
+        <section id="tracker" hidden aria-labelledby="trackerTitle">
+          <div class="row heading">
+            <h2 id="trackerTitle">Krustenstreifen</h2>
+            <button id="locateStrip" class="square" title="Streifen zentrieren" aria-label="Streifen zentrieren"><svg><use href="#locate"/></svg></button>
+          </div>
+          <div class="row" id="stripChoices">
+            <select id="sector" aria-label="Grabenabschnitt"></select>
+            <select id="strip" aria-label="Krustenstreifen"></select>
+          </div>
+          <p id="sourceAge"></p>
+          <div id="inventory">
+            <div class="row"><strong id="fraction"></strong><span id="partCount"></span></div>
+            <div id="areaBar" role="meter" aria-label="Anteil an der Oberfläche" aria-valuemin="0" aria-valuemax="100"><span></span></div>
+            <div class="row quantity"><span><i class="liveRock"></i>Oberfläche</span><output id="remainingArea"></output></div>
+            <button class="row quantity" id="showLoss" aria-pressed="true" title="Schraffur des abgetauchten Anteils umschalten">
+              <span><i class="lostRock"></i>Abgetaucht<svg><use href="#eye"/></svg></span><output id="lostArea"></output>
+            </button>
+            <div class="row quantity total"><span>Zu Beginn</span><output id="sourceArea"></output></div>
+          </div>
+          <div id="stripHistory">
+            <h3>Ereignisse <small>in Mio. Jahren</small></h3>
+            <div id="stripTimes">
+              <button id="firstContact"><time></time><span>Erster Kontakt</span></button>
+              <button id="firstSplit"><time></time><span>Erste Teilung</span></button>
+              <button id="lastContact"><time></time><span>Ganz abgetaucht</span></button>
+            </div>
+          </div>
+          <div id="stripContext">
+            <p id="stripInfo"></p>
+            <button id="watchPoint" hidden>Zum Abtauchen der Probe</button>
+          </div>
+          <div id="trenchTotal" class="row"><span></span><strong></strong></div>
+        </section>
         <div id="intro">
           <div class="eyebrow"><i></i>Plattentektonik</div>
           <h1>Ein Ozean <br>entsteht</h1>
@@ -109,7 +143,7 @@
         </div>
         <div id="ageKey">
           <button class="row" data-layer="age" aria-pressed="true" title="Altersfarben ein- oder ausblenden">
-            <span>Krustenalter <small>in Mio. Jahren</small></span><svg class="visibility"><use href="#eye"/></svg>
+            <span>Neuer Boden <small>in Mio. Jahren</small></span><svg class="visibility"><use href="#eye"/></svg>
           </button>
           <div class="spectrum"></div>
           <div class="ticks"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
@@ -127,7 +161,10 @@
         <h2 id="detailName" aria-live="polite"></h2>
         <p id="detailText"></p>
         <dl id="values"></dl>
-        <button id="birth" hidden>Zur Entstehung</button>
+        <div class="sampleActions">
+          <button id="birth" hidden>Zur Entstehung</button>
+          <button id="followStrip" hidden>Streifen verfolgen</button>
+        </div>
         </section>
       </aside>
     </main>
@@ -168,22 +205,24 @@
     <p>Das Rift verläuft zwischen den grünen Kratonen. Die <b class="coral">roten Abschnitte</b> setzen sich jenseits der beiden Kontinentenden im Meer fort. Der Rücken wandert mit der mittleren Bewegung beider Platten. An ihm wächst auf jeder Seite gleich viel Kruste. Die Pfeile zeigen die Bewegung relativ zur jeweiligen Grenze.</p>
     <p>Wähle einen roten Abschnitt. <strong>Weg seit Start</strong> misst seine Wanderung auf der Kugel. Die Geschwindigkeiten messen die Relativbewegung der beiden Platten. An den <b class="gold">gelben Versätzen</b> gleiten sie seitlich aneinander vorbei. Die feinen gestrichelten Fortsetzungen sind ältere Bruchzonen.</p>
     <h3>4 · Woher kommt der Boden und wann taucht er ab?</h3>
-    <p>Jeder Farbstreifen umfasst bis zu fünf Mio. Jahre. Die Farbe steht für sein mittleres Alter. Klicke hinein und wähle <strong>Zur Entstehung</strong>, um die Probe mit ihrem genauen Geburtszeitpunkt zum Rücken zurückzuverfolgen.</p>
-    <p>Für den blauen Ozeanboden außerhalb der Streifen ist das Alter unbekannt. Wähle zu Beginn einen Punkt knapp vor einem Graben. Wenn ihn der Graben innerhalb von 100 Mio. Jahren erreicht, bringt dich <strong>Zum Abtauchen</strong> an den letzten sichtbaren Zeitpunkt der Probe.</p>
+    <p>Jeder neue Streifen am Rücken umfasst bis zu fünf Mio. Jahre. Die Farbe steht für sein mittleres Alter. Klicke hinein und wähle <strong>Zur Entstehung</strong>, um die Probe mit ihrem genauen Geburtszeitpunkt zum Rücken zurückzuverfolgen.</p>
+    <p>Die gedämpft blauen Streifen der Außenplatte stammen aus einer angenommenen früheren Spreizung. Jeder nummerierte Streifen umfasst zehn Mio. Jahre. Für die Flächen A und B und den alten Boden innerhalb der Buchten bleibt das Alter offen.</p>
+    <p>Öffne <strong>Subduktion</strong> und wähle <strong>Noria · Nord</strong> und <strong>W3-01</strong>. Springe zur <strong>ersten Teilung</strong> und lass die Zeit weiterlaufen. Türkis sind die verbleibenden Stücke. Die orange Schraffur zeigt ihre frühere Ausdehnung dort, wo sie bereits abgetaucht sind. Über das Auge neben <strong>Abgetaucht</strong> blendest du diese Spur aus.</p>
+    <p>Klicke auf eine türkise Fläche. Eine Probe kann abtauchen, während andere Teile desselben Streifens noch an der Oberfläche liegen. Ändere unter <strong>Simulation</strong> den Antrieb, um zu sehen, wie sich die Ereignisse verschieben. Ein Strich anstelle einer Zeit bedeutet, dass dieses Ereignis in diesem Lauf ausbleibt.</p>
     <h3>5 · Wie entstehen die Gebirge?</h3>
     <p>Der Globus startet ohne Gebirgsgürtel. Entlang jedes Grabens summiert das Modell die Annäherung quer zur Grenze. Wenn sie lokal den Abstand zum Kontinentalrand erreicht, beginnt dort der sichtbare Aufbau. Die ockerfarbenen Flächen wachsen zusammen, die dunkleren Flächen zeigen stärkere Verformung. Die Fläche im Diagramm zählt überlagerte Farbstufen nur einmal.</p>
     <p>Klicke im Protokoll auf <strong>Gebirgsbildung beginnt</strong>. Die Kamera folgt der ersten betroffenen Stelle und zeigt die dortige Breite. Ziehen am Globus löst die Verfolgung. <strong>Zur Übersicht</strong> zeigt wieder das ganze Becken.</p>
     <p>Wähle einen Gürtel und dann <strong>Zum ersten Aufbau hier</strong>. Der Zeitpunkt gilt für die gewählte Stelle. Bei ruhender Subduktion nimmt die Verformung im Modell allmählich ab. Setzt die Bewegung wieder ein, wächst der Gürtel aus seinem verbliebenen Zustand weiter.</p>
     <h3>6 · Wie speichere ich einen Lauf?</h3>
-    <p>Unter <strong>Simulation → Lauf</strong> erhältst du eine eigene HTML-Datei mit dem aktuellen Zeitpunkt und allen Eingriffen. Öffne sie offline, um das Experiment fortzusetzen oder einen anderen Verlauf zu testen.</p>
-    <p><strong>SVG</strong> speichert den aktuellen Ausschnitt mit allen sichtbaren Ebenen. Die Gruppen Noria und Talas enthalten geschlossene Pfade für die Krustenflächen. Beim Zoomen wird die Kugel neu projiziert.</p>
+    <p>Unter <strong>Simulation → Lauf</strong> erhältst du eine eigene HTML-Datei mit dem aktuellen Zeitpunkt und allen Eingriffen. Im Modus <strong>Subduktion</strong> merkt sie sich auch den gewählten Streifen und die Sichtbarkeit der Schraffur. Öffne sie offline, um das Experiment fortzusetzen oder einen anderen Verlauf zu testen.</p>
+    <p><strong>SVG</strong> speichert den aktuellen Ausschnitt mit allen sichtbaren Ebenen. Noria, Talas und die Außenplatte enthalten geschlossene Pfade für die Krustenflächen. Die Schraffur liegt in einer eigenen Gruppe. Beim Zoomen wird die Kugel neu projiziert.</p>
     <h3>Annahmen und Quellen</h3>
     <p>Fiktives Beispiel auf einer Kugel mit 6.371 km Radius. Vorgegeben sind die anfänglichen Krustenflächen, das Rift, die Gräben, eine gemeinsame Drehachse und die Bewegungsrichtungen. Das Modell berechnet die Krustenbilanz und die Verformungsflächen aus der Bewegung. Die Regeln für den Beginn, die Breite und den Rückgang der Gebirge sind eigene Vereinfachungen. Tiefen, Gebirgshöhen, Kollisionen und Mantelkräfte bleiben offen.</p>
     <ul>
       <li><a href="https://worldbuildingpasta.blogspot.com/2020/01/an-apple-pie-from-scratch-part-va.html" target="_blank" rel="noopener">Worldbuilding Pasta · Part Va</a> – aktive und passive Ränder</li>
       <li><a href="https://worldbuildingpasta.blogspot.com/2020/06/an-apple-pie-from-scratch-part-v.html" target="_blank" rel="noopener">Worldbuilding Pasta · GPlates-Anleitung</a> – wandernde Rücken, Gräben vor Buchten und Gebirgsgürtel</li>
       <li><a href="https://pubs.usgs.gov/publication/70198471" target="_blank" rel="noopener">Garzione et al. 2017</a> – räumlich und zeitlich unterschiedlicher Aufbau des zentralen Andenplateaus</li>
-      <li><a href="https://gplates.github.io/GPlates/pygplates/stable/primer/pygplates_primer_velocities.html" target="_blank" rel="noopener">GPlates · Geschwindigkeiten</a> und <a href="https://www.gplates.org/docs/user-manual/Flowlines/" target="_blank" rel="noopener">Materialbahnen</a></li>
+      <li><a href="https://gplates.github.io/GPlates/pygplates/stable/primer/pygplates_primer_velocities.html" target="_blank" rel="noopener">GPlates · Geschwindigkeiten</a>, <a href="https://www.gplates.org/docs/user-manual/Flowlines/" target="_blank" rel="noopener">Materialbahnen</a> und <a href="https://gplates.github.io/GPlates/pygplates/1.0/pygplates_primer.html" target="_blank" rel="noopener">Deaktivieren von Punkten</a></li>
       <li><a href="https://scholars.duke.edu/publication/1057307" target="_blank" rel="noopener">Carbotte et al.</a> – Segmentierung der Rücken</li>
       <li><a href="https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2019.00039/full" target="_blank" rel="noopener">Hensen et al.</a> – Transformstörungen und Bruchzonen</li>
       <li><a href="https://zenodo.org/records/6782543" target="_blank" rel="noopener">Seton et al.</a> – Krustenalter und Spreizungsraten</li>

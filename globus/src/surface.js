@@ -32,6 +32,81 @@ const lighting = `
     <stop offset="1" stop-color="#b3eeff" stop-opacity=".78"/>
   </radialGradient>`
 
+function partAttributes(s,part) {
+  let attributes=' data-source="'+s.id+'" data-part="'+part.id+'" data-area="'+part.area+'"'
+  if (s.older!==null) attributes+=' data-start="'+s.older+'" data-end="'+s.younger+'"'
+  if (part.parent) attributes+=' data-parent="'+part.parent+'" data-separated="'+part.separatedAt+'"'
+  return attributes
+}
+
+// Subdued age tones distinguish inherited outer-plate strips from the
+// younger inner ocean. The same current rings drive picking and the export.
+function outerCrust(view,frame,layers) {
+  let svg='<g id="aussenplatte" data-area="'+frame.remainingArea+'">'
+  for (const plate of frame.plates) for (const item of plate.incoming) {
+    const {source:s,parts}=item
+    if (!parts.length) continue
+    const dated=s.older!==null
+    const selected=layers.watch===s.id
+    const age=frame.t-(s.older+s.younger)/2
+    const f=Math.max(0,Math.min(1,(age-40)/160))
+    const colour='rgb('+[38-10*f,92-43*f,124-41*f].map(Math.round).join(',')+')'
+    const fill=selected ? '#44d7c2' : layers.plates ? '#425c80'
+      : dated && layers.age ? colour : '#1a374a'
+    for (const part of parts) {
+      const d=view.path(part.ring,0,true)
+      if (!d) continue
+      svg+='<path data-kind="outer-crust"'+partAttributes(s,part)+
+        ' fill="'+fill+'" stroke="'+fill+'" stroke-width=".65" d="'+d+'"/>'
+    }
+  }
+  if (layers.age && !layers.plates) {
+    // Draw only actual isochrons, never a link across two separated pieces.
+    let d=''
+    for (const p of frame.plates) for (const {source,parts} of p.incoming) {
+      if (source.older===null) continue
+      for (const part of parts) {
+        d+=view.path(part.rows.map(r=>[r.front+source.side*r.hi,r.u]))
+      }
+    }
+    svg+='<path data-kind="old-isochron" stroke="#09263b" opacity=".48" stroke-width=".9" d="'+d+'"/>'
+  }
+  return svg+'</g>'
+}
+
+const hatch='<pattern id="schraffur" patternUnits="userSpaceOnUse" width="8" height="8">'+
+  '<rect width="8" height="8" fill="#ec8052" opacity=".21"/>'+
+  '<path d="M-1 1L1 -1M0 8L8 0M7 9L9 7" stroke="#ff9a64" stroke-width="1.8"/></pattern>'
+
+// The archive is a separate, optional map annotation. A retired ring
+// never participates in surface area, plate ownership or current picking.
+function highlighted(view,frame,layers,probe) {
+  const id=layers.watch || (probe?.kind==='exterior' && probe.id)
+  if (!id) return ''
+  const item=frame.plates.flatMap(p=>p.incoming).find(m=>m.source.id===id)
+  if (!item) return ''
+  const path=ring=>view.path(ring,0,true)
+  let svg='<g id="krustenbilanz" data-source="'+id+'" data-original="'+item.source.original.area+
+    '" data-remaining="'+item.remainingArea+'" data-consumed="'+item.consumedArea+'">'+
+    '<metadata id="streifengeschichte">'+JSON.stringify(item.history)+'</metadata>'
+  if (layers.watch && layers.showLoss && item.retired.length) {
+    for (const part of item.retired) {
+      const d=path(part.ring)
+      if (d) svg+='<path data-kind="subducted"'+partAttributes(item.source,part)+
+        ' data-from="'+part.from+'" data-to="'+part.to+'" fill="url(#schraffur)" d="'+d+'"/>'
+    }
+    const outline=path(item.source.original.ring)
+    if (outline) svg+='<path data-kind="former-extent" stroke="#ffaf7a" stroke-dasharray="4 4" stroke-width="1.45" d="'+outline+'"/>'
+  }
+  for (const part of item.parts) {
+    const d=path(part.ring)
+    if (!d) continue
+    svg+='<path stroke="#082a38" stroke-width="3.7" d="'+d+'"/>'+
+      '<path data-kind="remainder" data-part="'+part.id+'" stroke="#bdfff1" stroke-width="1.9" d="'+d+'"/>'
+  }
+  return svg+'</g>'
+}
+
 function terrain(view,frame,plate,layers) {
   const {fragment:f,turn,side,bands} = plate
   const owner = side<0 ? '#57bdb8' : '#d99469'
@@ -94,11 +169,11 @@ export function createSurface(svg) {
     svg.setAttribute('data-time',frame.t)
     svg.setAttribute('data-events',JSON.stringify(frame.run.changes.filter(e=>e.t<=frame.t)))
     svg.innerHTML = '<title>vectorTectonic · '+Math.round(frame.t*10)/10+' Mio. Jahre seit dem Aufbruch</title>'+
-      '<defs>'+lighting+'<clipPath id="sichtbar">'+circle+'/></clipPath></defs>'+
+      '<defs>'+lighting+(layers.watch && layers.showLoss ? hatch : '')+'<clipPath id="sichtbar">'+circle+'/></clipPath></defs>'+
       '<g clip-path="url(#sichtbar)" fill="none" stroke-linecap="round" stroke-linejoin="round">'+
       circle+' data-kind="exterior" fill="'+outer+'"/>'+
-      frame.plates.map(p => terrain(view,frame,p,layers)).join('')+
+      outerCrust(view,frame,layers)+frame.plates.map(p => terrain(view,frame,p,layers)).join('')+
       (layers.grid ? grid : '') + circle+' fill="url(#sonne)"/>'+circle+' fill="url(#rand)"/>'+
-      annotate(view,frame,layers,probe)+'</g>'
+      highlighted(view,frame,layers,probe)+annotate(view,frame,layers,probe)+'</g>'
   }
 }

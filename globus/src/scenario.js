@@ -52,6 +52,23 @@ const fronts = [
    [35,59],[26,64],[21,70],[16,80],[16,90]]
 ].map(path => path.map(p => chart(...p)))
 
+// Traces of an earlier spreading episode, in the fixed outer plate. Each
+// segment starts at its oldest isochron. Offsets are measured towards the
+// former ridge, away from the basin. No contact dates are specified here.
+export const paleoFloor = {
+  oldest: 100, interval: 10, width: 5*DEG, count: 6,
+  west: [
+    [[-33,-90],[-32,-56],[-28,-39],[-31,-26],[-36,-15]],
+    [[-39,-15],[-40,-11],[-51,-7],[-55,2],[-54,10],[-58,18],[-63,25]],
+    [[-65,25],[-61,33],[-54,42],[-52,49],[-51,55],[-44,62],[-42,71],[-49,90]]
+  ],
+  east: [
+    [[44,-90],[42,-62],[37,-47],[42,-35],[46,-27]],
+    [[47,-27],[48,-21],[56,-11],[58,-4],[58,8],[60,17],[53,25],[50,32]],
+    [[52,32],[50,43],[49,50],[49,55],[39,61],[27,69],[23,82],[25,90]]
+  ]
+}
+
 // Initial angular speeds about the common pole, in radians per Myr. The
 // two magnitudes are independent. Events can change either drive.
 export const speeds = [.165 * DEG, .285 * DEG]

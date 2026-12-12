@@ -1,13 +1,15 @@
 import { END, INTERVAL, fragments, speeds, transforms } from './scenario.js'
 import { advanceMargin, bareMargin, profile } from './orogeny.js'
+import { initialCrust, subduct } from './subduction.js'
 
 const sites = fragments.map(profile)
+const incoming = fragments.map(initialCrust)
 const indexOf = side => side<0 ? 0 : 1
 
 function initialState() {
   const plates=fragments.map((fragment,i)=>({
     side:fragment.side, fragment, speed:0, factor:0, turn:0,
-    samples:bareMargin(sites[i]), firstUplift:null
+    samples:bareMargin(sites[i]), firstUplift:null, incoming:incoming[i]
   }))
   return {t:0,plates,opening:0,axisDistance:0,seams:[],connected:false,events:[]}
 }
@@ -67,7 +69,8 @@ function advance(state,t) {
         events.push({t:firstUplift,type:'uplift',side:p.side,local:first.site.x,u:first.site.u})
       }
     }
-    return {...p,turn,samples,firstUplift}
+    const incoming=subduct(p.incoming,p.side*p.turn,p.speed,state.t,t)
+    return {...p,turn,samples,firstUplift,incoming}
   })
   const rate=plates[0].speed+plates[1].speed
   const opening=plates[1].turn-plates[0].turn
@@ -149,14 +152,17 @@ export class Simulation {
 
   // First arrival of an outer trench (±1) or of half the total opening (0).
   // An idle interval contributes neither distance nor new crust.
-  reached(side,distance) {
+  reached(side,distance,{crossing=false}={}) {
     for (let i=0; i<this.checkpoints.length; i++) {
       const state=this.checkpoints[i]
       const until=this.checkpoints[i+1]?.t ?? END
       const plate=state.plates[indexOf(side)]
       const start=side ? plate.turn*side : state.opening/2
       const rate=side ? plate.speed : (state.plates[0].speed+state.plates[1].speed)/2
-      if (!rate || distance>start+(until-state.t)*rate+1e-12) continue
+      const end=start+(until-state.t)*rate
+      // A point exactly under a stopped trench remains visible until the
+      // next advancing interval. First contact itself can precede that.
+      if (!rate || (crossing ? end<=distance+1e-12 : end<distance-1e-12)) continue
       return Math.min(until,state.t+Math.max(0,distance-start)/rate)
     }
     return null

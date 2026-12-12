@@ -10,6 +10,10 @@ In „Adding Ocean Crust“ schließt der erste neue Streifen an den Kontinental
 
 Das sind Gestaltungsentscheidungen für seine Rekonstruktion. Das [Beispiel mit Noria](../erster-aufbruch.md#was-passiert-an-norias-nordbucht) nutzt diese Anordnung und berechnet die in jedem Zeitschritt betroffenen Flächen aus den gewählten Rotationen. Die Quelle gibt weder diese Rotationen noch den Verlauf der Gräben für unsere Welt vor.
 
+## Was vom Ozeanboden übrig bleibt
+
+Im [GPlates-Zusatz](https://worldbuildingpasta.blogspot.com/2020/06/an-apple-pie-from-scratch-part-v.html) verfolgt der Autor den Verbrauch von „Ocean i“ bis zum Verschwinden des Rückens am Graben. Für die Rekonstruktion begrenzt er die Gültigkeitsdauer der betroffenen Objekte. In unserer [Subduktion](../subduktion.md) bestimmt der geometrische Schnitt, welche Teile eines Polygons noch an der Oberfläche sind. Das Plattennetz des ersten Aufbruchs lässt den aktiven Rücken selbst bislang keinen Graben erreichen.
+
 ## Gebirge an aktiven Gräben
 
 Im Abschnitt „Adding Orogenies“ der [GPlates-Anleitung](https://worldbuildingpasta.blogspot.com/2020/06/an-apple-pie-from-scratch-part-v.html) zeichnet der Autor für Subduktion vor einem Kontinentalrand schmale Gebirgsgürtel vom Andentyp. Er ordnet die Polygone dem Kontinent auf der oberen Platte zu. Ihre Aktivität beginnt in seiner Rekonstruktion mit der Subduktionszone. Aktive und ehemalige Gürtel unterscheidet er nach dem Ende der Gebirgsbildung. Bleibt ein Teil aktiv, kann der Autor die Fläche aufteilen.

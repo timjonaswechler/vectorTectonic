@@ -1,5 +1,5 @@
 import { atRidge, atTrench, bandRing, coordinates, scars, track } from './model.js'
-import { axes, DEG, initialBoundary, rift } from './scenario.js'
+import { axes, DEG, initialBoundary, RADIUS, rift } from './scenario.js'
 import { round } from './projection.js'
 import { mountainAt } from './orogeny.js'
 
@@ -65,7 +65,7 @@ function boundaries(view,frame,unit) {
   return svg+'</g>'
 }
 
-function arrows(view,frame,unit) {
+function arrows(view,frame,unit,labels) {
   let apart='', toward=''
   function arrow({p,velocity},sign,length) {
     const a = view.screen(p)
@@ -75,6 +75,10 @@ function arrows(view,frame,unit) {
     const dx=v.x*sign/magnitude, dy=v.y*sign/magnitude
     const place = (r,s) => xy(a.x+unit*(r*dx-s*dy),a.y+unit*(r*dy+s*dx))
     const tip = length>0 ? 9+length : -6, start = length>0 ? 9 : tip+length
+    const x1=a.x+unit*dx*start, x2=a.x+unit*dx*tip
+    const y1=a.y+unit*dy*start, y2=a.y+unit*dy*tip
+    if (labels.some(l=>l.left<=Math.max(x1,x2)+6 && l.right>=Math.min(x1,x2)-6 &&
+      l.y<=Math.max(y1,y2)+12 && l.y>=Math.min(y1,y2)-12)) return ''
     return 'M'+place(start,0)+' '+place(tip,0)+'M'+place(tip-5,4)+' '+place(tip,0)+' '+place(tip-5,-4)
   }
   for (const lat of [-47,-24,-6,13,28,42,57,70]) {
@@ -122,6 +126,40 @@ function callout(view,p,side,text,short,ink) {
     'font-weight="600" font-size="'+(wide ? 13 : 11)+'" text-anchor="middle">'+(wide ? text : short)+'</text></g>'
 }
 
+// Each surviving piece is monotone in u. A midpoint on an interior
+// cross-section stays in its own polygon, even on a deeply curved strip.
+const km2=new Intl.NumberFormat('de-DE',{maximumFractionDigits:0})
+function remnantLabels(view,frame,id,occupied) {
+  const item=frame.plates.flatMap(p=>p.incoming).find(m=>m.source.id===id)
+  if (!item || item.parts.length<2 || view.width<330) return ''
+  const {side}=item.source
+  const compact=view.width<580, size=compact?11:13, length=compact?22:43
+  let svg=''
+  for (const {id,rows,area} of item.parts) {
+    if (view.radius*Math.sqrt(area)/RADIUS<5) continue
+    const u=(rows[0].u+rows.at(-1).u)/2
+    const i=rows.findIndex(r=>r.u>=u)
+    const a=rows[i-1],b=rows[i]
+    const middle=r=>r.front+side*(r.lo+r.hi)/2
+    const lon=middle(a)+(middle(b)-middle(a))*(u-a.u)/(b.u-a.u)
+    const {x,y,z}=view.location([lon,u])
+    if (z<.25 || y<22 || y>view.height-22 || occupied.some(v=>Math.abs(v.y-y)<size+9)) continue
+    const dir=view.location([lon+side*.01,u]).x>x ? 1 : -1
+    const end=x+dir*length, edge=end+dir*(compact?83:99)
+    if (Math.min(x,edge)<5 || Math.max(x,edge)>view.width-5 ||
+        Math.hypot(edge-view.cx,y-view.cy)>view.radius-6) continue
+    occupied.push({y,left:Math.min(x,edge),right:Math.max(x,edge)})
+    const path='M'+xy(x,y)+' '+xy(end,y)
+    svg+='<g data-kind="fragment-label" data-part="'+id+'" fill="#d3fff6">'+
+      stroke(path,dark,3)+stroke(path,'#a4f5e7',1.25)+
+      '<circle cx="'+round(x)+'" cy="'+round(y)+'" r="3" stroke="'+dark+'" stroke-width="1.25"/>'+
+      '<text x="'+round(end+dir*6)+'" y="'+round(y)+'" dy=".35em" text-anchor="'+(dir>0?'start':'end')+
+      '" font-family="system-ui,sans-serif" font-size="'+size+'" font-weight="600" '+
+      'paint-order="stroke" stroke="#102c3f" stroke-width="3">'+km2.format(area)+' km²</text></g>'
+  }
+  return svg
+}
+
 export function annotate(view,frame,layers,probe) {
   const unit=Math.min(1.3,Math.max(.74,view.radius/320))
   const selected=track(probe,frame.t,frame.run)
@@ -136,7 +174,9 @@ export function annotate(view,frame,layers,probe) {
   }
   if (layers.origin && frame.t) svg+=origin(view,frame,unit)
   if (layers.edges) svg+=boundaries(view,frame,unit)
-  if (layers.motion) svg+=arrows(view,frame,unit)
+  const labels=[]
+  if (layers.watch && layers.labels && !selected) svg+=remnantLabels(view,frame,layers.watch,labels)
+  if (layers.motion) svg+=arrows(view,frame,unit,labels)
   if (layers.labels) {
     for (const {fragment:f,turn} of frame.plates) {
       const v=view.location(f.anchor,turn)

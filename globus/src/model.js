@@ -2,6 +2,7 @@ import { Quaternion } from 'three'
 import { RADIUS, ridges, axes, transforms, north, south } from './scenario.js'
 import { across, area, contains, coordinates, cut, point, pole, relativeMotion } from './geometry.js'
 import { baseline } from './simulation.js'
+import { incomingAt } from './subduction.js'
 import { mountainAt, rangesFor } from './orogeny.js'
 
 export { area, basis, contains, coordinates, point, pole } from './geometry.js'
@@ -53,7 +54,11 @@ export function snapshot(t,run=baseline) {
       outer:turn-side*s.older.half,
       inner:i===state.seams.length-1 ? center : turn-side*s.younger.half
     }))
-    return {...p,trench,swept,bands,ranges,mountainArea,consumedArea:area(swept)}
+    // The swept outline remains an independent geometric check. The
+    // displayed balance comes from the actual pieces that left the surface.
+    const consumedArea=p.incoming.reduce((a,m)=>a+m.consumedArea,0)
+    const remainingArea=p.incoming.reduce((a,m)=>a+m.remainingArea,0)
+    return {...p,trench,swept,bands,ranges,mountainArea,consumedArea,remainingArea}
   })
   // Unwrap the outer plate at the eastern trench. The seam at ±π then
   // lies strictly inside this connected plate for the entire scenario.
@@ -63,6 +68,7 @@ export function snapshot(t,run=baseline) {
     axisDistance:state.axisDistance,opening:state.opening,spreading:west.speed+east.speed>0,
     basinArea:state.opening*(north-south)*RADIUS**2,
     formedArea:state.opening*2*RADIUS**2,
+    remainingArea:west.remainingArea+east.remainingArea,
     consumedArea:west.consumedArea+east.consumedArea}
 }
 
@@ -188,9 +194,9 @@ export function inspect(frame, p) {
   const front = cut(fragment.trench,u).lon
   const distance = side * (lon - front)
   if (distance > side * turn) {
-    // The undated outer ocean stays fixed until its actual trench crossing.
-    const arrival = frame.run.reached(side,distance)
-    return { kind:'exterior', side:0, toward:side, local:lon, u, arrival }
+    const material=incomingAt(plate.incoming,lon,u)
+    const arrival=frame.run.reached(side,distance,{crossing:true})
+    return {kind:'exterior',side:0,toward:side,local:lon,u,distance,arrival,...material}
   }
   const local = lon - turn
   const kind = !contains(fragment.ring,local,u) ? 'inherited'
