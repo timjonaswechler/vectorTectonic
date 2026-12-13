@@ -1,5 +1,7 @@
 # vectorTectonic · Ein Ozean entsteht
 
+[Projektüberblick](../README.md) · [Offene Ungenauigkeiten](../README.md#offene-ungenauigkeiten) · [Weiterer Plan](../README.md#weiterer-plan)
+
 Ein interaktiver JavaScript-Prototyp mit Three.js. Auf einer Kugel entwickeln sich ein Ozeanbecken und die Gebirge an den Außenrändern. Über **Simulation** veränderst du die Bewegung der Platten während des Laufs. Die [Ausarbeitung zu den fünf Modellfragen](../docs/erster-aufbruch.md) erklärt die Quellen, die Gleichungen und die Grenzen des Versuchs.
 
 ## Globus öffnen
@@ -37,7 +39,7 @@ Die [Modellbeschreibung zur Subduktion](../docs/subduktion.md) erklärt, wie der
 1. Starte bei 0 Mio. Jahren mit dem geschlossenen Kontinent. Es gibt noch keine Gebirgsgürtel. Mit **Abspielen** oder dem Zeitregler lässt sich der Lauf verfolgen. Bei 1× vergehen vier Mio. Modelljahre pro Sekunde.
 2. Öffne **Simulation**. Springe zu 50 Mio. Jahren und drücke bei Noria auf **Stopp**. Gehe weiter auf 80. Talas wandert weiter, während vor Noria die Subduktion ruht. Die Gebirgsfläche auf Noria nimmt ab.
 3. Drücke bei Noria **Start** und beobachte den erneuten Aufbau. Die Regler verändern die Geschwindigkeit am Äquator der Drehachse. Das Wiedergabetempo unten rechts lässt die Modellrechnung unverändert.
-4. Klicke auf eine farbige Markierung über der Zeitachse oder auf ein Ereignis im Protokoll, um zum genauen Zeitpunkt zu springen. Auch nach dem Zurückspulen bleiben spätere Eingaben erhalten. **Rückgängig** widerruft den letzten Eingriff. **Zurücksetzen** entfernt alle Eingriffe, **Zum Anfang** setzt nur die Uhr auf null.
+4. Klicke auf eine farbige Markierung über der Zeitachse oder auf ein Ereignis im Protokoll, um zum genauen Zeitpunkt zu springen. Der Zeitregler arbeitet in Schritten von 0,1 Mio. Jahren und kann bei [gleicher Anzeige](../README.md#offene-ungenauigkeiten) knapp vor oder nach dem Ereignis liegen. Auch nach dem Zurückspulen bleiben spätere Eingaben erhalten. **Rückgängig** widerruft den letzten Eingriff. **Zurücksetzen** entfernt alle Eingriffe, **Zum Anfang** setzt nur die Uhr auf null.
 5. Mit **Lauf** speicherst du eine eigene HTML-Datei. Sie enthält das Modell, die aktuelle Zeit und alle Eingriffe einschließlich späterer Änderungen. Öffne sie offline und probiere einen anderen Verlauf. Die Lage und die Materialwerte von M1 bleiben erhalten, ebenso der gewählte Querschnitt oder der beobachtete Krustenstreifen samt Schraffur. Die Kamera, die einzelne Probe und die Liste der rückgängig zu machenden Änderungen werden zurückgesetzt.
 
 ## Die Karte erkunden

@@ -93,7 +93,7 @@ Die beiden Gräben, eine gemeinsame Achse und eine einzige ruhende Außenplatte 
 
 **Probe zum Nachrechnen.** Der westliche Graben liegt auf 58° Eulerbreite anfangs bei −40° Länge. Eine Probe der Außenplatte bei −53,2° bleibt ortsfest, bis `A(t) = −13,2°` gilt. Ohne Eingriffe geschieht das nach genau 80 Mio. Jahren. Wird Noria vorher für zehn Mio. Jahre angehalten, erreicht der Graben die Probe nach 90 Mio. Jahren. Dann liegt die Probe im Graben. Danach ist sie auf der Oberfläche verschwunden. Beim Zurückspulen wird dieselbe Probe wieder sichtbar. Die blaue Linie auf der anderen Seite des Globus folgt entsprechend Talas.
 
-**Bei einem späteren Plattenwechsel** sollte sich die Zuordnung ändern, während Herkunft, Entstehung und Lage zum Übergabezeitpunkt erhalten bleiben. Für eine Übergabe bei `t*` lautet die Umrechnung `m_neu = Q_neu(t*)⁻¹ Q_alt(t*) m_alt`. Das ist ein Vorschlag. Eine Übergabe an eine andere Platte findet in diesem Lauf noch nicht statt.
+**Bei einem Plattenwechsel** ändern sich die Plattenkoordinaten, während Herkunft und Lage zum Übergabezeitpunkt erhalten bleiben. Für eine Übergabe bei `t*` lautet die Umrechnung `m_neu = Q_neu(t*)⁻¹ Q_alt(t*) m_alt`. Im Grundversuch bleibt die Zuordnung fest. In der [Akkretionsvariante](akkretion.md#wann-m1-die-platte-wechselt) setzt der Globus das für M1 um. Bei der gemeinsamen Drehachse genügt die Differenz der Drehwinkel.
 
 ### Wie entstehen Gebirge ohne vorgezeichnete Flächen?
 

@@ -1,6 +1,6 @@
 # vectorTectonic – eine Weltkarte aus ihrer tektonischen Geschichte
 
-Projektentwurf für den Neustart. Bewegung und Krustenbildung werden von Anfang an auf der Kugel berechnet, nicht nachträglich aus einer ebenen Simulation auf einen Globus projiziert.
+Der [Projektüberblick](../README.md) zeigt den aktuellen Stand, die [offenen Ungenauigkeiten](../README.md#offene-ungenauigkeiten) und die vorgeschlagenen nächsten Schritte. Dieser Entwurf beschreibt das Ziel und die Kriterien für die Simulation auf der Kugel.
 
 Der erste Versuch ist als [interaktiver Three.js-Globus](../globus/README.md) umgesetzt. Die [Ausarbeitung zum Kontinentaufbruch](erster-aufbruch.md) beantwortet die fünf Modellfragen und unterscheidet Quellenwissen, Festlegungen des Versuchs und spätere Erweiterungen.
 
@@ -49,8 +49,6 @@ Das Modell speichert Linien und Flächen auf der Kugel. Three.js projiziert dies
 - Zwei Läufe können bei gleicher Endposition und gleicher Endgeschwindigkeit verschieden alte Kruste und unterschiedlich große Gebirge aufweisen. Zeitsprünge und Wiedergabetempo dürfen das Ergebnis eines einzelnen Laufs nicht verändern.
 - Die Szene bleibt beim Drehen und Zoomen verständlich: Plattenbewegung, aktive Grenze, Kontinentalrand und Krustenalter sind unterscheidbar. Die Ansicht behauptet keine Küstenlinie, wo nur die Krustenart modelliert ist.
 
-## Was danach sinnvoll ist
+## Wie es weitergeht
 
-Bisher wechselt M1 als ganzer Block die Platte. Offen bleibt, wie Teile seiner Kruste abscheren oder abtauchen können und wie sich eine neue Grenze entlang des Randes ausbreitet. Der junge Boden des neu geöffneten Beckens kann im jetzigen Plattennetz noch keinen Graben erreichen.
-
-Für komplexere Plattennetze braucht es unabhängige Rotationsachsen und eine Behandlung von Grenzwechseln. Die anfängliche Kruste gilt erst dann als ersetzt, wenn sie tatsächlich verbraucht ist. Ob sich am Ende ein neuer Superkontinent bildet, bleibt offen.
+Der [weitere Plan](../README.md#weiterer-plan) verbindet die nächsten Versuche mit überprüfbaren Zielen. Die anfängliche Kruste gilt erst dann als ersetzt, wenn sie tatsächlich verbraucht ist. Ob sich am Ende ein neuer Superkontinent bildet, bleibt offen.

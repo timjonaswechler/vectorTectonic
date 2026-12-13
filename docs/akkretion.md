@@ -66,7 +66,9 @@ Die Faktoren `b = 1,30` und `r = 0,25` im Beispiel, die Abbremsung und der zeitw
 
 ## Was sich am Beispiel überprüfen lässt
 
-| Zeitpunkt seit dem Aufbruch | Beobachtung |
+Die Zeiten sind gerundet. Wähle im **Verlauf** die Ereignisse **Vollkontakt**, **Akkretion** und **Grabensprung** direkt aus. Mit dem Zeitregler kannst du bei [gleicher Anzeige](../README.md#offene-ungenauigkeiten) kurz davor oder danach landen.
+
+| Zeit seit dem Aufbruch | Beobachtung beim Ereignis oder am Ende des Laufs |
 | ---: | --- |
 | 86,7 Mio. Jahre | Der letzte Abschnitt schließt sich. Die kontinentale Verkürzung liegt im Mittel bei rund 161 km. |
 | 88,9 Mio. Jahre | M1 wächst an. Die Verkürzung bleibt bei rund 168 km. Der alte Gebirgsgürtel beiderseits der Sutur umfasst 130.233 km². |
