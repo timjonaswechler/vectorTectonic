@@ -5,6 +5,7 @@ import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { chromium, webkit } from 'playwright'
 import { verifySubduction } from './subduction.browser.js'
+import { verifyCollision } from './collision.browser.js'
 
 const browser = process.env.BROWSER === 'webkit'
   ? await webkit.launch()
@@ -72,7 +73,8 @@ async function visibleLayout(width,height) {
     for (const id of ['play','time','speed','restart','in','out','center','plates','crust','ageKey',
       'intro','details','layers','dismiss','birth','knowledge','layerOpen','save','bay','plateKey',
       'openSim','closeSim','saveRun','subduction','sector','strip','firstContact','firstSplit','lastContact',
-      'locateStrip','showLoss','followStrip','watchPoint','west','east','westStop','eastStop','undo','clear','growthValues','growthChart']) {
+      'collision','blockOffset','blockContact','blockStop','rimCollision','brake','landBelt','blockBelt',
+      'latitude','locateBlock','withBlock','noBlock','inspectContact','locateStrip','showLoss','followStrip','watchPoint','west','east','westStop','eastStop','undo','clear','growthValues','growthChart']) {
       const node = document.getElementById(id)
       const r = node.getBoundingClientRect()
       if (r.width === 0 || r.height === 0) continue
@@ -448,6 +450,7 @@ try {
   console.log('✓ Drag, zoom, reset, craton picking, keyboard and sources')
 
   await verifySubduction({page,click,seek,pick,draw,visibleLayout})
+  await verifyCollision({page,click,seek,pick,draw,visibleLayout})
 
   // Stop the moving margin during playback. Its exact event time, even
   // between slider ticks, must remain addressable while the clock runs.
@@ -457,7 +460,8 @@ try {
   await page.waitForFunction(()=>Number(document.querySelector('#globe').dataset.time)>50.02)
   await click('#westStop')
   const dynamic=JSON.parse(await $('#globe').getAttribute('data-events'))[0]
-  assert.ok(dynamic.t>50 && dynamic.t<100)
+  assert.ok(dynamic && dynamic.t>50 && dynamic.t<100,
+    'Stopping during playback should record an intervention at '+await text('#year')+' Myr')
   assert.equal(await $('#play').getAttribute('aria-label'),'Pause')
   await page.waitForFunction(t=>Number(document.querySelector('#globe').dataset.time)>t+.25,dynamic.t)
   await click('#interventions button')

@@ -1,4 +1,5 @@
 import { bandRing } from './model.js'
+import { cut } from './geometry.js'
 import { axes, chart } from './scenario.js'
 import { annotate } from './illustration.js'
 
@@ -34,9 +35,26 @@ const lighting = `
 
 function partAttributes(s,part) {
   let attributes=' data-source="'+s.id+'" data-part="'+part.id+'" data-area="'+part.area+'"'
+  if (s.shielded) attributes+=' data-shielded="true"'
   if (s.older!==null) attributes+=' data-start="'+s.older+'" data-end="'+s.younger+'"'
   if (part.parent) attributes+=' data-parent="'+part.parent+'" data-separated="'+part.separatedAt+'"'
   return attributes
+}
+
+// An edge cut off by a continent is a material boundary. Draw only the
+// surviving sections of the original line of equal age.
+function isochron(view,source,rows) {
+  const edge=rows.map(r=>[r.front+source.side*r.hi,r.u])
+  if (!source.isochrons || source.shielded) return view.path(edge)
+  let d='',segment=[]
+  for (const [x,u] of edge) {
+    if (Math.abs(x-cut(source.isochrons.far,u).lon)<1e-12) segment.push([x,u])
+    else {
+      if (segment.length>1) d+=view.path(segment)
+      segment=[]
+    }
+  }
+  return d+(segment.length>1 ? view.path(segment) : '')
 }
 
 // Subdued age tones distinguish inherited outer-plate strips from the
@@ -66,7 +84,7 @@ function outerCrust(view,frame,layers) {
     for (const p of frame.plates) for (const {source,parts} of p.incoming) {
       if (source.older===null) continue
       for (const part of parts) {
-        d+=view.path(part.rows.map(r=>[r.front+source.side*r.hi,r.u]))
+        d+=isochron(view,source,part.rows)
       }
     }
     svg+='<path data-kind="old-isochron" stroke="#09263b" opacity=".48" stroke-width=".9" d="'+d+'"/>'
@@ -115,7 +133,7 @@ function terrain(view,frame,plate,layers) {
   const core = layers.plates ? (side<0 ? '#388f8b' : '#b67550') : '#799571'
   const ring = data => view.path(data,turn,true)
   let svg = '<g id="'+f.name+'" data-plate="'+f.name+'">'
-  svg += '<path data-kind="inherited" fill="'+floor+'" d="'+ring(f.inherited)+'"/>'
+  svg += '<path data-kind="inherited" fill="'+floor+'" d="'+ring(plate.surface.inherited)+'"/>'
   for (const b of bands) {
     const age = frame.t - (b.older.birth+b.younger.birth)/2
     const fill = layers.plates ? owner : layers.age ? ocean(age) : '#248ca1'
@@ -132,7 +150,7 @@ function terrain(view,frame,plate,layers) {
     for (const b of bands) for (const a of axes) d+=view.path(a,b.outer)
     svg+='<path d="'+d+'" stroke="#072c47" opacity=".23" stroke-width=".72"/>'
   }
-  const continent = ring(f.ring)
+  const continent = ring(plate.surface.ring)
   if (continent) svg+='<path data-kind="continent" d="'+continent+'" fill="'+land+'" stroke="#162d36" stroke-width="1.1"/>'
   if (layers.cores) {
     const craton = ring(f.craton)
@@ -147,9 +165,35 @@ function terrain(view,frame,plate,layers) {
       const kind=range.level ? 'crest' : 'belt'
       const colour=!range.level ? '#c78e52' : range.level<.7 ? '#a95932' : '#703b2a'
       svg+='<path data-kind="'+kind+'" data-since="'+range.since+'" data-level="'+range.level+
-        '" data-state="'+(plate.speed?'growth':'erosion')+'" fill="'+colour+'" d="'+d+'"/>'
+        '" data-state="'+(plate.speed && !range.pinned?'growth':'erosion')+'" fill="'+colour+'" d="'+d+'"/>'
     }
   }
+  return svg+'</g>'
+}
+
+function collisionSurface(view,frame,layers) {
+  const m=frame.impact
+  if (!m) return ''
+  const {block}=m
+  const path=view.path(block.original.ring,0,true)
+  const history=frame.events.filter(e=>e.distance!==undefined)
+  let svg='<g id="kollision" data-block="'+block.id+'" data-offset="'+block.offset+
+    '" data-shortening="'+m.shortenedArea+'" data-forearc="'+m.forearc+'" data-continental="'+m.continental+
+    '" data-span="'+m.span+'" data-touching="'+m.touching+'" data-contact="'+m.connected+
+    '" data-block-belt="'+m.blockArea+'" data-land-belt="'+m.landArea+'">'+
+    '<metadata id="kontaktgeschichte">'+JSON.stringify(history)+'</metadata>'
+  if (path) svg+='<path data-kind="microcontinent" data-plate="exterior" data-material="'+block.id+
+    '" data-area="'+block.original.area+'" stroke="#132e43" stroke-width="2.7" fill="'+
+    (layers.plates?'#425c80':'#f1bc72')+'" d="'+path+'"/>'
+  if (layers.belts) for (const range of [...m.blockBelts,...m.landBelts]) {
+    const d=view.path(range.ring,0,true)
+    if (!d) continue
+    const fill=range.level===0?'#d58142':range.level<.7?'#a34f30':'#6d3131'
+    svg+='<path data-kind="collision-belt" data-crust="'+range.side+'" data-level="'+range.level+
+      '" data-area="'+range.area+'" data-state="'+(frame.plates[0].speed?'growth':'erosion')+
+      '" fill="'+fill+'" stroke="'+fill+'" stroke-width=".5" d="'+d+'"/>'
+  }
+  if (path) svg+='<path data-kind="block-rim" d="'+path+'" stroke="#ffe0a2" stroke-width="1.25"/>'
   return svg+'</g>'
 }
 
@@ -173,7 +217,7 @@ export function createSurface(svg) {
       '<g clip-path="url(#sichtbar)" fill="none" stroke-linecap="round" stroke-linejoin="round">'+
       circle+' data-kind="exterior" fill="'+outer+'"/>'+
       outerCrust(view,frame,layers)+frame.plates.map(p => terrain(view,frame,p,layers)).join('')+
-      (layers.grid ? grid : '') + circle+' fill="url(#sonne)"/>'+circle+' fill="url(#rand)"/>'+
+      collisionSurface(view,frame,layers)+(layers.grid ? grid : '') + circle+' fill="url(#sonne)"/>'+circle+' fill="url(#rand)"/>'+
       highlighted(view,frame,layers,probe)+annotate(view,frame,layers,probe)+'</g>'
   }
 }

@@ -1,5 +1,5 @@
 import { Quaternion, Vector3 } from 'three'
-import { CENTER_LAT, DEG, chart } from './scenario.js'
+import { CENTER_LAT, DEG, END, chart } from './scenario.js'
 import { basis, point } from './model.js'
 import { cut } from './geometry.js'
 import { createSurface } from './surface.js'
@@ -15,13 +15,14 @@ export function createGlobe(stage, onInspect, invalidate) {
     .multiply(basis.clone().invert())
   const home = facing(4,CENTER_LAT,14)
   const orientation = home.clone()
-  let zoom = 1, view, north = false, focusSide = 0, focusTurn
+  let zoom = 1, view, north = false, focusSide = 0, focusTurn, collisionFit
   const maxZoom = 12
   const minZoom = .65
 
   function resize(redraw=true) {
     const {width,height}=stage.getBoundingClientRect()
     if (!width || !height) return
+    if (collisionFit) zoom=Math.min(10.5,collisionFit*width/Math.min(width,height))
     const radius=zoom * Math.min(width,height)*.469
     view = projection({orientation,width,height,radius,cx:width/2,cy:height/2})
     view.north = north
@@ -32,6 +33,7 @@ export function createGlobe(stage, onInspect, invalidate) {
     if (redraw) invalidate()
   }
   function setZoom(value,anchor,focus=false) {
+    collisionFit=null
     north=focus
     const before = !focusSide && anchor && view.spherePoint(anchor.x,anchor.y)
     zoom = Math.min(maxZoom,Math.max(minZoom,value))
@@ -65,12 +67,26 @@ export function createGlobe(stage, onInspect, invalidate) {
     orientation.copy(facing(lon/DEG,lat/DEG,0))
     setZoom(Math.min(3,.8/Math.sqrt(1-dot*dot)))
   }
+  // Use one view throughout the experiment. Fit both the initial rim and
+  // the outside segments of the trench at their furthest displacement.
+  function showCollision(block,run) {
+    focusSide=0
+    north=false
+    const shift=run.turn(-1,END)
+    const left=Math.min(...block.rows.map(q=>Math.min(q.F,q.T+shift)))
+    const right=Math.max(...block.rows.map(q=>q.C))
+    const mid=(Math.asin(block.north)+Math.asin(block.south))/2
+    orientation.copy(facing((left+right)/(2*DEG),mid/DEG,0))
+    collisionFit=.88/(.469*Math.cos(mid)*(right-left))
+    resize()
+  }
   function showUplift(side) {
     focusSide=side
     focusTurn=undefined
     setZoom(2.35)
   }
   function rotate(dx,dy) {
+    collisionFit=null
     focusSide=0
     north=false
     orientation.premultiply(turn(y, dx)).premultiply(turn(x, dy)).normalize()
@@ -172,5 +188,5 @@ export function createGlobe(stage, onInspect, invalidate) {
   })
   new ResizeObserver(resize).observe(stage)
   resize()
-  return { draw, save, homeView, northView, locateStrip, showUplift, get north() { return north }, zoomBy: factor => setZoom(zoom*factor) }
+  return { draw, save, homeView, northView, locateStrip, showCollision, showUplift, get north() { return north }, zoomBy: factor => setZoom(zoom*factor) }
 }

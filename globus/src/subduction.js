@@ -33,10 +33,15 @@ export function crustPolygon({id,side,trench,near,far,older=null,younger=null,se
     if (lo < -EPS || hi<=lo) throw new RangeError('Überkreuzte Krustengrenzen '+id)
     return {u,front,lo:Math.max(0,lo),hi}
   })
+  return material({id,side,sector,index,older,younger,near,far},rows)
+}
+
+function material(meta,rows) {
+  const {id,side}=meta
+  const south=rows[0].u,north=rows.at(-1).u
   const original={...polygon(rows,side),id,parent:null,separatedAt:null}
   const first=Math.min(...rows.map(r=>r.lo)), last=Math.max(...rows.map(r=>r.hi))
-  const source={id,side,sector,index,older,younger,south,north,near,far,original,first,last,
-    splits:splitDistances(rows)}
+  const source={...meta,south,north,original,first,last,splits:splitDistances(rows)}
   const history=first<=EPS ? [{t:0,type:'contact',id}] : []
   return {source,parts:[original],retired:[],history,remainingArea:original.area,consumedArea:0}
 }
@@ -44,18 +49,33 @@ export function crustPolygon({id,side,trench,near,far,older=null,younger=null,se
 // Construct consecutive material faces that cover the entire outer plate.
 // Adjacent dated strips share exactly the same isochron. The inner gap and
 // the far ocean across the date line have no assigned formation age.
-export function initialCrust(fragment) {
+export function initialCrust(fragment,block=null) {
   const {side,trench}=fragment
   const {oldest,interval,count,width,west,east}=paleoFloor
   const result=[]
-  for (const [sector,vertices] of (side<0 ? west : east).entries()) {
-    const axis=vertices.map(v=>chart(...v))
+  const span=(path,a,b)=>[[cut(path,a).lon,a],...path.filter(p=>p[1]>a && p[1]<b),[cut(path,b).lon,b]]
+  const sectors=(side<0 ? west : east).map((vertices,sector)=>({
+    sector,axis:vertices.map(v=>chart(...v)),prefix:(side<0?'W':'O')+(sector+1)
+  }))
+  if (block) {
+    // Split the northern sector at the actual ends of the fragment.
+    // Only ocean in front of it can reach this trench. No ocean polygon
+    // passes underneath the continental polygon, even at time zero.
+    const sector=sectors.find(s=>s.axis[0][1]<block.south && s.axis.at(-1)[1]>block.north)
+    const {axis}=sector
+    sector.axis=span(axis,axis[0][1],block.south)
+    const middle=span(axis,block.south,block.north)
+    sectors.push({sector:4,prefix:'WK',axis:middle,mask:block.near},
+      {sector:5,prefix:'WR',axis:middle,mask:block.far,shielded:true},
+      {sector:3,prefix:'W4',axis:span(axis,block.north,axis.at(-1)[1])})
+  }
+  for (const {sector,axis,prefix,mask,shielded} of sectors) {
     const south=axis[0][1],north=axis.at(-1)[1]
-    let near=[[cut(trench,south).lon,south],...trench.filter(p=>p[1]>south && p[1]<north),
-      [cut(trench,north).lon,north]]
-    const prefix=(side<0 ? 'W' : 'O')+(sector+1)+'-'
+    let near=span(trench,south,north)
     function add(label,far,dates={}) {
-      result.push(crustPolygon({id:prefix+label,side,trench,sector,near,far,...dates}))
+      const item=crustPolygon({id:prefix+'-'+label,side,trench,sector,near,far,...dates})
+      if (mask) result.push(...besideBlock(item,mask,trench,!!shielded))
+      else result.push(item)
       near=far
     }
     add('A',axis)
@@ -121,6 +141,42 @@ function clip(part,side,d) {
   return {keep:components(keep,side),lost:components(lost,side)}
 }
 
+// Also used to remove the overlap between a growing collision belt and
+// an earlier arc. Rows store signed distances relative to the moving edge.
+export function beyondEdge(rows) {
+  return clip({rows},1,0).keep
+}
+
+// Clip a pre-existing strip to one side of the block. The same cutter
+// used for subduction can follow a ragged coast if distances are measured
+// from that coast. Restore trench coordinates for the subsequent simulation.
+// Preserve the original isochrons for age interpolation across partial strips.
+function besideBlock(item,edge,trench,shielded) {
+  const {source:s}=item
+  const {side,near,far}=s
+  const levels=new Set([...s.original.rows.map(r=>r.u),...edge.map(p=>p[1])])
+  const rows=[...levels].sort((a,b)=>a-b).map(u=>{
+    const front=cut(edge,u).lon
+    return {u,front,lo:side*(cut(near,u).lon-front),hi:side*(cut(far,u).lon-front)}
+  })
+  if (rows.every(r=>shielded ? r.hi<=0 : r.lo>=0)) return []
+  if (rows.every(r=>shielded ? r.lo>=0 : r.hi<=0)) {
+    s.shielded=shielded
+    return [item]
+  }
+  const pieces=clip({rows},side,0)[shielded?'keep':'lost']
+  return pieces.map((piece,i)=>{
+    const restored=piece.rows.map(r=>{
+      const front=cut(trench,r.u).lon,offset=side*(r.front-front)
+      return {front,u:r.u,lo:Math.max(0,r.lo+offset),hi:r.hi+offset}
+    })
+    const boundary=key=>restored.map(r=>[r.front+side*r[key],r.u])
+    const id=s.id+(pieces.length>1 ? String.fromCharCode(97+i) : '')
+    return material({id,side,shielded,sector:s.sector,index:s.index,older:s.older,younger:s.younger,
+      near:boundary('lo'),far:boundary('hi'),isochrons:{near,far}},restored)
+  })
+}
+
 // Only the surviving polygons from the preceding checkpoint can reach the
 // trench. Retired rings remain in the archive and never change owner. Times
 // here delimit the actual sweep of each removed polygon, not the frame rate.
@@ -130,7 +186,7 @@ export function subduct(crust,distance,speed,from,to) {
   const timeAt=x=>Math.min(to,Math.max(from,from+(x-distance)/speed))
   return crust.map(item=>{
     const {source}=item
-    if (!item.parts.length || end<source.first-EPS) return item
+    if (source.shielded || !item.parts.length || end<source.first-EPS) return item
     const history=item.history.slice()
     if (!history.length) history.push({t:timeAt(source.first),type:'contact',id:source.id})
     // At first contact the surface is intact. A pause right here must
@@ -183,7 +239,8 @@ export function incomingAt(incoming,lon,u) {
     if (!part) continue
     let formed=null
     if (source.older!==null) {
-      const a=cut(source.near,u).lon,b=cut(source.far,u).lon
+      const {near,far}=source.isochrons??source
+      const a=cut(near,u).lon,b=cut(far,u).lon
       formed=lerp(source.older,source.younger,Math.max(0,Math.min(1,(x-a)/(b-a))))
     }
     return {id:source.id,partId:part.id,formed}
@@ -211,5 +268,5 @@ export function milestones(source,run) {
   const events=[{type:'contact',distance:first},...splits.map(distance=>({type:'split',distance})),
     {type:'consumed',distance:last}]
   return events.map(e=>({...e,
-    t:e.distance===0 ? 0 : run.reached(side,e.distance)}))
+    t:source.shielded ? null : e.distance===0 ? 0 : run.reached(side,e.distance)}))
 }

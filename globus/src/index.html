@@ -42,6 +42,7 @@
         <button id="crust" aria-pressed="true">Kruste</button>
         <button id="plates" aria-pressed="false">Platten</button>
         <button id="subduction" aria-pressed="false" aria-controls="tracker">Subduktion</button>
+        <button id="collision" aria-pressed="false" aria-controls="contactPanel">Kollision</button>
       </div>
       <nav aria-label="Ansicht">
         <button id="save" aria-label="Ansicht als SVG speichern" title="Ansicht als SVG speichern"><svg><use href="#download"/></svg><span>SVG</span></button>
@@ -80,6 +81,7 @@
           </div>
           <p>Änderungen wirken ab dem gewählten Zeitpunkt. Die Regler zeigen die Geschwindigkeit am Euleräquator.</p>
           <div id="drives"></div>
+          <p id="brakeNotice" hidden>Vollkontakt bremst Noria auf 25 % des Antriebs. Die Anzeige zeigt das tatsächliche Tempo.</p>
           <section id="growth">
             <div class="row"><h3>Gebirgsfläche</h3><span>Mio. km²</span></div>
             <div id="growthValues" class="row"></div>
@@ -92,6 +94,60 @@
           <div id="simActions" class="row">
             <button id="undo" disabled>Rückgängig</button>
             <button id="clear" disabled>Zurücksetzen</button>
+          </div>
+        </section>
+        <section id="contactPanel" hidden aria-labelledby="contactTitle">
+          <div class="row heading">
+            <h2 id="contactTitle">Mikrokontinent</h2>
+            <button id="locateBlock" class="square" title="Kollision zentrieren" aria-label="Kollision zentrieren"><svg><use href="#locate"/></svg></button>
+          </div>
+          <div class="row" id="variants" role="group" aria-label="Ausgangslage vergleichen">
+            <button id="withBlock" aria-pressed="true">Mit Block</button>
+            <button id="noBlock" aria-pressed="false">Ohne Block</button>
+          </div>
+          <div id="comparisonViews">
+            <div id="blockControls">
+              <div id="blockInput">
+                <div class="row"><label for="blockOffset">Startabstand</label><output id="initialGap" for="blockOffset"></output></div>
+                <input id="blockOffset" type="range" min="-2" max="6" step=".25" value="0" aria-describedby="blockHint">
+                <p id="blockHint">Verschiebt M1 zum Start des Laufs.</p>
+              </div>
+              <div id="collisionHistory">
+                <h3>Verlauf <small>in Mio. Jahren</small></h3>
+                <div id="collisionTimes">
+                  <button id="blockContact" data-trigger="contact"><time></time><span>Block am Graben</span></button>
+                  <button id="blockStop" data-trigger="blocked"><time></time><span>Abschnitt blockiert</span></button>
+                  <button id="rimCollision" data-trigger="collision"><time></time><span>Erste Kollision</span></button>
+                  <button id="brake" data-trigger="joinedRims"><time></time><span>Noria bremst ab</span></button>
+                </div>
+              </div>
+              <div id="contactLength">
+                <div class="row"><h3>Kontinentaler Kontakt</h3><span id="connectedSpan"></span></div>
+                <div id="transect">
+                  <div id="segments"></div>
+                  <input id="latitude" aria-label="Querschnitt von Süd nach Nord wählen" type="range" step="any">
+                </div>
+                <div id="phases" class="row"><span>Ozean</span><span>Blockiert</span><span>Kollision</span></div>
+              </div>
+              <div id="impactStats">
+                <div class="row"><span id="measurement"></span><strong id="measurementValue"></strong></div>
+                <div class="row"><span>Gebirge auf M1</span><strong id="blockBelt"></strong></div>
+                <div class="row"><span>Kollisionsgebirge Noria</span><strong id="landBelt"></strong></div>
+              </div>
+              <p id="impactInfo"></p>
+            </div>
+            <div id="comparison" hidden>
+              <h3 id="compareTitle"></h3>
+              <table aria-labelledby="compareTitle">
+                <thead><tr><th>Vor Noria</th><th>Mit M1</th><th>Ohne M1</th></tr></thead>
+                <tbody>
+                  <tr><th>Grabenweg</th><td id="limitedPath"></td><td id="freePath"></td></tr>
+                  <tr><th>Verkürzung</th><td id="compressed"></td><td>0 km</td></tr>
+                  <tr><th>Tempo Noria</th><td id="limitedSpeed"></td><td id="freeSpeed"></td></tr>
+                </tbody>
+              </table>
+              <p>Die Karte zeigt den freien Graben. Beide Läufe verwenden dieselben Eingriffe. Das Tempo gilt am Euleräquator.</p>
+            </div>
           </div>
         </section>
         <section id="tracker" hidden aria-labelledby="trackerTitle">
@@ -137,6 +193,7 @@
           <div id="switches"></div>
           <div class="material-key">
             <div id="landKey" class="key"><i class="swatch land"></i>Kontinentale Kruste</div>
+            <div id="microKey" class="key" hidden><i class="swatch micro"></i>Mikrokontinent M1</div>
             <div id="oldKey" class="key"><i class="swatch old"></i>Älterer Ozeanboden</div>
             <div class="key"><svg viewBox="0 0 22 16" aria-hidden="true"><path d="M1 12h20M2 12l4-7 4 7m2 0 4-7 4 7" fill="#8dc6ff" stroke="#8dc6ff"/></svg>Subduktion</div>
           </div>
@@ -164,6 +221,7 @@
         <div class="sampleActions">
           <button id="birth" hidden>Zur Entstehung</button>
           <button id="followStrip" hidden>Streifen verfolgen</button>
+          <button id="inspectContact" hidden>Kollision untersuchen</button>
         </div>
         </section>
       </aside>
@@ -192,7 +250,7 @@
     <div class="eyebrow"><i></i>vectorTectonic</div>
     <h2 id="infoTitle">Kontinentaufbruch</h2>
     <p>Zu Beginn ist der Kontinent noch geschlossen. Ziehe am Globus, zoome mit dem Mausrad oder zwei Fingern und wähle eine Stelle, um ihre Geschichte zu verfolgen.</p>
-    <h3>Ein Experiment mit zwei Platten</h3>
+    <h3>Ein Experiment mit zwei bewegten Platten</h3>
     <p>Öffne <strong>Simulation</strong>. Springe auf 50 Mio. Jahre und stoppe Noria. Gehe weiter auf 80. Talas bewegt sich weiter. Vor Noria ruht der Graben und der dortige Gebirgsgürtel wird schmaler. Starte Noria wieder und beobachte, was vom früheren Gebirge erhalten bleibt.</p>
     <p>Die Regler verändern die Bewegung ab dem gewählten Zeitpunkt. Die Werte gelten am Äquator der Drehachse. Bei höheren Breiten liegen die lokalen Geschwindigkeiten darunter. Das Tempo unten rechts ändert nur die Wiedergabe.</p>
     <p>Klicke auf ein Ereignis oder eine farbige Markierung über der Zeitachse, um zu diesem Zeitpunkt zu springen. Beim Zurückspulen bleiben spätere Eingriffe erhalten. <strong>Rückgängig</strong> widerruft den letzten Eingriff. <strong>Zurücksetzen</strong> entfernt alle Eingriffe, <strong>Zum Anfang</strong> setzt die Uhr auf null.</p>
@@ -213,13 +271,21 @@
     <p>Der Globus startet ohne Gebirgsgürtel. Entlang jedes Grabens summiert das Modell die Annäherung quer zur Grenze. Wenn sie lokal den Abstand zum Kontinentalrand erreicht, beginnt dort der sichtbare Aufbau. Die ockerfarbenen Flächen wachsen zusammen, die dunkleren Flächen zeigen stärkere Verformung. Die Fläche im Diagramm zählt überlagerte Farbstufen nur einmal.</p>
     <p>Klicke im Protokoll auf <strong>Gebirgsbildung beginnt</strong>. Die Kamera folgt der ersten betroffenen Stelle und zeigt die dortige Breite. Ziehen am Globus löst die Verfolgung. <strong>Zur Übersicht</strong> zeigt wieder das ganze Becken.</p>
     <p>Wähle einen Gürtel und dann <strong>Zum ersten Aufbau hier</strong>. Der Zeitpunkt gilt für die gewählte Stelle. Bei ruhender Subduktion nimmt die Verformung im Modell allmählich ab. Setzt die Bewegung wieder ein, wächst der Gürtel aus seinem verbliebenen Zustand weiter.</p>
-    <h3>6 · Wie speichere ich einen Lauf?</h3>
-    <p>Unter <strong>Simulation → Lauf</strong> erhältst du eine eigene HTML-Datei mit dem aktuellen Zeitpunkt und allen Eingriffen. Im Modus <strong>Subduktion</strong> merkt sie sich auch den gewählten Streifen und die Sichtbarkeit der Schraffur. Öffne sie offline, um das Experiment fortzusetzen oder einen anderen Verlauf zu testen.</p>
+    <h3>6 · Wann kollidieren die Kontinente?</h3>
+    <p>Öffne <strong>Kollision</strong>. M1 ist ein Mikrokontinent auf der Außenplatte. <strong>Mit Block</strong> und <strong>Ohne Block</strong> vergleichen dieselben Eingriffe. In der Ansicht ohne Block siehst du die Wege des Grabens und die gesamte Verkürzung im selben Querschnitt für beide Läufe. Der <strong>Startabstand</strong> versetzt M1 am Anfang und berechnet die Geschichte neu. Der Punkt am Reiter zeigt in den anderen Ansichten, dass M1 aktiv bleibt.</p>
+    <p>Springe zu <strong>Block am Graben</strong>. Die Spitze von M1 erreicht den Graben. Zwischen Graben und Noria liegt dort noch älterer Meeresboden. Gelb zeigt den aufgehaltenen Abschnitt, blaue Zacken markieren die weiterlaufende Subduktion. Der erste Gürtel auf M1 wächst mit der weiteren Verkürzung.</p>
+    <p>Bei <strong>Erste Kollision</strong> erreicht der Kontinentalrand von Noria den Block an einer anderen Stelle. Die korallenrote Linie markiert den direkten Kontakt. Erst weitere Bewegung lässt dort auf Noria ein Kollisionsgebirge wachsen. Wähle eine helle gestrichelte Linie, um den seitlichen Versatz zu den benachbarten Gräben zu messen und zu seinem Beginn zurückzuspringen.</p>
+    <p>Der Balken verläuft von Süden nach Norden um die Drehachse. Verschiebe den Griff oder klicke in den betroffenen Bereich der Karte. Die Kilometer neben <strong>Kontinentaler Kontakt</strong> messen die Nord-Süd-Ausdehnung aller direkt anliegenden Abschnitte. Unter <strong>Subduktion</strong> kannst du Ozeanboden vor und hinter M1 vergleichen.</p>
+    <p>Wir nehmen an, dass der gesamte Block an der Oberfläche bleibt. Bei durchgehendem Kontakt wirkt auf Noria noch ein Viertel des eingestellten Antriebs. Das ist eine frei gewählte Reaktion für dieses Experiment. Der Regler behält seinen Wert, die Geschwindigkeitsanzeige zeigt das wirksame Tempo.</p>
+    <h3>7 · Wie speichere ich einen Lauf?</h3>
+    <p>Unter <strong>Simulation → Lauf</strong> erhältst du eine eigene HTML-Datei mit dem aktuellen Zeitpunkt und allen Eingriffen. Im Modus <strong>Subduktion</strong> merkt sie sich auch den gewählten Streifen und die Sichtbarkeit der Schraffur. Sie speichert auch die Lage von M1 und in der Kollisionsansicht den gewählten Querschnitt. Öffne sie offline, um das Experiment fortzusetzen oder einen anderen Verlauf zu testen.</p>
     <p><strong>SVG</strong> speichert den aktuellen Ausschnitt mit allen sichtbaren Ebenen. Noria, Talas und die Außenplatte enthalten geschlossene Pfade für die Krustenflächen. Die Schraffur liegt in einer eigenen Gruppe. Beim Zoomen wird die Kugel neu projiziert.</p>
     <h3>Annahmen und Quellen</h3>
-    <p>Fiktives Beispiel auf einer Kugel mit 6.371 km Radius. Vorgegeben sind die anfänglichen Krustenflächen, das Rift, die Gräben, eine gemeinsame Drehachse und die Bewegungsrichtungen. Das Modell berechnet die Krustenbilanz und die Verformungsflächen aus der Bewegung. Die Regeln für den Beginn, die Breite und den Rückgang der Gebirge sind eigene Vereinfachungen. Tiefen, Gebirgshöhen, Kollisionen und Mantelkräfte bleiben offen.</p>
+    <p>Fiktives Beispiel auf einer Kugel mit 6.371 km Radius. Vorgegeben sind die anfänglichen Krustenflächen, das Rift, die Gräben, eine gemeinsame Drehachse und die Bewegungsrichtungen. Das Modell berechnet die Krustenbilanz und die Verformungsflächen aus der Bewegung. Die Regeln für den Beginn, die Breite und den Rückgang der Gebirge sind eigene Vereinfachungen. Tiefen, Gebirgshöhen, Mantelkräfte, ein Wechsel von M1 auf die andere Platte und ein neuer Graben bleiben offen.</p>
     <ul>
-      <li><a href="https://worldbuildingpasta.blogspot.com/2020/01/an-apple-pie-from-scratch-part-va.html" target="_blank" rel="noopener">Worldbuilding Pasta · Part Va</a> – aktive und passive Ränder</li>
+      <li><a href="https://worldbuildingpasta.blogspot.com/2020/01/an-apple-pie-from-scratch-part-va.html" target="_blank" rel="noopener">Worldbuilding Pasta · Part Va</a> – aktive und passive Ränder, Kollision und möglicher Grabensprung</li>
+      <li><a href="https://doi.org/10.1029/2024JB029509" target="_blank" rel="noopener">Erdős et al. 2025</a> – wie die Festigkeit und die Ablösung der Kruste die Kollision beeinflussen</li>
+      <li><a href="https://doi.org/10.1029/2011TC003060" target="_blank" rel="noopener">Boutelier et al. 2012</a> – Übergang zwischen Subduktion und Kollision</li>
       <li><a href="https://worldbuildingpasta.blogspot.com/2020/06/an-apple-pie-from-scratch-part-v.html" target="_blank" rel="noopener">Worldbuilding Pasta · GPlates-Anleitung</a> – wandernde Rücken, Gräben vor Buchten und Gebirgsgürtel</li>
       <li><a href="https://pubs.usgs.gov/publication/70198471" target="_blank" rel="noopener">Garzione et al. 2017</a> – räumlich und zeitlich unterschiedlicher Aufbau des zentralen Andenplateaus</li>
       <li><a href="https://gplates.github.io/GPlates/pygplates/stable/primer/pygplates_primer_velocities.html" target="_blank" rel="noopener">GPlates · Geschwindigkeiten</a>, <a href="https://www.gplates.org/docs/user-manual/Flowlines/" target="_blank" rel="noopener">Materialbahnen</a> und <a href="https://gplates.github.io/GPlates/pygplates/1.0/pygplates_primer.html" target="_blank" rel="noopener">Deaktivieren von Punkten</a></li>

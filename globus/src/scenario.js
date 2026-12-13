@@ -69,6 +69,28 @@ export const paleoFloor = {
   ]
 }
 
+// Optional continental fragment carried by the exterior plate. Only the
+// initial outline and material response are specified, never impact dates.
+export const microcontinent = {
+  id:'M1', name:'Mikrokontinent', offsetMin:-2, offsetMax:6,
+  near:[
+      [-56.72,46],[-56.55,46.36],[-56.18,46.6],[-56.04,47.05],
+      [-55.5,47.26],[-55.44,47.58],[-55,48],[-55.31,48.55],
+      [-55.78,48.83],[-55.73,49.06],[-55.42,49.25],[-55.71,49.52],
+      [-55.63,49.98],[-55.95,50.48],[-55.96,50.86],[-56.29,51]
+    ],
+  far:[
+      [-56.81,46],[-57.19,46.54],[-57.02,46.82],[-57.7,47.23],
+      [-57.6,47.51],[-58.16,47.71],[-58.36,48.2],[-58.2,48.62],
+      [-57.84,48.8],[-57.75,49.31],[-57.28,49.65],[-57.32,50.12],
+      [-56.84,50.53],[-56.78,50.86],[-56.42,51]
+    ],
+  // Illustrative horizontal response scales in km, erosion time in Myr.
+  blockScale:235, landScale:275, landWidth:315, decay:26,
+  // Fraction of the imposed western drive after the entire block has jammed.
+  jammedSpeed:.25
+}
+
 // Initial angular speeds about the common pole, in radians per Myr. The
 // two magnitudes are independent. Events can change either drive.
 export const speeds = [.165 * DEG, .285 * DEG]

@@ -83,15 +83,18 @@ export function advanceMargin(samples,speed,from,to) {
     if (!sample) return null
     const {site}=sample
     const rate=Math.max(0,site.normal*speed)
-    const convergence=sample.convergence+rate*dt
+    const limit=site.limit??Infinity
+    const convergence=Math.min(limit,sample.convergence+rate*dt)
     let {since,load}=sample
-    if (!rate) {
-      load*=Math.exp(-dt/DECAY_TIME)
-    } else if (convergence>=site.gap-1e-9) {
+    if (rate && convergence>sample.convergence && convergence>=site.gap-1e-9) {
       if (since===null) since=Math.min(to,from+(site.gap-sample.convergence)/rate)
       const increase=convergence-Math.max(site.gap,sample.convergence)
       if (increase>1e-9) load+=increase
     }
+    // Once the trench stops against a fragment, the old arc can erode
+    // even while the plate keeps moving and the collision belt grows.
+    const idle=!rate ? dt : convergence<limit ? 0 : dt-(convergence-sample.convergence)/rate
+    if (idle>0) load*=Math.exp(-idle/DECAY_TIME)
     return {site,convergence,since,load}
   })
 }
@@ -134,9 +137,16 @@ export function rangesFor(samples) {
 export function mountainAt(plate,x,u) {
   const range=plate.ranges.find(r=>r.level===0 && contains(r.ring,x,u))
   if (!range) return null
-  const half=range.ring.length/2
-  const west=cut(range.ring.slice(0,half+1),u).lon
-  const east=cut([range.ring[0],...range.ring.slice(half).reverse()],u).lon
+  // A collision can truncate either tip or one side of the original arc.
+  let west=Infinity,east=-Infinity,a=range.ring.at(-1)
+  for (const b of range.ring) {
+    if ((a[1]>u)!==(b[1]>u)) {
+      const lon=mix(a[0],b[0],(u-a[1])/(b[1]-a[1]))
+      west=Math.min(west,lon)
+      east=Math.max(east,lon)
+    }
+    a=b
+  }
   const width=(east-west)*RADIUS*Math.sqrt(1-u*u)
-  return {since:range.since, width, growing:plate.speed>0}
+  return {since:range.since, width, growing:!range.pinned && plate.speed>0}
 }

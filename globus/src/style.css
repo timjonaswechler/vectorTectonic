@@ -321,7 +321,7 @@ dialog ul { padding-left: 1.25em; line-height: 1.85 }
   #details dl { font-size: 10px; gap: 3px }
 }
 @media (max-width: 860px) and (max-height: 560px) and (orientation: landscape) {
-  #app { min-height: 345px }
+  #app { min-height: 320px }
   #stage { inset: 0 0 0 170px }
   .places { top: 6px }
   header { min-height: 46px }
@@ -338,7 +338,9 @@ dialog ul { padding-left: 1.25em; line-height: 1.85 }
   #ageKey { width: 174px; left: 14px }
   #ageKey .ticks { font-size: 9px }
   #ageKey button { font-size: 11px }
-  footer { min-height: 66px }
+  footer { display:flex; min-height:66px; padding-block:4px; gap:12px }
+  .time { width:75px }
+  .time output { display:block }
 }
 
 /* The steering view replaces the legend but leaves playback and the globe live. */
@@ -595,4 +597,186 @@ dialog ul { padding-left: 1.25em; line-height: 1.85 }
 @media(max-width:860px) and (min-height:570px) {
   #tracker:not(:has(#watchPoint:not([hidden]))) #sourceAge { display:block; position:absolute; bottom:3px; left:0; font-size:11px }
   #tracker { height:194px }
+}
+
+/* Compare an impinging continental block with the same drive on open ocean. */
+.colliding:not(.steering) .guide > :not(#contactPanel):not(#layers.open), .colliding #bay { display:none !important }
+#collision.enabled[aria-pressed=false]::after { content:''; width:5px; height:5px; border-radius:50%; background:#efb16b; position:absolute; bottom:5px }
+.swatch.micro { background:#f1bc72 }
+#contactPanel {
+  --open-sea:#88c7fa; --pinned:#ffc655; --closed:#ff7964;
+  --space:clamp(10px,10dvh - 74px,22px);
+  width:100%; overflow:auto; max-height:calc(100% - 24px); scrollbar-width:thin;
+  font-size:13px; font-variant-numeric:tabular-nums; color:#d5e0e9
+}
+#contactTitle { font:clamp(23px,1.9vw,29px)/1.15 var(--serif); color:#fff5e3; letter-spacing:-.02em }
+#contactPanel h3 { font-size:14px; color:#f0f4f6; font-weight:550 }
+#contactPanel small, #blockHint { font-size:12px; color:var(--muted); font-weight:400 }
+#locateBlock { width:32px; height:32px; border:1px solid var(--line); color:#ff9e76 }
+#locateBlock svg { width:17px }
+#variants { border-radius:8px; padding:3px; margin:var(--space) 0; background:#141f2b; gap:4px }
+#variants button { flex:1; min-height:30px; border-radius:6px; font-size:13px }
+#variants [aria-pressed=true] { color:#ffce95; background:#423129; font-weight:550 }
+#variants [aria-pressed=false] { opacity:.9 }
+#initialGap { font:inherit; font-weight:550; letter-spacing:0; color:#ffce95 }
+#blockOffset, #latitude { display:block; width:100%; cursor:pointer; margin:0; height:26px; accent-color:#f1b66f }
+#comparisonViews { display:grid }
+#comparisonViews > * { grid-area:1/1; min-width:0 }
+#blockControls[inert] { visibility:hidden }
+#comparison h3 { margin:var(--space) 0 }
+#comparison table { width:100%; font-size:12px; border-collapse:collapse; text-align:right }
+#comparison th, #comparison td { padding:9px 0; border-bottom:1px solid var(--line); font-weight:400 }
+#comparison th:first-child { text-align:left; color:var(--muted) }
+#comparison tr > :last-child { color:#ffce95; font-weight:550 }
+#comparison p { margin-top:var(--space); font-size:12px }
+#collisionHistory, #impactStats, #contactLength { margin-top:var(--space); padding-top:var(--space); border-top:1px solid var(--line) }
+#collisionTimes { margin-top:7px }
+#collisionTimes button { width:100%; justify-content:flex-start; min-height:32px; font-size:13px; text-align:left }
+#collisionTimes time { color:#ffab7b; font:12px var(--mono); width:36px; text-align:right }
+#collisionTimes button::before { content:''; width:7px; height:7px; border-radius:100%; border:1px solid var(--muted); margin-left:3px }
+#collisionTimes button.reached::before { border-color:#ff956b; background:#ff956b }
+#connectedSpan { font-size:12px; color:#f6c597; white-space:nowrap }
+#transect { position:relative; margin:5px 0 }
+#segments { position:absolute; inset:8px 6px; background:var(--open-sea); overflow:hidden; border-radius:3px }
+#segments i { position:absolute; height:100% }
+#segments .forearc { background:var(--pinned) }
+#segments .continent { background:var(--closed) }
+#latitude { background:transparent; appearance:none; position:relative }
+#latitude::-webkit-slider-thumb { appearance:none; height:20px; width:12px; border:2px solid #fff9eb; background:#0b141f; border-radius:4px }
+#latitude::-moz-range-thumb { height:16px; width:9px; border:2px solid #fff9eb; background:#0b141f; border-radius:4px }
+#phases { font-size:12px; color:#bdccd9 }
+#phases span::before { display:inline-block; content:''; width:7px; height:7px; background:var(--open-sea); margin-right:5px; border-radius:50% }
+#phases span:nth-child(2)::before { background:var(--pinned) }
+#phases span:last-child::before { background:var(--closed) }
+#impactStats .row { min-height:27px; color:#bdd0df; gap:4px }
+#impactStats strong { font-weight:550; white-space:nowrap; color:#f4f6f7 }
+#impactInfo { margin-top:var(--space); font-size:13px; line-height:1.55; min-height:6.2em; text-wrap:pretty }
+#simulation #brakeNotice { color:#ffce95 }
+#inspectContact { width:100%; margin-top:12px; font-size:12px; padding:6px 3px; color:#ffdc94; background:#efb36c1c }
+.sampleActions:has(#inspectContact:not([hidden])) > button { font-size:12px; padding:6px 3px; margin-top:8px }
+#events button[data-latitude] span { text-decoration:underline dotted #e8aa73; text-underline-offset:2px }
+@media(min-width:861px) {
+  .colliding:not(.steering) .only-narrow { display:inline-flex !important }
+  .colliding .guide:has(#layers.open) #contactPanel { display:none }
+  .colliding #layers.open { width:100%; overflow:auto; max-height:100% }
+}
+@media(min-width:861px) and (max-width:1280px) {
+  .modes { gap:16px; left:48% }
+  nav #knowledge span { display:none }
+  #contactPanel { font-size:12px }
+  #contactPanel h3 { font-size:13px }
+}
+@media(min-width:861px) and (max-height:871px) {
+  #contactPanel { --space:10px; font-size:12px; max-height:calc(100% - 12px) }
+  #contactPanel h3 { font-size:13px }
+  #collisionTimes button { min-height:27px; font-size:12px }
+  #impactStats .row { min-height:23px }
+  #impactInfo { min-height:4.2em; line-height:1.4; font-size:12px }
+}
+@media(min-width:861px) and (max-height:742px) {
+  #contactPanel { --space:7px }
+  #blockHint { display:none }
+  #variants button, #collisionTimes button { min-height:24px }
+  #collisionTimes, #transect { margin:2px 0 }
+  #impactStats .row { min-height:21px }
+  #impactInfo { min-height:0; font-size:11.5px }
+}
+@media(min-width:861px) and (max-height:605px) {
+  #contactPanel { --space:4px; max-height:calc(100% - 6px) }
+  #contactTitle { font-size:21px }
+  #impactStats .row { min-height:20px }
+  #collisionTimes button, #variants button { min-height:22px }
+}
+@media(max-width:860px) {
+  .modes { position:static; transform:none; align-self:stretch; height:auto; gap:13px }
+  .modes button { font-size:13px; min-width:0 }
+  .brand > span { display:none }
+  #inspectContact, .sampleActions:has(#inspectContact:not([hidden])) > button { font-size:11px; margin-top:4px; padding:5px 3px }
+  .colliding:not(.steering) #stage { inset:220px 0 6px }
+  #comparison h3 { margin:7px 0 2px }
+  #comparison th, #comparison td { padding:4px 0 }
+  #comparison table, #comparison p { font-size:11px; line-height:1.35 }
+  #contactPanel { position:absolute; inset:7px var(--pad) auto; width:auto; font-size:12px; --space:4px; max-height:210px }
+  #contactTitle, #blockHint, #collisionHistory h3, #impactInfo { display:none }
+  #contactPanel .heading { position:absolute; right:0; width:auto; top:0 }
+  #variants { width:calc(100% - 40px); margin:0; padding:2px }
+  #variants button { font-size:12px; min-height:28px }
+  #blockInput { display:flex; gap:16px; align-items:center; margin-top:5px }
+  #blockInput .row { flex-shrink:0; width:auto; gap:7px }
+  #contactLength, #collisionHistory, #impactStats { border:0; padding:0 }
+  #collisionTimes { display:flex; gap:5px; margin:0 }
+  #collisionTimes button { display:flex; flex:1; flex-direction:column; justify-content:center; gap:1px; min-height:41px; font-size:11px; text-align:center; line-height:1.1; background:#b4e5ff0d; padding:3px }
+  #collisionTimes button::before { display:none }
+  #collisionTimes button.reached { box-shadow:inset 0 -2px #ff956b }
+  #collisionTimes time { font-size:11px; width:auto; text-align:center }
+  #contactPanel h3, #connectedSpan { font-size:12px }
+  #transect { margin:0 }
+  #phases { display:none }
+  #impactStats { display:grid; grid-template-columns:repeat(3,1fr); gap:5px; margin:0 }
+  #impactStats .row { display:block; font-size:11px; line-height:1.2 }
+  #impactStats strong { display:block; margin-top:3px }
+  #impactInfo { min-height:0; font-size:12px; line-height:1.45 }
+}
+@media(max-width:520px) {
+  .brand { display:none }
+  .modes { gap:11px }
+  .modes button { font-size:12px }
+  #collisionTimes button, #impactStats .row { font-size:10px }
+  #impactStats .row span { display:block; max-width:94px; min-height:24px }
+  #impactStats strong { font-size:11px }
+  #contactPanel { font-size:11px }
+}
+@media(max-width:385px) {
+  nav button,nav button#knowledge { width:26px }
+  .modes { gap:8px }
+  .modes button { font-size:11.5px }
+}
+@media(max-width:342px) {
+  .modes { gap:6px }
+  .modes button { font-size:11px }
+  nav button,nav button#knowledge { width:23px }
+  #impactStats .row span { max-width:80px }
+}
+@media(max-width:860px) and (max-height:560px) and (orientation:landscape) {
+  .colliding:not(.steering) #stage { inset:0 0 0 276px }
+  #contactPanel { inset:2px auto 0 9px; width:255px; max-height:100%; font-size:11px }
+  #blockInput { margin-top:0; gap:5px }
+  #blockOffset { min-width:0 }
+  #collisionTimes { display:grid; grid-template-columns:1fr 1fr; gap:2px }
+  #collisionTimes button { display:grid; grid-template-columns:30px 1fr; font-size:10px; min-height:26px }
+  #collisionTimes time { font-size:10px }
+  #impactStats .row { font-size:10px }
+  #impactStats .row span { display:block; min-height:22px }
+  #contactPanel h3, #connectedSpan { font-size:11px }
+  #details:has(#inspectContact:not([hidden])) { max-width:214px }
+  main:has(#details:not([hidden]) #inspectContact:not([hidden])) #stage { left:245px }
+  .guide:has(#details:not([hidden]) #inspectContact:not([hidden])) :is(#ageKey,#plateKey) { display:none }
+}
+@media(min-width:861px) and (max-height:569px) {
+  #app { min-height:385px }
+  .guide { justify-content:safe center; overflow:auto }
+  .guide > * { flex-shrink:0; max-height:100% }
+  #intro, .material-key, #blockHint, #contactTitle, #collisionHistory h3,
+  #impactInfo { display:none }
+  #contactPanel { max-height:100% }
+  #contactPanel .heading { position:absolute; width:auto; right:0 }
+  #variants { width:calc(100% - 38px); margin:0 }
+  #blockInput { display:flex; gap:8px; align-items:center; margin-top:4px }
+  #blockInput .row { flex-shrink:0; width:auto; gap:5px }
+  #blockOffset { min-width:0 }
+  #collisionHistory,#contactLength,#impactStats { padding:0; border:0 }
+  #collisionTimes button { min-height:21px }
+  #impactStats .row, #phases { font-size:11px; line-height:1.15 }
+  #contactLength h3 { font-size:12px }
+  header { min-height:46px }
+  footer { min-height:64px }
+}
+@media(max-width:860px) and (max-height:350px) and (orientation:landscape) {
+  #contactPanel { --space:2px }
+  #comparison th, #comparison td { padding:3px 0 }
+  #comparison p { display:none }
+  #blockOffset, #latitude { height:21px }
+  #segments { inset:6px }
+  #variants button { min-height:24px }
+  #impactStats strong { margin-top:1px }
 }

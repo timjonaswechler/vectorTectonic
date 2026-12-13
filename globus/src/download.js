@@ -16,12 +16,14 @@ export function download(source,type,name) {
 export function experimentFile() {
   const shell=document.documentElement.cloneNode(true)
   const data=shell.querySelector('#experiment')
-  const {t,changes,watch,showLoss}=JSON.parse(data.textContent)
+  const settings=JSON.parse(data.textContent)
   function save(frame,layers) {
     const selection=layers.watch ? {watch:layers.watch,showLoss:layers.showLoss} : {}
-    data.textContent=JSON.stringify({t:frame.t,changes:frame.run.changes,...selection})
+    const block=frame.run.block ? {blockOffset:frame.run.blockOffset} : {}
+    const experiment=layers.collision ? {collision:layers.collision} : {}
+    data.textContent=JSON.stringify({t:frame.t,changes:frame.run.changes,...block,...selection,...experiment})
     download('<!DOCTYPE html>\n'+shell.outerHTML,'text/html',
       'vectorTectonic-Lauf-'+frame.t.toFixed(1)+'-Mio-Jahre.html')
   }
-  return {t,changes,watch,showLoss,save}
+  return {...settings,save}
 }

@@ -1,6 +1,7 @@
 import { atRidge, atTrench, bandRing, coordinates, scars, track } from './model.js'
 import { axes, DEG, initialBoundary, RADIUS, rift } from './scenario.js'
 import { round } from './projection.js'
+import { crossSection } from './collision.js'
 import { mountainAt } from './orogeny.js'
 
 const xy = (x,y) => round(x)+' '+round(y)
@@ -10,8 +11,8 @@ const dark = '#0a2335'
 
 // The line runs from south to north. Teeth are on the overriding side,
 // pointing east for Noria and west for Talas. Space them in screen units.
-function teeth(view,plate,unit) {
-  const samples = view.polyline(plate.trench)
+function teeth(view,plate,unit,line=plate.trench) {
+  const samples = view.polyline(line)
   let d='', gap = 9*unit
   for (let i=1; i<samples.length; i++) {
     const a = samples[i-1], b = samples[i]
@@ -35,12 +36,22 @@ function boundaries(view,frame,unit) {
   const trace = (d,ink,width,kind) => stroke(d,dark,(width+1.9)*unit,'opacity=".68"')+
     stroke(d,ink,width*unit,'data-kind="'+kind+'"')
   for (const plate of frame.plates) {
-    const d = view.path(plate.trench)
+    const contact=plate.collision
+    const active=contact?.lines.ocean??[plate.trench]
+    const path=lines=>lines.map(line=>view.path(line)).join('')
+    const d=path(active)
+    if (contact) {
+      svg+=trace(path(contact.lines.forearc),'#ffc655',2.4,'blocked')
+      svg+=trace(path(contact.lines.continent),'#ff6656',3,'collision')
+      const offsets=path(contact.offsets)
+      if (offsets) svg+=stroke(offsets,dark,3.8*unit)+
+        stroke(offsets,'#f3d9a2',1.8*unit,'data-kind="shear" stroke-dasharray="6 4"')
+    }
     if (!plate.speed) {
       svg+=stroke(d,'#aec2cc',1.45*unit,'data-kind="quiet" stroke-dasharray="4 5"')
       continue
     }
-    const triangles = teeth(view,plate,unit)
+    const triangles = active.map(line=>teeth(view,plate,unit,line)).join('')
     svg+=trace(d,'#8dc6ff',1.8,'trench')
     if (triangles) svg+='<path d="'+triangles+'" fill="#8dc6ff" stroke="#122d43" stroke-width=".65"/>'
   }
@@ -160,6 +171,54 @@ function remnantLabels(view,frame,id,occupied) {
   return svg
 }
 
+// Measure the remaining ocean along the selected Euler parallel. The
+// active trench, the stopped contact and the coast are distinct locations.
+function contactLabels(view,frame,latitude) {
+  const m=frame.impact
+  const d=-frame.plates[0].turn
+  const q=crossSection(m.block,latitude,d)
+  const wide=view.width>560,s=wide?13:11
+  const on=x=>view.location([x,q.u])
+  const a=on(q.B),b=on(q.phase==='ocean'?q.front:q.coast),island=on((q.B+q.F)/2)
+  if (a.z<.4 || a.x<0 || a.x>view.width || a.y<24 || a.y>view.height-25) return ''
+  const text=(x,y,label,ink,anchor='middle')=>'<text x="'+round(x)+'" y="'+round(y)+
+    '" dy=".35em" text-anchor="'+anchor+'" font-family="system-ui,sans-serif" font-weight="600" '+
+    'font-size="'+s+'" stroke="#152e3e" stroke-width="3.5" paint-order="stroke" fill="'+ink+'">'+label+'</text>'
+  const colour=q.phase==='ocean'?'#d6f1ff':q.phase==='forearc'?'#ffda82':'#ffb599'
+  const span=q.phase==='ocean'?q.distance:q.gap
+  const measure=span>.01 ? (span<1?'unter 1':Math.round(span))+' km' :
+    q.phase==='continent'?'Kollision':'Kontakt'
+  let svg='<g id="querschnitt" data-u="'+q.u+'" data-phase="'+q.phase+'" data-gap="'+span+'">'
+  if (span>.01) {
+    const line=view.path([[q.B,q.u],[q.phase==='ocean'?q.front:q.coast,q.u]])
+    svg+=stroke(line,dark,2.7)+stroke(line,colour,1.35,'stroke-dasharray="4 4"')
+    svg+='<circle cx="'+round(b.x)+'" cy="'+round(b.y)+'" r="3.5" fill="#16293a" stroke="'+colour+'" stroke-width="1.7"/>'
+  }
+  const longLabel=wide && island.x>218
+  const label=longLabel?'Mikrokontinent':'M1'
+  const left=island.x-(longLabel?96:42)
+  if (left>25) {
+    const y=island.y-30
+    const path='M'+xy(island.x,island.y)+' '+xy(left+(longLabel?40:19),y)+' '+xy(left+5,y)
+    svg+=stroke(path,dark,3)+stroke(path,'#ffdea6',1.2)+text(left,y,label,'#ffe6b7','end')
+  }
+  svg+='<circle cx="'+round(a.x)+'" cy="'+round(a.y)+'" r="5.1" fill="#16293a" stroke="'+colour+'" stroke-width="2.3"/>'
+  if (b.x-a.x>76 && b.x<view.width-8) svg+=text((a.x+b.x)/2,(a.y+b.y)/2-15,measure,colour)
+  else {
+    const x=Math.min(view.width-45,a.x+(wide?94:60)),y=a.y-23
+    if (x>a.x+35) {
+      const path='M'+xy(a.x+6,a.y-3)+' '+xy(x-23,y+9)+'h46'
+      svg+=stroke(path,dark,3.2)+stroke(path,colour,1.3)+text(x,y,measure,colour)
+    }
+  }
+  const land=on(q.coast+4.7*DEG)
+  const ly=land.y+(wide?46:32)
+  if (land.x<view.width-35 && land.x-a.x>45 && land.z>.3 && ly<view.height-14) {
+    svg+=text(land.x,ly,'NORIA','#fff9de')
+  }
+  return svg+'</g>'
+}
+
 export function annotate(view,frame,layers,probe) {
   const unit=Math.min(1.3,Math.max(.74,view.radius/320))
   const selected=track(probe,frame.t,frame.run)
@@ -186,6 +245,9 @@ export function annotate(view,frame,layers,probe) {
         round(13*unit)+'" letter-spacing=".14em" paint-order="stroke" stroke="#102c31" stroke-opacity=".56" '+
         'stroke-width="3" fill="#fffff8">'+f.name.toUpperCase()+'</text>'
     }
+  }
+  if (frame.impact && layers.collision && layers.labels && !probe && !view.north) {
+    svg+=contactLabels(view,frame,layers.collision.u)
   }
   if (view.north && layers.edges && layers.labels && !probe) {
     const west=frame.plates[0].speed>0

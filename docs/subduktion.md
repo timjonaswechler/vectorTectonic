@@ -4,7 +4,7 @@ Auf dem [Globus](../globus/README.md) lässt sich unter **Subduktion** ein Stüc
 
 ## Ein Versuch vor Noria
 
-Wähle **Noria · Nord** und **W3-01**. Ohne Eingriffe berührt der Graben den Streifen nach etwa 13,76 Mio. Jahren zum ersten Mal. Nach 44,06 Mio. Jahren erreicht er an einer Stelle die gegenüberliegende Kante. Nördlich und südlich davon liegt noch Kruste an der Oberfläche. Die beiden Reste sind jetzt getrennt.
+Die Werte in diesem Beispiel gelten für den Grundversuch ohne Mikrokontinent. Wähle **Noria · Nord** und **W3-01**. Ohne Eingriffe berührt der Graben den Streifen nach etwa 13,76 Mio. Jahren zum ersten Mal. Nach 44,06 Mio. Jahren erreicht er an einer Stelle die gegenüberliegende Kante. Nördlich und südlich davon liegt noch Kruste an der Oberfläche. Die beiden Reste sind jetzt getrennt.
 
 Die [Vektoransicht nach 50 Mio. Jahren](../globus/Subduktion.svg) zeigt die verbleibende Fläche in Türkis. Der südliche Rest misst rund 501.086 km², der nördliche 523.353 km². Zusammen sind das 50,1 % der ursprünglichen 2.045.152 km². Die orange Schraffur zeigt die früheren Orte der abgetauchten Anteile. Auf der heutigen Oberfläche liegt dort die obere Platte. Der letzte Rest verschwindet nach 84,85 Mio. Jahren.
 
@@ -24,7 +24,11 @@ Die [Ausgangsgeometrie](../globus/src/scenario.js) teilt die ruhende Außenplatt
 - **A** reicht vom anfänglichen Graben zur ersten Alterslinie, **B** von der letzten Alterslinie bis zum Winkelsprung bei ±180°. Ihr Alter bleibt unbekannt. Auch diese Polygone können abtauchen.
 - Insgesamt sind das 36 datierte und zwölf undatierte Ausgangsflächen auf **einer** Außenplatte. Der alte Boden innerhalb der [Nordbucht](erster-aufbruch.md#was-passiert-an-norias-nordbucht) gehört bereits zu Noria. Er bewegt sich mit ihr.
 
-Der aktive Rücken bildet im Inneren des Beckens neue Streifen. Bei der vorgegebenen Bewegungsrichtung und den heutigen Plattengrenzen erreichen sie keinen der äußeren Gräben. Hierfür wäre ein Wechsel im Plattennetz nötig. Im Versuch verschwindet Material von der Oberfläche. Seine Bahn in der Tiefe, eine Kollision und die Kräfte im Mantel bleiben offen.
+Der aktive Rücken bildet im Inneren des Beckens neue Streifen. Bei der vorgegebenen Bewegungsrichtung und den heutigen Plattengrenzen erreichen sie keinen der äußeren Gräben. Hierfür wäre ein Wechsel im Plattennetz nötig. Im Versuch verschwindet Material von der Oberfläche. Seine Bahn in der Tiefe und die Kräfte im Mantel bleiben offen.
+
+### Was sich mit M1 ändert
+
+Bei der [Kollision](kollision.md) unterteilt der Block den bisherigen Abschnitt W3. Südlich von M1 bleibt W3, nördlich folgt W4. Dazwischen bezeichnet **WK** den Boden vor M1 und **WR** den Boden hinter M1. Die Kontur des Blocks schneidet die ursprünglichen Altersstreifen. Getrennte Ausgangsstücke erhalten einen Kleinbuchstaben, etwa `WR-01a` und `WR-01b`. Die Entstehungszeit einer Probe folgt weiter aus den ursprünglichen Alterslinien. M1 hält den Graben an seiner Vorderseite fest. Boden hinter dem Block ist in dieser Variante geschützt und im SVG mit `data-shielded="true"` markiert.
 
 ## Wie der Schnitt funktioniert
 

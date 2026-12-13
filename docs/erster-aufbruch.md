@@ -2,6 +2,8 @@
 
 Der [Globus](../globus/README.md) beantwortet die fünf Fragen am Beispiel eines einzelnen Aufbruchs. Man kann einen Punkt im Ozean auswählen, bis zu seiner Entstehung zurückgehen und ihn auf seiner Platte weiterverfolgen. Die [Projektidee](projektentwurf.md) reicht über diesen Versuch hinaus.
 
+Die folgenden Rechnungen gelten für den Grundversuch **ohne Block**. Die [Kollisionsvariante](kollision.md) ergänzt einen Mikrokontinent auf der Außenplatte und berücksichtigt die Verkürzung auf Noria in der Bilanz.
+
 Die Zeit läuft ab dem Aufbruch vorwärts. Noria und Talas, ihre Umrisse, die Achse, die anfänglichen Plattengrenzen und die Bewegungsrichtungen sind für diesen Versuch gewählt. Unter **Simulation** lässt sich die Bewegung beider Platten unabhängig verändern. Gebirgsgürtel fehlen zu Beginn. Ihre Ausdehnung und ihre Geschichte entstehen im Lauf der Simulation. Die [bisherigen Quellen](quellen.md) liefern Vorbilder, Beobachtungen und mathematische Verfahren. Der Lauf bildet keine bestimmte Erdregion nach.
 
 ## 1. Wie teilen sich Flächen eine Grenze auf der Kugel?
@@ -75,7 +77,7 @@ Bei der Geburt liegt der Punkt genau auf dem damaligen Rücken. Danach bleibt `m
 
 **Im Beispiel.** In der Ansicht **Kruste** entspricht die Farbe jedes neuen Streifens seinem mittleren Alter. Das Alter einer ausgewählten Probe wird genauer berechnet. In **Platten** tragen Kontinent und angrenzender Ozeanboden dieselbe Plattenfarbe. Das Material der Kontinente behält seine Fläche. Die den Platten zugeordnete Fläche wächst durch den neuen Boden. Die helle Kontur bezeichnet den Wechsel der Krustenart. Eine Küstenlinie würde zusätzlich Höhen und Meeresspiegel voraussetzen.
 
-Solange sich die Platten trennen, bleibt die gelbe Linie zwischen den beiden Spitzen aktiv. Bei ruhender Spreizung zeigt der Globus die Grenze grau gestrichelt. Die gestrichelten Fortsetzungen sind Spuren auf der jeweils durchgehenden Platte. Wähle eine solche Spur und gehe zur Entstehung zurück. Der Punkt trifft die Spitze, an der er entstanden ist. Dieselbe Unterscheidung zwischen aktueller Grenze und erhaltenem Material braucht später eine Kollision.
+Solange sich die Platten trennen, bleibt die gelbe Linie zwischen den beiden Spitzen aktiv. Bei ruhender Spreizung zeigt der Globus die Grenze grau gestrichelt. Die gestrichelten Fortsetzungen sind Spuren auf der jeweils durchgehenden Platte. Wähle eine solche Spur und gehe zur Entstehung zurück. Der Punkt trifft die Spitze, an der er entstanden ist. Dieselbe Unterscheidung zwischen aktueller Grenze und erhaltenem Material gilt bei der [Kollision](kollision.md).
 
 ### Was passiert an Norias Nordbucht?
 
@@ -114,9 +116,9 @@ Die Zahlen in dieser Regel sind frei gewählte Parameter. Ocker und Braun zeigen
 
 **Im jungen Becken** hat jeder Streifen eine feste Kennung, eine Seite und zwei Entstehungsgrenzen im Plattenbezug. Ein Intervall umfasst höchstens fünf Mio. Jahre und endet bei einer Änderung der Plattenbewegung. Der jüngste Streifen enthält nur den bereits entstandenen Teil. Wenn beide Platten ruhen, bildet sich kein neuer Streifen. Der vorhandene Boden altert weiter. Bei erneuter Spreizung beginnt ein neues Intervall. Eine einzelne Probe speichert zusätzlich den Abschnitt, ihre Koordinate auf der Platte und den Geburtszeitpunkt. Dieser wird innerhalb des Intervalls aus der bekannten Bewegung bestimmt. Das Alter ist `t − b`. Vor `b` wird die Probe ausgeblendet. Die Berechnung ist unabhängig von Kamerawinkel, Bildrate und der Reihenfolge der Zeitsprünge.
 
-**Auf der Außenplatte** liegen auch Streifen aus einer angenommenen früheren Spreizung. Die [Subduktion](subduktion.md) verändert ihre Umrisse und kann sie in mehrere Stücke zerlegen. Bei jeder Teilung werden Vorgänger, Nachfolger und Zeitpunkt gespeichert. Der Globus kann den abgetauchten Anteil getrennt einblenden. Eine einzelne Probe verschwindet nach dem Überqueren des Grabens. Der junge Boden im Inneren erreicht in diesem Plattennetz keinen Graben. Eine Kollision und eine spätere Sutur gehören zu den [offenen Erweiterungen](projektentwurf.md).
+**Auf der Außenplatte** liegen auch Streifen aus einer angenommenen früheren Spreizung. Die [Subduktion](subduktion.md) verändert ihre Umrisse und kann sie in mehrere Stücke zerlegen. Bei jeder Teilung werden Vorgänger, Nachfolger und Zeitpunkt gespeichert. Der Globus kann den abgetauchten Anteil getrennt einblenden. Eine einzelne Probe verschwindet nach dem Überqueren des Grabens. Der junge Boden im Inneren erreicht in diesem Plattennetz keinen Graben. Auf der Außenplatte kann dagegen [M1 mit Noria kollidieren](kollision.md). Eine spätere Sutur gehört zu den [offenen Erweiterungen](projektentwurf.md).
 
-Unter **Simulation → Lauf** speichert der Globus eine eigenständig ausführbare HTML-Datei. Sie enthält das Modell, den Zeitpunkt, die Eingriffe und gegebenenfalls den beobachteten Streifen samt Einstellung der Schraffur. Beim Öffnen berechnet sie die Geschichte neu. Kameraposition, Rückgängig-Verlauf und ausgewählte Probe werden beim Öffnen zurückgesetzt. Der **SVG**-Export dagegen enthält die aktuell sichtbaren Pfade, den Zeitpunkt und die bis dahin erfolgten Eingriffe im Attribut `data-events`.
+Unter **Simulation → Lauf** speichert der Globus eine eigenständig ausführbare HTML-Datei. Sie enthält das Modell, den Zeitpunkt, die Eingriffe, gegebenenfalls die Lage von M1 und den gewählten Querschnitt oder den beobachteten Streifen samt Einstellung der Schraffur. Beim Öffnen berechnet sie die Geschichte neu. Kameraposition, Rückgängig-Verlauf und ausgewählte Probe werden beim Öffnen zurückgesetzt. Der **SVG**-Export dagegen enthält die aktuell sichtbaren Pfade, den Zeitpunkt und die bis dahin erfolgten Eingriffe im Attribut `data-events`.
 
 ## Was die Tests nachweisen
 

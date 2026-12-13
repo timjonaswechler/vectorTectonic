@@ -3,6 +3,7 @@ import { RADIUS, ridges, axes, transforms, north, south } from './scenario.js'
 import { across, area, contains, coordinates, cut, point, pole, relativeMotion } from './geometry.js'
 import { baseline } from './simulation.js'
 import { incomingAt } from './subduction.js'
+import { collisionAt, collisionBelt, crossSection, exposedArcs, inBlock, moveMargin, sectionAt } from './collision.js'
 import { mountainAt, rangesFor } from './orogeny.js'
 
 export { area, basis, contains, coordinates, point, pole } from './geometry.js'
@@ -34,18 +35,25 @@ export function atRidge(u,t,run=baseline) {
 export function atTrench(side,u,t,run=baseline) {
   if (Math.abs(u)>=1-1e-14) return null
   const p=run.at(t).plates.find(p=>p.side===side)
-  return across(cut(p.fragment.trench,u),u,run.turn(side,t),-p.speed)
+  const turn=run.turn(side,t)
+  if (side<0 && inBlock(run.block,u)) {
+    const row=crossSection(run.block,u,-turn)
+    if (row.phase!=='ocean') return {...across(cut(run.block.near,u),u,0,0),phase:row.phase}
+  }
+  return {...across(cut(p.fragment.trench,u),u,turn,-p.speed),phase:'ocean'}
 }
 
 export function snapshot(t,run=baseline) {
   const state=run.stateAt(t)
   const center=(state.plates[0].turn+state.plates[1].turn)/2
+  const impact=state.contact && collisionAt(state.contact,-state.plates[0].turn)
   const plates=state.plates.map(p=>{
     const {side,turn,fragment}=p
-    const trench=fragment.trench.map(([x,u])=>[x+turn,u])
+    const collision=side<0?impact:null
+    const trench=collision?.front ?? fragment.trench.map(([x,u])=>[x+turn,u])
     const swept=turn ? [...fragment.trench,...trench.slice().reverse()] : []
-    const ranges=rangesFor(p.samples)
-    const mountainArea=ranges.reduce((a,r)=>r.level===0 ? a+area(r.ring) : a,0)
+    const ranges=exposedArcs(rangesFor(p.samples),collision,-turn)
+    const mountainArea=ranges.reduce((a,r)=>r.level===0 ? a+area(r.ring) : a,0)+(collision?.landArea??0)
     // Each isochron is stored in material coordinates on its own plate.
     const edge=e=>({birth:e.birth,offset:-side*e.half})
     const bands=state.seams.map((s,i)=>({
@@ -58,13 +66,15 @@ export function snapshot(t,run=baseline) {
     // displayed balance comes from the actual pieces that left the surface.
     const consumedArea=p.incoming.reduce((a,m)=>a+m.consumedArea,0)
     const remainingArea=p.incoming.reduce((a,m)=>a+m.remainingArea,0)
-    return {...p,trench,swept,bands,ranges,mountainArea,consumedArea,remainingArea}
+    return {...p,collision,surface:collision?.surface??fragment,trench,swept,bands,ranges,
+      mountainArea,consumedArea,remainingArea}
   })
   // Unwrap the outer plate at the eastern trench. The seam at ±π then
   // lies strictly inside this connected plate for the entire scenario.
   const [west,east]=plates
   const exterior=[...east.trench,...west.trench.map(([x,u])=>[x+2*Math.PI,u]).reverse()]
-  return {t,run,plates,exterior,center,connected:state.connected,events:state.events,
+  return {t,run,plates,exterior,center,impact,shortenedArea:impact?.shortenedArea??0,
+    connected:state.connected,events:state.events,
     axisDistance:state.axisDistance,opening:state.opening,spreading:west.speed+east.speed>0,
     basinArea:state.opening*(north-south)*RADIUS**2,
     formedArea:state.opening*2*RADIUS**2,
@@ -120,6 +130,13 @@ export function boundaryAt(frame, p, radius) {
   for (const {fragment,side} of frame.plates) {
     consider({kind:'trench', u, local:cut(fragment.trench,u).lon, side})
   }
+  // The bounding faults link a moving trench to a pinned endpoint. Track
+  // a relative position along the growing line, just as a boundary symbol.
+  for (const [[a,v],[b]] of frame.impact?.offsets??[]) {
+    const fraction=Math.min(1,Math.max(0,(b-lon)/(b-a)))
+    const birth=frame.run.reached(-1,sectionAt(frame.impact.block,v).touch)
+    consider({kind:'shear',u:v,local:b,side:-1,fraction,birth})
+  }
   for (const [segment,{active,traces}] of scars(frame).entries()) {
     const [[a,v],[b]] = active
     const x = Math.max(a, Math.min(b, lon))
@@ -138,7 +155,9 @@ export function boundaryMotion(probe,t,run=baseline) {
   if (probe.kind==='ridge') return atRidge(probe.u,t,run)
   if (probe.kind==='trench') return atTrench(probe.side,probe.u,t,run)
   const p=track(probe,t,run)
-  return motion(p,pole.clone().cross(p).normalize(),t,run)
+  const tangent=pole.clone().cross(p).normalize()
+  if (probe.kind==='shear') return relativeMotion(p,tangent,run.at(t).plates[0].speed)
+  return motion(p,tangent,t,run)
 }
 
 // A selected point may have entered a growing belt, left it through erosion
@@ -163,6 +182,11 @@ export function firstDeformation(frame,probe) {
     return hi
   }
   return null
+}
+
+export function arrivalAt(run,side,distance,u) {
+  if (side<0 && inBlock(run.block,u) && distance>=sectionAt(run.block,u).touch-1e-12) return null
+  return run.reached(side,distance,{crossing:true})
 }
 
 // Look up an actual material point in its birth band. Tracking stores its
@@ -193,22 +217,41 @@ export function inspect(frame, p) {
   const {fragment,side,turn} = plate
   const front = cut(fragment.trench,u).lon
   const distance = side * (lon - front)
-  if (distance > side * turn) {
+  const block=plate.collision?.block
+  const row=inBlock(block,u) ? crossSection(block,u,-turn) : null
+  if (row && lon>=row.F && lon<row.B) {
+    return {kind:'microcontinent',side:0,id:block.id,local:lon,u,
+      touch:frame.run.reached(side,row.touch),collision:frame.run.reached(side,row.land),
+      belt:!!collisionBelt(plate.collision,lon,u)}
+  }
+  if (row ? lon<row.front : distance>side*turn) {
     const material=incomingAt(plate.incoming,lon,u)
-    const arrival=frame.run.reached(side,distance,{crossing:true})
+    const arrival=arrivalAt(frame.run,side,distance,u)
     return {kind:'exterior',side:0,toward:side,local:lon,u,distance,arrival,...material}
   }
-  const local = lon - turn
+  const local = row ? moveMargin(block,u,lon,-turn,true) : lon-turn
   const kind = !contains(fragment.ring,local,u) ? 'inherited'
     : contains(fragment.craton,local,u) ? 'craton' : 'continent'
-  const belt = kind === 'continent' && Boolean(mountainAt(plate,local,u))
-  return { kind, side, local, u, belt }
+  const belt = kind==='continent' && Boolean(mountainAt(plate,lon-turn,u) || collisionBelt(plate.collision,lon,u,true))
+  if (row && kind==='inherited') {
+    return {kind,side,local,u,belt,closure:frame.run.reached(side,row.land)}
+  }
+  return {kind,side,local,u,belt}
 }
 
 export function track(probe,t,run=baseline) {
   if (!probe || (probe.birth != null && probe.birth > t + 1e-8)) return null
   const p = point([probe.local, probe.u])
   if (probe.arrival != null && t > probe.arrival + 1e-8) return null
-  if (probe.kind === 'exterior' || probe.kind === 'pole') return p
+  if (probe.kind==='exterior' || probe.kind==='pole' || probe.kind==='microcontinent') return p
+  if (probe.kind==='shear') {
+    const {B,touch}=sectionAt(run.block,probe.u)
+    return point([B-probe.fraction*Math.max(0,-run.turn(-1,t)-touch),probe.u])
+  }
+  if (probe.side===-1 && inBlock(run.block,probe.u)) {
+    if (probe.kind==='trench') return atTrench(-1,probe.u,t,run).p
+    const x=moveMargin(run.block,probe.u,probe.local,-run.turn(-1,t))
+    return x===null ? null : point([x,probe.u])
+  }
   return p.applyQuaternion(rotation(probe.side,t,run))
 }

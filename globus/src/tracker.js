@@ -5,17 +5,24 @@ const integer=new Intl.NumberFormat('de-DE',{maximumFractionDigits:0})
 const decimal=new Intl.NumberFormat('de-DE',{maximumFractionDigits:1})
 const fmt=n=>decimal.format(n)
 const km2=n=>n>0 && n<1 ? '< 1 km²' : integer.format(n)+' km²'
-const sectorName=['Süd','Mitte','Nord']
+const sectorName=['Süd','Mitte','Nord','Polseite','Vor M1','Hinter M1']
 
-export function createTracker({initial,layers,choose,seek,invalidate}) {
+export function createTracker({layers,choose,seek,invalidate}) {
   const regions=new Map()
-  for (const p of initial.plates) for (const {source:s} of p.incoming) {
-    const key=s.id.split('-')[0]
-    if (!regions.has(key)) {
-      regions.set(key,[])
-      el('sector').add(new Option(p.fragment.name+' · '+sectorName[s.sector],key))
+  let initial
+  function loadRegions(frame) {
+    initial=frame.run.block
+    source=null
+    regions.clear()
+    el('sector').replaceChildren()
+    for (const p of frame.plates) for (const {source:s} of p.incoming) {
+      const key=s.id.split('-')[0]
+      if (!regions.has(key)) {
+        regions.set(key,[])
+        el('sector').add(new Option(p.fragment.name+' · '+sectorName[s.sector],key))
+      }
+      regions.get(key).push(s)
     }
-    regions.get(key).push(s)
   }
   let source,run,events
   const times=[['firstContact','contact'],['firstSplit','split'],['lastContact','consumed']]
@@ -69,6 +76,7 @@ export function createTracker({initial,layers,choose,seek,invalidate}) {
   }
 
   return function update(frame,probe) {
+    if (initial!==frame.run.block) loadRegions(frame)
     const plate=frame.plates.find(p=>p.incoming.some(m=>m.source.id===layers.watch))
     const material=plate.incoming.find(m=>m.source.id===layers.watch)
     if (material.source!==source) select(material.source)
@@ -87,6 +95,7 @@ export function createTracker({initial,layers,choose,seek,invalidate}) {
     el('trenchTotal').lastElementChild.textContent=fmt(plate.consumedArea/1e6)+' Mio. km²'
     const contact=events[0].t
     let text=!parts.length ? 'Der Streifen ist vollständig unter '+plate.fragment.name+' abgetaucht. Spule zurück, um seine Reste zu verfolgen.' :
+      source.shielded ? 'Der Mikrokontinent liegt zwischen diesem Streifen und dem Graben. Er schützt den Boden vor der Subduktion.' :
       !plate.speed ? 'Der Graben ruht. Die verbliebene Kruste altert weiter, ihre Fläche bleibt gleich.' :
       contact===null ? 'Bei dieser Bewegung erreicht der Graben den Streifen bis zum Ende des Laufs nicht.' :
       frame.t<contact ? 'Der blaue Graben nähert sich dem Streifen. Springe zum ersten Kontakt oder lass die Zeit laufen.' :

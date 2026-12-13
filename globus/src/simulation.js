@@ -1,17 +1,26 @@
-import { END, INTERVAL, fragments, speeds, transforms } from './scenario.js'
+import { END, INTERVAL, fragments, microcontinent, speeds, transforms } from './scenario.js'
 import { advanceMargin, bareMargin, profile } from './orogeny.js'
 import { initialCrust, subduct } from './subduction.js'
+import { advanceContact, prepareBlock, sectionAt } from './collision.js'
 
 const sites = fragments.map(profile)
-const incoming = fragments.map(initialCrust)
+const incoming = fragments.map(f=>initialCrust(f))
 const indexOf = side => side<0 ? 0 : 1
 
-function initialState() {
-  const plates=fragments.map((fragment,i)=>({
-    side:fragment.side, fragment, speed:0, factor:0, turn:0,
-    samples:bareMargin(sites[i]), firstUplift:null, incoming:incoming[i]
-  }))
-  return {t:0,plates,opening:0,axisDistance:0,seams:[],connected:false,events:[]}
+function initialState(block) {
+  const plates=fragments.map((fragment,i)=>{
+    const barrier=i===0 && block
+    // Feed the ordinary arc until its own cross-section stops subducting.
+    // A distant block must have no influence before the encounter.
+    const margin=barrier ? sites[i].map(s=>{
+      if (!s || s.u<block.south || s.u>block.north) return s
+      return {...s,limit:s.normal*sectionAt(block,s.u).touch}
+    }) : sites[i]
+    return {side:fragment.side,fragment,speed:0,factor:0,turn:0,
+      samples:bareMargin(margin),firstUplift:null,incoming:barrier?block.incoming:incoming[i]}
+  })
+  const contact=block ? {block,loads:[]} : null
+  return {t:0,plates,contact,opening:0,axisDistance:0,seams:[],connected:false,events:[]}
 }
 
 // Process a change of drive at a single instant. Simultaneous changes form
@@ -19,15 +28,16 @@ function initialState() {
 function changeDrive(state,factors) {
   const {t}=state, events=state.events.slice()
   const plates=state.plates.map((p,i)=>{
-    const factor=factors[i], speed=speeds[i]*factor
-    if (p.factor===factor) return p
+    const jammed=!!(i===0 && state.contact && -p.turn>=state.contact.block.lock-1e-12)
+    const factor=factors[i], speed=speeds[i]*factor*(jammed?microcontinent.jammedSpeed:1)
+    if (p.factor===factor && p.speed===speed) return p
     const type=!speed ? 'stopped' : !p.speed ? 'started' : 'speed'
-    events.push({t,type,side:p.side,speed})
+    if (factor!==p.factor) events.push({t,type,side:p.side,speed})
     // At the first contact itself the incipient range still has zero area.
     if (p.firstUplift!==null && type!=='speed' && p.samples.some(s=>s?.load>0)) {
       events.push({t,type:speed?'rebuilding':'erosion',side:p.side})
     }
-    return {...p,speed,factor}
+    return {...p,speed,factor,jammed}
   })
   return {...state,plates,events}
 }
@@ -72,6 +82,7 @@ function advance(state,t) {
     const incoming=subduct(p.incoming,p.side*p.turn,p.speed,state.t,t)
     return {...p,turn,samples,firstUplift,incoming}
   })
+  const contact=advanceContact(state.contact,-state.plates[0].turn,-plates[0].turn,state.t,t,events)
   const rate=plates[0].speed+plates[1].speed
   const opening=plates[1].turn-plates[0].turn
   let connected=true
@@ -85,7 +96,7 @@ function advance(state,t) {
   }
   events.sort((a,b)=>a.t-b.t)
   const axisDistance=state.axisDistance+Math.abs(plates[1].speed-plates[0].speed)*dt/2
-  return {t,plates,opening,axisDistance,seams:deposit(state,t,rate),connected,events}
+  return {t,plates,contact,opening,axisDistance,seams:deposit(state,t,rate),connected,events}
 }
 
 function checkTime(t) {
@@ -103,26 +114,36 @@ function checkDrive(t,side,factor) {
 // are immutable checkpoints. Replaying a different branch never changes an
 // already sampled state, even on a seek backwards across an intervention.
 export class Simulation {
-  constructor(changes=[]) {
+  constructor(changes=[],blockOffset=null) {
+    this.blockOffset=blockOffset
+    this.block=blockOffset===null ? null : prepareBlock(blockOffset)
     this.changes=changes.map(({t,side,factor})=>{
       checkDrive(t,side,factor)
       return {t,side,factor}
     }).sort((a,b)=>a.t-b.t || a.side-b.side)
     this.checkpoints=[]
-    let state=initialState()
+    let state=initialState(this.block)
     const factors=[1,1]
-    let i=0, t=0
+    let i=0, t=0, automatic=false
     for (;;) {
       while (i<this.changes.length && this.changes[i].t===t) {
         const input=this.changes[i++]
         factors[indexOf(input.side)]=input.factor
       }
-      if (!this.checkpoints.length || state.plates.some((p,j)=>p.factor!==factors[j])) {
+      if (automatic || !this.checkpoints.length || state.plates.some((p,j)=>p.factor!==factors[j])) {
         state=changeDrive(advance(state,t),factors)
         this.checkpoints.push(state)
       }
-      if (i===this.changes.length) break
-      t=this.changes[i].t
+      // Full contact changes Noria's actual speed. Split the integration
+      // *at* that geometric crossing, even if a seek skips the entire event.
+      // An input at the same instant is applied once to the new regime.
+      const west=state.plates[0]
+      const lock=this.block && west.speed && !west.jammed ?
+        state.t+(this.block.lock+west.turn)/west.speed : Infinity
+      const next=this.changes[i]?.t ?? Infinity
+      automatic=lock<=END && lock<=next+1e-10
+      if (!automatic && !Number.isFinite(next)) break
+      t=automatic && lock<next-1e-10 ? lock : next
     }
   }
 
@@ -131,7 +152,11 @@ export class Simulation {
     const changes=this.changes.filter(c=>c.t!==t || c.side!==side)
     const previous=changes.findLast(c=>c.t<t && c.side===side)?.factor ?? 1
     if (factor!==previous) changes.push({t,side,factor})
-    return new Simulation(changes)
+    return new Simulation(changes,this.blockOffset)
+  }
+
+  withBlock(offset) {
+    return new Simulation(this.changes,offset)
   }
 
   at(t) {

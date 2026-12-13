@@ -12,6 +12,8 @@ function eventTitle(event) {
   if (event.type==='joined') return 'Teilbecken '+(event.segment+1)+' und '+(event.segment+2)+' verbunden'
   const name=fragments.find(f=>f.side===event.side).name
   const label={
+    contact:'Block erreicht Graben', blocked:'Graben vor M1 blockiert', collision:'Kontinentalränder treffen sich',
+    joinedRims:'Vollkontakt bremst Noria',
     started:'Subduktion beginnt', stopped:'Subduktion ruht',
     speed:fmt(event.speed*RADIUS)+' mm/Jahr',
     uplift:'Gebirgsbildung beginnt', erosion:'Abtragung beginnt', rebuilding:'erneute Gebirgsbildung'
@@ -49,7 +51,7 @@ function graph(samples,frame) {
   return svg
 }
 
-export function createControls({open,seek,focus,apply,hold}) {
+export function createControls({open,seek,focus,contact,apply,hold}) {
   const undo=[]
   // Store the compact input history, never copies of the derived geology.
   const remember=run=>undo.push(run.changes)
@@ -104,16 +106,17 @@ export function createControls({open,seek,focus,apply,hold}) {
       const mm=fmt(p.speed*RADIUS)+' mm/Jahr'
       value.textContent=mm
       input.setAttribute('aria-valuetext',mm)
-      toggle.textContent=p.factor?'Stopp':'Start'
+      const label=p.factor?'Stopp':'Start'
+      if (toggle.textContent!==label) toggle.textContent=label
       toggle.setAttribute('aria-label',name+(p.factor?' anhalten':' fortsetzen'))
     }
   })
   el('openSim').onclick=()=>open(true)
   el('closeSim').onclick=()=>open(false)
-  el('undo').onclick=()=>apply(new Simulation(undo.pop()),frame.t)
+  el('undo').onclick=()=>apply(new Simulation(undo.pop(),frame.run.blockOffset),frame.t)
   el('clear').onclick=()=>{
     remember(frame.run)
-    apply(baseline,frame.t)
+    apply(frame.run.block ? baseline.withBlock(frame.run.blockOffset) : baseline,frame.t)
   }
 
   return function update(current) {
@@ -122,6 +125,7 @@ export function createControls({open,seek,focus,apply,hold}) {
       const changes=frame.run.changes
       // A late intervention cannot change earlier observations. Keep the
       // common prefix while a slider is dragged or a single input is undone.
+      if (frame.run.blockOffset!==lastRun?.blockOffset) history.clear()
       const prior=lastRun?.changes??[]
       let i=0
       while (i<prior.length && i<changes.length && prior[i].t===changes[i].t &&
@@ -143,6 +147,7 @@ export function createControls({open,seek,focus,apply,hold}) {
       }
     }
     if (el('simulation').hidden) return
+    el('brakeNotice').hidden=!frame.plates[0].jammed
     el('undo').disabled=!undo.length
     el('clear').disabled=!frame.run.changes.length
     frame.plates.forEach((plate,i)=>drivers[i](plate))
@@ -155,7 +160,8 @@ export function createControls({open,seek,focus,apply,hold}) {
       [...el('growthValues').children].map(node=>node.textContent).join(', '))
     const log=frame.events.slice().reverse().map(e=>
       '<button data-time="'+e.t+'" data-event="'+e.type+'"'+
-      (e.type==='uplift'?' data-side="'+e.side+'" title="Zum Ort der ersten Gebirgsbildung"':'')+
+      (e.type==='uplift'?' data-side="'+e.side+'" title="Zum Ort der ersten Gebirgsbildung"':
+         e.distance!==undefined?' data-latitude="'+e.u+'" title="Zum Kollisionsabschnitt"':'')+
       '><time>'+fmt(e.t)+'</time><span>'+eventTitle(e)+'</span></button>').join('') ||
       '<p>Beide Platten ruhen.</p>'
     if (log!==lastEvents) {
@@ -165,6 +171,7 @@ export function createControls({open,seek,focus,apply,hold}) {
         button.onclick=()=>{
           seek(Number(button.dataset.time))
           if (button.dataset.side) focus(Number(button.dataset.side))
+          if (button.dataset.latitude) contact(Number(button.dataset.latitude))
         }
       }
     }

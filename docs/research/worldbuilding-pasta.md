@@ -20,6 +20,12 @@ Im Abschnitt „Adding Orogenies“ der [GPlates-Anleitung](https://worldbuildin
 
 Im [Prototyp](../erster-aufbruch.md#wie-entstehen-gebirge-ohne-vorgezeichnete-flächen) beginnt bei aktiver Annäherung die Rechnung im jeweiligen Querschnitt. Erst nach einer lokal berechneten Schwelle zeichnet der Globus dort eine wachsende Fläche. Die Schwelle, die Breitenfunktion und die Abtragung sind eigene Modellentscheidungen. Die Breitenbeispiele aus Part Va dienen der Einordnung.
 
+## Ein Mikrokontinent vor dem Graben
+
+Im Abschnitt [„Subduction Jumping“](https://worldbuildingpasta.blogspot.com/2020/01/an-apple-pie-from-scratch-part-va.html#subductionjumping) wird ein abgerissenes Kontinentalstück an den aktiven Rand herangeführt. Die Bilder [033](https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEis_C5ZMaERHJIeSScpUegn1vBOTelQ7ufc_swPj3vHPa3b0RATwGZMGgrMLD0k9ic75diAfIu1yylNkr4Gk5NpVQxl1somDLcJP4rltN6n-phnjC4ruoC_6H3QI1P8mVQVDLingfUPEfGt4gmdu-s5zxGNbbFCzhHirlE004pBjsnq6GqWOpeUQUFpmaE-/w512-h640/23.png) und [034](https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjKI4aLzIzCCbnXuQLYNyPNnBzhq3URbDTeDfICrs57NWLck6s_2L26ziVkZoN-cYs7sSLX44q1Og96JraKWA4XPG4Ke3f31ngcu7GG-coNdlDorlIWRW0_hk8JhObADdcQvTEa7_tzLram7-SPbv3s2KgNUXWltw1DnomhH0zlNgi4z1X6jbg0myL6vgyX/w570-h640/24.png) zeigen die Ausgangslage und einen möglichen neuen Graben hinter dem Block. Der Autor verbindet die Kollision mit Gebirgsbildung und diskutiert, wie sich die Subduktion bei einem dünnen Block auf die andere Seite verlagern könnte. Der Auslöser dafür bleibt unsicher. Die Beispiele 046 bis 052 zeigen außerdem, wie der Umriss zu räumlich versetzten Kollisionen führen kann.
+
+Im [Versuch mit M1](../kollision.md) unterscheiden wir die Ankunft am vorgelagerten Graben und die spätere Begegnung der Kontinentalränder. Beide Orte ergeben sich aus dem jeweiligen Umriss. Der örtliche Stillstand des Grabens, die seitlichen Versätze und das Abbremsen bei Vollkontakt sind Festlegungen des Versuchs. Ein Grabensprung bleibt eine mögliche Fortsetzung.
+
 ## Beispiele und Bildgruppen
 
 Die Bildnummern gelten für dieses Projekt. Die Zählung beginnt mit der ersten Abbildung im Abschnitt [„Patterns of Plate Motion“](https://worldbuildingpasta.blogspot.com/2020/01/an-apple-pie-from-scratch-part-va.html#patternsofplatemotion). Jede Animation zählt als eine Abbildung. Die Karten ab Bild 062 gehören zur [ausführlichen Rekonstruktion](https://worldbuildingpasta.blogspot.com/2020/01/an-apple-pie-from-scratch-part-va.html#theobsessivelydetailedapproach).
