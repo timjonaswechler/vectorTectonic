@@ -10,7 +10,7 @@ Im [Globus](../globus/README.md) kannst du unter **Kollision** den Mikrokontinen
 - [Boutelier, Oncken und Cruden 2012](https://doi.org/10.1029/2011TC003060) untersuchen im Labor den seitlichen Übergang zwischen Subduktion und einer Bogen-Kontinent-Kollision. Benachbarte Abschnitte beeinflussen sich. Die Experimente behandeln eine andere Anordnung und liefern für die zwei Versätze an M1 keine festgelegte Form.
 - [Erdős, Buiter und Tetreault 2025, Abschnitt 5.1](https://doi.org/10.1029/2024JB029509) untersuchen in numerischen Modellen, wie die Festigkeit eines Mikrokontinents und die Ablösung seiner Kruste den Ausgang verändern. Kontinentale Kruste kann abtauchen, teilweise abgeschert oder weitgehend an die Oberplatte angefügt werden.
 
-Für **diesen Versuch** wählen wir einen widerständigen Block, dessen gesamte Fläche an der Oberfläche bleibt. M1 ist rund 71.736 km² groß und behält seine Materialkennung und seine Platte. Die Grabenposition, die Form von M1 und die Bewegungsrichtungen sind Anfangsbedingungen. Die Kontakte, ihr Ort, die Gebirgspolygone und die Zeitpunkte folgen aus dem Verlauf.
+Für **diesen Versuch** wählen wir einen widerständigen Block, dessen gesamte Fläche an der Oberfläche bleibt. M1 ist rund 71.736 km² groß. Im Vergleichslauf mit fest gebundener Basis behält der Block seine Materialkennung und seine Platte. Wer [Akkretion](akkretion.md) auswählt, kann die Bindung ändern. Beim Wechsel der Ansicht bleiben diese Materialwerte erhalten. Die Grabenposition, die Form von M1 und die Bewegungsrichtungen sind Anfangsbedingungen. Die Kontakte, ihr Ort, die Gebirgspolygone und die Zeitpunkte folgen aus dem Verlauf.
 
 ## Was sich durch einen Eingriff ändert
 
@@ -73,4 +73,4 @@ Die [Modelltests](../globus/test/collision.test.js) vergleichen die Polygonfläc
 
 ## Grenze des Versuchs
 
-Die Regeln gelten für einen Block, eine gemeinsame Drehachse und monotonen Vorschub. Die seitliche Kopplung, die Reibung in der Tiefe und die Kräfte im Mantel werden nicht berechnet. Ob M1 später die Platte wechselt, eine Sutur erhalten bleibt oder ein neuer Graben entsteht, ist eine eigene Entscheidung für den nächsten Modellschritt.
+Die Regeln gelten für einen Block, eine gemeinsame Drehachse und monotonen Vorschub. Die seitliche Kopplung, die Reibung in der Tiefe und die Kräfte im Mantel werden nicht berechnet. Der [Versuch zur Akkretion](akkretion.md) führt die Rechnung mit einem möglichen Plattenwechsel, der Erhaltung der Sutur und einem neuen Graben hinter M1 fort.

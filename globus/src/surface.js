@@ -175,22 +175,31 @@ function collisionSurface(view,frame,layers) {
   const m=frame.impact
   if (!m) return ''
   const {block}=m
-  const path=view.path(block.original.ring,0,true)
+  const path=view.path(m.ring,0,true)
+  const west=frame.plates[0]
+  const transfer=frame.run.material ? ' data-plate="'+m.owner+'" data-basal="'+block.basal+
+    '" data-rear="'+block.rear+'" data-rear-load="'+m.deficit*block.kmPerRad+
+    '" data-rear-consumed="'+west.rearConsumedArea+'" data-rear-belt="'+m.rearArea+'"'+
+    (m.attached?' data-attached-at="'+m.attachedAt+'"':'')+
+    (m.opened?' data-opened-at="'+m.openedAt+'"':'') : ''
   const history=frame.events.filter(e=>e.distance!==undefined)
   let svg='<g id="kollision" data-block="'+block.id+'" data-offset="'+block.offset+
     '" data-shortening="'+m.shortenedArea+'" data-forearc="'+m.forearc+'" data-continental="'+m.continental+
     '" data-span="'+m.span+'" data-touching="'+m.touching+'" data-contact="'+m.connected+
-    '" data-block-belt="'+m.blockArea+'" data-land-belt="'+m.landArea+'">'+
+    '" data-block-belt="'+m.blockArea+'" data-land-belt="'+m.landArea+'"'+transfer+'>'+
     '<metadata id="kontaktgeschichte">'+JSON.stringify(history)+'</metadata>'
-  if (path) svg+='<path data-kind="microcontinent" data-plate="exterior" data-material="'+block.id+
+  if (path) svg+='<path data-kind="microcontinent" data-plate="'+m.owner+'" data-material="'+block.id+
     '" data-area="'+block.original.area+'" stroke="#132e43" stroke-width="2.7" fill="'+
-    (layers.plates?'#425c80':'#f1bc72')+'" d="'+path+'"/>'
-  if (layers.belts) for (const range of [...m.blockBelts,...m.landBelts]) {
+    (layers.plates?(m.attached?'#57bdb8':'#425c80'):'#f1bc72')+'" d="'+path+'"/>'
+  if (layers.belts) for (const range of [...m.blockBelts,...m.landBelts,...m.rearBelts]) {
     const d=view.path(range.ring,0,true)
     if (!d) continue
-    const fill=range.level===0?'#d58142':range.level<.7?'#a34f30':'#6d3131'
-    svg+='<path data-kind="collision-belt" data-crust="'+range.side+'" data-level="'+range.level+
-      '" data-area="'+range.area+'" data-state="'+(frame.plates[0].speed?'growth':'erosion')+
+    const rear=range.side==='rear'
+    const growing=west.speed && (rear || !m.attached)
+    const fill=rear ? (range.level===0?'#ffb35f':range.level<.7?'#e26f3f':'#9e4440')
+      : range.level===0?'#d58142':range.level<.7?'#a34f30':'#6d3131'
+    svg+='<path data-kind="'+(rear?'rear-belt':'collision-belt')+'" data-crust="'+range.side+'" data-level="'+range.level+
+      '" data-area="'+range.area+'" data-state="'+(growing?'growth':'erosion')+
       '" fill="'+fill+'" stroke="'+fill+'" stroke-width=".5" d="'+d+'"/>'
   }
   if (path) svg+='<path data-kind="block-rim" d="'+path+'" stroke="#ffe0a2" stroke-width="1.25"/>'

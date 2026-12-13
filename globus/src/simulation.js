@@ -1,6 +1,7 @@
 import { END, INTERVAL, fragments, microcontinent, speeds, transforms } from './scenario.js'
 import { advanceMargin, bareMargin, profile } from './orogeny.js'
-import { initialCrust, subduct } from './subduction.js'
+import { initialContact, materialProperties, nextTransition, changeBoundary } from './accretion.js'
+import { initialCrust, openRear, subduct } from './subduction.js'
 import { advanceContact, prepareBlock, sectionAt } from './collision.js'
 
 const sites = fragments.map(profile)
@@ -19,7 +20,7 @@ function initialState(block) {
     return {side:fragment.side,fragment,speed:0,factor:0,turn:0,
       samples:bareMargin(margin),firstUplift:null,incoming:barrier?block.incoming:incoming[i]}
   })
-  const contact=block ? {block,loads:[]} : null
+  const contact=initialContact(block)
   return {t:0,plates,contact,opening:0,axisDistance:0,seams:[],connected:false,events:[]}
 }
 
@@ -27,19 +28,23 @@ function initialState(block) {
 // one event so they cannot produce a spurious stop between two moving plates.
 function changeDrive(state,factors) {
   const {t}=state, events=state.events.slice()
+  const contact=changeBoundary(state.contact,-state.plates[0].turn,t,events)
   const plates=state.plates.map((p,i)=>{
-    const jammed=!!(i===0 && state.contact && -p.turn>=state.contact.block.lock-1e-12)
-    const factor=factors[i], speed=speeds[i]*factor*(jammed?microcontinent.jammedSpeed:1)
-    if (p.factor===factor && p.speed===speed) return p
+    const west=i===0 && contact
+    const jammed=!!(west && contact.attachedAt===null && -p.turn>=contact.block.lock-1e-12)
+    const held=!!(west && contact.attachedAt!==null && contact.openedAt===null)
+    const factor=factors[i], speed=speeds[i]*factor*(held?0:jammed?microcontinent.jammedSpeed:1)
+    const incoming=west && contact.openedAt===t ? openRear(p.incoming,t,-p.turn) : p.incoming
+    if (p.factor===factor && p.speed===speed && incoming===p.incoming && p.held===held && p.jammed===jammed) return p
     const type=!speed ? 'stopped' : !p.speed ? 'started' : 'speed'
-    if (factor!==p.factor) events.push({t,type,side:p.side,speed})
+    if (factor!==p.factor) events.push({t,type:held?'drive':type,side:p.side,speed,drive:speeds[i]*factor})
     // At the first contact itself the incipient range still has zero area.
-    if (p.firstUplift!==null && type!=='speed' && p.samples.some(s=>s?.load>0)) {
+    if (p.firstUplift!==null && !!p.speed!==!!speed && p.samples.some(s=>s?.load>0)) {
       events.push({t,type:speed?'rebuilding':'erosion',side:p.side})
     }
-    return {...p,speed,factor,jammed}
+    return {...p,speed,factor,jammed,held,incoming}
   })
-  return {...state,plates,events}
+  return {...state,contact,plates,events}
 }
 
 // Deposit only while plates separate. An intervention closes the previous
@@ -82,7 +87,8 @@ function advance(state,t) {
     const incoming=subduct(p.incoming,p.side*p.turn,p.speed,state.t,t)
     return {...p,turn,samples,firstUplift,incoming}
   })
-  const contact=advanceContact(state.contact,-state.plates[0].turn,-plates[0].turn,state.t,t,events)
+  const west=state.plates[0]
+  const contact=advanceContact(state.contact,-west.turn,-plates[0].turn,state.t,t,events,speeds[0]*west.factor)
   const rate=plates[0].speed+plates[1].speed
   const opening=plates[1].turn-plates[0].turn
   let connected=true
@@ -114,9 +120,10 @@ function checkDrive(t,side,factor) {
 // are immutable checkpoints. Replaying a different branch never changes an
 // already sampled state, even on a seek backwards across an intervention.
 export class Simulation {
-  constructor(changes=[],blockOffset=null) {
+  constructor(changes=[],blockOffset=null,material=null) {
+    this.material=material===null?null:materialProperties(material)
     this.blockOffset=blockOffset
-    this.block=blockOffset===null ? null : prepareBlock(blockOffset)
+    this.block=blockOffset===null ? null : prepareBlock(blockOffset,this.material)
     this.changes=changes.map(({t,side,factor})=>{
       checkDrive(t,side,factor)
       return {t,side,factor}
@@ -134,16 +141,16 @@ export class Simulation {
         state=changeDrive(advance(state,t),factors)
         this.checkpoints.push(state)
       }
-      // Full contact changes Noria's actual speed. Split the integration
-      // *at* that geometric crossing, even if a seek skips the entire event.
-      // An input at the same instant is applied once to the new regime.
-      const west=state.plates[0]
-      const lock=this.block && west.speed && !west.jammed ?
-        state.t+(this.block.lock+west.turn)/west.speed : Infinity
+      // Split even a single long seek at full contact, transfer and
+      // activation. Apply a simultaneous user intervention only once.
+      const transition=nextTransition(state)
       const next=this.changes[i]?.t ?? Infinity
-      automatic=lock<=END && lock<=next+1e-10
+      // Coalesce roundoff at the run horizon just as at a simultaneous
+      // intervention. Never advance past END or manufacture a tiny last cut.
+      const limit=Math.min(next,END)
+      automatic=transition<=limit+1e-10
       if (!automatic && !Number.isFinite(next)) break
-      t=automatic && lock<next-1e-10 ? lock : next
+      t=automatic && transition<limit-1e-10 ? transition : limit
     }
   }
 
@@ -152,11 +159,28 @@ export class Simulation {
     const changes=this.changes.filter(c=>c.t!==t || c.side!==side)
     const previous=changes.findLast(c=>c.t<t && c.side===side)?.factor ?? 1
     if (factor!==previous) changes.push({t,side,factor})
-    return new Simulation(changes,this.blockOffset)
+    return new Simulation(changes,this.blockOffset,this.material)
   }
 
   withBlock(offset) {
-    return new Simulation(this.changes,offset)
+    return new Simulation(this.changes,offset,this.material)
+  }
+
+  withMaterial(material) {
+    return new Simulation(this.changes,this.blockOffset,material)
+  }
+
+  get transfer() {
+    return this.checkpoints.at(-1).contact
+  }
+
+  // Distances behind M1 start at the outer edge, and their clock starts
+  // only when the new trench opens, never at the earlier docking event.
+  rearReached(distance,{crossing=false}={}) {
+    const t=this.transfer?.openedAt
+    if (t==null) return null
+    if (!crossing && distance<=1e-12) return t
+    return this.reached(-1,this.block.detach+distance,{crossing})
   }
 
   at(t) {

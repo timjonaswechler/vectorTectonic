@@ -20,8 +20,9 @@ export function experimentFile() {
   function save(frame,layers) {
     const selection=layers.watch ? {watch:layers.watch,showLoss:layers.showLoss} : {}
     const block=frame.run.block ? {blockOffset:frame.run.blockOffset} : {}
+    const material=frame.run.material ? {material:frame.run.material} : {}
     const experiment=layers.collision ? {collision:layers.collision} : {}
-    data.textContent=JSON.stringify({t:frame.t,changes:frame.run.changes,...block,...selection,...experiment})
+    data.textContent=JSON.stringify({t:frame.t,changes:frame.run.changes,...block,...material,...selection,...experiment})
     download('<!DOCTYPE html>\n'+shell.outerHTML,'text/html',
       'vectorTectonic-Lauf-'+frame.t.toFixed(1)+'-Mio-Jahre.html')
   }

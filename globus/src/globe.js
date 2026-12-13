@@ -16,13 +16,14 @@ export function createGlobe(stage, onInspect, invalidate) {
   const home = facing(4,CENTER_LAT,14)
   const orientation = home.clone()
   let zoom = 1, view, north = false, focusSide = 0, focusTurn, collisionFit
+  let followBlock=false, focusBlock
   const maxZoom = 12
   const minZoom = .65
 
   function resize(redraw=true) {
     const {width,height}=stage.getBoundingClientRect()
     if (!width || !height) return
-    if (collisionFit) zoom=Math.min(10.5,collisionFit*width/Math.min(width,height))
+    if (collisionFit) zoom=Math.min(followBlock?maxZoom:10.5,collisionFit*width/Math.min(width,height))
     const radius=zoom * Math.min(width,height)*.469
     view = projection({orientation,width,height,radius,cx:width/2,cy:height/2})
     view.north = north
@@ -34,6 +35,7 @@ export function createGlobe(stage, onInspect, invalidate) {
   }
   function setZoom(value,anchor,focus=false) {
     collisionFit=null
+    followBlock=false
     north=focus
     const before = !focusSide && anchor && view.spherePoint(anchor.x,anchor.y)
     zoom = Math.min(maxZoom,Math.max(minZoom,value))
@@ -65,13 +67,18 @@ export function createGlobe(stage, onInspect, invalidate) {
     const center=point([lon,u])
     const dot=Math.max(0,Math.min(...source.original.ring.map(v=>center.dot(point(v)))))
     orientation.copy(facing(lon/DEG,lat/DEG,0))
-    setZoom(Math.min(3,.8/Math.sqrt(1-dot*dot)))
+    setZoom(Math.min(source.rear?9:3,.8/Math.sqrt(1-dot*dot)))
   }
   // Use one view throughout the experiment. Fit both the initial rim and
   // the outside segments of the trench at their furthest displacement.
-  function showCollision(block,run) {
+  function showCollision(block,run,accretion) {
     focusSide=0
     north=false
+    followBlock=accretion
+    if (followBlock) {
+      focusBlock=null
+      return invalidate()
+    }
     const shift=run.turn(-1,END)
     const left=Math.min(...block.rows.map(q=>Math.min(q.F,q.T+shift)))
     const right=Math.max(...block.rows.map(q=>q.C))
@@ -80,12 +87,29 @@ export function createGlobe(stage, onInspect, invalidate) {
     collisionFit=.88/(.469*Math.cos(mid)*(right-left))
     resize()
   }
+  // Frame the approaching continent, then hold the camera still so that
+  // post-transfer motion is visible. Follow only long excursions of M1.
+  function frameBlock(m) {
+    if (focusBlock?.block===m.block && focusBlock.shift===m.shift &&
+        focusBlock.rows[0].coast===m.rows[0].coast) return
+    focusBlock=m
+    const {block}=m
+    const left=Math.min(...block.far.map(p=>p[0]))
+    const right=Math.max(...block.near.map(p=>p[0]))+.6*DEG
+    const edge=Math.max(right,...m.rows.map(r=>r.coast))
+    const center=(left+edge)/2-Math.max(0,m.shift-2.5*DEG)
+    const mid=(Math.asin(block.north)+Math.asin(block.south))/2
+    orientation.copy(facing(center/DEG,mid/DEG,0))
+    collisionFit=.79/(.469*Math.cos(mid)*(edge-left))
+    resize(false)
+  }
   function showUplift(side) {
     focusSide=side
     focusTurn=undefined
     setZoom(2.35)
   }
   function rotate(dx,dy) {
+    followBlock=false
     collisionFit=null
     focusSide=0
     north=false
@@ -94,6 +118,7 @@ export function createGlobe(stage, onInspect, invalidate) {
   }
   function draw(frame,layers,probe) {
     if (!view) return
+    if (followBlock && layers.collision?.accretion && frame.impact) frameBlock(frame.impact)
     // Centre on the material point that actually triggered the event.
     // Rewinding before its onset or dragging the globe releases the camera.
     if (probe || !layers.belts) focusSide=0

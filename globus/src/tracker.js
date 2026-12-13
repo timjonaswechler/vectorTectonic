@@ -95,6 +95,7 @@ export function createTracker({layers,choose,seek,invalidate}) {
     el('trenchTotal').lastElementChild.textContent=fmt(plate.consumedArea/1e6)+' Mio. km²'
     const contact=events[0].t
     let text=!parts.length ? 'Der Streifen ist vollständig unter '+plate.fragment.name+' abgetaucht. Spule zurück, um seine Reste zu verfolgen.' :
+      source.shielded && contact!==null ? 'M1 schützt diesen Streifen noch. Erst nach dem Grabensprung kann der Boden hinter M1 abtauchen.' :
       source.shielded ? 'Der Mikrokontinent liegt zwischen diesem Streifen und dem Graben. Er schützt den Boden vor der Subduktion.' :
       !plate.speed ? 'Der Graben ruht. Die verbliebene Kruste altert weiter, ihre Fläche bleibt gleich.' :
       contact===null ? 'Bei dieser Bewegung erreicht der Graben den Streifen bis zum Ende des Laufs nicht.' :

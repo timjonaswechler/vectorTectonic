@@ -32,6 +32,10 @@ Im Modus **Kollision** trägt die Außenplatte ein zusätzliches Stück kontinen
 
 Die Lage des Blocks und der Plattenantrieb lassen sich unabhängig ändern. Die Kontaktzeiten und die Gebirgsflächen ergeben sich jeweils neu. Im [Vergleich nach 90 Mio. Jahren](../globus/Kollision.svg) ist der gesamte Grabenabschnitt vor M1 blockiert, ein Teil der Kontinentalränder aber noch getrennt.
 
+### M1 kann die Platte wechseln
+
+Die [Akkretion](akkretion.md) erfordert im Versuch den vollständigen Kontakt und ausreichend verkürzte Kontinentalkruste. Beim Wechsel zu Noria behält M1 seine Fläche und seine Proben. Die bisherige Grenze bleibt als Sutur im Inneren der Platte. Ein zweiter Materialwert entscheidet zusammen mit dem weiteren Antrieb, ob der äußere Rand des Blocks aktiv wird. Erst dann kann der [neue Graben](../globus/Akkretion.svg) vorher geschützten Ozeanboden aufnehmen. Mit denselben Umrissen sind auch eine Kollision ohne Plattenwechsel oder eine Akkretion ohne neuen Graben möglich.
+
 Das Modell speichert Linien und Flächen auf der Kugel. Three.js projiziert diesen Zustand in die Kamerasicht. Die sichtbaren Flächen sind geschlossene SVG-Pfade. Die [Quellen zur Kugelgeometrie](research/sphaerische-polygonalgorithmen-und-rust-bausteine.md) helfen bei der späteren Wahl allgemeinerer Algorithmen.
 
 ### Woran wir erkennen, dass der Baustein funktioniert
@@ -39,6 +43,7 @@ Das Modell speichert Linien und Flächen auf der Kugel. Three.js projiziert dies
 - Im Grundversuch behalten beide Kontinentalfragmente und Kratone bei der Rotation ihre sphärischen Flächen innerhalb einer ausgewiesenen numerischen Toleranz.
 - Alle Krustenflächen schließen lückenlos aneinander an. Jeder Streifen gehört genau einer Platte. Im Grundversuch entspricht die an beiden Gräben überstrichene Fläche der gesamten Neubildung einschließlich der Fortsetzungen im Meer.
 - Mit M1 ergänzt die horizontale Verkürzung auf Noria die abgetauchte Fläche zur Neubildung. M1 behält seine Fläche. Vor dem ersten Kontakt verläuft der Gebirgsaufbau auf Noria wie im Vergleichslauf ohne Block.
+- Beim Plattenwechsel springen weder die Materialpunkte noch die Gebirgsflächen von M1. Die Akkretion und die Aktivierung eines Grabens verbrauchen für sich allein keinen Ozeanboden.
 - Direkt am aktiven Rücken liegt die jüngste Kruste. Das Alter einer Probe folgt aus ihrer Lage im Entstehungsintervall.
 - Bei jedem Polygon der Außenplatte ergänzen sich Restfläche und abgetauchte Fläche zur Ausgangsfläche. Ein Zeitsprung über mehrere Teilungen liefert dieselben Nachfolger wie das schrittweise Abspielen.
 - Zwei Läufe können bei gleicher Endposition und gleicher Endgeschwindigkeit verschieden alte Kruste und unterschiedlich große Gebirge aufweisen. Zeitsprünge und Wiedergabetempo dürfen das Ergebnis eines einzelnen Laufs nicht verändern.
@@ -46,6 +51,6 @@ Das Modell speichert Linien und Flächen auf der Kugel. Three.js projiziert dies
 
 ## Was danach sinnvoll ist
 
-Offen bleibt, wann und unter welchen Bedingungen M1 an Noria anwächst. Bei einem Plattenwechsel müsste das Modell die bisherige Kontaktlinie als Sutur erhalten, die Zugehörigkeit des Materials ändern und die aktiven Grenzen neu verbinden. Ein neuer Graben auf der Rückseite des Blocks ist eine mögliche Fortsetzung. Damit der junge Boden des neuen Beckens selbst abtauchen kann, müsste sich das Plattennetz ebenfalls ändern.
+Bisher wechselt M1 als ganzer Block die Platte. Offen bleibt, wie Teile seiner Kruste abscheren oder abtauchen können und wie sich eine neue Grenze entlang des Randes ausbreitet. Der junge Boden des neu geöffneten Beckens kann im jetzigen Plattennetz noch keinen Graben erreichen.
 
 Für komplexere Plattennetze braucht es unabhängige Rotationsachsen und eine Behandlung von Grenzwechseln. Die anfängliche Kruste gilt erst dann als ersetzt, wenn sie tatsächlich verbraucht ist. Ob sich am Ende ein neuer Superkontinent bildet, bleibt offen.

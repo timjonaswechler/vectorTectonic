@@ -16,15 +16,23 @@ function ruler(impact) {
   const {block,lines}=impact
   const toPercent=u=>100*(Math.asin(u)-Math.asin(block.south))*RADIUS/impact.span
   let html=''
-  for (const phase of ['forearc','continent']) for (const line of lines[phase]) {
+  for (const phase of ['forearc','continent','suture']) for (const line of lines[phase]) {
     const left=toPercent(line[0][1]),right=toPercent(line.at(-1)[1])
     html+='<i class="'+phase+'" style="left:'+left+'%;width:'+(right-left)+'%"></i>'
   }
   el('segments').innerHTML=html
 }
 
-export function contactPanel({layers,seek,change,locate,section}) {
-  const buttons=[...el('collisionTimes').querySelectorAll('button')]
+export function contactPanel({layers,seek,change,locate,section,material,reset,follow}) {
+  const buttons=[...el('contactPanel').querySelectorAll('button[data-trigger]')]
+  const sliders=[['basal','basal','basalDistance'],['rear','rearStrength','rearDistance']]
+  for (const [key,id] of sliders) {
+    const input=el(id)
+    input.min=microcontinent[key].min
+    input.max=microcontinent[key].max
+    input.oninput=()=>material({...run.material,[key]:input.valueAsNumber})
+  }
+  el('resetMaterial').onclick=reset
   const range=el('blockOffset'),slice=el('latitude')
   let run,dates,alternative
   range.min=microcontinent.offsetMin
@@ -46,6 +54,16 @@ export function contactPanel({layers,seek,change,locate,section}) {
       return
     }
     dates=collisionDates(block,run)
+    const middle=Math.sin((Math.asin(block.north)+Math.asin(block.south))/2)
+    dates.push({type:'accretion',t:run.transfer.attachedAt,u:middle},
+      {type:'jump',t:run.transfer.openedAt,u:middle})
+    const behind=block.incoming.find(item=>item.source.rear && item.source.index)
+    el('followRear').querySelector('span').textContent=behind.source.id+' verfolgen'
+    el('followRear').onclick=()=>follow(behind.source.id)
+    for (const [key,id] of sliders) {
+      el(id).value=block[key]
+      el(id).setAttribute('aria-valuetext',km(block[key]*block.width))
+    }
     const first=dates[0]
     const distance=km(first.distance*RADIUS*Math.sqrt(1-first.u**2))
     range.value=block.offset
@@ -57,11 +75,14 @@ export function contactPanel({layers,seek,change,locate,section}) {
       const e=dates.find(e=>e.type===button.dataset.trigger)
       button.disabled=e.t===null
       button.querySelector('time').textContent=e.t===null?'—':decimal.format(e.t)
-      button.title=e.t===null?'In diesem Lauf bis 100 Mio. Jahre nicht erreicht':'Zum Ereignis bei '+sectionName(e.u)
+      button.title=e.t===null?'In diesem Lauf bis 100 Mio. Jahre nicht erreicht':
+        'Zum Ereignis nach '+decimal.format(e.t)+' Mio. Jahren'
       button.onclick=()=>{
         if (e.t===null) return
         seek(e.t)
-        section(e.u)
+        // In the transfer view compare all three events on the same
+        // section. The location of the last collision can be a narrow tip.
+        if (!layers.collision.accretion) section(e.u)
         locate()
       }
     }
@@ -75,11 +96,38 @@ export function contactPanel({layers,seek,change,locate,section}) {
     const radius=RADIUS*Math.sqrt(1-u*u)
     const speed=p=>decimal.format(p.speed*RADIUS)+' mm/J.'
     el('compareTitle').textContent='Querschnitt bei '+sectionName(u)
+    // After transfer, front follows the suture. Its motion adds just
+    // the outer trench's real sweep, excluding the width of M1 itself.
     el('limitedPath').textContent=km((row.T-row.front)*radius)
     el('freePath').textContent=km(-frame.plates[0].turn*radius)
     el('compressed').textContent=km(row.shortening)
     el('limitedSpeed').textContent=speed(alternative.at(frame.t).plates[0])
     el('freeSpeed').textContent=speed(frame.plates[0])
+  }
+
+  function transfer(frame) {
+    const m=frame.impact,west=frame.plates[0]
+    const {block}=m
+    const distances={basal:m.continental/m.span,rear:m.deficit*block.kmPerRad}
+    for (const [key,,out] of sliders) {
+      el(out).textContent=integer.format(distances[key])+' / '+km(block[key]*block.width)
+    }
+    el('blockOwner').textContent=m.attached?m.owner:'Außenplatte'
+    el('oldRelief').textContent=km2(m.blockArea+m.landArea)
+    el('rearRelief').textContent=km2(m.rearArea)
+    el('rearLoss').textContent=km2(west.rearConsumedArea)
+    const future=frame.run.transfer
+    el('impactInfo').textContent=m.opened ? (west.speed?
+      'Der neue Graben nimmt Ozeanboden auf. M1 zieht mit Noria weiter. Das alte Gebirge an der violetten Sutur wird abgetragen.':
+      'Der neue Graben ruht. Die Gebirge an der Sutur und am Graben werden abgetragen.') :
+      m.attached ? (!west.factor?'M1 gehört zu Noria. Ohne Antrieb steigt die Belastung am äußeren Rand nicht weiter.':
+        future.openedAt===null?'M1 ist angewachsen. Bis zum Ende des Laufs reicht der Antrieb für einen neuen Graben nicht aus.':
+        'M1 ist angewachsen. Die violette Naht heißt Sutur. Noria ruht, während der Antrieb den äußeren Rand belastet.') :
+      !west.factor?'Norias Antrieb ist gestoppt. Die Verkürzung bleibt gleich und vorhandene Gebirge werden abgetragen.' :
+      dates.find(e=>e.type==='joinedRims').t===null?'Bei diesem Startabstand und Antrieb treffen die Ränder bis zum Ende des Laufs nur teilweise oder gar nicht aufeinander.' :
+      future.attachedAt===null?'Die Verkürzung reicht bis zum Ende des Laufs nicht aus. Verringere den Startabstand oder die Schwelle für die Ablösung.' :
+      west.jammed?'Beide Ränder liegen vollständig aneinander. Die weitere Verkürzung kann M1 von der Außenplatte lösen.' :
+      'M1 kann anwachsen, wenn beide Ränder vollständig anliegen und die Kruste genug verkürzt ist. Wähle einen Zeitpunkt im Verlauf.'
   }
 
   return function update(frame) {
@@ -95,14 +143,19 @@ export function contactPanel({layers,seek,change,locate,section}) {
       const e=dates.find(e=>e.type===button.dataset.trigger)
       button.classList.toggle('reached',e.t!==null && frame.t>=e.t-1e-8)
     }
+    if (layers.collision.accretion) return transfer(frame)
     ruler(m)
+    el('phases').lastElementChild.textContent=m.attached?'Sutur':'Kollision'
+    el('phases').classList.toggle('attached',m.attached)
     el('connectedSpan').textContent=integer.format(m.connected)+' / '+km(m.span)
     el('blockBelt').textContent=km2(m.blockArea)
     el('landBelt').textContent=km2(m.landArea)
     el('measurement').textContent=row.phase==='ocean'?'Bis zum Graben':row.phase==='forearc'?'Bis zum Kontinentalrand':'Kontinental verkürzt'
     el('measurementValue').textContent=km(row.phase==='ocean'?row.distance:row.phase==='forearc'?row.gap:row.crustal)
     const west=frame.plates[0]
-    el('impactInfo').textContent=!west.speed && !m.touching ?
+    el('impactInfo').textContent=m.attached ?
+      'M1 ist mit Noria verbunden. Die Sutur markiert den früheren Kontakt. Unter „Akkretion“ siehst du die Entwicklung am äußeren Rand.' :
+      !west.speed && !m.touching ?
       'Noria ruht. Der Abstand zum Block bleibt gleich, solange der Antrieb gestoppt ist.' :
       !west.speed?'Noria ruht. Die Kontaktzone bleibt bestehen. Bereits aufgebaute Gebirge werden abgetragen.' :
       west.jammed?'Beide Ränder liegen vollständig aneinander. Noria bewegt sich jetzt mit '+decimal.format(100*microcontinent.jammedSpeed)+' % des eingestellten Antriebs.' :

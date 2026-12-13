@@ -1,6 +1,6 @@
 import { snapshot } from './model.js'
-import { END, RADIUS, fragments } from './scenario.js'
-import { baseline, Simulation } from './simulation.js'
+import { END, RADIUS, fragments, speeds } from './scenario.js'
+import { Simulation } from './simulation.js'
 
 const el=id=>document.getElementById(id)
 const format = new Intl.NumberFormat('de-DE',{maximumFractionDigits:1})
@@ -13,7 +13,8 @@ function eventTitle(event) {
   const name=fragments.find(f=>f.side===event.side).name
   const label={
     contact:'Block erreicht Graben', blocked:'Graben vor M1 blockiert', collision:'Kontinentalränder treffen sich',
-    joinedRims:'Vollkontakt bremst Noria',
+    joinedRims:'Vollkontakt bremst Noria', accretion:'M1 wächst an', jump:'Grabensprung hinter M1',
+    drive:'Antrieb '+fmt(event.drive*RADIUS)+' mm/Jahr',
     started:'Subduktion beginnt', stopped:'Subduktion ruht',
     speed:fmt(event.speed*RADIUS)+' mm/Jahr',
     uplift:'Gebirgsbildung beginnt', erosion:'Abtragung beginnt', rebuilding:'erneute Gebirgsbildung'
@@ -105,7 +106,8 @@ export function createControls({open,seek,focus,contact,apply,hold}) {
       input.value=p.factor*100
       const mm=fmt(p.speed*RADIUS)+' mm/Jahr'
       value.textContent=mm
-      input.setAttribute('aria-valuetext',mm)
+      input.setAttribute('aria-valuetext',p.held || p.jammed?
+        'Antrieb '+fmt(p.factor*speeds[i]*RADIUS)+' mm/Jahr, tatsächlich '+mm:mm)
       const label=p.factor?'Stopp':'Start'
       if (toggle.textContent!==label) toggle.textContent=label
       toggle.setAttribute('aria-label',name+(p.factor?' anhalten':' fortsetzen'))
@@ -113,10 +115,10 @@ export function createControls({open,seek,focus,contact,apply,hold}) {
   })
   el('openSim').onclick=()=>open(true)
   el('closeSim').onclick=()=>open(false)
-  el('undo').onclick=()=>apply(new Simulation(undo.pop(),frame.run.blockOffset),frame.t)
+  el('undo').onclick=()=>apply(new Simulation(undo.pop(),frame.run.blockOffset,frame.run.material),frame.t)
   el('clear').onclick=()=>{
     remember(frame.run)
-    apply(frame.run.block ? baseline.withBlock(frame.run.blockOffset) : baseline,frame.t)
+    apply(new Simulation([],frame.run.blockOffset,frame.run.material),frame.t)
   }
 
   return function update(current) {
@@ -125,7 +127,8 @@ export function createControls({open,seek,focus,contact,apply,hold}) {
       const changes=frame.run.changes
       // A late intervention cannot change earlier observations. Keep the
       // common prefix while a slider is dragged or a single input is undone.
-      if (frame.run.blockOffset!==lastRun?.blockOffset) history.clear()
+      if (frame.run.blockOffset!==lastRun?.blockOffset || frame.run.material?.basal!==lastRun?.material?.basal ||
+          frame.run.material?.rear!==lastRun?.material?.rear) history.clear()
       const prior=lastRun?.changes??[]
       let i=0
       while (i<prior.length && i<changes.length && prior[i].t===changes[i].t &&
@@ -147,7 +150,12 @@ export function createControls({open,seek,focus,contact,apply,hold}) {
       }
     }
     if (el('simulation').hidden) return
-    el('brakeNotice').hidden=!frame.plates[0].jammed
+    const west=frame.plates[0]
+    el('brakeNotice').hidden=!west.jammed && !west.held
+    el('brakeNotice').textContent=west.held ?
+      (west.factor?'Noria ruht. Der Antrieb von '+fmt(west.factor*speeds[0]*RADIUS)+' mm/Jahr belastet den Rand hinter M1.':
+        'Antrieb gestoppt. Noria ruht und die Belastung des neuen Randes bleibt gleich.') :
+      'Vollkontakt bremst Noria auf 25 % des Antriebs. Die Anzeige zeigt das tatsächliche Tempo.'
     el('undo').disabled=!undo.length
     el('clear').disabled=!frame.run.changes.length
     frame.plates.forEach((plate,i)=>drivers[i](plate))
@@ -171,7 +179,7 @@ export function createControls({open,seek,focus,contact,apply,hold}) {
         button.onclick=()=>{
           seek(Number(button.dataset.time))
           if (button.dataset.side) focus(Number(button.dataset.side))
-          if (button.dataset.latitude) contact(Number(button.dataset.latitude))
+          if (button.dataset.latitude) contact(Number(button.dataset.latitude),['accretion','jump'].includes(button.dataset.event))
         }
       }
     }

@@ -6,6 +6,7 @@ import { pathToFileURL } from 'node:url'
 import { chromium, webkit } from 'playwright'
 import { verifySubduction } from './subduction.browser.js'
 import { verifyCollision } from './collision.browser.js'
+import { verifyAccretion } from './accretion.browser.js'
 
 const browser = process.env.BROWSER === 'webkit'
   ? await webkit.launch()
@@ -73,6 +74,7 @@ async function visibleLayout(width,height) {
     for (const id of ['play','time','speed','restart','in','out','center','plates','crust','ageKey',
       'intro','details','layers','dismiss','birth','knowledge','layerOpen','save','bay','plateKey',
       'openSim','closeSim','saveRun','subduction','sector','strip','firstContact','firstSplit','lastContact',
+      'accretion','resetMaterial','basal','rearStrength','fullContact','joinBlock','trenchJump','blockOwner','rearLoss','followRear',
       'collision','blockOffset','blockContact','blockStop','rimCollision','brake','landBelt','blockBelt',
       'latitude','locateBlock','withBlock','noBlock','inspectContact','locateStrip','showLoss','followStrip','watchPoint','west','east','westStop','eastStop','undo','clear','growthValues','growthChart']) {
       const node = document.getElementById(id)
@@ -451,6 +453,7 @@ try {
 
   await verifySubduction({page,click,seek,pick,draw,visibleLayout})
   await verifyCollision({page,click,seek,pick,draw,visibleLayout})
+  await verifyAccretion({page,click,seek,draw,visibleLayout})
 
   // Stop the moving margin during playback. Its exact event time, even
   // between slider ticks, must remain addressable while the clock runs.

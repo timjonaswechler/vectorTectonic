@@ -1,4 +1,4 @@
-import { atRidge, atTrench, bandRing, coordinates, scars, track } from './model.js'
+import { atRidge, atTrench, bandRing, coordinates, point, pole, scars, track } from './model.js'
 import { axes, DEG, initialBoundary, RADIUS, rift } from './scenario.js'
 import { round } from './projection.js'
 import { crossSection } from './collision.js'
@@ -43,6 +43,19 @@ function boundaries(view,frame,unit) {
     if (contact) {
       svg+=trace(path(contact.lines.forearc),'#ffc655',2.4,'blocked')
       svg+=trace(path(contact.lines.continent),'#ff6656',3,'collision')
+      if (contact.attached) {
+        const seam=path(contact.lines.suture),outer=path(contact.lines.rear)
+        svg+=stroke(seam,'#482547',4.4*unit)+
+          stroke(seam,'#f3c4ff',2.2*unit,'data-kind="suture" stroke-dasharray="8 4"')
+        if (contact.opened && plate.speed) {
+          svg+=trace(outer,'#8dc6ff',2.2,'rear-trench')
+          const triangles=teeth(view,plate,unit,contact.lines.rear[0])
+          if (triangles) svg+='<path data-kind="rear-teeth" d="'+triangles+'" fill="#8dc6ff" stroke="#122d43" stroke-width=".65"/>'
+        } else {
+          svg+=stroke(outer,dark,3.8*unit)+stroke(outer,'#d7e5ee',1.8*unit,
+            'data-kind="'+(contact.opened?'rear-quiet':'rear-margin')+'" stroke-dasharray="4 5"')
+        }
+      }
       const offsets=path(contact.offsets)
       if (offsets) svg+=stroke(offsets,dark,3.8*unit)+
         stroke(offsets,'#f3d9a2',1.8*unit,'data-kind="shear" stroke-dasharray="6 4"')
@@ -76,16 +89,17 @@ function boundaries(view,frame,unit) {
   return svg+'</g>'
 }
 
-function arrows(view,frame,unit,labels) {
-  let apart='', toward=''
-  function arrow({p,velocity},sign,length) {
+function arrows(view,frame,unit,labels,selection) {
+  let apart='', toward='', common=''
+  function arrow({p,velocity},sign,length,centered=false) {
     const a = view.screen(p)
     const v = view.vector(velocity.clone().normalize())
     const magnitude = Math.hypot(v.x,v.y)
     if (a.z<.16 || magnitude<view.radius*.27) return ''
     const dx=v.x*sign/magnitude, dy=v.y*sign/magnitude
     const place = (r,s) => xy(a.x+unit*(r*dx-s*dy),a.y+unit*(r*dy+s*dx))
-    const tip = length>0 ? 9+length : -6, start = length>0 ? 9 : tip+length
+    const tip=centered ? length/2 : length>0 ? 9+length : -6
+    const start=centered ? -length/2 : length>0 ? 9 : tip+length
     const x1=a.x+unit*dx*start, x2=a.x+unit*dx*tip
     const y1=a.y+unit*dy*start, y2=a.y+unit*dy*tip
     if (labels.some(l=>l.left<=Math.max(x1,x2)+6 && l.right>=Math.min(x1,x2)-6 &&
@@ -103,8 +117,25 @@ function arrows(view,frame,unit,labels) {
       toward+=arrow(m,side,-(8+.48*m.velocity.length()))
     }
   }
-  return '<g id="bewegung">'+stroke(apart+toward,dark,3.8*unit,'opacity=".74"')+
-    stroke(apart,'#f8fffb',1.9*unit)+stroke(toward,'#c7e4ff',1.8*unit)+'</g>'
+  // Compare two material points on the same small circle. The plate
+  // rotates relative to the exterior but the suture has no differential slip.
+  const west=frame.plates[0],m=frame.impact
+  if (selection?.accretion && m?.attached && west.speed) {
+    const {block}=m
+    const u=block.south+(view.radius<1800 ? .72 : 2/3)*(block.north-block.south)
+    const {F,B}=crossSection(block,u,-west.turn)
+    const a=view.location([F,u]),b=view.location([B,u])
+    const room=Math.hypot(b.x-a.x,b.y-a.y)/unit
+    const clearance=Math.abs(b.y-view.location([B,selection.u]).y)
+    if (room>22 && clearance>(view.width>560?54:39)) for (const x of [(F+B)/2,B+(block.interior+west.turn-B)/3]) {
+      const p=point([x,u])
+      const velocity=pole.clone().cross(p).multiplyScalar(-west.speed*RADIUS)
+      common+=arrow({p,velocity},1,Math.min(.56*room,14+.45*velocity.length()),true)
+    }
+  }
+  return '<g id="bewegung">'+stroke(apart+toward+common,dark,3.8*unit,'opacity=".74"')+
+    stroke(apart,'#f8fffb',1.9*unit)+stroke(toward,'#c7e4ff',1.8*unit)+
+    stroke(common,'#f8fffb',1.9*unit,'data-kind="shared-motion"')+'</g>'
 }
 
 function origin(view,frame,unit) {
@@ -184,6 +215,32 @@ function contactLabels(view,frame,latitude) {
   const text=(x,y,label,ink,anchor='middle')=>'<text x="'+round(x)+'" y="'+round(y)+
     '" dy=".35em" text-anchor="'+anchor+'" font-family="system-ui,sans-serif" font-weight="600" '+
     'font-size="'+s+'" stroke="#152e3e" stroke-width="3.5" paint-order="stroke" fill="'+ink+'">'+label+'</text>'
+  if (m.attached) {
+    const rear=on(q.F),moving=m.opened && frame.plates[0].speed
+    const label=moving?'Neuer Graben':m.opened?'Graben ruht':'Ruhender Rand'
+    let svg='<g id="querschnitt" data-u="'+q.u+'" data-phase="'+(m.opened?'rear':'passive')+'" data-gap="0">'
+    // Label the two different edges from opposite sides, even on a narrow phone.
+    function leader(p,dir,name,colour) {
+      const room=dir<0?p.x:view.width-p.x
+      if (dir<0 && room<name.length*s*.57+24) name=moving?'Graben':m.opened?'Ruhe':'Rand'
+      const length=name.length*s*.57
+      const reach=Math.min(wide?76:36,room-length-12)
+      if (reach<10) return
+      const y=p.y-(wide?34:24),x=p.x+reach*dir
+      const path='M'+xy(p.x,p.y)+' '+xy(x-dir*6,y)+' '+xy(x,y)
+      svg+='<g data-label="'+(dir<0?'rear':'suture')+'">'+stroke(path,dark,3.5)+stroke(path,colour,1.4)+
+        '<circle cx="'+round(p.x)+'" cy="'+round(p.y)+'" r="3.3" stroke="'+colour+'" stroke-width="2" fill="#152e3e"/>'+
+        text(x+dir*6,y,name,colour,dir<0?'end':'start')+'</g>'
+    }
+    leader(rear,-1,label,'#b4e1ff')
+    leader(a,1,'Sutur','#f7d8ff')
+    svg+=text(island.x,island.y+(wide?24:19),'M1','#ffe6b7')
+    if (a.x<view.width-(wide?150:100) && a.y<view.height-55) {
+      const y=view.height-a.y<98 ? a.y+14 : a.y+(wide?54:39)
+      svg+=text(a.x+(wide?118:65),y,'NORIA','#fff9de')
+    }
+    return svg+'</g>'
+  }
   const colour=q.phase==='ocean'?'#d6f1ff':q.phase==='forearc'?'#ffda82':'#ffb599'
   const span=q.phase==='ocean'?q.distance:q.gap
   const measure=span>.01 ? (span<1?'unter 1':Math.round(span))+' km' :
@@ -235,7 +292,7 @@ export function annotate(view,frame,layers,probe) {
   if (layers.edges) svg+=boundaries(view,frame,unit)
   const labels=[]
   if (layers.watch && layers.labels && !selected) svg+=remnantLabels(view,frame,layers.watch,labels)
-  if (layers.motion) svg+=arrows(view,frame,unit,labels)
+  if (layers.motion) svg+=arrows(view,frame,unit,labels,layers.collision)
   if (layers.labels) {
     for (const {fragment:f,turn} of frame.plates) {
       const v=view.location(f.anchor,turn)

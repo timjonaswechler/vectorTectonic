@@ -7,7 +7,7 @@ import { experimentFile } from './download.js'
 import { mountainAt } from './orogeny.js'
 import { createGlobe } from './globe.js'
 import { area, arrivalAt, atTrench, coordinates, track, boundaryAt, boundaryMotion, firstDeformation, inspect, snapshot } from './model.js'
-import { END, RADIUS, ridges } from './scenario.js'
+import { END, RADIUS, ridges, microcontinent } from './scenario.js'
 
 const experiment = experimentFile()
 const el = id => document.getElementById(id)
@@ -30,12 +30,15 @@ el('switches').innerHTML = switches.map(([key, title, symbol]) =>
   '<button class="row" data-layer="' + key + '" aria-pressed="' + layers[key] + '">' + symbol + title +
   '<svg class="visibility" aria-hidden="true"><use href="#' + (layers[key] ? 'eye' : 'off') + '"/></svg></button>').join('')
 
-let frame = snapshot(experiment.t,new Simulation(experiment.changes,experiment.blockOffset))
+const example={basal:microcontinent.basal.example,rear:microcontinent.rear.example}
+let frame = snapshot(experiment.t,new Simulation(experiment.changes,experiment.blockOffset,experiment.material))
 let probe = null, playing = false, previous = 0, queued = false
 let globe
 let lastStrip
 const tracker=createTracker({layers,choose:followStrip,seek,invalidate})
-const contact=contactPanel({layers,seek,change:changeBlock,locate:locateBlock,section:selectSection})
+const contact=contactPanel({layers,seek,change:changeBlock,locate:locateBlock,section:selectSection,
+  follow:followStrip,material:values=>changeBlock(frame.run.blockOffset,values),
+  reset:()=>changeBlock(microcontinent.offsetMin,example)})
 
 function simulationOpen(open) {
   if (open && !layers.watch) choose(null)
@@ -111,7 +114,8 @@ function render(now) {
         : 'Am roten Rücken wächst neuer Ozeanboden. Vor den blauen Zacken taucht alter Boden ab.'
   controls(frame)
   el('microKey').hidden=!frame.impact || layers.plates
-  el('collision').classList.toggle('enabled',!!frame.impact)
+  el('collision').classList.toggle('enabled',!!frame.impact && !frame.run.material)
+  el('accretion').classList.toggle('enabled',!!frame.impact && !!frame.run.material)
   if (layers.collision) contact(frame)
   else if (layers.watch) {
     tracker(frame,probe)
@@ -156,7 +160,8 @@ function choose(position, radius) {
     const block=frame.run.block
     const turn=frame.plates[0].turn
     const row=inBlock(block,u) && crossSection(block,u,-turn)
-    if (boundary?.kind!=='shear' && row && lon>=Math.min(row.F,row.T+turn) && lon<block.interior+turn) {
+    if (!layers.collision.accretion && !['shear','suture','rear'].includes(boundary?.kind) &&
+        row && lon>=Math.min(row.F,row.T+turn) && lon<block.interior+turn) {
       selectSection(u)
       return
     }
@@ -201,12 +206,13 @@ function describe() {
   const mountain=kind==='continent' && layers.belts && mountainAt(plate,x,u)
   const values = []
   el('inspectContact').hidden=!interacting && kind!=='shear'
+  el('inspectContact').textContent=frame.run.material?'Zur Akkretion':'Kollision untersuchen'
   el('followStrip').hidden=kind!=='exterior' || !id
   let heading, name, text
   if (mountain && !interacting && probe.uplift===undefined) probe.uplift=firstDeformation(frame,probe)
   markTime()
   el('birth').hidden = selectedEvent() == null
-  el('birth').textContent = kind==='shear'?'Zum ersten Versatz':probe.touch!=null?'Zum Kontakt':probe.closure!=null?'Zur Schließung':arrival!=null ? 'Zum Abtauchen' : probe.uplift!=null ? 'Zum ersten Aufbau hier' : 'Zur Entstehung'
+  el('birth').textContent = kind==='suture' || kind==='rear'?'Zur Akkretion':kind==='shear'?'Zum ersten Versatz':probe.touch!=null?'Zum Kontakt':probe.closure!=null?'Zur Schließung':arrival!=null ? 'Zum Abtauchen' : probe.uplift!=null ? 'Zum ersten Aufbau hier' : 'Zur Entstehung'
   const extension = segment >= ridges.length
   const region = segment === ridges.length ? 'Süd' : 'Nord'
   if (kind==='shear') {
@@ -214,9 +220,11 @@ function describe() {
     const active=frame.t>=birth-1e-8
     heading='Noria · '+(u===block.south?'Südende':'Nordende')+' von M1'
     name=active?'Seitlicher Versatz':'Noch kein Versatz'
-    text=active?'Der äußere Graben bewegt sich mit Noria, sein Nachbar liegt an M1 fest. Entlang der gestrichelten Linie gleiten die Platten aneinander vorbei.':
+    text=frame.impact.attached?'Die Störung verbindet zwei versetzte Abschnitte des Plattenrandes. M1 und Noria bilden jetzt eine gemeinsame Platte.':
+      active?'Der äußere Graben bewegt sich mit Noria, sein Nachbar liegt an M1 fest. Entlang der gestrichelten Linie gleiten die Platten aneinander vorbei.':
       'Hier trifft der Graben erst später auf M1. Solange beide Abschnitte gemeinsam vorrücken, gibt es keinen Versatz.'
-    values.push(['Beginn',years(birth)],['Länge',fmt(row.shortening)+' km'])
+    const length=frame.impact.attached?(row.F-row.T-plate.turn)*RADIUS*Math.sqrt(1-u*u):row.shortening
+    values.push(['Beginn',years(birth)],['Länge',fmt(Math.max(0,length))+' km'])
     if (active) {
       const rate=boundaryMotion(probe,frame.t,frame.run)
       values.push(['Entlang der Grenze',fmt(Math.abs(rate.along))+' mm/Jahr'],['Quer zur Grenze',fmt(Math.abs(rate.normal))+' mm/Jahr'])
@@ -224,15 +232,37 @@ function describe() {
   } else if (kind==='microcontinent') {
     const m=frame.impact
     const here=crossSection(block,u,-frame.plates[0].turn)
-    heading='Außenplatte · '+id
-    name='Mikrokontinent'
-    const belt=collisionBelt(m,probe.local,u)
-    text=here.phase==='ocean'?'Dieses kontinentale Fragment liegt auf der Außenplatte. Seine Vorgeschichte vor dem Aufbruch ist offen.':
+    heading=(m.attached?m.owner:'Außenplatte')+' · '+id
+    name=m.attached?'Angewachsener Block':'Mikrokontinent'
+    const belt=collisionBelt(m,probe.local-m.shift,u)
+    text=m.attached?(belt?.side==='rear'?'Dieses Gebirge entstand durch Subduktion am neuen Graben. Die Probe bewegt sich mit Noria.':
+      'M1 ist an Noria angewachsen. Die Probe bleibt Teil des Blocks und folgt jetzt der Bewegung von Noria.'):
+      here.phase==='ocean'?'Dieses kontinentale Fragment liegt auf der Außenplatte. Seine Vorgeschichte vor dem Aufbruch ist offen.':
       here.phase==='forearc'?'Hier blockiert M1 den Graben. Zwischen den kontinentalen Rändern liegt noch Meeresboden.':
       'M1 und der Rand von Noria liegen hier aneinander. Die kontinentale Kruste des Blocks bleibt erhalten.'
     values.push(['Material','Kontinental'],['Fläche',fmt(block.original.area/1000)+' Tsd. km²'],
       ['Erster Kontakt hier',probe.touch==null?'—':years(probe.touch)],['Kollision hier',probe.collision==null?'—':years(probe.collision)],
       ['Im Gebirge',belt?'Ja':'Nein'])
+    if (m.attached) values.push(['Angewachsen',years(m.attachedAt)])
+  } else if (kind==='suture' || (kind==='trench' && interacting && frame.impact.attached)) {
+    const m=frame.impact
+    heading='Noria · M1'
+    name=m.attached?'Sutur':'Künftige Sutur'
+    text=m.attached?'Die Naht zeigt den früheren Kontakt der Kontinente. Beide Seiten bewegen sich gemeinsam, während das Kollisionsgebirge schrumpft.':
+      'Diese Naht entsteht erst, wenn der Block mit Noria verbunden ist.'
+    values.push(['Akkretion',years(m.attachedAt??birth)])
+    if (m.attached) values.push(['Relativbewegung','0 mm/Jahr'],['Gebirge an der Naht',fmt((m.blockArea+m.landArea)/1000)+' Tsd. km²'])
+  } else if (kind==='rear') {
+    const m=frame.impact
+    heading='M1 · Äußerer Rand'
+    name=m.opened?(plate.speed?'Neuer Graben':'Ruhender Graben'):m.attached?'Ruhender Rand':'Künftiger Plattenrand'
+    text=m.opened?'An dieser Stelle kann alter Ozeanboden unter M1 abtauchen. Die frühere Grenze bleibt als Sutur auf Noria erhalten.':
+      m.attached?'Der Antrieb reicht bisher nicht aus, um an diesem Rand neue Subduktion auszulösen.':
+      'M1 gehört noch zur Außenplatte. Am äußeren Rand gibt es noch keine Plattengrenze.'
+    const when=frame.run.transfer.openedAt
+    values.push(['Grabensprung',when===null?'—':years(when)])
+    if (m.attached) values.push(['Annäherung',fmt(Math.abs(boundaryMotion(probe,frame.t,frame.run).normal))+' mm/Jahr'],
+      ['Abgetaucht',fmt(plate.rearConsumedArea/1000)+' Tsd. km²'])
   } else if (kind==='trench' && interacting && atTrench(-1,u,frame.t,frame.run).phase!=='ocean') {
     const row=crossSection(block,u,-plate.turn)
     heading='Noria · M1'
@@ -289,7 +319,8 @@ function describe() {
     const belt=collisionBelt(frame.impact,x+plate.turn,u,true)
     heading='Noria · Kontinentalrand'
     name=belt?'Kollisionsgebirge':mountain?'Älterer Gebirgsgürtel':'Kontinentale Kruste'
-    text=mountain ? (mountain.growing?'Die Subduktion baut diesen Gürtel auf. Der Block hat den Graben hier noch nicht erreicht.':
+    text=frame.impact.attached?'Die Verkürzung endete mit der Akkretion. Die Probe folgt der Platte und das bisherige Gebirge wird abgetragen.':
+      mountain ? (mountain.growing?'Die Subduktion baut diesen Gürtel auf. Der Block hat den Graben hier noch nicht erreicht.':
       'Der frühere Gebirgsgürtel wird abgetragen. Der Graben nimmt an dieser Stelle keinen neuen Ozeanboden mehr auf.') :
       row.phase==='continent'?'Der Rand von Noria wird gegen M1 gestaucht. Diese Probe folgt der verkürzten Kruste.':
       'Hier hat der Kontinentalrand den Block noch nicht erreicht.'
@@ -362,18 +393,19 @@ function describe() {
 function exitCollision() {
   layers.collision=null
   el('contactPanel').hidden=true
-  el('app').classList.remove('colliding')
+  el('app').classList.remove('colliding','accreting')
   el('collision').setAttribute('aria-pressed',false)
+  el('accretion').setAttribute('aria-pressed',false)
 }
 
 function locateBlock() {
   const run=frame.run.block ? frame.run : frame.run.withBlock(layers.collision.offset)
-  globe.showCollision(run.block,run)
+  globe.showCollision(run.block,run,layers.collision.accretion)
 }
 
-function changeBlock(offset) {
+function changeBlock(offset,material=frame.run.material) {
   play(false)
-  frame=snapshot(frame.t,frame.run.withBlock(offset))
+  frame=snapshot(frame.t,new Simulation(frame.run.changes,offset,material))
   lastStrip=null
   if (offset!==null && offset!==layers.collision.offset) {
     layers.collision.offset=offset
@@ -387,23 +419,29 @@ function selectSection(u) {
   invalidate()
 }
 
-function showCollision(u,restore=false) {
+function showCollision(u,accretion=false,restore=false) {
   simulationOpen(false)
   showLayers(false)
   if (layers.watch) chooseMap(false)
   choose(null)
-  const offset=frame.run.blockOffset??layers.collision?.offset??experiment.collision?.offset??0
-  if (!frame.impact && !restore) {
-    frame=snapshot(frame.t,frame.run.withBlock(offset))
+  const offset=frame.run.blockOffset??layers.collision?.offset??experiment.collision?.offset??
+    (accretion?microcontinent.offsetMin:0)
+  const material=frame.run.material??(accretion?example:null)
+  if ((!frame.impact && !restore) || material!==frame.run.material) {
+    frame=snapshot(frame.t,new Simulation(frame.run.changes,offset,material))
     lastStrip=null
   }
   const block=frame.run.block??prepareBlock(offset)
-  const selected=u??layers.collision?.u??block.thresholds[0].u
-  layers.collision={offset,u:Math.min(block.north,Math.max(block.south,selected))}
+  const selected=accretion && !restore ? block.thresholds[0].u : u??layers.collision?.u??block.thresholds[0].u
+  layers.collision={offset,u:Math.min(block.north,Math.max(block.south,selected)),accretion}
   layers.plates=false
   el('app').classList.add('colliding')
+  el('app').classList.toggle('accreting',accretion)
+  el('contactTitle').textContent=accretion?'M1 und Noria':'Mikrokontinent'
   el('contactPanel').hidden=false
-  el('collision').setAttribute('aria-pressed',true)
+  el('contactPanel').scrollTop=0
+  el('collision').setAttribute('aria-pressed',!accretion)
+  el('accretion').setAttribute('aria-pressed',accretion)
   el('crust').setAttribute('aria-pressed',false)
   el('plates').setAttribute('aria-pressed',false)
   locateBlock()
@@ -452,7 +490,8 @@ function chooseMap(plates) {
   invalidate()
 }
 el('collision').onclick=()=>showCollision()
-el('inspectContact').onclick=()=>showCollision(probe.u)
+el('accretion').onclick=()=>showCollision(null,true)
+el('inspectContact').onclick=()=>showCollision(probe.u,!!frame.run.material)
 el('subduction').onclick = () => {
   const selected=probe?.kind==='exterior'?probe:null
   const west=frame.plates[0].incoming.filter(m=>m.source.index && m.source.sector===2)
@@ -532,7 +571,7 @@ document.addEventListener('visibilitychange', () => { previous = 0 })
 
 try {
   globe = createGlobe(el('stage'), choose, invalidate)
-  if (experiment.collision) showCollision(experiment.collision.u,true)
+  if (experiment.collision) showCollision(experiment.collision.u,!!experiment.collision.accretion,true)
   else if (experiment.watch) {
     followStrip(experiment.watch)
     if (experiment.showLoss===false) el('showLoss').click()

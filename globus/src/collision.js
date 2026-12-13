@@ -2,6 +2,7 @@ import { DEG, RADIUS, fragments, microcontinent as rock } from './scenario.js'
 import { area, contains, cut } from './geometry.js'
 import { beyondEdge, crustPolygon, initialCrust } from './subduction.js'
 import { contours } from './orogeny.js'
+import { advanceAttached, transferLimits } from './accretion.js'
 
 const EPS=1e-12
 const scale=u=>RADIUS*Math.sqrt(1-u*u)
@@ -54,7 +55,7 @@ export function sectionAt(block,u) {
   return {u,T,C,B,F,touch:T-B,land:C-B}
 }
 
-export function prepareBlock(offset) {
+export function prepareBlock(offset,material=null) {
   if (!Number.isFinite(offset) || offset<rock.offsetMin || offset>rock.offsetMax) {
     throw new RangeError('Ungültige Lage des Mikrokontinents')
   }
@@ -79,7 +80,8 @@ export function prepareBlock(offset) {
   }
   const thresholds=[event('contact','touch'),event('blocked','touch',true),
     event('collision','land'),event('joinedRims','land',true)].sort((a,b)=>a.distance-b.distance)
-  return {...block,rows,thresholds,lock:thresholds.find(e=>e.type==='joinedRims').distance,
+  const lock=thresholds.find(e=>e.type==='joinedRims').distance
+  return {...block,rows,thresholds,lock,...transferLimits(block,rows,lock,material),
     incoming:initialCrust(west,block)}
 }
 
@@ -94,8 +96,9 @@ export function inBlock(block,u) {
 // A drive interval adds shortening at every cross-section whose threshold
 // is passed. At rest the exposed relief decays, the structural shortening
 // and the attachment to the exterior plate remain. No animation samples.
-export function advanceContact(contact,d0,d1,from,to,events) {
+export function advanceContact(contact,d0,d1,from,to,events,drive=0) {
   if (!contact) return null
+  if (contact.attachedAt!=null) return advanceAttached(contact,to-from,drive,d1-d0)
   const {block,loads}=contact
   if (d1<block.first-EPS) return contact
   if (d1===d0) {
@@ -112,7 +115,7 @@ export function advanceContact(contact,d0,d1,from,to,events) {
   // A change on Talas, or in drive magnitude, does not rearrange a
   // continuous history of shortening. Only erosion separates increments.
   const prev=last?.weight===1 ? loads.slice(0,-1) : loads
-  return {block,loads:[...prev,{from:last?.weight===1 ? last.from : start,to:d1,weight:1}]}
+  return {...contact,loads:[...prev,{from:last?.weight===1 ? last.from : start,to:d1,weight:1}]}
 }
 
 // At a given latitude a rigid, buoyant fragment arrests the local trench.
@@ -120,11 +123,14 @@ export function advanceContact(contact,d0,d1,from,to,events) {
 // continental margin shortens. Interior coordinates stay attached to Noria.
 export function crossSection(block,u,d) {
   const q=sectionAt(block,u)
-  const {B,T,C}=q
+  // After transfer, M1 and the shortened rim rotate together. The former
+  // front follows the suture. F is now the external edge of the plate.
+  const shift=Math.max(0,d-block.detach)
+  const {T,C}=q,B=q.B-shift,F=q.F-shift
   const front=Math.max(B,T-d),coast=Math.max(B,C-d)
-  return {...q,front,coast,phase:d<q.touch-EPS?'ocean':d<q.land-EPS?'forearc':'continent',
+  return {...q,B,F,shift,front,coast,phase:d<q.touch-EPS?'ocean':d<q.land-EPS?'forearc':'continent',
     distance:Math.max(0,T-d-B)*scale(u),gap:Math.max(0,coast-front)*scale(u),
-    shortening:Math.max(0,d-q.touch)*scale(u),crustal:Math.max(0,d-q.land)*scale(u)}
+    shortening:Math.max(0,d-shift-q.touch)*scale(u),crustal:Math.max(0,d-shift-q.land)*scale(u)}
 }
 
 // Inverse maps between initial material coordinates and current longitude.
@@ -162,7 +168,7 @@ function sections(block,d) {
   return result
 }
 
-function replaceMargin(block,rows,d) {
+function replaceMargin(block,rows,d,attached) {
   // Adjacent sectors still subduct. Differences in advance are taken up
   // on the two bounding small circles as strike-slip offsets.
   const splice=(original,current)=>{
@@ -181,15 +187,23 @@ function replaceMargin(block,rows,d) {
   const insertRim=path=>replaceEdge(path,block.rim,rim.chain)
   const insertTrench=path=>replaceEdge(path,block.trench,trench.chain)
   const surface={ring:insertRim(west.ring),inherited:insertTrench(insertRim(west.inherited))}
-  const front=insertTrench(west.trench).map(([x,u])=>[x-d,u])
-  return {surface,front,offsets:trench.ends}
+  // M1 occupies the space between suture and rear margin. Only the outer
+  // plate boundary moves to F. Extending the forearc would duplicate M1.
+  const outer=attached?splice('T','F'):trench
+  const front=replaceEdge(west.trench,block.trench,outer.chain).map(([x,u])=>[x-d,u])
+  return {surface,front,offsets:outer.ends}
 }
 
-function boundaries(block,rows,d) {
-  const lines={ocean:[],forearc:[],continent:[]}
+function boundaries(block,rows,d,attached) {
+  const lines={ocean:[],forearc:[],continent:[],suture:[],rear:[]}
   const flank=west.trench.map(([x,u])=>[x-d,u])
   lines.ocean.push([...flank.filter(p=>p[1]<block.south),[rows[0].T-d,block.south]],
     [[rows.at(-1).T-d,block.north],...flank.filter(p=>p[1]>block.north)])
+  if (attached) {
+    lines.suture.push(rows.map(q=>[q.B,q.u]))
+    lines.rear.push(rows.map(q=>[q.F,q.u]))
+    return lines
+  }
   let previous=null
   for (let i=1;i<rows.length;i++) {
     const a=rows[i-1],b=rows[i]
@@ -205,25 +219,40 @@ function boundaries(block,rows,d) {
 // The nearer side of M1 starts loading at the trench, Noria's continental
 // belt only once its own rim arrives. Colour levels are nested contours.
 function belts(rows,loads,land,limitX) {
-  const sections=rows.map(r=>{
+  return contoursFor(rows.map(r=>{
     const limit=land?r.land:r.touch
     const length=loads.reduce((v,s)=>v+s.weight*Math.max(0,s.to-Math.max(s.from,limit)),0)*scale(r.u)
     const capacity=land?Math.min(rock.landWidth/scale(r.u),.88*(limitX-r.B)):.78*(r.B-r.F)
     const strength=length<1e-8?0:-Math.expm1(-length/(land?rock.landScale:rock.blockScale))
     return {x:r.B,u:r.u,capacity,strength}
-  })
+  }),land?'land':'block')
+}
+
+// The old collision belt retreats inland from the new trench. Only the
+// exposed space on M1 can accommodate an arc at its newly active edge.
+function rearArc(rows,load,blockBelts) {
+  if (!load) return []
+  const old=blockBelts.filter(r=>!r.level).map(r=>r.ring.slice(r.ring.length/2).reverse())
+  return contoursFor(rows.map(r=>{
+    const limit=old.find(p=>p[0][1]<=r.u && r.u<=p.at(-1)[1])
+    const capacity=(limit?cut(limit,r.u).lon:r.B)-r.F
+    return {x:r.F,u:r.u,capacity,strength:-Math.expm1(-load*scale(r.u)/rock.blockScale)}
+  }),'rear')
+}
+
+function contoursFor(sections,side) {
   const ranges=[]
   for (const level of contours) {
     let line=[],edge=[]
     const append=(x,u,width)=>{
       line.push([x,u])
-      edge.push([x+(land?1:-1)*width,u])
+      edge.push([x+(side==='block'?-1:1)*width,u])
     }
     function finish() {
       if (line.length>1) {
         const ring=[...line,...edge.reverse()]
         const size=area(ring)
-        if (size>1e-8) ranges.push({level,ring,area:size,side:land?'land':'block'})
+        if (size>1e-8) ranges.push({level,ring,area:size,side})
       }
       line=[]; edge=[]
     }
@@ -243,26 +272,37 @@ function belts(rows,loads,land,limitX) {
 }
 
 export function collisionAt(contact,d) {
-  const {block,loads}=contact
+  const {block,loads,attachedAt,openedAt,deficit,rearLoad}=contact
+  const attached=attachedAt!=null,opened=openedAt!=null
+  const shortening=attached?block.detach:d
+  const shift=Math.max(0,d-shortening)
   const rows=sections(block,d)
   const blockBelts=belts(rows,loads,false), landBelts=belts(rows,loads,true,block.interior-d)
   const surfaceArea=ranges=>ranges.reduce((a,r)=>a+(r.level?0:r.area),0)
-  const geometry=replaceMargin(block,rows,d)
-  const lines=boundaries(block,rows,d)
+  const rearBelts=rearArc(rows,rearLoad,blockBelts)
+  const geometry=replaceMargin(block,rows,d,attached)
+  const lines=boundaries(block,rows,d,attached)
+  const ring=shift?block.original.ring.map(([x,u])=>[x-shift,u]):block.original.ring
+  // The jump sweeps no material. Measure the two disjoint ocean domains
+  // separately so the transferred continent never counts as consumption.
+  const sweptFront=attached?[...lines.ocean[0],...block.near,...lines.ocean[1]]:geometry.front
+  const rearSweep=shift>EPS?[...block.far,...lines.rear[0].slice().reverse()]:[]
   const first=rows[0],last=rows.at(-1)
   let forearc=0,continental=0,connected=0,touching=0
   for (let i=1;i<rows.length;i++) {
     const a=rows[i-1],b=rows[i]
     const distance=RADIUS*(Math.asin(b.u)-Math.asin(a.u))
     const strip=RADIUS**2*(b.u-a.u)/2
-    const land=Math.max(0,d-a.land)+Math.max(0,d-b.land)
-    const all=Math.max(0,d-a.touch)+Math.max(0,d-b.touch)
+    const land=Math.max(0,shortening-a.land)+Math.max(0,shortening-b.land)
+    const all=Math.max(0,shortening-a.touch)+Math.max(0,shortening-b.touch)
     forearc+=(all-land)*strip
     continental+=land*strip
     if (d>=(a.land+b.land)/2-EPS) connected+=distance
     if (d>=(a.touch+b.touch)/2-EPS) touching+=distance
   }
-  return {...geometry,block,rows,lines,blockBelts,landBelts,forearc,continental,connected,touching,
+  return {...geometry,block,ring,rows,lines,blockBelts,landBelts,rearBelts,forearc,continental,connected,touching,
+    shift,attached,opened,attachedAt,openedAt,deficit,sweptFront,rearSweep,rearArea:surfaceArea(rearBelts),
+    owner:attached?west.name:'exterior',
     span:RADIUS*(Math.asin(last.u)-Math.asin(first.u)),shortenedArea:forearc+continental,
     blockArea:surfaceArea(blockBelts),landArea:surfaceArea(landBelts)}
 }
@@ -273,7 +313,7 @@ export function collisionAt(contact,d) {
 export function exposedArcs(ranges,impact,d) {
   if (!impact?.touching) return ranges
   const {block,lines,rows,landBelts}=impact
-  const pins=[...lines.forearc,...lines.continent]
+  const pins=[...lines.forearc,...lines.continent,...lines.suture]
   const ends=new Set(pins.flatMap(line=>[line[0][1],line.at(-1)[1]]))
   const inland=landBelts.filter(r=>!r.level).map(r=>r.ring.slice(r.ring.length/2).reverse())
   return ranges.flatMap(range=>{
@@ -309,6 +349,6 @@ export function exposedArcs(ranges,impact,d) {
 
 export function collisionBelt(impact,lon,u,land=false) {
   if (!impact || !inBlock(impact.block,u)) return null
-  const ranges=land?impact.landBelts:impact.blockBelts
+  const ranges=land?impact.landBelts:[...impact.blockBelts,...impact.rearBelts]
   return ranges.find(r=>!r.level && contains(r.ring,lon,u))??null
 }

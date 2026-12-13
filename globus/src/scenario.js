@@ -88,7 +88,11 @@ export const microcontinent = {
   // Illustrative horizontal response scales in km, erosion time in Myr.
   blockScale:235, landScale:275, landWidth:315, decay:26,
   // Fraction of the imposed western drive after the entire block has jammed.
-  jammedSpeed:.25
+  jammedSpeed:.25,
+  // Equivalent shortening and blocked drive, in mean widths of the block.
+  // The original experiment uses a very strongly bonded base.
+  basal:{min:1,max:4,reference:4,example:1.3},
+  rear:{min:.1,max:2,example:.25}
 }
 
 // Initial angular speeds about the common pole, in radians per Myr. The

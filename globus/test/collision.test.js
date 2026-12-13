@@ -7,6 +7,7 @@ import { collisionDates, crossSection, moveMargin, sectionAt } from '../src/coll
 import { incomingAt, milestones } from '../src/subduction.js'
 
 const run=baseline.withBlock(0)
+const welded=run.withBlock(-2).withMaterial({basal:1.3,rear:.25})
 const u=lat=>Math.sin(lat*DEG)
 const near=(a,b,tol=1e-7)=>assert.ok(Number.isFinite(a) && Math.abs(a-b)<tol,a+' vs '+b)
 const when=(r,type)=>collisionDates(r.block,r).find(e=>e.type===type).t
@@ -151,31 +152,36 @@ test('Complete contact slows the actual drive, changes spreading and recalculate
 
 test('Shortening and the loss of oceanic crust balance spreading through the whole run',()=>{
   const cases=[run,run.withBlock(6),run.withBlock(-2).withDrive(0,-1,2),
+    welded,welded.withDrive(0,-1,2),welded.withBlock(6).withDrive(0,-1,2),
     run.withDrive(36,-1,0).withDrive(63,-1,1.9).withDrive(44,1,0)]
   const old=area(snapshot(0).exterior)
   for (const r of cases) for (const t of [0,20,30.5,35,43,51,78.5,80,87,98,100]) {
     const f=at(t,r),m=f.impact,w=f.plates[0]
-    near(area(f.exterior),f.remainingArea+m.block.original.area,1e-5)
+    near(area(f.exterior),f.remainingArea+(m.attached?0:m.block.original.area),1e-5)
     near(f.remainingArea+f.consumedArea+m.block.original.area,old,1e-5)
     near(f.consumedArea+f.shortenedArea,f.formedArea,1e-5)
-    near(area(w.swept),total(w.incoming.flatMap(i=>i.retired)),1e-5)
+    near(area(w.swept)+area(w.rearSweep),total(w.incoming.flatMap(i=>i.retired)),1e-5)
+    near(area(w.rearSweep),w.rearConsumedArea,1e-5)
     near(area(w.surface.ring)+m.continental,area(fragments[0].ring),1e-5)
     near(area(w.surface.inherited)+m.forearc,area(fragments[0].inherited),1e-5)
     near(m.forearc+m.continental,f.shortenedArea)
     assert.ok(m.forearc>=-1e-6 && m.continental>=0)
-    assert.ok(m.blockArea<=m.block.original.area)
+    near(area(m.ring),m.block.original.area,1e-5)
+    assert.ok(m.blockArea+m.rearArea<=m.block.original.area)
     for (const source of w.incoming.filter(i=>i.source.shielded)) {
       assert.equal(source.retired.length,0)
-      assert.ok(milestones(source.source,r).every(e=>e.t===null))
+      assert.ok(milestones(source.source,r).every(e=>e.t===null || e.t>t))
     }
   }
 })
 
 test('Polygon slices tile both lateral faults, the closing forearc and the compressed margin',()=>{
-  for (const r of [run,run.withDrive(0,-1,2).withBlock(-2)]) for (const t of [0,33,44,80,90,100]) {
+  const cases=[run,run.withDrive(0,-1,2).withBlock(-2),welded,welded.withDrive(0,-1,2),
+    welded.withBlock(6).withDrive(0,-1,2)]
+  for (const r of cases) for (const t of [0,33,44,80,90,100]) {
     const f=at(t,r),w=f.plates[0],parts=w.incoming.flatMap(m=>m.parts)
     const surfaces=[...parts.map(part=>[part.ring,0,'exterior']),
-      [r.block.original.ring,0,'microcontinent'],[w.surface.ring,w.turn,'continent'],
+      [f.impact.ring,0,'microcontinent'],[w.surface.ring,w.turn,'continent'],
       [w.surface.inherited,w.turn,'inherited']]
     for (const y of [45.99999,46.00001,46.52,47.87,48,48.76,49.98,50.35,50.99999,51.00001].map(u)) {
       const cuts=surfaces.flatMap(([ring,angle,kind])=>slices(ring,y,angle)

@@ -36,13 +36,17 @@ export function crustPolygon({id,side,trench,near,far,older=null,younger=null,se
   return material({id,side,sector,index,older,younger,near,far},rows)
 }
 
-function material(meta,rows) {
+function material(meta,rows,cutRows=rows) {
   const {id,side}=meta
   const south=rows[0].u,north=rows.at(-1).u
   const original={...polygon(rows,side),id,parent:null,separatedAt:null}
-  const first=Math.min(...rows.map(r=>r.lo)), last=Math.max(...rows.map(r=>r.hi))
-  const source={...meta,south,north,original,first,last,splits:splitDistances(rows)}
-  const history=first<=EPS ? [{t:0,type:'contact',id}] : []
+  // A complete strip keeps its simple original outline until a real cut.
+  // Additional bends needed to intersect a future trench belong to the
+  // cutter, not to the visible isochron. Newly cut parts use a single grid.
+  if (cutRows!==rows) original.cutRows=cutRows
+  const first=Math.min(...cutRows.map(r=>r.lo)), last=Math.max(...cutRows.map(r=>r.hi))
+  const source={...meta,south,north,original,first,last,splits:splitDistances(cutRows)}
+  const history=!meta.shielded && first<=EPS ? [{t:0,type:'contact',id}] : []
   return {source,parts:[original],retired:[],history,remainingArea:original.area,consumedArea:0}
 }
 
@@ -132,7 +136,7 @@ function clip(part,side,d) {
     keep.push({u,front,lo:edge,hi})
     lost.push({u,front,lo,hi:edge})
   }
-  const rows=part.rows
+  const rows=part.cutRows??part.rows
   append(rows[0])
   for (let i=1;i<rows.length;i++) {
     for (const row of intersections(rows[i-1],rows[i],d)) append(row)
@@ -149,7 +153,7 @@ export function beyondEdge(rows) {
 
 // Clip a pre-existing strip to one side of the block. The same cutter
 // used for subduction can follow a ragged coast if distances are measured
-// from that coast. Restore trench coordinates for the subsequent simulation.
+// from that coast. Behind M1 this is also the future trench position.
 // Preserve the original isochrons for age interpolation across partial strips.
 function besideBlock(item,edge,trench,shielded) {
   const {source:s}=item
@@ -160,33 +164,45 @@ function besideBlock(item,edge,trench,shielded) {
     return {u,front,lo:side*(cut(near,u).lon-front),hi:side*(cut(far,u).lon-front)}
   })
   if (rows.every(r=>shielded ? r.hi<=0 : r.lo>=0)) return []
-  if (rows.every(r=>shielded ? r.lo>=0 : r.hi<=0)) {
-    s.shielded=shielded
-    return [item]
+  if (!shielded && rows.every(r=>r.hi<=0)) return [item]
+  const meta={side,shielded,rear:shielded,sector:s.sector,index:s.index,older:s.older,younger:s.younger}
+  if (shielded && rows.every(r=>r.lo>=0)) {
+    return [material({...meta,id:s.id,near,far},s.original.rows,rows)]
   }
   const pieces=clip({rows},side,0)[shielded?'keep':'lost']
   return pieces.map((piece,i)=>{
-    const restored=piece.rows.map(r=>{
+    const restored=shielded ? piece.rows : piece.rows.map(r=>{
       const front=cut(trench,r.u).lon,offset=side*(r.front-front)
       return {front,u:r.u,lo:Math.max(0,r.lo+offset),hi:r.hi+offset}
     })
     const boundary=key=>restored.map(r=>[r.front+side*r[key],r.u])
     const id=s.id+(pieces.length>1 ? String.fromCharCode(97+i) : '')
-    return material({id,side,shielded,sector:s.sector,index:s.index,older:s.older,younger:s.younger,
+    return material({...meta,id,
       near:boundary('lo'),far:boundary('hi'),isochrons:{near,far}},restored)
+  })
+}
+
+// Activation changes the boundary, not the age, area or identity of any
+// strip. Record a first contact now only where the new trench actually lies.
+export function openRear(crust,t,offset) {
+  return crust.map(item=>{
+    const {source}=item
+    if (!source.shielded) return item
+    const history=source.first<=EPS ? [{t,type:'contact',id:source.id}] : []
+    return {...item,source:{...source,shielded:false,offset,openedAt:t},history}
   })
 }
 
 // Only the surviving polygons from the preceding checkpoint can reach the
 // trench. Retired rings remain in the archive and never change owner. Times
 // here delimit the actual sweep of each removed polygon, not the frame rate.
-export function subduct(crust,distance,speed,from,to) {
+export function subduct(crust,advance,speed,from,to) {
   if (!speed || from===to) return crust
-  const end=distance+speed*(to-from)
-  const timeAt=x=>Math.min(to,Math.max(from,from+(x-distance)/speed))
   return crust.map(item=>{
     const {source}=item
+    const distance=advance-(source.offset??0),end=distance+speed*(to-from)
     if (source.shielded || !item.parts.length || end<source.first-EPS) return item
+    const timeAt=x=>Math.min(to,Math.max(from,from+(x-distance)/speed))
     const history=item.history.slice()
     if (!history.length) history.push({t:timeAt(source.first),type:'contact',id:source.id})
     // At first contact the surface is intact. A pause right here must
@@ -268,5 +284,5 @@ export function milestones(source,run) {
   const events=[{type:'contact',distance:first},...splits.map(distance=>({type:'split',distance})),
     {type:'consumed',distance:last}]
   return events.map(e=>({...e,
-    t:source.shielded ? null : e.distance===0 ? 0 : run.reached(side,e.distance)}))
+    t:source.rear ? run.rearReached(e.distance) : e.distance===0 ? 0 : run.reached(side,e.distance)}))
 }

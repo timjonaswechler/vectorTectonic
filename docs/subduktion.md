@@ -28,7 +28,9 @@ Der aktive Rücken bildet im Inneren des Beckens neue Streifen. Bei der vorgegeb
 
 ### Was sich mit M1 ändert
 
-Bei der [Kollision](kollision.md) unterteilt der Block den bisherigen Abschnitt W3. Südlich von M1 bleibt W3, nördlich folgt W4. Dazwischen bezeichnet **WK** den Boden vor M1 und **WR** den Boden hinter M1. Die Kontur des Blocks schneidet die ursprünglichen Altersstreifen. Getrennte Ausgangsstücke erhalten einen Kleinbuchstaben, etwa `WR-01a` und `WR-01b`. Die Entstehungszeit einer Probe folgt weiter aus den ursprünglichen Alterslinien. M1 hält den Graben an seiner Vorderseite fest. Boden hinter dem Block ist in dieser Variante geschützt und im SVG mit `data-shielded="true"` markiert.
+Bei der [Kollision](kollision.md) unterteilt der Block den bisherigen Abschnitt W3. Südlich von M1 bleibt W3, nördlich folgt W4. Dazwischen bezeichnet **WK** den Boden vor M1 und **WR** den Boden hinter M1. Die Kontur des Blocks schneidet die ursprünglichen Altersstreifen. Getrennte Ausgangsstücke erhalten einen Kleinbuchstaben, etwa `WR-01a` und `WR-01b`. Die Entstehungszeit einer Probe folgt weiter aus den ursprünglichen Alterslinien. M1 hält den Graben an seiner Vorderseite fest. Boden hinter dem Block ist zunächst geschützt und im SVG mit `data-shielded="true"` markiert.
+
+Bei der [Akkretion](akkretion.md) geht M1 an Noria über. Allein dadurch ändert sich an den WR-Streifen noch nichts. Erst ein Grabensprung hebt den Schutz auf. Jetzt zählt der zurückgelegte Weg ab der äußeren Kante von M1. Alter, Kennung und Restflächen des Streifens bleiben beim Wechsel erhalten. Mit **Akkretion → Beispiel → WR-01 verfolgen** kannst du den ersten Kontakt, die Teilung und das Abtauchen dieses Streifens beobachten.
 
 ## Wie der Schnitt funktioniert
 
