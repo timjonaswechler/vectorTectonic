@@ -1,12 +1,19 @@
 # vectorTectonic · Projektüberblick
 
-**Stand 3.3** (`218fc64`). Ein Ozean öffnet sich, alter Ozeanboden taucht ab und ein Mikrokontinent kann an Noria anwachsen. **Der junge Ozean kann sich noch nicht wieder schließen.** Sein Boden erreicht im heutigen Plattennetz keinen Graben.
+**Aktuell arbeiten wir im [Tektonik-Labor](labor/README.md).** Vier Versuche untersuchen Drehung, lokale Relativbewegung, Verformung und Gebirgsbildung. In [04 Gebirge](labor/README.md#04-gebirge) kannst du im Querschnitt verfolgen, wie sich beide Platten stauchen und verdicken. Ändere die Festigkeit oder erlaube einer Platte, unter die andere zu gleiten. Der [Globus](globus/README.md#globus-öffnen) bleibt als Referenz auf Stand 3.3 erhalten.
 
-[Globus öffnen und bedienen](globus/README.md#globus-öffnen) · [Offene Ungenauigkeiten](#offene-ungenauigkeiten) · [Weiterer Plan](#weiterer-plan) · [Projektidee](docs/projektentwurf.md) · [Quellen](docs/quellen.md)
+[Labor öffnen und ausprobieren](labor/README.md#labor-öffnen) · [Globus bedienen](globus/README.md#globus-öffnen) · [Offene Ungenauigkeiten](#offene-ungenauigkeiten) · [Weiterer Plan](#weiterer-plan) · [Projektidee](docs/projektentwurf.md) · [Quellen](docs/quellen.md)
+
+## Zwei Beobachtungen an M1 nachstellen
+
+1. **Die harte Kerbe.** Im Labor unter **03 Verformung** die Kopplung auf null setzen und wieder erhöhen. Die gestrichelte Linie zeigt den Rand unabhängiger Streifen. Die Punkte A und B zeigen, wie weit sich der Einfluss des Blocks ausbreitet. [Kontakt und Entlastung](labor/README.md#03-verformung)
+2. **Der schmale Gebirgsrest.** Unter **04 Gebirge → Plattenbewegung** mit **Von vorn** starten. Der Kontakt wandert an A entlang. Ältere, helle Bereiche bleiben auf dem Material von A zurück. Unter **Rastertest** kannst du zusätzlich prüfen, ob schon das Verbinden weit auseinanderliegender Messpunkte einen falschen Keil erzeugt. [Messung und Gegenprobe](labor/README.md#rastertest)
+
+Die Versuche isolieren mögliche Ursachen. Die [Kontaktregel von M1](docs/kollision.md) und die [Gebirgsberechnung im Globus](globus/src/orogeny.js) sind unverändert.
 
 ## Was im Globus funktioniert
 
-Der Globus berechnet die Bewegung auf der Kugel und zeichnet die Kruste als Vektorflächen. Über 100 Mio. Jahre bewegen sich Noria und Talas relativ zu einer ruhenden Außenplatte. Sie trägt auf Wunsch den Mikrokontinent **M1**.
+Der Globus berechnet die Bewegung auf der Kugel und zeichnet die Kruste als Vektorflächen. Über 100 Mio. Jahre bewegen sich Noria und Talas relativ zu einer ruhenden Außenplatte. Sie trägt auf Wunsch den Mikrokontinent **M1**. **Der junge Ozean kann sich noch nicht wieder schließen.** Sein Boden erreicht im heutigen Plattennetz keinen Graben.
 
 | Schritt | Wo du es siehst | Was im Lauf entsteht |
 |---|---|---|
@@ -44,7 +51,9 @@ Die [Tests](globus/test) prüfen unter anderem Flächenbelegung, Materialgeschic
 
 ## Weiterer Plan
 
-**Vorschlag für den nächsten kleinen Schritt.** Genaue Ereigniszeiten sichtbar machen und im Gebirgsdiagramm markieren, wann bestehende Fläche die Platte wechselt.
+**Zuerst die [Einzelversuche](labor/README.md#vor-der-übernahme-in-den-globus).** In Versuch 04 reagieren beide Platten auf Kontaktdruck. Neu gestauchte Oberkruste kann sich entlang des Randes verteilen. Als Nächstes untersuchen wir, wie sich ein frei verformbares Netz im Vergleich zu diesen gekoppelten Reihen verhält. Erst nach den Prüfungen auf der Kugel kombinieren wir die Mechanismen. Die folgenden Erweiterungen des Globus sind zurückgestellt.
+
+Für den Referenzglobus bleibt der Vorschlag bestehen, genaue Ereigniszeiten sichtbar zu machen und den Plattenwechsel vorhandener Gebirgsfläche im Diagramm zu markieren.
 
 **Aus Schritt 3 noch offen** sind die Entstehungsgeschichte von M1, das Abscheren einzelner Teile, die schrittweise Ausbreitung eines neuen Grabens und Kollisionen mit Inselbögen.
 

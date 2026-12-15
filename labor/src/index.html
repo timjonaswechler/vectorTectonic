@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tektonik-Labor · vectorTectonic</title>
+  <style>/*STYLE*/</style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 36 36" width="36" height="36" fill="none" aria-hidden="true">
+        <circle cx="18" cy="18" r="17" fill="#116c66"/>
+        <g stroke="#c3ecd8" stroke-linecap="round" stroke-width="1.55">
+          <path d="M3 19Q9 20 12 13T24 3M5 24Q13 23 16 15T31 9M9 29Q17 26 20 19T33 15M16 33Q21 30 25 23T33 21"/>
+        </g><circle cx="18.3" cy="11.9" r="2.8" fill="#f3c585" stroke="#116c66" stroke-width="1.25"/>
+      </svg>
+      <span>vector<strong>Tectonic</strong></span><b>Labor</b>
+    </div>
+    <nav id="studies" aria-label="Versuche"></nav>
+    <button id="about" class="quiet" aria-haspopup="dialog"><i data-icon="book"></i> Anleitung &amp; Quellen</button>
+  </header>
+  <main>
+    <section class="figure" aria-label="Kugelansicht und Messwerte">
+      <div class="field">
+        <svg id="scene" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Verformung auf der Kugel" tabindex="0" stroke-linecap="round" stroke-linejoin="round" font-family="system-ui, sans-serif"></svg>
+        <div class="mapbar">
+          <span id="status"></span>
+          <div class="tools">
+            <button id="overview" title="Zwischen Kugel und Ausschnitt wechseln"><i data-icon="globe"></i><span>Kugel</span></button>
+            <div class="paired">
+              <button id="zoomOut" aria-label="Verkleinern" title="Verkleinern"><i data-icon="minus"></i></button>
+              <button id="zoomIn" aria-label="Vergrößern" title="Vergrößern"><i data-icon="plus"></i></button>
+            </div>
+            <button id="home" aria-label="Ansicht zentrieren" title="Ansicht zentrieren"><i data-icon="centre"></i></button>
+          </div>
+        </div>
+        <div id="scale" title="Maßstab in der Bildmitte"></div>
+        <div class="mapfoot"><span class="drag"><i data-icon="drag"></i><span id="gesture"></span></span>
+          <button id="export" title="Aktuelle Vektoransicht speichern"><i data-icon="download"></i> SVG</button>
+        </div>
+      </div>
+      <div id="legend" aria-label="Legende"></div>
+      <div id="balance" hidden>
+        <select id="transect" aria-label="Lage des Schnitts auf B">
+          <option value="480">Schnitt Nord</option>
+          <option value="0">Schnitt Mitte</option>
+          <option value="-480">Schnitt Süd</option>
+        </select>
+        <div class="distribution">
+          <div class="amounts"><span id="amountA"></span><span id="overlap"></span><span id="amountB"></span></div>
+          <div class="shares" aria-hidden="true"><i></i><i></i><i></i></div>
+        </div>
+        <button id="sectionView" type="button">Querschnitt</button>
+      </div>
+      <dl id="readings" aria-label="Messwerte"></dl>
+    </section>
+    <aside aria-labelledby="heading">
+      <div class="trial"><span id="index"></span>
+        <button id="reset" class="quiet"><i data-icon="reset"></i>Zurücksetzen</button>
+      </div>
+      <div id="mountainModes" role="group" aria-label="Ansicht in Versuch 04" class="segmented" hidden>
+        <button data-mode="gebirgsspur">Plattenbewegung</button>
+        <button data-mode="rastertest">Rastertest</button>
+      </div>
+      <h1 id="heading"></h1>
+      <p id="question"></p>
+      <div id="controls"></div>
+      <div class="observation">
+        <div class="label"><i data-icon="eye"></i>Beobachtung</div>
+        <p id="note"></p>
+      </div>
+    </aside>
+  </main>
+  <dialog id="guide" aria-labelledby="guideTitle">
+    <form method="dialog"><button class="quiet" aria-label="Schließen" autofocus><i data-icon="close"></i></button></form>
+    <div class="label" id="guideIndex"></div>
+    <h2 id="guideTitle"></h2>
+    <div id="instructions"></div>
+  </dialog>
+  <noscript>Für die Berechnung und die Karte muss JavaScript aktiviert sein.</noscript>
+  <script>/*CODE*/</script>
+</body>
+</html>
