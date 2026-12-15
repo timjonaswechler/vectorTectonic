@@ -46,7 +46,13 @@ Alle Materialpunkte bleiben in ihrer Reihe. Deren Dicke steigt um den Faktor `1 
 
 ## 04 Gebirge
 
-**Plattenbewegung** startet bei 80 Mio. Jahren. Wähle **Schnitt Mitte → Querschnitt**. Links siehst du die grüne Platte A, rechts die blaue Platte B. Die dünnen Linien im Inneren helfen, die Verbiegung zu erkennen. Die orange Kappe zeigt, wo sich nach dem Abtrag noch zusätzliches Krustenmaterial befindet. Die Dicke ist überhöht.
+**Plattenbewegung** startet bei 80 Mio. Jahren. Wähle **Schnitt Mitte → Querschnitt**. Links siehst du die grüne Platte A, rechts die blaue Platte B. Jeder Streifen zwischen den senkrechten Linien war anfangs 300 km breit. Die waagerechten Linien zeigen die Verbiegung. Orange markiert zusätzliches Krustenmaterial aus bleibender Stauchung. Die Dicke ist überhöht.
+
+**Wo verkürzt sich die Platte?** Klicke einen Streifen an oder wähle ihn mit den Pfeilen über dem Schnitt. Bei fokussierter Grafik funktionieren auch `←` und `→`. Die Anzeige nennt die ursprüngliche Breite, die jetzige Breite und die prozentuale Änderung. Spule auf 20 Mio. Jahre zurück. Beim ersten Kontakt sind alle Streifen noch 300 km breit. Springe dann auf 80 Mio. Jahre.
+
+- Bei **A** misst der Streifen am Kontakt rund **169 km**, bei **B** rund **182 km**. Die beiden äußersten Streifen im Hinterland messen weiterhin **300 km**. Sie haben ihre Lage geändert und ihre Breite behalten.
+- Klicke auf die Zwischenräume weiter innen. Die Stauchung verändert sich über mehrere Zellen. Bei großer Belastung kann die betroffene Zone eine kleine oder weiche Platte weit durchziehen.
+- Die Messung bezieht sich auf den gewählten Schnitt und dieselben Ausgangsabstände quer zum Rand. Beim seitlichen Gleiten wandert der Schnitt mit B über wechselnde Reihen von A. Die weißen Spuren auf der Karte verfolgen dagegen zwei einzelne Materialpunkte. Auch der SVG-Export enthält den markierten Abschnitt und die Messung.
 
 Im Beispiel haben sich die Platten um 960 km angenähert. Die ersten 240 km schließen den Abstand. Der Balken unter der Ansicht verteilt die übrigen **720 km** am gewählten Schnitt. Alle Angaben sind gerundete Modellwerte.
 
@@ -62,7 +68,7 @@ Im Beispiel haben sich die Platten um 960 km angenähert. Die ersten 240 km schl
 
 Mit **Zur Karte → Von vorn** läuft die Bewegung ab dem unverformten Zustand. Die gestrichelten Umrisse markieren die Startlage. Die weißen Spuren folgen zwei Materialpunkten. Die feine Linie mit den kleinen Endpunkten markiert die Lage des Schnitts. **Schnitt Nord**, **Mitte** und **Süd** folgen B. Beim Gleiten gerät auf A immer wieder anderes Material in diesen Schnitt.
 
-- **Gelbe Pfeile** zeigen die Annäherung. Nach dem Kontakt verkürzen sich die Gitterzellen beider verformbarer Platten.
+- **Gelbe Pfeile** zeigen die Annäherung. Unter Druck rücken Gitterlinien in den betroffenen Abschnitten beider Platten zusammen. Außerhalb dieser Zone kann das Gitter seine Abstände behalten.
 - **Türkise Pfeile** zeigen das vorgegebene Gleiten. Bei positivem Wert wandert B relativ zu A nach Norden. **Seitlicher Transport** wirkt zusätzlich innerhalb jeder Platte. Er verteilt einen Teil der neu gestauchten Oberkruste entlang des Randes.
 - **Orange** markiert verdickte Bereiche mit neuer bleibender Stauchung im letzten Schritt. **Sandfarben** sind verdickte Bereiche ohne solche Stauchung. Dunklere Töne zeigen stärkere Verdickung.
 
@@ -81,6 +87,8 @@ Beginne jede Probe mit **Zurücksetzen**. Ändere jeweils nur eine Einstellung.
 ### Quellen und Modellgrenzen
 
 [Worldbuilding Pasta über versetzte Kollisionen](https://worldbuildingpasta.blogspot.com/2020/01/an-apple-pie-from-scratch-part-va.html#complexcollisions) beschreibt zeitlich unterschiedliche Kontakte entlang einer Grenze. [Adding Orogenies](https://worldbuildingpasta.blogspot.com/2020/06/an-apple-pie-from-scratch-part-v.html#addingorogenies) unterscheidet aktive und ehemalige Abschnitte. Der USGS beschreibt am Himalaya die [Verformung beider Platten](https://pubs.usgs.gov/gip/dynamic/understanding.html) und die [Unterschiebung Indiens unter Eurasien](https://pubs.usgs.gov/of/2010/1083/j/).
+
+[Zheng und Kollegen, 2017, Abschnitt 3.2](https://eprints.whiterose.ac.uk/id/eprint/121821/9/Zheng_et_al-2017-Journal_of_Geophysical_Research__Solid_Earth.pdf#page=12) zeigen anhand von 25 Jahren GPS-Daten für Indien und Eurasien fast unverformte Blöcke neben schmalen und breiten Verformungszonen. [Penn State zur Isostasie](https://courses.ems.psu.edu/geosc10/node/2032) veranschaulicht, weshalb ein großer Teil der zusätzlichen Krustendicke unter der Oberfläche liegt.
 
 [Modelle für Tibet](https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2023.1153744/full) untersuchen, wie unterschiedliche Festigkeiten die Verformung räumlich verteilen. [Erdős und Kollegen](https://doi.org/10.1029/2024JB029509) untersuchen die Rolle tiefer Schwächezonen bei der Akkretion von Mikrokontinenten. [Garzione und Kollegen](https://pubs.usgs.gov/publication/70198471) zeigen regional unterschiedliche Verläufe von Krustenverkürzung und Hebung in den zentralen Anden.
 
@@ -101,11 +109,23 @@ Der [Kontaktlöser](src/collision.js) koppelt die Reihen jeder Platte an ihre Na
 
 Die Federsteifigkeit ist proportional zum Modul und umgekehrt proportional zur Ausgangsbreite `W`. Die Kopplungslänge skaliert mit `W`. Aus der Fließgrenze in Kilometern `Y` ergibt sich `p = max(p_alt, (e − Y) / H)`. Nur die zugelassene untere Seite kann im Kontakt zusätzlich Material unterschieben. Dort gilt `u = max(u_alt, (e − 0,095 × W) / 0,35)`. Bereits unterschobenes Material bleibt seiner Reihe zugeordnet. Die Überlagerung wird in der Bilanz einmal gezählt.
 
+### Wie weit die Stauchung ins Innere reicht
+
+Der Löser bestimmt zunächst, wie viel jede Seite insgesamt aufnimmt. Die [örtliche Verteilung](src/localization.js) berechnet daraus für jede Reihe eine Reichweite. Im Versuch nimmt die übertragene Last zum Inneren hin linear ab. Für das Grundprofil ist die Verkürzung pro verbliebenem Kilometer proportional zum Quadrat dieser Last. Die Reichweite wächst mit der Belastung. Sie ist auf die verbliebene Breite der Reihe begrenzt.
+
+- Der Längenparameter `λ` ist der relative Modul aus der Tabelle mal 1.000 km. Die Reichweite in der verkürzten Reihe beträgt `min(W − z, ∛(3 λ² z))`. Bei gleichem Rückversatz reicht der Einfluss in festerem Material weiter.
+- Der elastische Anteil fällt zum Hinterland hin glatt auf null. Die Korrektur an der Naht verbindet beide Seiten und lässt die Materialmenge je Reihe unverändert. Die Unterschiebung beansprucht einen eigenen Teil des Vorschubs.
+- Die Position jeder Gitterlinie folgt aus der Krustenmenge zwischen Linie und Kontakt vor Abtrag und seitlichem Transport. Die Rechnung sucht den Ort, an dem das integrierte Profil die ursprüngliche Breite ergibt. Abtrag allein verschiebt keine Gitterlinie. Alle horizontalen Kilometerangaben im Schnitt folgen wie der Vorschub dem Äquatormaßstab.
+
+Das ist eine vereinfachte Verteilung innerhalb der gekoppelten Reihen. Das Modell löst kein lokales Kräftegleichgewicht für jede Zelle und berechnet keine einzelnen Störungen im Hinterland. Auch der als elastisch bezeichnete Anteil ist eine Modellgröße des Federversuchs.
+
 ### Vom Material zur Vektorfläche
 
 Bei aktivem **Seitlichem Transport** werden 35 % des Zuwachses von `p` entlang derselben Platte räumlich geglättet. Die Reichweite beträgt 180 km. Was eine Reihe abgibt, nehmen andere auf. An den Enden tritt kein Material aus. Die Rechnung gewichtet die Ausgangsstreifen nach ihrer Breite auf der Kugel. Aus dem Transport ergibt sich eine kleine seitliche Verschiebung der inneren Gitterpunkte. Der Abtrag entfernt den eingestellten Anteil der zusätzlichen Kruste je Mio. Jahre, auch während des Aufbaus.
 
-Der [Querschnitt](src/draw-section.js) verteilt die erhaltene zusätzliche Kruste zunächst über die vorderen 30 % der verkürzten Reihe. Erreicht die rechnerische Zusatzdicke eine Ausgangsdicke, verbreitert sich die Zone bis höchstens zur verbleibenden Breite. Zwei glatte Profile können den Kamm vom Kontakt ins Innere verschieben. Ihr Integral erhält die Materialmenge auf jeder Seite. Am Kontakt schließen die Oberflächen aneinander an. Die separat gezeichnete Zunge unter der Nachbarplatte enthält die unterschobene Menge.
+Die nach Abtrag und Transport erhaltene Zusatzkruste verteilt sich zunächst über die vorderen 30 % der verkürzten Reihe. Bei stärkerer Verdickung kann sich der Gürtel verbreitern. Er bleibt auf die betroffene Zone begrenzt. Zwei glatte Profile können den Kamm vom Kontakt ins Innere verschieben.
+
+Im [Querschnitt](src/draw-section.js) hebt ein Siebtel der zusätzlichen Dicke die Oberfläche an. Sechs Siebtel bilden eine tiefere Krustenwurzel. Dieses einfache isostatische Verhältnis ist eine Anschauungshilfe. Die Zunge unter der Nachbarplatte zählt in der gemeinsamen Säule einmal. Eine als starr eingestellte Platte B behält ihre Form. Der Maßstab bleibt beim Abspielen im selben Fenster fest.
 
 Die [Karte](src/draw-mountain.js) schneidet dasselbe Profil bei 10 %, 35 % und 70 % zusätzlicher Dicke aus bleibender Stauchung. Die Gebirgsfläche summiert auf beiden Platten die sphärischen Vektorflächen oberhalb von 10 %. Die Materialbilanz bezieht sich auf die Ausgangsstreifen, die Flächenanzeige auf die aktuelle Kugeloberfläche.
 
@@ -129,5 +149,5 @@ Voraussetzung ist Node.js mit npm. Im Ordner `labor` ausführen.
 
 1. `npm ci` installiert die festgelegten Abhängigkeiten.
 2. `npm run build` erzeugt die eigenständige `tektonikLabor.html`. Die Datei ist wie beim Globus vom Git-Verlauf ausgenommen.
-3. `npm test` prüft unter anderem die Kugelgeometrie, die analytische Vergleichslösung, die Kontaktkräfte beider Platten, die Materialbilanz, den Verlauf nach Eingriffen und die Flächenbilanz im Rastertest.
+3. `npm test` prüft unter anderem die Kugelgeometrie, die analytische Vergleichslösung, die Kontaktkräfte beider Platten, die Materialbilanz einzelner 300-km-Abschnitte, den Verlauf nach Eingriffen und die Flächenbilanz im Rastertest.
 4. `npx playwright install chromium` lädt bei Bedarf den Testbrowser. `npm run test:ui` baut neu und prüft die lokale Datei offline. Für WebKit zusätzlich `npx playwright install webkit` und dann `BROWSER=webkit npm run test:ui` ausführen.

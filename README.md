@@ -1,6 +1,6 @@
 # vectorTectonic · Projektüberblick
 
-**Aktuell arbeiten wir im [Tektonik-Labor](labor/README.md).** Vier Versuche untersuchen Drehung, lokale Relativbewegung, Verformung und Gebirgsbildung. In [04 Gebirge](labor/README.md#04-gebirge) kannst du im Querschnitt verfolgen, wie sich beide Platten stauchen und verdicken. Ändere die Festigkeit oder erlaube einer Platte, unter die andere zu gleiten. Der [Globus](globus/README.md#globus-öffnen) bleibt als Referenz auf Stand 3.3 erhalten.
+**Aktuell arbeiten wir im [Tektonik-Labor](labor/README.md).** Vier Versuche untersuchen Drehung, lokale Relativbewegung, Verformung und Gebirgsbildung. In [04 Gebirge](labor/README.md#04-gebirge) kannst du im Querschnitt einzelne 300-km-Abschnitte anklicken. Vergleiche, wie sich die Kruste am Kontakt und weiter im Platteninneren staucht und verdickt. Der [Globus](globus/README.md#globus-öffnen) bleibt als Referenz auf Stand 3.3 erhalten.
 
 [Labor öffnen und ausprobieren](labor/README.md#labor-öffnen) · [Globus bedienen](globus/README.md#globus-öffnen) · [Offene Ungenauigkeiten](#offene-ungenauigkeiten) · [Weiterer Plan](#weiterer-plan) · [Projektidee](docs/projektentwurf.md) · [Quellen](docs/quellen.md)
 

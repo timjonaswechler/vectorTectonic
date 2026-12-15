@@ -57,6 +57,22 @@ main { display:grid; grid-template-columns:minmax(0,1fr) clamp(350px,30.5vw,445p
 }
 #scene:active { cursor:grabbing }
 #scene.section { cursor:default; touch-action:auto }
+#scene [data-sample] { cursor:pointer }
+#scene [data-sample]:hover { fill-opacity:.16 }
+#sectionNav {
+  display:flex; align-items:center; background:#0f2735ed; border-radius:8px;
+  pointer-events:auto; border:1px solid #c0d5da46; overflow:hidden;
+}
+.field #sectionNav button { font-size:17px; border:0; border-radius:0 }
+#sampleReading {
+  text-align:center; font-size:13px; font-weight:550; color:#ffe09c;
+  width:202px; white-space:nowrap; padding:0 6px;
+}
+@media (max-width:570px) {
+  #scene.section~.mapbar { justify-content:center }
+  #scene.section~.mapbar #status { display:none }
+  #sampleReading { font-size:12px; width:194px }
+}
 #scene.section~.mapbar .tools,#scene.section~.mapfoot .drag,#scene.section~#scale { display:none }
 #scene [data-grab="drive"] { cursor:ew-resize }
 #scene [data-grab="shift"],#scene [data-grab="probe"] { cursor:ns-resize }

@@ -1,7 +1,10 @@
 import { Quaternion, Vector3 } from 'three'
 import { BLOCK, GAP, WIDTH, surface } from './contact.js'
 import { accumulate, blankMargin, margin, materials, solvePair } from './collision.js'
+import { baseAt, distanceInland, extraAt, reachFor, sectionIntervals, taper, thickness } from './localization.js'
 import { area, clamp, lerp, R } from './sphere.js'
+
+export { baseAt, extraAt, taper, thickness }
 
 // Time in Myr. The input speeds (mm/yr = km/Myr) are relative rates.
 // The moving contact traverses at most one material row per substep.
@@ -14,7 +17,6 @@ export const ACROSS = 1800
 // Keep the tracked points off the central transect even in a frontal run.
 export const MARKER_Y = -240
 export const initialRock = {materialA:'normal',materialB:'hard',dip:'none',spread:true}
-const FRACTION = 0.30
 export const LIMIT = 0.10
 export const initialMotion = { time:0, approach:12, slide:10, erosion:2 }
 
@@ -82,36 +84,6 @@ function advance(prev,rates,spec) {
   return {drive,shift,a:gain(a,prev.a),b:gain(b,prev.b)}
 }
 
-// All thicknesses are multiples of the initial crust. The elastic
-// shortening is accommodated in the base, and the surviving plastic
-// shortening supplies the cap. The basal tongue has its own budget.
-export const taper=t=>0.5+0.5*Math.cos(Math.PI*clamp(t,0,1))
-
-export function thickness(row,width) {
-  const length=width-row.z
-  // Once the cap is as thick as the original crust, broaden the zone
-  // before thickening further. Saturation is possible on a short plate.
-  const span=Math.min(length,Math.max(FRACTION*length,2*row.retained))
-  const base=1+row.elastic/length, peak=2*row.retained/span
-  return {length,span,base,peak,edge:row.edge??peak,edgeBase:base}
-}
-
-// t is distance inland divided by the span. Both the edge cosine and
-// the inland sin² lobe integrate to 1/2. Their blend meets the other
-// side without adding or removing rock from either specimen.
-export function extraAt({edge,peak},t) {
-  const f=taper(t)
-  return f*(edge+4*(peak-edge)*(1-f))
-}
-
-// Match the bases at contact, including the step at the top of a basal
-// tongue. Subtract the mean of the taper over the whole specimen, so
-// that joining the profiles never changes a side's cross-sectional area.
-export function baseAt({base,edgeBase,length,span},t) {
-  const mean=span/(2*length)
-  return base+(edgeBase-base)*(taper(t)-mean)/(1-mean)
-}
-
 // Invert the same profile to locate *both* edges of the mapped belt.
 // A crest displaced inland can leave the contact below the threshold.
 function beltBounds(row,threshold,width) {
@@ -133,6 +105,23 @@ export function basement(under,available) {
   if (!under) return {height:0,length:0}
   const height=Math.max(2*under/available,Math.min(0.65,Math.sqrt(under/300)))
   return {height,length:2*under/height}
+}
+
+// Heights are fractions of the undeformed crustal thickness, with the
+// original surface at zero. In a simple Airy column most of the additional
+// thickness is a root. Only the upper side carries a separate basal tongue.
+export function columnAt(cut,key,d) {
+  const row=cut[key], p=key==='a' ? cut.profileA : cut.profileB
+  const t=d/p.span, base=baseAt(p,t), cap=extraAt(p,t)
+  const {height,length}=cut.basal
+  const tongue=length && !row.under ? height*taper(d/length) : 0
+  let rise=(base-1+cap+tongue)/7
+  if (cut.rigidB) {
+    if (key==='b') rise=0
+    else if (row.under) rise*=1-taper(d/p.reach)
+  }
+  const bottom=base+cap-rise
+  return {rise,base,cap,bottom,tongue}
 }
 
 // Interpolate the threshold crossing between rows. Split colours halfway
@@ -178,34 +167,102 @@ export function placement(drive,shift) {
   }
 }
 
-// Convert cumulative flow past the two sides of a cell to a mean lateral
-// excursion of its upper crust. The parabolic profile in the normal direction
-// vanishes at the two margins. Its integral is 2/3 of the remaining width.
+// Lateral flow also tapers to zero at the inland end of the loaded
+// zone. Transported material can enter a neighbouring uncompressed row,
+// so the transport width has a lower limit of one coupling length.
+function transportWidth(spec,z) {
+  return Math.max(materials[spec.material].coupling??0,reachFor(spec.width,z,spec.transfer))
+}
 function lateral(spec,state,i) {
-  if (i===0 || i===spec.n-1) return 0
+  if (i===0 || i===spec.n-1 || spec.rigid) return 0
   const y=i*spec.step-spec.half
   const flux=(state.flux[i]+state.flux[i-1])/2
-  return 1.5*flux/((spec.width-state.z[i])*Math.cos(y/R))
+  return 1.5*flux/(transportWidth(spec,state.z[i])*Math.cos(y/R))
 }
 
-function interpolate(spec,values,y) {
-  const t=clamp((y+spec.half)/ROW,0,spec.n-1)
-  const i=Math.min(Math.floor(t),spec.n-2)
-  return lerp(values[i],values[i+1],t-i)
+// The same local profiles give both the positions of the original
+// material grid and the visible thickness. Keep the pre-erosion profile
+// separate, so that erosion alone can never move a marker.
+function rowAt(spec,state,i,moving) {
+  const y=i*ROW-spec.half, under=state.under[i],p=state.p[i],z=state.z[i]
+  const row={y,p,under,z,elastic:z-p-under,retained:state.retained[i],loss:state.loss[i],
+    reach:reachFor(spec.width,z,spec.transfer),offset:lateral(spec,state,i),
+    growing:moving && state.gain[i]>1e-7}
+  row.source=thickness({...row,retained:p},spec.width)
+  return row
 }
 
-// Grids and white markers follow the transported material, while the
-// contact constraint is imposed on the two facing boundaries.
-function materialRow(spec,state,i,f) {
-  const y=i*ROW-spec.half+4*f*(1-f)*lateral(spec,state,i)
-  return {y,z:interpolate(spec,state.z,y)}
-}
-
-function markerRows(spec,state) {
-  return {
-    a:materialRow(spec.a,state.a,(HALF+MARKER_Y)/ROW,0.25),
-    b:materialRow(spec.b,state.b,(BLOCK+MARKER_Y)/ROW,1-920/ACROSS)
+// When replaying a trace only its two material rows and their neighbours
+// are needed. Build the full set of rows only for the current snapshot.
+function rowAccess(spec,state,moving=false) {
+  const offset=(HALF+state.shift-BLOCK)/ROW
+  const pairs=[], wings=[]
+  function pair(j) {
+    if (pairs[j]) return pairs[j]
+    const a=rowAt(spec.a,state.a,offset+j,moving)
+    const b=rowAt(spec.b,state.b,j,moving)
+    const gap=Math.max(0,GAP-state.drive+a.z+b.z)
+    const closed=gap<1e-6
+    const basal=basement(a.under+b.under,a.under ? b.source.length : a.source.length)
+    if (closed) {
+      // The lower edge meets the base of the tongue. Limit the edge
+      // value so that the inland profile stays nonnegative.
+      const lower=a.under ? a.source : b.source
+      const shared=Math.min(a.source.compression,b.source.compression,4/3*lower.compression-basal.height)
+      a.source.edgeBase=1+shared+(a.under ? basal.height : 0)
+      b.source.edgeBase=1+shared+(b.under ? basal.height : 0)
+      a.source.edge=b.source.edge=Math.min(a.source.peak,b.source.peak)
+      a.edge=b.edge=Math.min(thickness(a,spec.a.width).peak,thickness(b,spec.b.width).peak)
+    }
+    return pairs[j]={a,b,gap,closed,basal}
   }
+
+  function left(i) {
+    const j=i-offset
+    if (j>=0 && j<spec.b.n) return pair(j).a
+    if (wings[i]) return wings[i]
+    const row=rowAt(spec.a,state.a,i,moving)
+    // Fade the edge correction beyond the two corners of B. A sudden
+    // switch here would distort a single 5 km strip in the grid.
+    const tip=clamp(j,0,spec.b.n-1),d=Math.abs(j-tip)*ROW
+    const length=materials[spec.a.material].coupling
+    if (d<length && pair(tip).closed) {
+      const end=pair(tip).a, fade=taper(d/length)
+      const shoulder=(value,peak,edge)=>peak ? value*(1-(1-edge/peak)*fade) : value
+      row.source.edgeBase=1+shoulder(row.source.compression,end.source.compression,end.source.edgeBase-1)
+      row.source.edge=shoulder(row.source.peak,end.source.peak,end.source.edge)
+      row.edge=shoulder(thickness(row,spec.a.width).peak,thickness(end,spec.a.width).peak,end.edge)
+    }
+    return wings[i]=row
+  }
+  return {a:left,b:j=>pair(j).b,pair}
+}
+
+function materialRow(spec,get,i,f) {
+  const row=get(i), rest=(1-f)*spec.width
+  const here=distanceInland(rest,row)
+  let y=row.y,z=row.z,d=here
+  if (row.offset && f>0 && f<1) {
+    const x=Math.min(1,here/transportWidth(spec,z))
+    y+=4*x*(1-x)*row.offset
+    if (y!==row.y) {
+      const t=clamp((y+spec.half)/ROW,0,spec.n-1)
+      const j=Math.min(Math.floor(t),spec.n-2)
+      const lo=get(j),hi=get(j+1)
+      z=lerp(lo.z,hi.z,t-j)
+      d=lerp(distanceInland(rest,lo),distanceInland(rest,hi),t-j)
+    }
+  }
+  return {y,z,f:f===0 || f===1 ? f : 1-d/(spec.width-z)}
+}
+
+function withMarkers(spec,state) {
+  const get=rowAccess(spec,state)
+  state.markers={
+    a:materialRow(spec.a,get.a,(HALF+MARKER_Y)/ROW,0.25),
+    b:materialRow(spec.b,get.b,(BLOCK+MARKER_Y)/ROW,1-920/ACROSS)
+  }
+  return state
 }
 
 export function ribbon(plate,profile) {
@@ -214,17 +271,13 @@ export function ribbon(plate,profile) {
   return [...edge,...inland.reverse()]
 }
 
-function plateSnapshot(spec,state,point,moving) {
-  const rows=Array.from(state.p,(p,i)=>{
-    const y=i*ROW-spec.half, under=state.under[i]
-    const row={y,p,under,z:state.z[i],retained:state.retained[i],loss:state.loss[i],
-      offset:lateral(spec,state,i),growing:moving && state.gain[i]>1e-7}
-    row.elastic=row.z-p-under
-    return row
-  })
-  return {...spec,rows,point,
-    at:y=>rows[(y+spec.half)/ROW],
-    materialPoint:(row,f)=>point(materialRow(spec,state,(row.y+spec.half)/ROW,f),f)}
+function plateSnapshot(spec,get,point) {
+  return {...spec,rows:Array.from({length:spec.n},(_,i)=>get(i)),point,
+    at:y=>get((y+spec.half)/ROW),
+    materialPoint(row,f) {
+      const current=materialRow(spec,get,(row.y+spec.half)/ROW,f)
+      return point(current,current.f)
+    }}
 }
 
 function mapBelts(plate) {
@@ -252,54 +305,29 @@ function snapshot(spec,state,rates,transect) {
   const {drive,shift}=state
   const moving=Boolean(rates.approach || rates.slide)
   const pose=placement(drive,shift)
-  const a=plateSnapshot(spec.a,state.a,pose.left,moving)
-  const b=plateSnapshot(spec.b,state.b,(r,f)=>pose.right((1-f)*ACROSS,r.y,r.z),moving)
-  const right=(x,y)=>pose.right(x,y,interpolate(spec.b,state.b.z,y))
-  const pairs=b.rows.map(row=>{
-    const other=a.at(shift+row.y)
-    const gap=Math.max(0,GAP-drive+other.z+row.z)
-    const closed=gap<1e-6
-    if (closed) {
-      const shared=Math.min(thickness(other,a.width).peak,thickness(row,b.width).peak)
-      other.edge=row.edge=shared
-    }
-    return {a:other,b:row,gap,closed}
-  })
-  // Continue the shape past each corner of B, fading into the free
-  // shoulder of A instead of switching profile in a single 5 km row.
-  for (const end of [pairs[0],pairs.at(-1)]) {
-    if (!end.closed) continue
-    const peak=thickness(end.a,a.width).peak
-    if (!peak || peak===end.a.edge) continue
-    const direction=Math.sign(end.b.y), reach=materials[a.material].coupling
-    for (let d=ROW;d<reach;d+=ROW) {
-      const r=a.at(end.a.y+direction*d)
-      if (!r) break
-      r.edge=thickness(r,a.width).peak*(1-(1-end.a.edge/peak)*taper(d/reach))
-    }
-  }
+  const get=rowAccess(spec,state,moving)
+  const a=plateSnapshot(spec.a,get.a,pose.left)
+  const b=plateSnapshot(spec.b,get.b,(r,f)=>pose.right((1-f)*ACROSS,r.y,r.z))
+  const left=(row,f=1)=>a.materialPoint(row,f)
+  const right=(x,y)=>b.materialPoint(b.at(y),1-x/ACROSS)
+  const pairs=b.rows.map((_,j)=>get.pair(j))
   mapBelts(a)
   mapBelts(b)
   const cut=pairs[(transect+BLOCK)/ROW]
   if (!cut) throw new RangeError('Querschnitt außerhalb der Kontaktfläche.')
+  cut.rigidB=b.rigid
   cut.km=kilometres(cut)
+  cut.intervals=sectionIntervals(cut.a,cut.b)
   cut.profileA=thickness(cut.a,spec.a.width)
   cut.profileB=thickness(cut.b,spec.b.width)
-  cut.basal=basement(cut.a.under+cut.b.under,cut.a.under ? cut.profileB.length : cut.profileA.length)
-  if (cut.closed) {
-    const base=Math.min(cut.profileA.base,cut.profileB.base)
-    cut.profileA.edgeBase=base+(cut.a.under ? cut.basal.height : 0)
-    cut.profileB.edgeBase=base+(cut.b.under ? cut.basal.height : 0)
-  }
   return {a,b,pairs,cut,area:a.area+b.area,growing:a.growing || b.growing,drive,shift,rates,
     gap:Math.max(0,GAP-drive),contact:pairs.some(pair=>pair.closed),
-    low:shift-BLOCK,high:shift+BLOCK,left:pose.left,right,
-    markers:markerRows(spec,state)}
+    low:shift-BLOCK,high:shift+BLOCK,left,right,markers:state.markers}
 }
 
-function tracePoint(spec,state) {
-  const pose=placement(state.drive,state.shift),{a,b}=markerRows(spec,state)
-  return {a:pose.left(a,0.25),b:pose.right(920,b.y,b.z)}
+function tracePoint(state) {
+  const pose=placement(state.drive,state.shift),{a,b}=state.markers
+  return {a:pose.left(a,a.f),b:pose.right((1-b.f)*ACROSS,b.y,b.z)}
 }
 // The timeline cache is local to this study. Reuse an unchanged prefix when
 // the user edits a rate or scrubs back and forth. Never edit a stored state.
@@ -316,7 +344,7 @@ export function createMountainRun() {
       spec=setup(config)
       materialKey=key
       states.length=0
-      states.push(initialState(spec))
+      states.push(withMarkers(spec,initialState(spec)))
     }
     if (!Number.isInteger(time) || time<0 || time>END_TIME || events[0]?.time!==0 ||
         events.some((e,i)=>!Number.isInteger(e.time) || e.time>END_TIME || i>0 && events[i-1].time>=e.time ||
@@ -334,9 +362,9 @@ export function createMountainRun() {
     }
     previous=events.map(e=>({...e}))
     while (states.length<=time) {
-      states.push(advance(states.at(-1),forcing(events,states.length-1),spec))
+      states.push(withMarkers(spec,advance(states.at(-1),forcing(events,states.length-1),spec)))
     }
-    const trace=states.slice(0,time+1).map(s=>tracePoint(spec,s))
+    const trace=states.slice(0,time+1).map(tracePoint)
     return {...snapshot(spec,states[time],forcing(events,time),transect),trace}
   }
 }

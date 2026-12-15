@@ -1,7 +1,8 @@
 import { DEG, R } from './sphere.js'
 import { rigid } from './rigid.js'
 import { motion } from './motion.js'
-import { contact, GAP, highestDrive } from './contact.js'
+import { INTERVAL } from './localization.js'
+import { contact, GAP, highestDrive, WIDTH } from './contact.js'
 import { createMountainRun, examples, initialRock } from './mountain.js'
 import { drawMountain } from './draw-mountain.js'
 import { belt } from './belt.js'
@@ -98,8 +99,8 @@ export const studies = [
   },
   {
     id:'gebirgsspur', tab:'Gebirge', title:'Wie ein Gebirge entsteht',
-    question:'Welche Platte gibt stärker nach? Vergleiche A und B im Querschnitt.',
-    initial:{time:80,events:examples.oblique,custom:null,trails:true,transect:0,section:false,...initialRock},
+    question:'Wo wird die Kruste gestaucht? Vergleiche im Querschnitt den Plattenrand mit dem Inneren.',
+    initial:{time:80,events:examples.oblique,custom:null,trails:true,transect:0,section:false,sample:WIDTH/INTERVAL,...initialRock},
     frame:()=>({lon:-890/R,lat:0,spanX:0.97,spanY:1.10,step:5}),
     solve:createMountainRun(), draw:drawMountain,
     read(s,c) {
@@ -110,6 +111,7 @@ export const studies = [
       const under=a.under+b.under
       let status=s.gap>0?`${number(s.gap)} km Abstand`:s.drive===GAP?'Erster Kontakt':'Stauchung'
       let note='Die weißen Spuren folgen Materialpunkten auf A und B. Die dünne Linie zwischen den beiden kleinen Punkten markiert den gewählten Schnitt.'
+      if (c.section) note='Die senkrechten Striche teilen jede Platte in anfangs 300 km breite Abschnitte. Wenn ihr Abstand gleich bleibt, bewegt sich dieser Abschnitt als Ganzes.'
       if (s.gap>0 && !approach) note='Der Abstand bleibt erhalten. Ohne Kontakt wird hier keine Kruste gestaucht.'
       if (s.contact) note='Die Platten berühren sich. Druck kann beide Ränder verformen. Die Farbe erscheint ab 10 % bleibender Verdickung.'
       if (s.drive===GAP && slide && !approach) {
@@ -135,7 +137,7 @@ export const studies = [
       }
       if (c.section && !stopped && s.area && !under && !s.b.rigid) {
         const aArea=Math.round(s.a.area), bArea=Math.round(s.area)-aArea
-        note=`Auf der gesamten Karte liegen ${number(aArea)} km² Gebirgsfläche auf A und ${number(bArea)} km² auf B. Der Schnitt zeigt die lokale Stauchung.`
+        note=`Auf der gesamten Karte liegen ${number(aArea)} km² Gebirgsfläche auf A und ${number(bArea)} km² auf B. Wähle einen Abschnitt zwischen zwei Strichen, um seine Verkürzung zu messen.`
       }
       const growingHere=[a,b].some(r=>r.growing && r.retained>0)
       const olderHere=[a,b].some(r=>!r.growing && r.retained>0)
@@ -153,9 +155,9 @@ export const studies = [
         legend,note
       }
     },
-    trial:'Starte mit „Von vorn“. Gelbe Pfeile zeigen die Annäherung, türkise das Gleiten. Die weißen Spuren folgen dem Material. „Querschnitt“ zeigt die markierte Linie auf Höhe von B. Wechsle zwischen Nord, Mitte und Süd. Der Balken teilt den Vorschub nach dem ersten Kontakt auf. Eine mögliche Unterschiebung zählt getrennt von der Stauchung. Wähle für B „Starr“ und dann „Weich“. Bei gleichem Vorschub ändern sich beide Seiten. „Seitlicher Transport“ verteilt einen Teil der neu gestauchten Oberkruste entlang des Randes.',
-    evidence:`${source(main+'#complexcollisions','Worldbuilding Pasta · Complex Collisions')} zeigt versetzten Kontakt, ${source(extra+'#addingorogenies','Adding Orogenies')} aktive und ehemalige Abschnitte. Der ${source('https://pubs.usgs.gov/gip/dynamic/understanding.html','USGS')} beschreibt die Verformung beider Kontinentalränder. ${source('https://doi.org/10.1029/2024JB029509','Erdős und Kollegen')} untersuchen den Einfluss von Festigkeit und Schwächezonen in der Tiefe.`,
-    limits:'Beide Platten haben gekoppelte Materialreihen. Ihre Steifigkeit, Fließgrenze und Nachbarschaft bestimmen die Verkürzung. Verformte Oberkruste kann sich entlang des Randes verteilen. Die Gleitfläche gibt eine mögliche Richtung vor. Druck entscheidet, ob Material daruntergleitet. Die Karte färbt ab 10 % zusätzlicher Dicke aus bleibender Stauchung ein. Der überhöhte Schnitt zeigt auch kleinere Verdickungen. Die farbige Zunge unter der Nachbarplatte veranschaulicht das unterschobene Volumen. Die Kilometerzahl benennt seinen Anteil am Vorschub. Die Werte sind Modellannahmen. Echte Höhen und einzelne Überschiebungen bleiben offen.',
+    trial:'Starte mit „Von vorn“. Gelbe Pfeile zeigen die Annäherung, türkise das Gleiten. Die weißen Spuren folgen dem Material. „Querschnitt“ zeigt die markierte Linie auf Höhe von B. Die senkrechten Striche sind anfangs 300 km voneinander entfernt. Klicke einen Abschnitt an oder wähle ihn mit den Pfeiltasten. Die Anzeige vergleicht seine aktuelle Breite mit den ursprünglichen 300 km. Der ausgewählte Abschnitt bleibt beim Abspielen markiert. Wechsle zwischen Nord, Mitte und Süd. Der Balken teilt den Vorschub nach dem ersten Kontakt auf. Eine mögliche Unterschiebung zählt getrennt von der Stauchung. Wähle für B „Starr“ und dann „Weich“. Bei gleichem Vorschub ändern sich beide Seiten. „Seitlicher Transport“ verteilt einen Teil der neu gestauchten Oberkruste entlang des Randes.',
+    evidence:`${source(main+'#complexcollisions','Worldbuilding Pasta · Complex Collisions')} zeigt versetzten Kontakt, ${source(extra+'#addingorogenies','Adding Orogenies')} aktive und ehemalige Abschnitte. Der ${source('https://pubs.usgs.gov/gip/dynamic/understanding.html','USGS')} beschreibt die Verformung beider Kontinentalränder. ${source('https://doi.org/10.1029/2024JB029509','Erdős und Kollegen')} untersuchen den Einfluss von Festigkeit und Schwächezonen in der Tiefe. ${source('https://doi.org/10.1002/2017JB014465','Zheng und Kollegen')} zeigen anhand von GPS-Daten fast starre Blöcke neben breiten und schmalen Verformungszonen. ${source('https://courses.ems.psu.edu/geosc10/node/2032','Penn State')} erklärt die Krustenwurzel.`,
+    limits:'Beide Platten haben gekoppelte Materialreihen. Ihre Steifigkeit, Fließgrenze und Nachbarschaft bestimmen die Verkürzung. Die Belastung nimmt vom Kontakt ins Innere ab. Die Breite der betroffenen Zone ergibt sich aus der Verkürzung und dem Material. Ein Siebtel der zusätzlichen Dicke hebt die Oberfläche an, der Rest bildet die Krustenwurzel. Verformte Oberkruste kann sich entlang des Randes verteilen. Die Gleitfläche gibt eine mögliche Richtung vor. Druck entscheidet, ob Material daruntergleitet. Die Karte färbt ab 10 % zusätzlicher Dicke aus bleibender Stauchung ein. Der überhöhte Schnitt zeigt auch kleinere Verdickungen. Die farbige Zunge unter der Nachbarplatte veranschaulicht das unterschobene Volumen. Die Kilometerzahl benennt seinen Anteil am Vorschub. Die Werte sind Modellannahmen. Echte Höhen und einzelne Überschiebungen bleiben offen.',
     controls:'Material, Gleitfläche und seitlicher Transport gelten ab Beginn. Die Zeitpause friert auch den Abtrag ein. „Platten anhalten“ setzt beide Geschwindigkeiten auf null. Änderungen an Tempo oder Abtrag gelten ab dem gewählten Zeitpunkt und ersetzen spätere Eingriffe. Unter „Vergleich“ findest du die Beispiele und deinen letzten eigenen Lauf. „Zurücksetzen“ verwirft ihn.'
   }
 ]

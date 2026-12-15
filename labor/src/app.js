@@ -4,7 +4,7 @@ import { highestDrive, MAX_DRIVE, moveBlock } from './contact.js'
 import { number, presets, studies, rasterStudy } from './studies.js'
 import { examples, intervene, toggleMotion } from './mountain.js'
 import { controls, icon, legend, metrics, syncControls, updateBalance } from './panel.js'
-import { drawSection } from './draw-section.js'
+import { drawSection, sampleText } from './draw-section.js'
 
 const $ = id => document.getElementById(id)
 const scene = $('scene'), panel = $('controls')
@@ -55,10 +55,9 @@ function calculate() {
   $('legend').innerHTML=legend(info.legend)
   $('balance').hidden=!config.events
   if (config.events) updateBalance($('balance'),model,config)
+  $('sectionNav').hidden=!config.section
   scene.classList.toggle('section',Boolean(config.section))
-  scene.setAttribute('aria-label',config.section?
-    'Schnitt durch die Kruste von A und B. Die Dicke ist überhöht.':
-    study.title+' auf der Kugel. Mit den Pfeiltasten drehen, mit Plus und Minus zoomen.')
+  if (!config.section) scene.setAttribute('aria-label',study.title+' auf der Kugel. Mit den Pfeiltasten drehen, mit Plus und Minus zoomen.')
   syncControls(panel,config,Boolean(playing))
   draw()
 }
@@ -69,7 +68,12 @@ function draw() {
   if (config.section) {
     lastCamera=null
     scene.setAttribute('viewBox',`0 0 ${fullWidth} ${height}`)
-    scene.innerHTML='<g id="material">'+drawSection(fullWidth,height,model,number)+'</g>'
+    const reading=sampleText(model.cut.intervals[config.sample],number)
+    $('sampleReading').textContent=reading
+    $('prevSample').disabled=config.sample===0
+    $('nextSample').disabled=config.sample===model.cut.intervals.length-1
+    scene.setAttribute('aria-label','Krustenschnitt, Dicke überhöht. Abschnitt mit Pfeiltasten wählen. '+reading)
+    scene.innerHTML='<g id="material">'+drawSection(fullWidth,height,model,number,config.sample)+'</g>'
     return
   }
   const compare=study===rasterStudy && config.control && !view.overview
@@ -265,8 +269,25 @@ scene.addEventListener('pointermove', e=>{
   draw()
 })
 scene.addEventListener('lostpointercapture',()=>{drag=null})
+function selectSample(index) {
+  config.sample=clamp(index,0,model.cut.intervals.length-1)
+  draw()
+}
+$('prevSample').onclick=()=>selectSample(config.sample-1)
+$('nextSample').onclick=()=>selectSample(config.sample+1)
+scene.addEventListener('click',e=>{
+  const sample=e.target.closest('[data-sample]')
+  if (config.section && sample) selectSample(Number(sample.dataset.sample))
+})
 scene.addEventListener('keydown', e=>{
-  if (config.section) return
+  if (config.section) {
+    const index={ArrowLeft:config.sample-1,ArrowRight:config.sample+1,Home:0,End:model.cut.intervals.length-1}[e.key]
+    if (Number.isInteger(index)) {
+      e.preventDefault()
+      selectSample(index)
+    }
+    return
+  }
   switch (e.key) {
     case 'Home': view=home(); break
     case 'ArrowLeft': view.lon-=4*DEG; break
@@ -292,6 +313,15 @@ $('export').onclick=()=>{
   const settings={...config}
   delete settings.custom
   desc.textContent=study.read(model,config).metrics.map(m=>m.join(' ')).join(' · ')+' '+JSON.stringify(settings)
+  if (config.section) {
+    const reading=document.createElementNS(ns,'text')
+    reading.setAttribute('x',scene.clientWidth/2)
+    reading.setAttribute('y',34)
+    reading.setAttribute('text-anchor','middle')
+    reading.setAttribute('fill','#ffe09c')
+    reading.textContent=$('sampleReading').textContent
+    svg.append(reading)
+  }
   svg.prepend(title,desc)
   const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)],{type:'image/svg+xml'}))
   const link=document.createElement('a')

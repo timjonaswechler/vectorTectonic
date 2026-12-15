@@ -26,6 +26,11 @@
         <svg id="scene" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Verformung auf der Kugel" tabindex="0" stroke-linecap="round" stroke-linejoin="round" font-family="system-ui, sans-serif"></svg>
         <div class="mapbar">
           <span id="status"></span>
+          <div id="sectionNav" hidden role="group" aria-label="Messabschnitt im Querschnitt">
+            <button type="button" id="prevSample" aria-label="Abschnitt links" title="Abschnitt links">←</button>
+            <output id="sampleReading" aria-live="off"></output>
+            <button type="button" id="nextSample" aria-label="Abschnitt rechts" title="Abschnitt rechts">→</button>
+          </div>
           <div class="tools">
             <button id="overview" title="Zwischen Kugel und Ausschnitt wechseln"><i data-icon="globe"></i><span>Kugel</span></button>
             <div class="paired">

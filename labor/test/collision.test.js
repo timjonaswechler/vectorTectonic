@@ -245,13 +245,23 @@ test('closed profiles meet at the surface and keep the rock on each side, even w
       const {base,span,length}=profile
       approx(baseAt(profile,0),profile.edgeBase)
       approx(extraAt(profile,1),0)
-      let total=0
-      for(let i=0;i<256;i++) {
-        const t=(i+0.5)/256
-        assert.ok(baseAt(profile,t)>0 && extraAt(profile,t)>=0)
-        total+=(baseAt(profile,t)+extraAt(profile,t))*span/256
+      // Integrate over the entire section, splitting at both changes of
+      // support. The elastic zone can extend past the permanent belt.
+      const heights=d=>{
+        const t=d/span
+        assert.ok(baseAt(profile,t)>=1-1e-10 && extraAt(profile,t)>=0)
+        return baseAt(profile,t)+extraAt(profile,t)
       }
-      approx(total+(length-span)*baseAt(profile,1),base*length+row.retained)
+      let total=0, start=0
+      for(const end of [span,profile.reach,length].sort((a,b)=>a-b)) {
+        const dx=(end-start)/64
+        for(let i=0;i<64;i++) {
+          const d=start+i*dx
+          total+=(heights(d)+4*heights(d+dx/2)+heights(d+dx))*dx/6
+        }
+        start=end
+      }
+      approx(total,base*length+row.retained)
     }
   }
 })

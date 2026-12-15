@@ -19,11 +19,15 @@ export function margin(material,width,half,step,lower=false) {
   const prop=materials[material], n=1+2*half/step
   if (!Object.hasOwn(materials,material) || !Number.isInteger(n) || n<3 || width<=0 || step<=0 ||
       lower && prop.rigid) throw new RangeError('Ungültiger Plattenrand.')
+  // Independent of specimen size. A stiffer margin transmits the load
+  // farther inland for the same shortening. The 1,000 km scale is a
+  // laboratory parameter, not a measured width of a mountain belt.
+  const transfer=prop.rigid ? 0 : 1000*prop.modulus
   const stiffness=prop.rigid ? 0 : prop.modulus*WIDTH/width
   const link=prop.rigid ? 0 : stiffness*(prop.coupling*width/(WIDTH*step))**2
   // Each material coordinate owns a strip on the undeformed sphere.
   const weights=Float64Array.from({length:n},(_,i)=>endWeight(i,n)*step*Math.cos((i*step-half)/R))
-  return {material,n,width,half,step,weights,stiffness,link,rigid:Boolean(prop.rigid),
+  return {material,n,width,half,step,weights,stiffness,link,transfer,rigid:Boolean(prop.rigid),
     yield:prop.rigid ? Infinity : prop.yield*width,hardening:prop.hardening,lower,threshold:basalYield*width}
 }
 

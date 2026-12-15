@@ -48,8 +48,8 @@ function contact(g,s,detail) {
 }
 
 function cutLine(g,s) {
-  const piece=(plate,row,reach)=>samples(15,t=>plate.point(row,1-t*reach))
-  const path=piece(s.a,s.cut.a,0.38).reverse().concat(piece(s.b,s.cut.b,0.38))
+  const piece=(plate,row)=>samples(28,t=>plate.point(row,1-t))
+  const path=piece(s.a,s.cut.a).reverse().concat(piece(s.b,s.cut.b))
   let d=g.stroke(path,'#142d39',2.5,'opacity=".6"')+g.stroke(path,'#f6ffff',1,'opacity=".85"')
   for (const end of [path[0],path.at(-1)]) d+=g.dot(end,'#e1f4ef',2.6,'#133140',1.2)
   return `<g data-cut="${s.cut.b.y}">${d}</g>`
@@ -99,7 +99,7 @@ export function drawMountain(g,s,detail,c) {
   d+=cutLine(g,s)
   d+=g.label(s.a.materialPoint(s.a.at(2130),0.38),short?'A':'Platte A',{size:short?12:14})
   d+=g.label(s.b.materialPoint(s.b.at(BLOCK),0.44),short?'B':'Platte B',{dy:-23,size:short?12:14})
-  d+=movement(g,s,t=>t.left(s.markers.a,0.25),'a')
-  d+=movement(g,s,t=>t.right(920,s.markers.b.y,s.markers.b.z),'b')
+  d+=movement(g,s,t=>t.left(s.markers.a,s.markers.a.f),'a')
+  d+=movement(g,s,t=>t.right((1-s.markers.b.f)*ACROSS,s.markers.b.y,s.markers.b.z),'b')
   return d
 }
