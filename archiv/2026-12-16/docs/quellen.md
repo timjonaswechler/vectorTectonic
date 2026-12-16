@@ -2,7 +2,7 @@
 
 Diese Quellen bilden die Grundlage für den [Projektentwurf](projektentwurf.md). Die Notizen erklären Prozesse, Messwerte und Begriffe. Sie sind keine Vorgabe für konkrete Schwellen, Ereignisregeln, Simulationszeiten oder die Softwarearchitektur.
 
-Das [Tektonik-Labor](../labor/README.md) ordnet jedem Einzelversuch ein Beispiel aus Worldbuilding Pasta, den fachlichen Abgleich und eine überprüfbare Modellannahme zu.
+Der [Objektkatalog](features.md#kartenobjekte) vergleicht die Typen aus GPlates mit Worldbuilding Pasta und dem aktuellen Projekt. Die [Zuordnung der 56 Kürzel](reference/gplates-begriffe.md#was-die-kürzel-bedeuten) dokumentiert die Quellen und Unterschiede zwischen den Dateiformaten. Das [Tektonik-Labor](../labor/README.md) ordnet jedem Einzelversuch ein Beispiel aus Worldbuilding Pasta, den fachlichen Abgleich und eine überprüfbare Modellannahme zu.
 
 Die [Ausarbeitung zum ersten Aufbruch](erster-aufbruch.md) zeigt an jedem Modellschritt, welcher Befund aus welcher Quelle stammt und was wir im Versuch vorgeben. Die [Ausarbeitung zur Subduktion](subduktion.md) führt die Regeln für abtauchende Polygone und einzelne Materialpunkte zusammen. Die [Ausarbeitung zur Kollision](kollision.md) beschreibt den Kontakt eines Mikrokontinents mit dem Graben und dem Rand von Noria. Der [Versuch zur Akkretion](akkretion.md) trennt den Plattenwechsel von der möglichen Aktivierung eines neuen Grabens.
 
