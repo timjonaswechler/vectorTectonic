@@ -7,6 +7,7 @@ Auf einer drehbaren 3D-Kugel wollen wir nachvollziehen, wie Kontinente auseinand
 - [Wie wir Grundregeln und zusammengesetzte Vorgänge prüfen](vectorTectonic-Start.md#wie-prüfen-wir-zusammengesetzte-vorgänge)
 - [Wo ein Kontinent aufbricht und wie Ozeanboden entsteht](vectorTectonic-Start.md#c-rift-und-ozeanboden)
 - [Was beim Abtauchen einer Platte zuerst geprüft wird und was offen bleibt](vectorTectonic-Start.md#d-subduktion)
+- [Wie wir eine Kollision vom ersten Kontakt bis zur Gebirgsspur untersuchen](vectorTectonic-Start.md#e-kollision-und-gebirge)
 - [Wie sich ein Teilkontakt am Graben untersuchen lässt](vectorTectonic-Start.md#teilkontakt-am-graben)
 - [Wann ein Krustenblock als Mikroplatte gilt](vectorTectonic-Start.md#wann-ist-ein-block-eine-mikroplatte)
 - [GPlates-Begriffe und zugehörige Fragen](vectorTectonic-Start.md#gplates-register)

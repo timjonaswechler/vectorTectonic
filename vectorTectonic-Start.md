@@ -198,27 +198,82 @@ Nach einer Million Jahren hat sich der Boden um 30 km bewegt und der Graben um 1
 
 ## E Kollision und Gebirge
 
-| Feature | Braucht direkt | Offene Frage | Wie prüfen wir das? |
-|---|---|---|---|
-| **E1** Erste Berührung<a id="e1" name="e1"></a> | [A3](#a3) | Wann und wo berühren sich zwei unregelmäßige Kontinentalränder zuerst? | Einen Vorsprung auf die Gegenfläche zubewegen. Die Lage des ersten Kontakts bei feineren Zeitschritten und versetztem Netz vergleichen. |
-| **E2** Beide Kontinentalränder<a id="e2" name="e2"></a> | [B3](#b3), [B4](#b4), [E1](#e1) | Wie verteilen sich Verkürzung, Verdickung und Unterschiebung auf die beiden Seiten? | Bei gleicher Geometrie beide Seiten zuerst gleich ausstatten, dann die feste und die nachgiebige Seite vertauschen. Den Verbleib der Kruste im selben Querschnitt prüfen. |
-| **E3** Schräger Kontakt<a id="e3" name="e3"></a> | [E2](#e2) | Wie unterscheiden wir Gleiten entlang der Grenze von seitlichem Ausweichen im Inneren einer Platte? | Bei gleichem Vorschub quer zum Rand seitliche Bewegung hinzufügen. Versatz an der Grenze und Abstände innerhalb jeder Seite getrennt messen. |
-| **E4** Gebirgswachstum<a id="e4" name="e4"></a> | [E2](#e2) | Wann beginnt sich ein Gürtel auszubilden? Wovon hängen Breite, Lage und Wachstum ab? | Gleich weit vorschieben, einmal durchgehend und einmal mit Entlastung. Bleibende Krustenverdickung und Ausdehnung des Gürtels im Zeitverlauf vergleichen. |
-| **E5** Bleibende Gebirgsspur<a id="e5" name="e5"></a> | [E4](#e4) | Was bleibt von einem Gebirgsgürtel, wenn sich der Kontakt verlagert oder erlischt? | Die markierten Krustenstücke ab dem Beginn der Verdickung verfolgen. Aktuelle Stauchung, frühere Verdickung und Kartenumriss getrennt prüfen. |
+**Unser Plan** · Zwei Kontinentalränder bewegen sich auf der Kugel aufeinander zu. Ein Vorsprung berührt die Gegenseite zuerst. Wir verfolgen, wo sich die Kruste auf beiden Seiten verformt und was nach der Entlastung davon bleibt. Ein erster Berührungspunkt allein erzeugt noch keinen Gebirgsgürtel.
 
-**Quellen zum Nachgehen** · Worldbuilding Pasta zeichnet die Ränder bei der [Kollision](https://worldbuildingpasta.blogspot.com/2020/06/an-apple-pie-from-scratch-part-v.html#collidingcontinents) von Hand um und beschreibt [Gebirgsgürtel](https://worldbuildingpasta.blogspot.com/2020/06/an-apple-pie-from-scratch-part-v.html#addingorogenies). Bei [versetztem Kontakt](https://worldbuildingpasta.blogspot.com/2020/01/an-apple-pie-from-scratch-part-va.html#complexcollisions) kann sich neben einer Kollision noch ein Meeresbecken halten.
+- **Wir geben vor**, wie die Ränder geformt sind, wie dick und fest die Kruste anfangs ist und wie sich die Platten fern vom Kontakt bewegen.
+- **Wir messen** an beiden Rändern, wo sich die Kruste verkürzt, seitlich ausweicht oder unter den anderen Rand schiebt. Wie sich die Verkürzung verteilt und wie weit sie ins Hinterland reicht, soll sich aus der Belastung und den Materialeigenschaften ergeben.
+- **Offen bleibt**, unter welchen Bedingungen die Kruste bricht oder sich unterschiebt und ab wann mehrere verformte Bereiche als ein Gebirgsgürtel gelten. Wir untersuchen zuerst die Krustendicke. Gipfelhöhe und Abtrag gehören zu [H3](#h3).
+
+### Reihenfolge der Kollisionsversuche
+
+[E1](#e1) liefert Ort und Zeitpunkt der ersten Berührung. Mit diesem Zustand beginnt [E2](#e2). Wenn beide Versuche funktionieren, kombinieren wir sie mit dem aktiven Graben aus [D1](#d1) zum [Teilkontakt D2](#teilkontakt-am-graben). [Schräger Kontakt](#e3) und [Gebirgswachstum](#e4) lassen sich ab E2 unabhängig voneinander untersuchen. Für die [Gebirgsspur](#e5) verfolgen wir die Stücke aus E4 weiter.
+
+| Feature | Braucht direkt | Was wir untersuchen | Woran wir es prüfen |
+|---|---|---|---|
+| **E1** Erste Berührung<a id="e1" name="e1"></a> | [A3](#a3) | Wann und wo treffen sich die Kontinentalränder zuerst? | Der Vorsprung berührt die Gegenseite, während die Nachbarabschnitte noch Abstand haben. Zeitschritt und Abstand der Randpunkte einzeln verkleinern. Ort und Zeitpunkt der Berührung müssen sich stabilisieren. |
+| **E2** Beide Kontinentalränder<a id="e2" name="e2"></a> | [B3](#b3), [B4](#b4), [E1](#e1) | Welche Teile beider Seiten geben nach und wohin gelangt die Kruste? | An beiden Rändern und im Hinterland dieselben Materialpunkte verfolgen. Spiegeln wir Geometrie, Material und Antrieb gemeinsam, muss sich auch die Verformung spiegeln. |
+| **E3** Schräger Kontakt<a id="e3" name="e3"></a> | [E2](#e2) | Wie unterscheiden wir Gleiten am Rand von seitlichem Ausweichen im Inneren? | Bei gleichem Vorschub quer zum Rand eine Bewegung entlang des Randes hinzufügen. Den Versatz am Kontakt und die Formänderung innerhalb beider Seiten getrennt messen. |
+| **E4** Gebirgswachstum<a id="e4" name="e4"></a> | [E2](#e2) | Wo und wann wird die Kruste dauerhaft dicker? | Gleich weit vorschieben, einmal durchgehend und einmal mit Entlastung dazwischen. In beiden Fällen die betroffene Fläche und die verbliebene Verdickung nach Entlastung messen. |
+| **E5** Bleibende Gebirgsspur<a id="e5" name="e5"></a> | [E4](#e4) | Was passiert, wenn sich der Kontakt verlagert oder endet? | Die entlasteten Stücke starr weiterdrehen. Ihre Spur muss mitwandern, ohne dass dadurch weitere Stauchung entsteht. |
+
+### Was wir bei der ersten Kollision sehen wollen
+
+**E1 · Erstkontakt auf der Kugel.** Wir prüfen den Abstand der [Krustenränder](#b1). Wo die Küste verläuft, hängt auch vom Meeresspiegel ab. [Wu et al. 2007, Abschnitt 5.2](https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2006TC002051) unterscheiden für Indien und Eurasien den ersten Kontakt der kontinentalen Krustenblöcke vom späteren Verschwinden des Meerwassers zwischen ihnen.
+
+**Rechenprobe mit frei gewählten Werten** · Zwei kreisförmige Flächen haben auf der Kugel je 100 km Radius, entlang der Oberfläche gemessen. Ihre Mittelpunkte liegen am Äquator 275 km auseinander. Die westliche Fläche bewegt sich dort mit 20 mm/Jahr nach Osten, die östliche mit 10 mm/Jahr nach Westen. Für diese Geometrieprobe endet die Bewegung bei Berührung.
+
+Die Lücke ist 75 km breit und schließt sich um 30 km pro Million Jahre. **Nach 2,5 Mio. Jahren berühren sich die Ränder in genau einem Punkt.** Er liegt 150 km östlich der Startposition des westlichen Mittelpunkts.
+
+Bei Schritten von einer Million Jahren liegt die Berührung mitten im dritten Schritt. Ließen wir beide Flächen bis zum Schrittende starr weiterlaufen, würden sich ihre Ränder am Äquator bereits um 15 km überlappen. Im kombinierten Versuch berechnen wir deshalb die zweite Hälfte dieses Schritts schon mit der Verformung aus [E2](#e2).
+
+Derselbe Versuch muss auch über den 180. Längengrad funktionieren. Danach ersetzen wir einen Kreisrand durch einen unregelmäßigen Rand mit Vorsprung und versetzen die Stützpunkte entlang derselben Kontur.
+
+**E2 · Was beim weiteren Vorschub passiert.** Wir markieren auf beiden Seiten kleine Dreiecke an der Kontaktstelle, an den Flanken und im Hinterland. Auf der Kugel verfolgen wir ihre Form und Fläche. Im Querschnitt verfolgen wir dieselben Stücke, auch wenn eines unter das andere gerät. [Seismische Profile aus dem Himalaya und Tibet, Dey et al. 2024, Abb. 8 und 9](https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2023JB028292) zeigen, wie indische Kruste unter tibetische reicht. Die [GPS-Auswertung von Wang und Shen 2020, Abb. 4b](https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2019JB018774) zeigt für den Messzeitraum deutliche Flächenabnahme am Himalaya und geringe Flächenänderung in weiten Teilen Zentraltibets.
+
+Für die erste Probe wählen wir auf beiden Seiten gleiches Material. Dann verringern wir nur auf einer Seite die elastische Steifigkeit. Wir vergleichen die Abstände der Marken vom Kontakt bis ins Hinterland. Bewegen sich weit entfernte Marken gemeinsam, ohne ihre Abstände zu ändern, zeigt das dort keine Stauchung. Ob die ganze Platte langsamer wird, prüfen wir in [A4](#a4).
+
+[Worldbuilding Pasta](https://worldbuildingpasta.blogspot.com/2020/06/an-apple-pie-from-scratch-part-v.html#collidingcontinents) zeichnet die betroffenen Ränder von Hand um. Für unseren Versuch muss sich jede Änderung am Rand anhand der Marken erklären lassen. Verschwindet eine Marke von der Oberfläche, suchen wir sie im Querschnitt. Jedes Stück zählt [genau einmal](#b5).
+
+### Seitliche Bewegung, Gebirgswachstum und bleibende Spuren
+
+**E3 · Was bewegt sich seitwärts?** [Lamb und Smith 2013, Abschnitt 7.1](https://agupubs.onlinelibrary.wiley.com/doi/10.1002/jgrb.50221) beschreiben für die Südinsel Neuseelands sowohl seitlichen Versatz an der Alpine Fault als auch Verkürzung quer dazu. Die [Bewegung längs der Grenze](https://gplates.github.io/GPlates/pygplates/stable/generated/pygplates.PlateBoundaryStatistic.html#pygplates.PlateBoundaryStatistic.convergence_velocity_parallel) allein verrät noch nicht, wo der Versatz aufgenommen wird.
+
+Für die Gegenprobe legen wir die Grenze auf den Äquator. Beide Seiten gleiten dort reibungsfrei in entgegengesetzte Richtungen, ohne sich anzunähern. Gegenüberliegende Marken versetzen sich. Innerhalb jeder Seite bleiben Form, Fläche und Dicke der markierten Stücke gleich.
+
+Dann vergleichen wir bei gleichem Vorschub quer zum Rand einen frontalen und einen schrägen Zusammenstoß. Gleiten an einer Störung erkennen wir am Sprung zwischen benachbarten Marken. Bei verteilter Scherung ändern sich die Winkel der Dreiecke, selbst wenn ihre Fläche gleich bleibt. Weicht ein ganzer Block aus, können seine inneren Abstände gleich bleiben. Deshalb verfolgen wir auch seinen Weg relativ zum Hinterland.
+
+**E4 · Wann wächst ein Gebirge?** [Worldbuilding Pasta](https://worldbuildingpasta.blogspot.com/2020/06/an-apple-pie-from-scratch-part-v.html#addingorogenies) zeichnet nach der Kollision einen Gürtel über die verformten Gebiete. Wir wollen seine Ausdehnung Schritt für Schritt aus dem Material ableiten. [Long et al. 2012](https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2012TC003155) rekonstruieren für Bhutan Phasen unterschiedlich schneller Verkürzung. [Ding et al. 2022, S. 29 (PDF)](https://par.nsf.gov/servlets/purl/10411889#page=29) zeigen in ihrer Übersicht, dass sich Teile Tibets zu unterschiedlichen Zeiten hoben.
+
+Wir halten für jedes Stück fest, wie sich seine [Fläche](https://gplates.github.io/GPlates/pygplates/stable/generated/pygplates.Strain.html#pygplates.Strain.get_dilatation) und Dicke ändern. Wie viel davon bleibt, prüfen wir nach dem Abbau der Last. Auch bei festgehaltenen Rändern kann weiterhin Druck anliegen ([B4](#b4)). In der rein elastischen Gegenprobe muss das Stück nach vollständiger Entlastung wieder seine ursprüngliche Dicke erreichen. Im Schnitt unterscheiden wir ein dicker gewordenes Stück von mehreren übereinanderliegenden Stücken.
+
+**Rechenprobe · Auf der Karte bleiben 800 km² sichtbar.** Ein abgeschlossenes Stück mit 1 000 km² Fläche und 32 km mittlerer Dicke hat in der Näherung aus [B5](#b5) ein Volumen von 32 000 km³. Wir halten Masse und Dichte konstant.
+
+- **Gestaucht** · Verkleinert sich die gesamte Fläche des Stücks auf 800 km², steigt seine mittlere Dicke auf **40 km**.
+- **Teilweise verdeckt** · Gleiten 200 km² unverformt unter den Nachbarn, hat das Stück insgesamt weiter 1 000 km² und bleibt **32 km** dick. Im Querschnitt liegen dort zwei Stücke übereinander.
+
+Auch seitliches Ausweichen kann eine Verkürzung ausgleichen. Bleibt dabei die Fläche gleich, bleibt auch die mittlere Dicke gleich. Welche Höhe sich an der Oberfläche ergibt, untersuchen wir getrennt in [H3](#h3).
+
+**E5 · Was bleibt, wenn der Kontakt wandert?** [Worldbuilding Pasta](https://worldbuildingpasta.blogspot.com/2020/01/an-apple-pie-from-scratch-part-va.html#extroversion) beschreibt Gebirgsreste fern von aktiven Plattengrenzen. Unter den Blue Ridge Mountains in den südlichen Appalachen fanden [Hopper et al. 2016](https://agupubs.onlinelibrary.wiley.com/doi/full/10.1002/2016GL071005) eine für die heutige Höhe auffallend mächtige Krustenwurzel. Wir unterscheiden deshalb drei Fragen.
+
+- **Wo findet gerade Stauchung statt?** Wir messen die Verkürzung im aktuellen Zeitschritt.
+- **Wo liegt heute dickere Kruste?** Wir verfolgen die Dicke der einzelnen Stücke und ihre Überlagerung im Schnitt.
+- **Wo wurde die Kruste früher verformt?** Die Zeiträume bleibender Verformung bleiben den beteiligten Stücken zugeordnet, auch wenn sie weiterwandern.
+
+Verlagert sich die Stauchung, muss die bisherige Spur bei den schon verformten Stücken bleiben. Eine neue Spur kommt dort hinzu, wo sich weiteres Material dauerhaft verformt.
+
+Die [Gebirgsgürtel in GPlates](https://www.gplates.org/docs/gpgim/#gpml:OrogenicBelt) geben uns einen Begriff für die Kartendarstellung. Für den ersten Versuch zeigen wir die Verformung und die Dicke als kontinuierliche Werte. Welche Schwelle einen Gürtel auf der Karte abgrenzt, bleibt offen. Eine Änderung der Darstellung darf die Bewegung und die Materialbilanz nicht beeinflussen.
 
 ### Teilkontakt am Graben
 
-Ein Kontinentalfragment sitzt auf einer Platte, die auch Ozeanboden trägt. Was geschieht, wenn seine Spitze den gegenüberliegenden Kontinentalrand erreicht und an den Flanken noch Ozeanboden abtaucht?
+**Zusammenspiel von [D1](#d1) und [E2](#e2)** · Bei [Worldbuilding Pasta](https://worldbuildingpasta.blogspot.com/2020/01/an-apple-pie-from-scratch-part-va.html#complexcollisions) stoßen zwei Abschnitte bereits zusammen, während daneben noch ein Meeresbecken offen bleibt. In unserem Versuch sitzt ein Kontinentalfragment auf einer Platte, die auch Ozeanboden trägt. Was geschieht, wenn seine Spitze den gegenüberliegenden Kontinentalrand erreicht und an den Flanken noch Ozeanboden abtaucht?
 
-- **Vorn** können beide Seiten kürzer und dicker werden. Ein Teil der Kruste kann unter den anderen Rand gleiten. In den [Modellen von Erdős et al. 2025, Abb. 9](https://doi.org/10.1029/2024JB029509) tauchen Fragmente ab oder verbinden sich teilweise bis weitgehend mit der Oberplatte. Dabei kann sich obere Kruste von ihrer Unterlage lösen.
-- **An den Flanken** kann noch Ozeanboden abtauchen, während vorn schon Kontinente zusammenstoßen. In [Laborversuchen von Boutelier et al. 2012 (PDF)](https://meetingorganizer.copernicus.org/EGU2012/EGU2012-6539.pdf) verformten sich benachbarte Abschnitte einer Bogen-Kontinent-Kollision gemeinsam. Selbst bei einer rechtwinkligen Ecke entstand dort keine durchgehende seitliche Störung. [GPS-Messungen in Ostindonesien](https://doi.org/10.1002/2016GL067941) zeigen, wie dort Überschiebungen, Blockdrehung und seitlicher Versatz zusammenwirken.
-- **Hinter dem Fragment** folgt zunächst der Ozeanboden derselben Platte. Wird das Fragment aufgehalten, kann die Platte langsamer werden oder sich verformen. Ob an der Rückseite eine neue Subduktion beginnt, hängt in den [Modellen von Zhong et al. 2020, Abschnitt 5](https://doi.org/10.1029/2019JB019288) unter anderem von anhaltendem Antrieb und Schwächezonen ab. [Worldbuilding Pasta](https://worldbuildingpasta.blogspot.com/2020/01/an-apple-pie-from-scratch-part-va.html#subductionjumping) zeigt diesen möglichen Grabensprung.
+- **Vorn** können beide Seiten kürzer und dicker werden. Ein Teil der Kruste kann unter den anderen Rand gleiten. In den [Modellen von Erdős et al. 2025, Abb. 9](https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2024JB029509) tauchen Fragmente ab oder verbinden sich teilweise bis weitgehend mit der Oberplatte. Dabei kann sich obere Kruste von ihrer Unterlage lösen.
+- **An den Flanken** kann noch Ozeanboden abtauchen, während vorn schon Kontinente zusammenstoßen. In [Laborversuchen von Boutelier et al. 2012 (Konferenzbeitrag, PDF)](https://meetingorganizer.copernicus.org/EGU2012/EGU2012-6539.pdf) verformten sich benachbarte Abschnitte einer Bogen-Kontinent-Kollision gemeinsam. Selbst bei einer rechtwinkligen Ecke entstand dort keine durchgehende seitliche Störung. [GPS-Messungen in Ostindonesien](https://openresearch-repository.anu.edu.au/server/api/core/bitstreams/88a25e71-60cc-4f25-b374-cc79c59436b1/content#page=1) zeigen, wie dort Überschiebungen, Blockdrehung und seitlicher Versatz zusammenwirken.
+- **Hinter dem Fragment** folgt zunächst der Ozeanboden derselben Platte. Wird das Fragment aufgehalten, kann die Platte langsamer werden oder sich verformen. Ob an der Rückseite eine neue Subduktion beginnt, hängt in den [Modellen von Zhong et al. 2020, Abschnitt 5](https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2019JB019288) unter anderem von anhaltendem Antrieb und Schwächezonen ab. [Worldbuilding Pasta](https://worldbuildingpasta.blogspot.com/2020/01/an-apple-pie-from-scratch-part-va.html#subductionjumping) zeigt diesen möglichen Grabensprung.
 
 **Woran erkennen wir eine Störung an der Flanke?** Die Form der Grenzlinie allein reicht dafür nicht aus. Wir vergleichen die Wege benachbarter Materialpunkte auf beiden Seiten. Verteilt sich die Verformung über eine Zone, prüfen wir deren Breite. Bei einem bleibenden Sprung suchen wir den Bruch und messen den Versatz. Bleibt der Sprung ohne Erklärung, ist die gemeinsame Prüfung gescheitert.
 
-**So verbinden wir die Einzelversuche.** Wir beginnen mit einem vorgegebenen Fragment. Für [D2](#d2) prüfen wir den Kontakt beider Ränder und die Subduktion zunächst einzeln und dann gemeinsam. Wie sich das Fragment gelöst hat und später anwächst, untersuchen wir in [F1](#f1). Ob es eine eigene Platte bildet, prüfen wir mit [F5](#f5).
+**Gegenprobe für [D2](#d2)** · Wir beginnen mit einem vorgegebenen Fragment. Die gleiche Kontaktregel gilt vor seiner Spitze und an beiden Flanken. Wie sich das Fragment löst und später anwächst, untersuchen wir in [F1](#f1). Ob es eine eigene Platte bildet, prüfen wir mit [F5](#f5).
 
 | Frage | Kombination | Gegenprobe |
 |---|---|---|
