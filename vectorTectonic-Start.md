@@ -436,16 +436,86 @@ Nach einer Million Jahren liegt die Marke im ersten Lauf unter der Oberplatte un
 
 ## H Weitere Kandidaten
 
-Diese Themen sammeln wir mit. Ob sie für die tektonische Geschichte gebraucht werden, ist noch offen.
+**Unser Vorschlag für den Umfang** · Für die ersten Plattenversuche zeigen wir auf der Kugel, wo die Plattengrenzen und die Ränder der Krustenarten liegen. Für eine Küste brauchen wir zusätzlich Höhen, einen Meeresspiegel und die Verbindung zum Meer.
 
-| Feature | Braucht direkt | Offene Frage | Woran erkennen wir den Nutzen? |
+- **Von Anfang an** halten wir mit [H4](#h4) fest, welche Werte wir vorgeben, welche wir berechnen und womit wir das Ergebnis unabhängig prüfen können. So können wir schon bei der ersten Drehung erkennen, ob eine Platte in die falsche Richtung läuft.
+- **Als erste Erweiterung der Karte** schlagen wir die Küstenprobe aus [H3](#h3) vor. Wir geben das Gelände vor und untersuchen, wann aus einer Landbrücke eine Meerenge wird.
+- **Bei Bedarf** verwenden wir [H2](#h2) als Zusatzprobe für die Drehung einer Platte und [H1](#h1) für das Wachstum von Kruste an einem Vulkanbogen. Den Weg des Hotspots und die Materialzufuhr am Bogen geben wir für diese Versuche vor. Die Strömungen im Planeteninneren bleiben außen vor.
+
+### Wann lohnt sich eine Erweiterung?
+
+Wir beginnen mit dem einfachsten Versuch und ergänzen jeweils nur einen Einfluss. Eine reine Kartenanzeige muss sich ohne Folgen für Bewegung und Materialbilanz ausblenden lassen. Sobald die Kruste Material aufnimmt oder verliert, prüfen wir nach [B5](#b5), woher es kommt und wohin es gelangt.
+
+| Feature | Braucht direkt | Was zuerst genügt | Wann wir weitergehen |
 |---|---|---|---|
-| **H1** Vulkanbogen und Magmatismus<a id="h1" name="h1"></a> | [D1](#d1) | Wann reicht ein Bogen als Spur der Subduktion, wann brauchen wir einzelne Vulkane oder größere magmatische Gebiete? | Bei gleicher Subduktion den Bogen einmal als Spur und einmal mit eigener Krustenbildung betrachten. Die zusätzliche Krustenmenge und ihre Verteilung vergleichen. |
-| **H2** Hotspots<a id="h2" name="h2"></a> | [A2](#a2) | Brauchen wir eine wandernde Spur als Hinweis auf die frühere Plattenbewegung? | Die Altersfolge einer möglichen Vulkankette mit dem zurückgelegten Weg der Platte vergleichen. |
-| **H3** Höhe, Abtrag und Küste<a id="h3" name="h3"></a> | [B5](#b5) | Reichen Krustendicke und Gebirgsfläche aus? Wofür wären Höhen, Erosion, Sedimente, Meeresspiegel oder Klima nötig? | An demselben Rand die Krustendicke und das Relief getrennt betrachten. Prüfen, für welche Aussagen zusätzlich Abtrag oder ein Meeresspiegel nötig sind. |
-| **H4** Zusätzliche Daten<a id="h4" name="h4"></a> | — | Welche Messwerte, Gesteinsproben und Austauschformate helfen bei einer konkreten Frage? | Für jede Datenart die Frage, die benötigte Auflösung und den Nutzen für eine unabhängige Prüfung benennen. |
+| **H1** [Vulkanbogen und Magmatismus](#wann-braucht-ein-vulkanbogen-eigene-kruste)<a id="h1" name="h1"></a> | [D1](#d1) | Auf der Oberplatte aktive und erloschene Abschnitte markieren. | Wenn wir wissen wollen, wie viel Kruste an einem Bogen entsteht und was davon später am Kontinent anwächst. |
+| **H2** [Hotspots](#was-verrät-eine-hotspot-spur)<a id="h2" name="h2"></a> | [A2](#a2) | Eine vorgegebene Quelle hinterlässt datierte Marken auf der vorbeiziehenden Platte. | Wenn wir aus der Spur eine frühere Plattenbewegung erschließen wollen. Dafür müssen wir die Bewegung der Quelle eingrenzen. |
+| **H3** [Höhe, Abtrag und Küste](#wann-wird-aus-einer-landbrücke-eine-meerenge)<a id="h3" name="h3"></a> | [B5](#b5) | Für die Gebirgsbildung messen wir zunächst Verdickung und Verformung. Für die Küstenprobe geben wir Höhen und Meeresspiegel vor. | Wenn die Karte zeigen soll, wie sich Landflächen, Meereszugänge oder Ablagerungen mit der tektonischen Geschichte verändern. |
+| **H4** [Zusätzliche Daten](#welche-daten-helfen-uns-wirklich)<a id="h4" name="h4"></a> | — | Für jede Probe die Frage, die Herkunft der Werte, ihre Genauigkeit und einen unabhängigen Vergleich festhalten. | Wenn eine Messung zwei mögliche Erklärungen unterscheiden kann oder wir Daten mit einem anderen Programm austauschen wollen. |
 
-**Quellen zum Nachgehen** · Worldbuilding Pasta zeigt [Hotspots](https://worldbuildingpasta.blogspot.com/2020/06/an-apple-pie-from-scratch-part-v.html#addinghotspots) und [magmatische Großprovinzen](https://worldbuildingpasta.blogspot.com/2020/06/an-apple-pie-from-scratch-part-v.html#addinglips). Das [GPlates-Informationsmodell](https://www.gplates.org/docs/gpgim/) führt auch Daten- und Kartentypen.
+### Wann wird aus einer Landbrücke eine Meerenge?
+
+**H3 · Dicke, Höhe und Küste.** Im [Schlussbild von Worldbuilding Pasta](https://worldbuildingpasta.blogspot.com/2020/01/an-apple-pie-from-scratch-part-va.html#theobsessivelydetailedapproach) markieren die Umrisse den Übergang zwischen kontinentaler und ozeanischer Kruste. Ein Teil der Kontinentalkruste liegt unter Wasser. Auch GPlates unterscheidet [Geländehöhe](https://www.gplates.org/docs/gpgim/#gpml:Topography), [Meerestiefe](https://www.gplates.org/docs/gpgim/#gpml:Bathymetry) und [Küstenlinie](https://www.gplates.org/docs/gpgim/#gpml:Coastline).
+
+Bei der Stauchung in [E4](#e4) nimmt die mittlere Krustendicke einer Probe von 32 auf 40 km zu. Um wie viel sich die Oberfläche dabei hebt, bleibt offen. [Forte und Rowley 2022, Abb. 3](https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2021GC009740) berücksichtigen für den Höhenausgleich sowohl die Dicke als auch die Dichte der Kruste. Für unseren ersten Versuch geben wir die Geländeform deshalb unabhängig von der Dicke vor.
+
+**Küstenprobe mit frei gewählten Werten** · Alle Höhen beziehen sich auf den anfänglichen Meeresspiegel. Wir verändern nur den Wasserstand. Wie beim [Verfahren der NOAA, S. 1 und 4 (PDF)](https://coast.noaa.gov/data/digitalcoast/pdf/slr-inundation-methods.pdf#page=1) prüfen wir, welche tief gelegenen Flächen mit dem Meer verbunden sind.
+
+- Ein Ufer steigt landeinwärts gleichmäßig um 1 m je Kilometer an. Steigt das Meer um 5 m, wandert die Küste dort **5 km landeinwärts**.
+- Zwischen zwei Buchten liegt der niedrigste Übergang 8 m über dem anfänglichen Meeresspiegel. Bei 5 m Anstieg bleibt die Landbrücke bestehen. Bei 9 m Anstieg verbindet eine Meerenge beide Buchten.
+- Der Boden einer benachbarten Senke liegt 2 m unter dem anfänglichen Meeresspiegel. Der niedrigste Punkt ihres Randes liegt 12 m über dem anfänglichen Meeresspiegel. Die Senke bleibt in beiden Fällen vom Meer getrennt. Ob dort ein See liegt, ist eine andere Frage.
+
+Die [Krustenränder](#b1) bleiben in allen drei Fällen an derselben Stelle. Auch unter der neuen Meerenge bleibt die Kruste kontinental. Für einen [Aufbruch](#c2) müssten wir eine Trennung im Material nachweisen.
+
+**Was kann die Vektordarstellung leisten?** [Perche et al. 2025, *Vector-based Terrain Modelling*](https://perso.liris.cnrs.fr/apeytavi/website/publication/hal-05104719/) überführen ein vorhandenes Höhenmodell in eine bearbeitbare Vektordarstellung. Für uns ist das ein Ansatz, später Gelände in unterschiedlicher Auflösung zu zeigen. Mit [G4](#g4) legen wir die Landbrücke über den 180. Längengrad und drehen sie über einen Pol. Die Küste muss an den Flächengrenzen zusammenpassen. Die Meerenge muss sich bei demselben Wasserstand öffnen.
+
+**Abtrag und Ablagerung** · Wenn wir später den Abtrag am Gebirge untersuchen, verfolgen wir die Masse vom Hang bis ins Becken. Zum Messzeitpunkt ist das abgetragene Material entweder abgelagert, noch unterwegs oder aus dem Gebiet abtransportiert. Für die [Dicke einer Sedimentschicht](https://www.gplates.org/docs/gpgim/#gpml:SedimentThickness) brauchen wir zusätzlich die Ablagerungsfläche, die Dichte der Körner und den Porenanteil ([Turowski 2020](https://esurf.copernicus.org/articles/8/103/2020/)). Klima und Flussnetze lassen wir für die Küstenprobe weg.
+
+### Was verrät eine Hotspot-Spur?
+
+**H2 · Quelle und Spur getrennt verfolgen.** [Worldbuilding Pasta](https://worldbuildingpasta.blogspot.com/2020/06/an-apple-pie-from-scratch-part-v.html#addinghotspots) setzt im Beispiel einen ortsfesten Hotspot und lässt die darüberliegende Platte weiterziehen. Auch GPlates unterscheidet [Quelle](https://www.gplates.org/docs/gpgim/#gpml:HotSpot) und [Spur](https://www.gplates.org/docs/gpgim/#gpml:HotSpotTrail). Wir setzen in gleichen Zeitabständen Marken an der jeweiligen Position der Quelle. Jede Marke bewegt sich anschließend mit der Platte. Ihr Alter beschreibt die seit der Markierung vergangene Zeit. Der [Ozeanboden darunter](#c5) kann erheblich älter sein.
+
+**Rechenprobe für [A2](#a2)** · Die Bewegungen verlaufen auf dem Äquator nach Osten. Wir wählen die Geschwindigkeiten frei und vergleichen eine zwei Millionen Jahre alte Marke mit dem heutigen Ort der Quelle.
+
+- Bei **50 mm/Jahr** Plattenbewegung und ruhender Quelle liegt die Marke **100 km** östlich der Quelle.
+- Bei **60 mm/Jahr** Plattenbewegung und **10 mm/Jahr** Bewegung der Quelle entsteht derselbe Abstand.
+- Bewegen sich beide gleich schnell in dieselbe Richtung, fallen die Marken an einer Stelle zusammen.
+
+**Wenn die Quelle erlischt**, kommen keine neuen Marken hinzu. Die vorhandenen wandern mit der Platte weiter. Das lässt sich ohne einzelne Vulkane und ohne zusätzliche Krustenbildung prüfen.
+
+Die Spur allein lässt in dieser Probe nur die relative Bewegung erkennen. Für den Pazifik kommen Studien zu unterschiedlichen Einschätzungen. [Konrad et al. 2018](https://www.nature.com/articles/s41467-018-03277-x) finden Hinweise darauf, dass sich der Hawaii-Hotspot vor 60 bis 50 Mio. Jahren gegenüber zwei anderen Hotspots rasch nach Süden bewegte. [Gaastra et al. 2022](https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2021TC006772) können für die von ihnen untersuchten Ketten keine signifikante Relativbewegung der Quellen nachweisen. Wir prüfen deshalb beide Annahmen. Um die Plattenbewegung zu zeigen, reicht zunächst eine [mitwandernde Marke](#g1).
+
+### Wann braucht ein Vulkanbogen eigene Kruste?
+
+**H1 · Vom Kartenzeichen zum Material.** In der [GPlates-Anleitung von Worldbuilding Pasta](https://worldbuildingpasta.blogspot.com/2020/06/an-apple-pie-from-scratch-part-v.html#addingsubductionzonesandislandarcs) erscheint ein Inselbogen als Faustregel einen Zeitschritt nach Beginn der Subduktion, dort 50 Mio. Jahre. Der Autor beschreibt den tatsächlichen Aufbau als allmählich. Wir übernehmen die Unterscheidung zwischen Graben und Bogen. Der Zeitschritt darf weder den Beginn der Aktivität noch die Größe der Inseln bestimmen.
+
+**Kann an einem aktiven Graben der Vulkanbogen fehlen?** [Worldbuilding Pasta](https://worldbuildingpasta.blogspot.com/2020/01/an-apple-pie-from-scratch-part-va.html#flatslabsubduction) beschreibt, dass sich bei flacher Subduktion die vulkanische Aktivität landeinwärts verlagern oder aussetzen kann. [Phillips et al. 2012](https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2012JB009540) zeigen eine solche Lücke in Peru. [Syracuse und Abers 2006](https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2005GC001045) ermitteln weltweit unterschiedliche Tiefen der abtauchenden Platte unter Vulkanen. Am aktiven Graben in [D1](#d1) kennen wir die abtauchende Seite und den Zufluss. Die Tiefe der Platte unter einem bestimmten Ort und die Bedingungen für die Bildung von Schmelze bleiben offen.
+
+**Gegenprobe** · Bei gleichem Zufluss am Graben vergleichen wir drei Fälle.
+
+1. **Ohne Vulkanismus** · Der Ozeanboden taucht weiterhin ab. Es entsteht kein Bogen.
+2. **Mit Markierungen** · Wir geben Ort und Dauer der Aktivität auf einem Abschnitt der Oberplatte vor. Frühere Marken wandern mit der Oberplatte weiter, auch wenn der [Graben wandert](#d3). Bewegung und Krustenmenge müssen mit dem ersten Fall übereinstimmen.
+3. **Mit Materialzufuhr** · Wir geben zusätzlich an, wie viel Material von außen in die Kruste gelangt. Umgelagertes Krustenmaterial behält seine Herkunft. Wir erfassen Zuwachs und Verluste getrennt, wie [Scholl und von Huene 2009](https://www.usgs.gov/publications/implications-estimated-magmatic-additions-and-recycling-losses-subduction-zones). Erst jetzt können wir fragen, welcher Anteil bei einer [späteren Kollision](#f1) anwächst.
+
+**Bilanzprobe für den dritten Fall** · Wir wählen für alle Anteile dieselbe Dichte. In einem Abschnitt der Oberplatte kommen 10 km³ von außen hinzu, 4 km³ werden innerhalb des Abschnitts umgelagert und 3 km³ verlassen ihn. Der Bestand wächst um **7 km³**. Halbieren wir den Rechenschritt bei denselben Zuflussraten und derselben Dauer, müssen der Zuwachs und seine Verteilung erhalten bleiben.
+
+GPlates unterscheidet den [Inselbogen](https://www.gplates.org/docs/gpgim/#gpml:IslandArc) vom einzelnen [Vulkan](https://www.gplates.org/docs/gpgim/#gpml:Volcano). Für die Materialbilanz genügt uns zunächst die räumliche Verteilung des Zuwachses. Einzelne Schlote, in der Tiefe erstarrte Magmakörper und die bei [Worldbuilding Pasta](https://worldbuildingpasta.blogspot.com/2020/06/an-apple-pie-from-scratch-part-v.html#addinglips) gesondert behandelten magmatischen Großprovinzen stellen wir zurück.
+
+### Welche Daten helfen uns wirklich?
+
+**H4 · Für jede Messung eine Frage.** Wir notieren für jeden Vergleich die Herkunft der Werte, den Ort, die Zeit, den Bezugsrahmen, die Einheit, die räumliche und zeitliche Auflösung sowie bekannte Unsicherheiten. Dazu kommt die Rolle des Werts im Versuch. Ist er vorgegeben, berechnet oder für eine unabhängige Prüfung zurückgehalten? Unbekannte Werte bleiben offen.
+
+**Erste Prüfung mit [A2](#a2)** · Ein Eckpunkt des Dreiecks liegt am Äquator bei 175° Ost. Wir drehen die Platte um die Polachse der Kugel 10° nach Osten. Der Eckpunkt muss bei **175° West** ankommen. Bei einer Drehung in die falsche Richtung läge er bei 165° Ost. Die Seitenlängen und die Fläche des Dreiecks blieben in beiden Fällen gleich. Erst die Zielposition deckt den Fehler auf.
+
+**Beispiel für [C5](#c5)** · GPlates unterscheidet die [auf einer Messfahrt bestimmte Position einer Magnetanomalie](https://www.gplates.org/docs/gpgim/#gpml:MagneticAnomalyIdentification) vom [Alter des Ozeanbodens](https://www.gplates.org/docs/gpgim/#gpml:OceanicAge). [Seton et al. 2020, Abschnitte 2.4 bis 2.6 (PDF)](https://openresearch-repository.anu.edu.au/server/api/core/bitstreams/b04df9e3-d758-4cff-97a8-4159471607ba/content#page=5) rekonstruieren eine Alterskarte und prüfen deren Übereinstimmung mit den verwendeten Daten. Sie beschreiben auch, welche Unsicherheiten dieser Vergleich offenlässt.
+
+Für einen Test an der Erde halten wir eine Messlinie vor der Berechnung zurück. Wir vergleichen die vorhergesagte Lage eines Magnetstreifens mit der gemessenen Position auf dieser Linie. Ist die Messlinie schon in eine verwendete Alterskarte oder ein verwendetes Bewegungsmodell eingeflossen, prüft sie nur die innere Übereinstimmung. Für eine erfundene Welt kennen wir im Versuch den Bildungszeitpunkt jedes neu entstandenen Streifens. Wir prüfen die Altersangaben aus der Karte gegen die verstrichene Zeit seit der Bildung.
+
+**Beispiel für [H2](#h2)** · [Heaton und Koppers 2019](https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2018GC007759) untersuchen die Altersverteilung von Gesteinsproben an den Louisville-Unterseebergen. Eine Lavaprobe gibt einen Anhaltspunkt für das Alter eines Ausbruchs. Wann der ganze Vulkan zu wachsen begann, ist eine eigene Frage. Liegen die Vorhersagen zweier Modelle näher beieinander, als die Datierung auflösen kann, bleibt die Entscheidung offen.
+
+**Welche Daten können warten?** Das [GPlates-Informationsmodell](https://www.gplates.org/docs/gpgim/) und unser [Register](#gplates-register) helfen, Datenarten auseinanderzuhalten. Wärmefluss, Schwerefeld und Gesteinschemie nehmen wir auf, sobald sie eine konkrete Modellfrage prüfen. Politische Grenzen und historische Dateikürzel steuern die Tektonik nicht.
+
+Wenn wir erstmals Daten mit GPlates austauschen wollen, prüfen wir [GPML](https://www.gplates.org/gpml/) an einer markierten Fläche. Nach Export und erneutem Einlesen vergleichen wir Kugelfläche, Lage, Plattenkennung und Gültigkeitszeitraum. Die Herkunft und die Geschichte des Materials müssen wir weiterhin den richtigen Stücken zuordnen können. Welche Angaben dazu separat gespeichert werden müssen, bleibt offen.
 
 ## GPlates-Register
 
