@@ -355,13 +355,84 @@ Bei der [Introversion](https://worldbuildingpasta.blogspot.com/2020/01/an-apple-
 
 ## G Karte und Bedienung
 
-| Feature | Braucht direkt | Offene Frage | Wie prüfen wir das? |
+**Unser Plan** · Im [Grabenversuch](#d1) liegen zu Beginn zwei Marken auf dem Ozeanboden. Nach einer Million Jahren ist an der Oberfläche nur noch eine zu sehen. Wir wollen die andere im Schnitt auswählen, zum Zeitpunkt ihres Abtauchens springen und prüfen, was bei langsamerer Bewegung passiert wäre.
+
+- **Wir verknüpfen Kugel, Querschnitt und Zeitleiste.** Eine Auswahl gilt in allen drei Ansichten. Die Zeit zählt ab Versuchsbeginn. Wege messen wir in Kilometern, Geschwindigkeiten in Millimetern pro Jahr.
+- **Wir trennen Ansicht und Eingriff.** Kamera und Abspieltempo haben keinen Einfluss auf die Rechnung. Eine geänderte Vorgabe gilt ab dem gewählten Zeitpunkt in einem eigenen Vergleichslauf. Der ursprüngliche Verlauf bleibt erhalten.
+- **Offen bleibt**, in welchen Abständen wir vollständige Zustände speichern müssen. Wir prüfen, wie genau wir einen Kontakt wiederfinden und wie lange der Sprung zu einem früheren Zeitpunkt dauert.
+
+### Reihenfolge der Versuche in G
+
+Zuerst müssen wir ein Stück Kruste zuverlässig wiederfinden ([G3](#g3)) und seine Vektorfläche auf der Kugel prüfen ([G4](#g4)). Dann zeigen wir die Bewegung an der Grenze ([G1](#g1)) und vergleichen zwei Verläufe ([G5](#g5)). Für die Eingriffe in [G2](#g2) brauchen wir zusätzlich eine Probe, die sich belasten und entlasten lässt.
+
+| Feature | Braucht direkt | Was wir untersuchen | Woran wir es prüfen |
 |---|---|---|---|
-| **G1** Bewegung sichtbar machen<a id="g1" name="g1"></a> | [A3](#a3) | Woran erkennt man auf der Kugel gleichzeitig Annäherung und seitlichen Versatz? | Zwei Punkte beiderseits der Grenze auswählen. Ihre Wege, ihren Abstand und den Versatz entlang der Grenze in Karte und Schnitt vergleichen. |
-| **G2** Pause, Stopp und Entlastung<a id="g2" name="g2"></a> | [A1](#a1), [B4](#b4) | Was geschieht, wenn wir die Zeit anhalten, den Antrieb abschalten oder den Druck am Rand abbauen? | Vom selben Zustand aus alle drei Eingriffe vergleichen. Sichtbar machen, ob Zeit vergeht, Bewegung fortbesteht oder Verformung zurückgeht. |
-| **G3** Ereignisse nachvollziehen<a id="g3" name="g3"></a> | [B1](#b1) | Wie lässt sich an einem Ort erklären, warum etwas gerade dort und zu diesem Zeitpunkt passiert ist oder ausblieb? | Für ein markiertes Stück Kruste Herkunft, Materialzustand, beteiligte Platten, wirksame Bedingungen und Zeitpunkt eines Ereignisses prüfen. |
-| **G4** Vektorflächen prüfen<a id="g4" name="g4"></a> | [A2](#a2), [B1](#b1) | Entsteht die Form einer Grenze durch Bewegung im Material, durch die Rechnung oder beim Zeichnen? | Erst dieselben Daten feiner zeichnen, dann die Rechnung verfeinern. Den Versuch über den 180. Längengrad und in Polnähe verschieben. |
-| **G5** Zeitreise und Vergleich<a id="g5" name="g5"></a> | [G3](#g3) | Lässt sich ab einem früheren Zeitpunkt nur ein Einfluss ändern und der weitere Verlauf vergleichen? | Bis zu einem Ereignis zurückgehen, den Verlauf unverändert wiederholen und dann genau eine Eingabe variieren. Die frühere Geschichte muss erhalten bleiben. |
+| **G1** Bewegung sichtbar machen<a id="g1" name="g1"></a> | [A3](#a3) | Wie schnell nähern sich die Platten an und wie schnell gleiten sie aneinander vorbei? | Die Wege zweier Marken verfolgen und die Bezugsplatte wechseln. Die Beträge der relativen Geschwindigkeit quer und längs zur Grenze müssen gleich bleiben. |
+| **G2** Pause und Eingriffe<a id="g2" name="g2"></a> | [A1](#a1), [B4](#b4) | Was halten wir an und was wirkt weiter? | Von derselben belasteten Probe ausgehen. Zeit, Randbewegung, Druck und bleibende Verformung getrennt prüfen. |
+| **G3** Ereignisse nachvollziehen<a id="g3" name="g3"></a> | [B1](#b1) | Welche Bedingung wurde an dieser Stelle erfüllt? Was fehlt am Nachbarpunkt? | Von der Marke zum Ereignis und zurückspringen. Die Werte vor und nach dem Übergang mit der geltenden Regel vergleichen. |
+| **G4** Vektorflächen prüfen<a id="g4" name="g4"></a> | [A2](#a2), [B1](#b1) | Entsteht eine Kante im Material, in der Rechnung oder beim Zeichnen? | Darstellung, Rechennetz und Zeitschritt einzeln verfeinern. Dieselbe Fläche über den 180. Längengrad und über einen Pol drehen. |
+| **G5** Zeitreise und Vergleich<a id="g5" name="g5"></a> | [G3](#g3) | Was ändert sich, wenn wir ab einem gewählten Zeitpunkt eine Eingabe ändern? | Erst unverändert wiederholen, dann nur ein Tempo ändern. Die Wege derselben Marken und die Zeitpunkte ihrer Ankunft vergleichen. |
+
+### Warum fehlt eine Marke an der Oberfläche?
+
+**G3 · Ein Stück oder einen Ort wählen.** Wie bei der [Auswahl in GPlates](https://www.gplates.org/docs/user-manual/Interacting_Features/#21-clicked-geometry-table) lassen sich übereinanderliegende Flächen einzeln auswählen. Mit **Stück verfolgen** bleibt die Marke an derselben Kruste. Mit **Ort festhalten** bleiben die Kugelkoordinaten im gewählten Bezugssystem fest. Wir sehen, welche Stücke die Messstelle passieren. In der ersten Probe aus [B1](#b1) heben wir nur den Meeresspiegel. Eine Marke kann unter Wasser geraten, ohne die Platte zu wechseln oder abzutauchen.
+
+**Was zeigt der Eintrag?** Ein Ereignis nennt Zeitpunkt und Ort, beteiligte Stücke und Platten, die geprüfte Bedingung und die zugehörigen Messwerte. Von dort können wir den Zustand unmittelbar davor und danach aufrufen. Zu jeder betroffenen Marke können wir ihre Herkunft, die aktuelle Plattenzuordnung und den [Materialzustand](#b4) nachlesen. Ein Eingriff trägt den alten und den neuen Eingabewert. Tritt etwas nicht ein, zeigen wir die noch fehlende Bedingung. Wurde die Regel gar nicht ausgewertet, lautet der Hinweis **nicht geprüft**. Das folgt dem Grundgedanken von [W3C PROV](https://www.w3.org/TR/prov-dm/#concept-derivation), Ergebnisse auf die verwendeten Ausgangsdaten und den Vorgang zurückzuführen.
+
+**Anwendung auf [D1](#d1)** · Der Ozeanboden bewegt sich mit 30 mm/Jahr nach Osten, der Graben mit 10 mm/Jahr in dieselbe Richtung. In dieser Probe taucht jede Marke beim Erreichen des Grabens ab. Die Marken kommen ihm um 20 km pro Million Jahre näher.
+
+- **Erste Marke** · Anfangs 15 km vor dem Graben. Sie erreicht ihn nach **750 000 Jahren**. Ein Sprung zum Ereignis zeigt die Berührung. Danach finden wir die Marke unter der Oberplatte wieder.
+- **Zweite Marke** · Anfangs 25 km vor dem Graben. Nach einer Million Jahren fehlen noch **5 km**. Die Anzeige nennt den Restabstand als Grund, warum die Marke noch an der Oberfläche liegt.
+
+[Worldbuilding Pasta](https://worldbuildingpasta.blogspot.com/2020/06/an-apple-pie-from-scratch-part-v.html#subductingoceancrust) beendet die Darstellung eines vollständig abgetauchten Abschnitts. Wir behalten seine Geschichte und kennzeichnen den Schnitt als schematisch, solange [D1](#d1) keine Tiefe berechnet. Selbst wenn die Wiedergabe nur Anfang und Ende der ersten Million Jahre zeigt, muss das Ereignis bei 750 000 Jahren anwählbar bleiben.
+
+### Wie erkennt man die seitliche Bewegung?
+
+**G1 · Pfeile für die Geschwindigkeit, Spuren für den Weg.** Wir setzen auf jeder Seite der Grenze eine Marke. Ihre Spuren verbinden frühere Positionen mit Zeitangaben. Zwischen den Marken lesen wir den Abstand auf der Kugel ab. Am ausgewählten Grenzpunkt zeigen drei beschriftete Pfeile, wie sich die beiden Platten und die Grenze selbst bewegen. Wir kennzeichnen, welche Werte vorgegeben und welche berechnet sind.
+
+Die Ansicht nennt die Bezugsplatte wie bei den [Bewegungsbahnen in GPlates](https://www.gplates.org/docs/user-manual/MotionPaths/). [Worldbuilding Pasta](https://worldbuildingpasta.blogspot.com/2020/06/an-apple-pie-from-scratch-part-v.html#checkingandfinalizingplatemotion) prüft das Tempo über einen Zeitraum. Wir zeigen die [örtliche Geschwindigkeit](#a2) und zerlegen die [Relativbewegung](https://gplates.github.io/GPlates/pygplates/stable/generated/pygplates.PlateBoundaryStatistic.html#pygplates.PlateBoundaryStatistic.convergence_velocity) wie in [A3](#a3).
+
+**Rechenprobe mit frei gewählten Werten** · Die Grenze verläuft von Süden nach Norden. Westlich liegt Platte A, östlich Platte B. Am gewählten Ort bewegt sich B gegenüber A mit 20 mm/Jahr nach Westen und 15 mm/Jahr nach Süden. Das ergibt **25 mm/Jahr insgesamt**, davon **20 mm/Jahr Annäherung** und **15 mm/Jahr seitliche Bewegung**.
+
+Der Schnitt quer zur Grenze zeigt die Annäherung. Gleichzeitig sehen wir auf der Kugel, wie B an A nach Süden vorbeigleitet. Verankern wir die Ansicht an B, gleitet A relativ zu B nach Norden. Die beiden Geschwindigkeitsbeträge bleiben gleich. Verlässt eine Marke die Schnittebene, zeigen wir auf der Kugel ihren Abstand zum Schnitt. Bei reinem Gleiten ändert sich der seitliche Versatz weiter, während die Annäherung null ist. Ob sich das Material dabei verformt, prüfen wir in [E3](#e3).
+
+### Was bedeutet Stopp?
+
+**G2 · Jede Schaltfläche nennt ihre Wirkung.** Wir verwenden keinen allgemeinen Schalter „Stopp“. Die Zeitsteuerung steht bei der Zeitleiste. Eingriffe in die Bewegung stehen bei der gewählten Platte oder Probe. Wir zeigen nur Eingriffe, die zur jeweiligen Vorgabe passen.
+
+| Bedienung | Was geschieht mit der Zeit? | Was ändert sich an der Probe? |
+|---|---|---|
+| **Pause** | Die Modellzeit steht. | Der Zustand bleibt erhalten. Wir können die Kugel drehen und Marken auswählen. Beim Fortsetzen gelten dieselben Eingaben. |
+| **Rand festhalten** | Die Zeit läuft weiter. | Bei vorgegebener Bewegung halten wir den Rand an seiner aktuellen Position im Bezugssystem des Versuchs. Es kann weiterhin Druck anliegen. |
+| **Antrieb ausschalten** | Die Zeit läuft weiter. | Wir setzen das gewählte [äußere Drehmoment](#a1) auf null. Die übrigen Kräfte und Bindungen können die Platte weiter bewegen. |
+| **Probe entlasten** | Die Zeit läuft weiter. | Wir bauen die äußere Drucklast ab und lassen den Rand zurückweichen. Wir messen, was zurückfedert und welche Verformung bleibt. |
+
+Die Zeitsteuerung orientiert sich an [GPlates](https://www.gplates.org/docs/user-manual/Reconstructions/#slider). Für unsere Eingriffe ist der Unterschied zwischen [vorgegebener Verschiebung und aufgebrachter Last, Mercer, S. 8 (PDF)](https://courses.physics.illinois.edu/phys524/fa2023/phys524_units/6/6a.pdf#page=8) entscheidend. In der [Belastungsprobe aus B4](#b4) erwarten wir nach vollständiger Entlastung bei rein elastischem Material die ursprünglichen Abstände. Hat sich das Material auch plastisch verformt, [federt nur der elastische Anteil zurück (ETH Zürich, PDF, S. 20)](https://www.files.ethz.ch/structuralgeology/jpb/files/English/2proflitho.pdf#page=20).
+
+**Gegenprobe** · Wir ändern nur die Wiedergabegeschwindigkeit. Zum selben Modellzeitpunkt müssen die Marken, die Krustendicke und die [Gebirgsspur](#e5) dieselben sein. Ob ein Gebirge weiterwächst, hängt von der [örtlichen Verformung](#e4) ab. Die Bedienung gibt das Ergebnis nicht vor.
+
+### Woher kommt eine scharfe Kante?
+
+**G4 · Dieselbe Vektorfläche in drei Prüfungen.** [Worldbuilding Pasta](https://worldbuildingpasta.blogspot.com/2020/06/an-apple-pie-from-scratch-part-v.html#addingmidoceanridgesandplatetopologies) zeigt beim Zusammenfügen einer Plattengrenze, wie eine falsche Reihenfolge der Abschnitte quer durch die Platte führen kann. Wir wollen eine auffällige Kante anklicken und ihre Endpunkte, die angrenzenden Flächen und die Wege der Materialpunkte sehen.
+
+1. **Darstellung** · Wir halten die Rechnung fest und ändern nur Kamera, Zoom und die Anzahl der Dreiecke zum Zeichnen. Fehlt die Kante in der berechneten Vektorfläche, suchen wir den Fehler beim Zeichnen.
+2. **Rechnung** · Wir prüfen, wie die Randstücke verbunden sind. Dann verfeinern wir das Rechennetz und den Zeitschritt getrennt. Wandert die Kante dabei immer weiter oder verschwindet sie, ist ihr Verlauf noch nicht verlässlich.
+3. **Material** · Wir wiederholen die Messung mit Marken, die vor der Verformung immer dichter beieinanderlagen. Bleibt ein Sprung in ihrer Verschiebung, suchen wir nach einem Bruch mit Versatz aus [B4](#b4). Bei einer Überdeckung verfolgen wir das verdeckte Stück im [Schnitt](#e2). Eine gerade Linie allein belegt keinen Bruch.
+
+**Rechenprobe auf der Kugel** · Der Nordpol und zwei Punkte auf dem Äquator im Abstand von 90° bilden entlang der kürzeren Großkreisbögen ein [Achtel der Kugeloberfläche (PDF, S. 24)](https://www.math.cmu.edu/~lohp/h/21228-Better-Notes.pdf#page=24). Wir drehen das Dreieck zuerst über den 180. Längengrad und dann so, dass der Nordpol im Inneren liegt. Seine [Kugelfläche](https://gplates.github.io/GPlates/pygplates/stable/generated/pygplates.PolygonOnSphere.html#pygplates.PolygonOnSphere.get_area) und die Zuordnung einer Marke im Inneren müssen gleich bleiben. Eine flache Karte darf die Fläche an der [Datumsgrenze](https://gplates.github.io/GPlates/pygplates/stable/generated/pygplates.DateLineWrapper.html) aufteilen. Auf der Kugel bleibt es ein zusammenhängendes Stück.
+
+### Was wäre bei einem anderen Tempo passiert?
+
+**G5 · Einen zweiten Verlauf anlegen.** Auf der Zeitleiste können wir jederzeit frühere Zustände ansehen. Erst mit **Ab hier vergleichen** legen wir eine Variante an. Sie beginnt mit demselben Material, derselben Belastung und allen bis dahin eingetretenen Ereignissen. Die ursprünglichen Vorgaben gelten weiter, bis wir eine davon ändern. Beide Läufe zeigen dieselbe Auswahl zur selben Modellzeit.
+
+**Gegenprobe mit der ersten Marke aus [D1](#d1)** · Wir gehen auf **500 000 Jahre nach Beginn** zurück. Die Marke ist zu diesem Zeitpunkt noch 5 km vom Graben entfernt.
+
+- **Unverändert fortsetzen** · Bei 20 mm/Jahr Annäherung erreicht sie den Graben wie zuvor nach insgesamt **750 000 Jahren**. Auch wenn wir genau am Ereignis anhalten und fortsetzen, darf es nur einmal erscheinen.
+- **Nur den Ozeanboden verlangsamen** · Ab jetzt bewegt er sich mit 15 statt 30 mm/Jahr nach Osten. Der Graben bleibt bei 10 mm/Jahr. Bei 5 mm/Jahr Annäherung braucht die Marke für die letzten 5 km eine weitere Million Jahre. Die Marke erreicht den Graben nach insgesamt **1,5 Mio. Jahren**.
+
+Nach einer Million Jahren liegt die Marke im ersten Lauf unter der Oberplatte und im zweiten noch **2,5 km vor dem Graben**. Die Ansicht zeigt die geänderte Vorgabe und den Unterschied am selben Stück. Das Ereignis bei 750 000 Jahren gehört allein zum ersten Lauf. Wechseln wir zum ersten Lauf zurück, müssen wir die ursprünglichen Werte wiederfinden.
+
+**Wie kommen wir zurück?** Wie bei [ASPECT](https://aspect-documentation.readthedocs.io/en/stable/user/run-aspect/checkpoint-restart.html) wollen wir von einem gespeicherten Zustand aus weiterrechnen. Liegt er vor dem gewählten Zeitpunkt, wiederholen wir die Zwischenschritte mit den bisherigen Eingaben. Wir speichern die Ausgangslage, Modellversion, Parameter, Eingriffe mit ihren Zeitpunkten und gegebenenfalls den Zustand des Zufallsgenerators. Bei unveränderter Wiederholung müssen dieselben Stücke und Ereignisse in derselben Reihenfolge erscheinen. Für Zeitpunkt, Ort und Materialbilanz gelten die [vorher festgelegten Toleranzen](#wie-prüfen-wir-zusammengesetzte-vorgänge). [Sandve et al. 2013, Regeln 1, 3 und 6](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1003285) erläutern, welche Angaben eine Rechnung nachvollziehbar machen.
 
 ## H Weitere Kandidaten
 

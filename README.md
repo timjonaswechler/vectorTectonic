@@ -11,6 +11,7 @@ Auf einer drehbaren 3D-Kugel wollen wir nachvollziehen, wie Kontinente auseinand
 - [Wie sich ein Teilkontakt am Graben untersuchen lässt](vectorTectonic-Start.md#teilkontakt-am-graben)
 - [Wie wir einen Plattenwechsel erkennen und die Herkunft der Kruste verfolgen](vectorTectonic-Start.md#f-plattenwechsel-und-geschichte)
 - [Wann ein Krustenblock als Mikroplatte gilt](vectorTectonic-Start.md#wann-ist-ein-block-eine-mikroplatte)
+- [Wie wir eine Marke verfolgen, Eingriffe unterscheiden und zwei Läufe vergleichen](vectorTectonic-Start.md#g-karte-und-bedienung)
 - [GPlates-Begriffe und zugehörige Fragen](vectorTectonic-Start.md#gplates-register)
 
 ## Quellen
