@@ -1,116 +1,199 @@
-# vectorTectonic · Fragen und mögliche Features
+# vectorTectonic · Fragen, Features und Abhängigkeiten
 
 Wir wollen auf einer drehbaren 3D-Kugel sehen, wie eine Welt ihre tektonische Geschichte entwickelt. Kontinente und Ozeanboden sind Vektorflächen. Ändert sich die Bewegung, sollen die Folgen vom Ort, vom Material und von der bisherigen Geschichte abhängen. Wo und wann Gebirge entstehen, bleibt dem Verlauf überlassen.
 
-**Fest steht** · Wir möchten einzelne Vorgänge an einfachen Formen untersuchen, bevor wir ganze Kontinente kombinieren. Den Planetenkern und Strömungen im Planeteninneren lassen wir außen vor.
+Wir prüfen einzelne Vorgänge an einfachen Formen und kombinieren sie schrittweise. Den Planetenkern und Strömungen im Planeteninneren lassen wir außen vor. Welche Kräfte wir zusammenfassen und welche Prozesse wir abbilden, ist offen. Für die Auswahl fragen wir bei jedem Vorschlag, was auf der Karte oder im weiteren Verlauf fehlen würde, wenn wir ihn weglassen.
 
-**Offen bleibt** · Welche Bewegung wir vorgeben, wie die Platten aufeinander reagieren und welche Vereinfachungen ausreichen, prüfen wir erst. Die 37 Einträge sind Vorschläge. Mit A1 bis H4 können wir uns auf einzelne Punkte beziehen, ohne eine Reihenfolge festzulegen.
+## Abhängigkeiten der 38 Features
 
-## Wo anfangen?
+**Zum Einstieg** · Mit [A2](#a2) drehen wir eine markierte Fläche auf der Kugel. Mit [B1](#b1) unterscheiden wir die Ränder von Platten und Krustenarten. Zusammen reichen beide für [A3](#a3). Dort prüfen wir, ob sich entlang derselben Grenze gleichzeitig Abschnitte öffnen, schließen und seitlich verschieben können.
 
-| Was uns aufgefallen ist | Wo es in der Sammlung steht |
+**So liest sich die Übersicht** · Die Kürzel führen zu den Fragen. Dort nennt **Braucht direkt** die unmittelbaren Voraussetzungen. Ein Strich in dieser Spalte bedeutet, dass wir unabhängig anfangen können. Diese Versuche bilden Stufe 1. Jeder weitere Versuch liegt eine Stufe über seiner höchsten Voraussetzung. Wir können also einem einzelnen Zweig folgen, ohne die ganze Stufe abzuarbeiten.
+
+| Stufe | Tektonik | Beobachten und prüfen | Mögliche Erweiterungen |
+|---|---|---|---|
+| 1 | [A1](#a1) Antrieb · [A2](#a2) Drehung · [B1](#b1) Platte und Kruste | — | [H4](#h4) Datenbedarf |
+| 2 | [A3](#a3) Randbewegung · [B2](#b2) Festigkeit · [B5](#b5) Materialbilanz | [G3](#g3) Ereignisse · [G4](#g4) Vektorflächen | [H2](#h2) Hotspots |
+| 3 | [B3](#b3) Kraftübertragung · [B4](#b4) Elastizität und Bruch · [C3](#c3) Wandernder Rücken · [E1](#e1) Erstkontakt | [G1](#g1) Bewegung anzeigen · [G5](#g5) Verläufe vergleichen | [H3](#h3) Relief und Küste |
+| 4 | [C1](#c1) Riftbeginn · [C4](#c4) Seitlicher Versatz · [C5](#c5) Bodenalter · [D1](#d1) Subduktionsbeginn · [E2](#e2) Beide Ränder · [F5](#f5) Mikroplatten | [G2](#g2) Anhalten und entlasten | — |
+| 5 | [A4](#a4) Rückwirkung · [C2](#c2) Aufbruch · [D2](#d2) Teilkontakt · [D3](#d3) Grabenwanderung · [D4](#d4) Rücken am Graben · [D5](#d5) Verlagerung und Umkehr · [E3](#e3) Schräger Kontakt · [E4](#e4) Gebirgswachstum · [F3](#f3) Tripelpunkt | — | [H1](#h1) Vulkanbögen |
+| 6 | [E5](#e5) Gebirgsspur · [F1](#f1) Kontinentalfragmente · [F4](#f4) Ozeanzyklen | — | — |
+| 7 | [F2](#f2) Nähte | — | — |
+
+Die Reihenfolge gilt für unsere Versuche. Ein bestehender Ozeanrücken kann zum Beispiel als Ausgangslage für [C3](#c3) dienen. Soll er aus dem Aufbruch eines Kontinents hervorgehen, kommt [C2](#c2) dazu. Bei [A4](#a4) vergleichen wir zwei Fälle. Im ersten geben wir die Bewegung vor. Im zweiten kann der Widerstand am Kontakt die Drehung der Platte ändern.
+
+**Themen** · [A Bewegung](#a-plattenbewegung) · [B Kruste](#b-kruste-und-verformung) · [C Rift](#c-rift-und-ozeanboden) · [D Subduktion](#d-subduktion) · [E Kollision](#e-kollision-und-gebirge) · [F Plattenwechsel](#f-plattenwechsel-und-geschichte) · [G Karte](#g-karte-und-bedienung) · [H Erweiterungen](#h-weitere-kandidaten) · [GPlates-Register](#gplates-register)
+
+## Wie prüfen wir zusammengesetzte Vorgänge?
+
+**Für jede Kombination gelten die Prüfungen aller Voraussetzungen weiter.** Wir prüfen zuerst die einzelnen Vorgänge. Dann kombinieren wir sie und nehmen einen Einfluss nach dem anderen wieder heraus.
+
+Ob sich zwei Ränder berühren, beantwortet [E1](#e1). Für die Verformung beider Seiten in [E2](#e2) brauchen wir zusätzlich die Kraftübertragung [B3](#b3) und die Reaktion des Materials [B4](#b4). Damit gelten auch die Prüfungen für Festigkeit [B2](#b2) und Materialbilanz [B5](#b5). Wenn neben der Kollision noch Ozeanboden abtaucht, prüfen wir beides gemeinsam im [Teilkontakt](#teilkontakt-am-graben).
+
+| Gemeinsame Prüfung | Was weiterhin gelten muss |
 |---|---|
-| An einer Bucht könnte sich ein zweiter Ozean öffnen, während sich am Kap Material aufstaut. | [A3 · Bewegung am Rand](#a-plattenbewegung) und [C1–C3 · Aufbruch](#c-rift-und-ozeanboden) |
-| Ein kleiner Vorsprung schneidet eine gerade Kerbe in den gegenüberliegenden Kontinent. | [B2–B4 · Material](#b-kruste-und-verformung) und [E1–E3 · Kontakt](#e-kollision-und-gebirge) |
-| Ein schmaler Gebirgsrest liegt abseits des heutigen Kontakts. | [E5 · Gebirgsspur](#e-kollision-und-gebirge) und [G4 · Zeichenfehler](#g-karte-und-bedienung) |
-| Eine Kollision könnte die Bewegung einer ganzen Platte ändern. | [A4 · Rückwirkung](#a-plattenbewegung) und [D2 · Teilkontakt](#d-subduktion) |
+| Einfacheren Fall wiederherstellen | Ohne den neuen Einfluss stimmen Bewegung, Ereignisse und Materialbilanz bei sonst gleichen Bedingungen mit dem Einzelversuch überein. |
+| Anordnung auf der Kugel drehen | Bei gemeinsamer starrer Drehung bleiben Abstände, Flächen und die Anteile der Relativbewegung quer und längs zur Grenze erhalten. |
+| Bezeichnung wechseln | Ändern wir allein den Namen oder die Kennung eines Körpers, bleiben Bewegung, Kontakt und Materialbilanz gleich. |
+| Material verfolgen | Jedes Stück Kruste zählt genau einmal. Wir erfassen auch Material in der Tiefe sowie Zu- und Abflüsse. Ein Plattenwechsel allein lässt Menge und Herkunft unverändert. |
+| Nachbarpunkte vergleichen | In zusammenhängendem Material muss der Unterschied in der Verschiebung gegen null gehen, wenn wir die Anfangspunkte immer enger setzen. Ein bleibender Sprung braucht eine Erklärung, etwa einen Bruch mit Versatz. |
+| Rechnung und Darstellung getrennt prüfen | Wir verfeinern Netz und Zeitschritt einzeln. Ort und Zeitpunkt des Kontakts müssen sich stabilisieren. Zeichnen wir dieselben Daten feiner, muss das Ergebnis der Kontaktprüfung gleich bleiben. |
 
-Außerdem geht es um [Plattenwechsel und Geschichte](#f-plattenwechsel-und-geschichte), [mögliche Erweiterungen](#h-weitere-kandidaten) und die [GPlates-Begriffe](#gplates-register).
+**Wenn sich eine Grundregel ändert**, wiederholen wir auch die Versuche, die direkt oder indirekt davon abhängen. Ändern wir das Bruchverhalten in [B4](#b4), betrifft das zum Beispiel die Subduktion [D1](#d1), die Verformung beider Ränder [E2](#e2) und damit auch den Teilkontakt [D2](#d2).
 
-**Leitfrage für die spätere Auswahl** · Was würde auf der Karte oder im weiteren Verlauf fehlen, wenn wir den Vorgang weglassen? Bei C5 könnten wir beispielsweise die Entstehungszeit des Ozeanbodens speichern und daraus die Alterslinien zeichnen.
+**Was halten wir fest?** Vor dem Versuch legen wir Ausgangslage, veränderte Eingabe, Erwartung und zulässige Abweichung fest. Danach dokumentieren wir Beobachtung und offene Fragen. Bei einem Ereignis halten wir Ort, Zeitpunkt, Auslöser und beteiligte Materialpunkte fest. Eine eingehaltene Materialbilanz, ein reproduzierter Einzelfall und eine Übereinstimmung mit geologischen Messungen sind drei getrennte Befunde. Die Regeln gelten schon bei der ersten Rechnung. Die Funktionen unter [G](#g-karte-und-bedienung) machen sie später sichtbar.
 
-Die Quellen sind Einstiege für die spätere Prüfung. Dabei halten wir getrennt fest, was gemessen wurde, was im Blog von Hand gezeichnet wird und welche Regel wir selbst annehmen. Die Versuchsideen sollen zeigen, welche Folgen eine solche Regel hätte.
+**Quellen lesen** · Worldbuilding Pasta liefert Beispiele für tektonische Abläufe. GPlates liefert Begriffe und Methoden zur Rekonstruktion. Bei den Fachquellen unterscheiden wir Messungen, Laborexperimente und numerische Modelle. Die Abhängigkeiten und Versuchsideen sind unsere Vorschläge.
 
 ## A Plattenbewegung
 
-| Mögliches Feature | Offene Frage | Wie ließe sich das prüfen? |
-|---|---|---|
-| **A1** Antrieb | Was treibt eine Platte an? Welche Einflüsse von außen müssen wir beschreiben, wenn wir das Planeteninnere ausklammern? | Verschiedene Erklärungen für dieselbe beobachtete Bewegung sammeln. Festhalten, welche Eingaben jede davon braucht. |
-| **A2** Bewegung auf der Kugel | Wie verändern sich Richtung und Tempo an verschiedenen Orten derselben Platte? | Punkte nahe und fern vom Drehpol verfolgen. Bei gemeinsamer starrer Drehung müssen Abstände und Flächen gleich bleiben. |
-| **A3** Gekrümmte Grenze | Kann sich eine Grenze gleichzeitig an einer Stelle öffnen und anderswo schließen? Wie wandert die Grenze selbst? | Am Kap, in der Bucht und an der Flanke gleichzeitig die Bewegung beider Seiten quer und längs zum Rand messen. |
-| **A4** Rückwirkung | Kann örtlicher Widerstand Tempo oder Drehrichtung der ganzen Platte verändern? Unter welchen Bedingungen? | Bei gleichem äußeren Antrieb die Bewegung weit im Inneren ohne Kontakt, mit schmalem und mit breitem Kontakt vergleichen. Ein fest vorgegebenes Tempo dient als Gegenprobe. |
+| Feature | Braucht direkt | Offene Frage | Wie prüfen wir das? |
+|---|---|---|---|
+| **A1** Antrieb<a id="a1" name="a1"></a> | — | Welche Einflüsse von außen könnten eine Platte antreiben, wenn wir die Strömungen im Inneren ausklammern? | Für verschiedene Erklärungen derselben Bewegung festhalten, welche Kräfte, Angriffspunkte und Richtungen wir kennen müssten. |
+| **A2** Bewegung auf der Kugel<a id="a2" name="a2"></a> | — | Wie verändern sich Richtung und Tempo an verschiedenen Orten derselben Platte? | Ein markiertes Dreieck um einen vorgegebenen Pol drehen. Seine Seitenlängen und seine Fläche auf der Kugel müssen erhalten bleiben. |
+| **A3** Gekrümmte Grenze<a id="a3" name="a3"></a> | [A2](#a2), [B1](#b1) | Wo öffnet sich eine Grenze, wo schließen sich die Ränder und wo gleiten sie aneinander vorbei? | An mehreren Stellen die Geschwindigkeiten beider Platten quer und längs zur Grenze vergleichen. Die Grenze selbst getrennt verfolgen. |
+| **A4** Rückwirkung<a id="a4" name="a4"></a> | [A1](#a1), [E2](#e2) | Verändert örtlicher Widerstand Tempo oder Drehrichtung der ganzen Platte? | Bei gleichem Antrieb die Drehung ohne Kontakt sowie mit schmalem und breitem Kontakt vergleichen. Ein fest vorgegebenes Tempo dient als Gegenprobe. |
 
-**Quellen zum Nachgehen** · [Worldbuilding Pasta über Plattenbewegungen](https://worldbuildingpasta.blogspot.com/2020/01/an-apple-pie-from-scratch-part-va.html#patternsofplatemotion) liefert Szenarien. Der [pyGPlates Primer](https://gplates.github.io/GPlates/pygplates/stable/pygplates_primer.html) hilft bei Rotationen und Geschwindigkeiten. [Copley et al. 2010 (PDF)](https://web.gps.caltech.edu/~avouac/publications/Copley_JGR_2010.pdf) untersuchen die Bewegung Indiens und mögliche Kräfte. Eine allgemeine Bremsregel bleibt offen.
+### Was die Bewegung verrät
+
+**A2 · Bewegung auf der Kugel.** Bei starrer Drehung um einen festen Pol folgt jeder Punkt einem Kreis um die Drehachse. An den Drehpolen ist das Tempo null. Am schnellsten bewegt sich das Material 90° vom Pol entfernt. Die Pfeile an verschiedenen Orten können also unterschiedlich lang sein und in verschiedene Richtungen zeigen, obwohl die Platte ihre Form behält. [pyGPlates beschreibt die Umrechnung von Drehungen in lokale Geschwindigkeiten.](https://gplates.github.io/GPlates/pygplates/stable/generated/pygplates.calculate_velocities.html)
+
+**A3 · Die Bucht.** Entscheidend ist zuerst, welche Linie wir betrachten. Ein Kontinentalrand kann mitten auf einer Platte liegen. Im [GPlates-Beispiel von Worldbuilding Pasta](https://worldbuildingpasta.blogspot.com/2020/06/an-apple-pie-from-scratch-part-v.html#addingsubductionzonesandislandarcs) zeichnet der Autor den Graben teilweise quer über eine Bucht. Für unsere Karte müssen wir deshalb Kontinentalrand und aktive Plattengrenze getrennt verfolgen.
+
+An der Plattengrenze brauchen wir drei Geschwindigkeiten am selben Ort. Wie bewegen sich die beiden Platten A und B, und wie wandert die Grenze selbst? Aus der Differenz **B minus A** lesen wir quer zum Rand Öffnung oder Annäherung und entlang des Randes den seitlichen Versatz ab. Um herauszufinden, wie schnell ein Stück Kruste den Graben erreicht, vergleichen wir seine Bewegung mit der des Grabens. Diese Größen trennt auch [pyGPlates, PlateBoundaryStatistic](https://gplates.github.io/GPlates/pygplates/stable/generated/pygplates.PlateBoundaryStatistic.html).
+
+**Gegenprobe für A3** · Wir ändern nur den Verlauf der Grenze. Die Relativbewegung am selben Ort bleibt gleich, ihre Anteile quer und längs zum Rand können sich ändern. Drehen wir dagegen beide Platten und die Grenze gemeinsam, muss das Ergebnis im mitbewegten Bezugssystem erhalten bleiben. Ob eine Öffnung die Kruste dehnt oder Ozeanboden bildet, untersuchen wir unter [C1](#c1) und [C2](#c2).
+
+**A1 · Woher kommt die Bewegung?** [Worldbuilding Pasta](https://worldbuildingpasta.blogspot.com/2020/01/an-apple-pie-from-scratch-part-va.html#otherconsiderations) gewichtet den Zug einer absinkenden Platte besonders stark. [Copley, Avouac und Royer 2010, Abschnitte 3–4 und 6.5 (PDF)](https://web.gps.caltech.edu/~avouac/publications/Copley_JGR_2010.pdf#page=5) untersuchen für Indien zusätzlich die Wirkung erhöhter Ozeanrücken, den Widerstand durch Gebirgsaufbau und Kräfte an der Plattenunterseite. In ihrem Modell tragen Rücken und Subduktionszonen pro Kilometer Rand ähnlich stark bei. Für die Drehwirkung zählt auch, wo die Kräfte angreifen und in welche Richtung sie wirken.
+
+**A4 · Was bremst die Platte?** Copley und Kollegen erklären einen großen Teil der Verlangsamung Indiens mit der Krustenverdickung in Tibet. In den [Laborexperimenten von Xue, Strak und Schellart 2025](https://doi.org/10.1029/2025JB031427) begann die Verlangsamung je nach Versuchsaufbau beim Abtauchen kontinentaler Lithosphäre oder als die Spitze der absinkenden Platte eine tiefere Schichtgrenze erreichte. Die Ergebnisse begründen keinen festen Bremspunkt für jede Kollision.
+
+**Vorschlag für A4** · Wir fassen den Antrieb als äußeres Drehmoment zusammen und prüfen zunächst einen Lauf ohne Kontakt. Dann ändern wir nur die Breite des Kontakts. Die Abstände benachbarter Punkte zeigen lokale Verformung. Aus mehreren weit entfernten Punkten je Platte bestimmen wir, ob sich auch die gemeinsame Drehung ändert. Folgen diese Punkte keiner gemeinsamen Drehung mehr, müssen wir die Annahme eines starren Platteninneren prüfen.
 
 ## B Kruste und Verformung
 
-| Mögliches Feature | Offene Frage | Wie ließe sich das prüfen? |
-|---|---|---|
-| **B1** Platte und Kruste | Wie unterscheiden wir Plattengrenze, Kontinentalrand und Küste? Was passiert, wenn eine Platte beide Krustenarten trägt? | Einen passiven Kontinentalrand mit der angrenzenden Ozeankruste bewegen und die tatsächliche Plattengrenze getrennt markieren. |
-| **B2** Festigkeit | Welche Rolle spielen feste Kontinentkerne, dünnere Kruste und alte Schwächezonen? | Bei gleicher Form und Belastung jeweils eine Materialeigenschaft ändern und das Muster der Verformung vergleichen. |
-| **B3** Kraftübertragung | Wie weit reicht ein örtlicher Widerstand ins Hinterland und seitlich über den Kontakt hinaus? | Abstände markierter Punkte in mehreren Entfernungen auf beiden Platten vor, während und nach Kontakt messen. |
-| **B4** Elastizität und Bruch | Was federt zurück, was verformt sich dauerhaft und wann konzentriert sich der Versatz an einer Störung? | Belasten, entlasten und erneut belasten. Beobachten, ob eine markierte Linie wieder gerade wird, verbogen bleibt oder versetzt ist. |
-| **B5** Materialbilanz | Wo bleibt die Kruste, wenn ihre sichtbare Fläche kleiner wird? | An einem abgegrenzten Stück Fläche, Dicke, seitlichen Transport und untergeschobene Anteile verfolgen. Ohne Zu- oder Abfluss muss die Materialmenge erhalten bleiben. |
+| Feature | Braucht direkt | Offene Frage | Wie prüfen wir das? |
+|---|---|---|---|
+| **B1** Platte und Kruste<a id="b1" name="b1"></a> | — | Wie unterscheiden wir Plattengrenze, Kontinentalrand und Küste? Was passiert, wenn eine Platte beide Krustenarten trägt? | An einem passiven Rand die drei Linien getrennt markieren. Nur den Meeresspiegel ändern und prüfen, welche Linie sich verschiebt. |
+| **B2** Festigkeit<a id="b2" name="b2"></a> | [B1](#b1) | Wie beeinflussen Krustendicke, Steifigkeit und vorhandene Schwächezonen das Nachgeben? | Gleich geformte Proben gleich belasten. Jeweils nur eine Materialeigenschaft ändern und die Verformung vergleichen. |
+| **B3** Kraftübertragung<a id="b3" name="b3"></a> | [B2](#b2), [B5](#b5) | Wie weit reicht ein örtlicher Widerstand ins Hinterland und seitlich über den Kontakt hinaus? | Bei gleicher örtlicher Last die Abstände zwischen markierten Punkten entlang des Randes und im Hinterland messen. Auch die Dicke der betroffenen Stücke verfolgen. |
+| **B4** Elastizität und Bruch<a id="b4" name="b4"></a> | [B2](#b2), [B5](#b5) | Was federt zurück, was verformt sich dauerhaft und wann konzentriert sich der Versatz an einer Störung? | Eine markierte Probe belasten, entlasten und erneut belasten. Rückfederung, bleibende Formänderung und Versatz getrennt messen. Die Materialmenge prüfen. |
+| **B5** Materialbilanz<a id="b5" name="b5"></a> | [B1](#b1) | Wo bleibt die Kruste, wenn ihre sichtbare Fläche kleiner wird? | Ein abgegrenztes Stück mit bekannter Dicke verfolgen. Bei konstanter Dichte müssen Volumenänderung und Materialfluss über seine Grenzen zusammenpassen. |
 
-**Quellen zum Nachgehen** · [Zheng et al. 2017, Abschnitt 3.2 (PDF)](https://eprints.whiterose.ac.uk/id/eprint/121821/9/Zheng_et_al-2017-Journal_of_Geophysical_Research__Solid_Earth.pdf#page=12) behandeln räumliche Unterschiede der Verformung in der Kollisionszone Indien–Eurasien. [GPlates](https://www.gplates.org/docs/gpgim/) liefert Begriffe für Krustenarten, Kratone und Störungen.
+### Wie weit sich die Kruste verformt
+
+**B1 · Welche Grenze betrachten wir?** Eine [Platte kann kontinentale und ozeanische Kruste tragen](https://pubs.usgs.gov/gip/dynamic/tectonic.html). Die Plattengrenze trennt Bewegungsgebiete. Der [Kontinentalrand](https://www.gplates.org/docs/gpgim/#gpml:PassiveContinentalBoundary) markiert den teils breiten Übergang zur ozeanischen Kruste. Die [Küste](https://www.gplates.org/docs/gpgim/#gpml:Coastline) liegt am Meeresspiegel. Die Umrisse im [Schlussbild von Worldbuilding Pasta, Teil Va](https://worldbuildingpasta.blogspot.com/2020/01/an-apple-pie-from-scratch-part-va.html) zeigen Krustenränder. **Gegenprobe** · Bei starrer Drehung bewegt sich ein passiver Rand mit dem angrenzenden Ozeanboden. Ändern wir allein den Meeresspiegel, darf sich nur die Küste verschieben.
+
+**B2 · Wo gibt das Material nach?** In den [Modellen von Sun et al. 2023, Abb. 4](https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2023.1153744/full#F4) kann sich die Verformung in einem schwachen Gürtel jenseits eines festen Kontinentkerns konzentrieren. Bei [Erdős et al. 2025, Abschnitt 6](https://doi.org/10.1029/2024JB029509) erleichtert eine schwache Schicht unter einem Mikrokontinent dessen Ablösung von der abtauchenden Platte. Die Festigkeit der Lithosphäre hängt neben der Krustendicke von [Temperatur und Zusammensetzung](https://doi.org/10.1016/j.tecto.2004.08.006) ab. Wir sollten Dicke, elastische Steifigkeit und die Schwelle für bleibende Verformung einzeln variieren.
+
+**B3 · Wohin reicht die Belastung?** [Zheng et al. 2017, Abschnitt 3.2 (PDF)](https://eprints.whiterose.ac.uk/id/eprint/121821/9/Zheng_et_al-2017-Journal_of_Geophysical_Research__Solid_Earth.pdf#page=12) finden mit GPS in der Kollisionszone Indien–Eurasien fast unverformte Gebiete, schmale Zonen an Störungen und breit verteilte Verformung. Aus den Geschwindigkeiten allein lassen sich weder eine allgemeine Reichweite noch die bleibende Verkürzung ablesen.
+
+**Versuchsidee** · Wir markieren kleine Dreiecke beiderseits eines Kontakts. Entlang der Grenze verfolgen wir, ob die Nachbarabschnitte mitgebremst werden. Quer dazu messen wir, wie sich die Abstände bis ins Hinterland ändern. Die Probe zunächst gleichförmig aufbauen, danach einen festen Kern und schließlich eine Schwächezone hinter dem Kern hinzufügen. In jedem Lauf untersuchen wir dieselben Materialpunkte.
+
+**B4 · Was bleibt nach der Entlastung?** Halten wir die Ränder in Position, kann weiterhin Druck anliegen. Erst beim Entlasten zeigt sich, welcher Anteil [zurückfedert und welcher bleibt](https://www.files.ethz.ch/structuralgeology/jpb/files/English/2proflitho.pdf#page=20). Auch eine bleibende Biegung kann ohne Bruch entstehen. Für eine [Störung](https://www.gplates.org/docs/gpgim/#gpml:Fault) suchen wir einen Versatz zusammengehöriger Markierungen beiderseits einer Bruchfläche. Eine mögliche Regel für Scherbrüche ist das [Coulomb-Kriterium (PDF)](https://www.files.ethz.ch/structuralgeology/jpb/files/English/2proflitho.pdf#page=22). Dabei muss die Schubspannung auf der Fläche den Widerstand aus Zusammenhalt und Reibung überwinden.
+
+**B5 · Wird aus Verkürzung immer dickere Kruste?** Für ein abgeschlossenes Stück dünner Kruste zählt die [Änderung seiner Fläche](https://gplates.github.io/GPlates/pygplates/stable/generated/pygplates.Strain.html#pygplates.Strain.get_dilatation). Verkürzt es sich in einer Richtung und weicht seitlich aus, kann seine Fläche gleich bleiben. Nimmt die Fläche bei gleichbleibender Masse und Dichte ab, muss die mittlere Dicke zunehmen.
+
+Für diese Näherung gilt **Volumen ≈ Kugelfläche des Stücks × mittlere Dicke**. In einem festen Kartenausschnitt zählen wir Zu- und Abflüsse mit. Untergeschobene Kruste zählt einmal in der Tiefe. [Zhu et al. 2024, Abb. 3](https://doi.org/10.1016/j.epsl.2024.119070) berücksichtigen auch Abtrag und mögliche Verluste in den Mantel. Die Gipfelhöhe bleibt eine [eigene Frage](#h3).
 
 ## C Rift und Ozeanboden
 
-| Mögliches Feature | Offene Frage | Wie ließe sich das prüfen? |
-|---|---|---|
-| **C1** Beginn eines Rifts | Wo beginnt sich ein Kontinent zu dehnen? Kann sich abseits des ersten Risses ein zweites Becken öffnen? | Zwei mögliche Schwächezonen anbieten. Die Richtung der Dehnung ändern und beide Orte verfolgen. |
-| **C2** Verzweigung und Aufbruch | Wann verbinden sich Risse, wann bleibt ein Arm stecken? Ab wann entsteht ozeanische Kruste? | Einen verzweigten Riss einmal früh entlasten und einmal weiter dehnen. Gedehnte Kontinentalkruste und neu gebildeten Boden getrennt erfassen. |
-| **C3** Wandernder Rücken | Wie verschiebt sich die Bildungsachse, wenn die beiden Seiten verschieden schnell auseinanderdriften? | Auf beiden Seiten gleichzeitig entstandene Punkte verfolgen. Lage des Rückens und Breite beider Streifen vergleichen. |
-| **C4** Seitlicher Versatz | Welcher Teil zwischen versetzten Rücken ist als Transformgrenze aktiv? Welche Spur wandert als Bruchzone mit der Kruste weiter? | Eine Rückenspitze versetzen und die Bewegung beiderseits derselben Linie innerhalb und außerhalb des aktiven Abschnitts vergleichen. |
-| **C5** Alter des Meeresbodens | Welche Geschichte lässt sich aus dem Alter ablesen, wenn die Öffnung langsamer wird, stoppt oder neu beginnt? | Die Entstehungszeiten markierter Punkte mit den Linien gleichen Alters vergleichen. Für älteren Boden unbekannten Alters keine Zeit erfinden. |
+| Feature | Braucht direkt | Offene Frage | Wie prüfen wir das? |
+|---|---|---|---|
+| **C1** Beginn eines Rifts<a id="c1" name="c1"></a> | [A2](#a2), [B3](#b3) | Wo beginnt sich ein Kontinent zu dehnen? Kann sich abseits des ersten Risses ein zweites Becken öffnen? | Zwei mögliche Schwächezonen in einer Krustenfläche anlegen. Die Dehnungsrichtung ändern und an beiden Stellen die Abstände im Material verfolgen. |
+| **C2** Verzweigung und Aufbruch<a id="c2" name="c2"></a> | [B4](#b4), [C1](#c1) | Wann verbinden sich Risse, wann bleibt ein Arm stecken? Ab wann entsteht ozeanische Kruste? | Einen verzweigten Riss einmal früh entlasten und einmal weiter dehnen. Gedehnte Kontinentalkruste, Trennung und Neubildung von Ozeanboden getrennt erfassen. |
+| **C3** Wandernder Rücken<a id="c3" name="c3"></a> | [A3](#a3), [B5](#b5) | Wie verschiebt sich die Bildungsachse, wenn die beiden Seiten verschieden schnell auseinanderdriften? | An einem bestehenden Rücken gleichzeitig entstandene Punkte beiderseits markieren. Achsenbewegung, Breite und Fläche der neuen Streifen vergleichen. |
+| **C4** Seitlicher Versatz<a id="c4" name="c4"></a> | [C3](#c3) | Welcher Teil zwischen versetzten Rücken ist als Transformgrenze aktiv? Welche Spur wandert als Bruchzone mit der Kruste weiter? | Eine Rückenspitze versetzen. Die Bewegung beiderseits der Verbindung und entlang ihrer Fortsetzung im Ozeanboden vergleichen. |
+| **C5** Alter des Meeresbodens<a id="c5" name="c5"></a> | [C3](#c3) | Welche Geschichte lässt sich aus dem Alter ablesen, wenn die Öffnung langsamer wird, stoppt oder neu beginnt? | Die Entstehungszeiten markierter Punkte mit den Linien gleichen Alters vergleichen. Unbekanntes Alter als solches kennzeichnen. |
 
 **Quellen zum Nachgehen** · Worldbuilding Pasta zeigt [Riftbildung](https://worldbuildingpasta.blogspot.com/2020/06/an-apple-pie-from-scratch-part-v.html#makingarift) und [neue Ozeankruste](https://worldbuildingpasta.blogspot.com/2020/06/an-apple-pie-from-scratch-part-v.html#addingoceancrust). [Heine und Brune 2014 (PDF)](https://earthbyte.org/Resources/Pdf/Heine_Brune_2014_Oblique_rifting_Atlantic.pdf) behandeln auch abgebrochene Rifte. [Schmid et al. 2023](https://se.copernicus.org/articles/14/389/2023/) untersuchen, wie sich Riftabschnitte gegenseitig beeinflussen.
 
 ## D Subduktion
 
-| Mögliches Feature | Offene Frage | Wie ließe sich das prüfen? |
-|---|---|---|
-| **D1** Beginn und Richtung | Was braucht es, damit eine Platte unter die andere abtaucht? Was bestimmt die abtauchende Seite? | Eine bestehende Subduktionszone und zwei bislang unverbundene Ränder getrennt betrachten. Alter, Material und Vorgeschichte einzeln variieren. |
-| **D2** Teilkontakt | Kann ein Fragment einen Abschnitt des Grabens blockieren, während daneben weiter Ozeanboden abtaucht? | An drei Punkten die Ankunft am Graben, das Ende des Abtauchens und den ersten Kontakt der Kontinente getrennt protokollieren. |
-| **D3** Wandernder Graben | Wann rückt der Graben vor oder zurück? Unter welchen Bedingungen öffnet sich hinter einem Inselbogen ein Becken? | Den Abstand des Grabens zum Bogen und zum Hinterland verfolgen. Eine gemeinsame Verschiebung von einer tatsächlichen Dehnung unterscheiden. |
-| **D4** Rücken trifft Graben | Was passiert, wenn zuerst nur ein Ende des Rückens den Graben erreicht? | Die jüngsten Bodenstreifen bis zum Abtauchen verfolgen. Prüfen, an welchen Abschnitten noch Boden entsteht. |
-| **D5** Verlagerung und Umkehr | Wann erlischt ein Graben, wann entsteht anderswo ein neuer und wann wechselt die abtauchende Seite? | Alten und möglichen neuen Graben getrennt beobachten. Auch einen Verlauf ohne neuen Graben berücksichtigen. |
+| Feature | Braucht direkt | Offene Frage | Wie prüfen wir das? |
+|---|---|---|---|
+| **D1** Beginn und Richtung<a id="d1" name="d1"></a> | [A3](#a3), [B4](#b4) | Was braucht es, damit eine Platte unter die andere abtaucht? Was bestimmt die abtauchende Seite? | Zwei Platten aufeinander zubewegen. Alter, Festigkeit und Schwächezonen einzeln variieren. Mit einem bestehenden Graben vergleichen und die abtauchende Kruste bilanzieren. |
+| **D2** Teilkontakt<a id="d2" name="d2"></a> | [D1](#d1), [E2](#e2) | Kann ein Fragment einen Abschnitt des Grabens blockieren, während daneben weiter Ozeanboden abtaucht? | Entlang des Grabens die Ankunft des Fragments, die Verformung beider Seiten und den Zufluss von Ozeanboden gemeinsam verfolgen. |
+| **D3** Wandernder Graben<a id="d3" name="d3"></a> | [C1](#c1), [D1](#d1) | Wann rückt der Graben vor oder zurück? Unter welchen Bedingungen öffnet sich hinter einem Inselbogen ein Becken? | Die Bewegung von Graben, Bogen und Hinterland getrennt messen. Die Abstände innerhalb der Oberplatte zeigen, ob sie sich dehnt. |
+| **D4** Rücken trifft Graben<a id="d4" name="d4"></a> | [C5](#c5), [D1](#d1) | Was passiert, wenn zuerst nur ein Ende des Rückens den Graben erreicht? | Die jüngsten Bodenstreifen bis zum Abtauchen verfolgen. Prüfen, an welchen Abschnitten noch Boden entsteht. |
+| **D5** Verlagerung und Umkehr<a id="d5" name="d5"></a> | [B3](#b3), [D1](#d1) | Wann erlischt ein Graben, wann entsteht anderswo ein neuer und wann wechselt die abtauchende Seite? | Aktivität und Abtauchrichtung am vorhandenen und am möglichen neuen Rand verfolgen. Die Belastung verändern und auch einen Verlauf ohne Verlagerung zulassen. |
 
 **Quellen zum Nachgehen** · [USGS zu Plattengrenzen](https://pubs.usgs.gov/gip/dynamic/understanding.html) und die Beispiele von Worldbuilding Pasta zu [Rückzug](https://worldbuildingpasta.blogspot.com/2020/01/an-apple-pie-from-scratch-part-va.html#slabrollback), [Grabensprung](https://worldbuildingpasta.blogspot.com/2020/01/an-apple-pie-from-scratch-part-va.html#subductionjumping) und [Umkehr](https://worldbuildingpasta.blogspot.com/2020/01/an-apple-pie-from-scratch-part-va.html#polarityreversal).
 
 ## E Kollision und Gebirge
 
-| Mögliches Feature | Offene Frage | Wie ließe sich das prüfen? |
-|---|---|---|
-| **E1** Erste Berührung | Was passiert, wenn nur ein Vorsprung den anderen Kontinent erreicht und daneben noch Ozean liegt? | Den Vorsprung verschieben und die Form seiner Ecken ändern. Folgt die gerade Kerbe dem Kontakt oder der Einteilung der Fläche? |
-| **E2** Beide Kontinentalränder | Wie verteilen sich Verkürzung, Verdickung und Unterschiebung auf die beiden Seiten? | Zuerst gleiches Material verwenden, danach die feste und die nachgiebige Seite vertauschen. Beide Seiten im selben Querschnitt verfolgen. |
-| **E3** Schräger Kontakt | Wie unterscheiden wir Gleiten entlang der Grenze von seitlichem Ausweichen im Inneren einer Platte? | Bei gleichem Vorschub quer zum Rand seitliche Bewegung hinzufügen. Versatz an der Grenze und Abstände innerhalb jeder Seite getrennt messen. |
-| **E4** Gebirgswachstum | Wann beginnt sich ein Gürtel auszubilden? Wovon hängen Breite, Lage und Wachstum ab? | Gleich weit vorschieben, einmal durchgehend und einmal mit Unterbrechung. Die Entwicklung der Krustendicke mit der sichtbaren Gebirgsfläche vergleichen. |
-| **E5** Bleibende Gebirgsspur | Wann bleibt ein schmaler Gebirgsrest zurück, obwohl der Kontakt längst weitergewandert ist? | Das markierte Material bis vor den Kontakt zurückverfolgen. Frühere Stauchung und heutige Darstellung getrennt prüfen. Siehe auch G4. |
+| Feature | Braucht direkt | Offene Frage | Wie prüfen wir das? |
+|---|---|---|---|
+| **E1** Erste Berührung<a id="e1" name="e1"></a> | [A3](#a3) | Wann und wo berühren sich zwei unregelmäßige Kontinentalränder zuerst? | Einen Vorsprung auf die Gegenfläche zubewegen. Die Lage des ersten Kontakts bei feineren Zeitschritten und versetztem Netz vergleichen. |
+| **E2** Beide Kontinentalränder<a id="e2" name="e2"></a> | [B3](#b3), [B4](#b4), [E1](#e1) | Wie verteilen sich Verkürzung, Verdickung und Unterschiebung auf die beiden Seiten? | Bei gleicher Geometrie beide Seiten zuerst gleich ausstatten, dann die feste und die nachgiebige Seite vertauschen. Den Verbleib der Kruste im selben Querschnitt prüfen. |
+| **E3** Schräger Kontakt<a id="e3" name="e3"></a> | [E2](#e2) | Wie unterscheiden wir Gleiten entlang der Grenze von seitlichem Ausweichen im Inneren einer Platte? | Bei gleichem Vorschub quer zum Rand seitliche Bewegung hinzufügen. Versatz an der Grenze und Abstände innerhalb jeder Seite getrennt messen. |
+| **E4** Gebirgswachstum<a id="e4" name="e4"></a> | [E2](#e2) | Wann beginnt sich ein Gürtel auszubilden? Wovon hängen Breite, Lage und Wachstum ab? | Gleich weit vorschieben, einmal durchgehend und einmal mit Entlastung. Bleibende Krustenverdickung und Ausdehnung des Gürtels im Zeitverlauf vergleichen. |
+| **E5** Bleibende Gebirgsspur<a id="e5" name="e5"></a> | [E4](#e4) | Was bleibt von einem Gebirgsgürtel, wenn sich der Kontakt verlagert oder erlischt? | Die markierten Krustenstücke ab dem Beginn der Verdickung verfolgen. Aktuelle Stauchung, frühere Verdickung und Kartenumriss getrennt prüfen. |
 
-**Quellen zum Nachgehen** · Worldbuilding Pasta zeichnet die Ränder bei der [Kollision](https://worldbuildingpasta.blogspot.com/2020/06/an-apple-pie-from-scratch-part-v.html#collidingcontinents) von Hand um und beschreibt [Gebirgsgürtel](https://worldbuildingpasta.blogspot.com/2020/06/an-apple-pie-from-scratch-part-v.html#addingorogenies). Für die örtliche Verformung sind die Messungen unter B ein unabhängiger Vergleich.
+**Quellen zum Nachgehen** · Worldbuilding Pasta zeichnet die Ränder bei der [Kollision](https://worldbuildingpasta.blogspot.com/2020/06/an-apple-pie-from-scratch-part-v.html#collidingcontinents) von Hand um und beschreibt [Gebirgsgürtel](https://worldbuildingpasta.blogspot.com/2020/06/an-apple-pie-from-scratch-part-v.html#addingorogenies). Bei [versetztem Kontakt](https://worldbuildingpasta.blogspot.com/2020/01/an-apple-pie-from-scratch-part-va.html#complexcollisions) kann sich neben einer Kollision noch ein Meeresbecken halten.
+
+### Teilkontakt am Graben
+
+Ein Kontinentalfragment sitzt auf einer Platte, die auch Ozeanboden trägt. Was geschieht, wenn seine Spitze den gegenüberliegenden Kontinentalrand erreicht und an den Flanken noch Ozeanboden abtaucht?
+
+- **Vorn** können beide Seiten kürzer und dicker werden. Ein Teil der Kruste kann unter den anderen Rand gleiten. In den [Modellen von Erdős et al. 2025, Abb. 9](https://doi.org/10.1029/2024JB029509) tauchen Fragmente ab oder verbinden sich teilweise bis weitgehend mit der Oberplatte. Dabei kann sich obere Kruste von ihrer Unterlage lösen.
+- **An den Flanken** kann noch Ozeanboden abtauchen, während vorn schon Kontinente zusammenstoßen. In [Laborversuchen von Boutelier et al. 2012 (PDF)](https://meetingorganizer.copernicus.org/EGU2012/EGU2012-6539.pdf) verformten sich benachbarte Abschnitte einer Bogen-Kontinent-Kollision gemeinsam. Selbst bei einer rechtwinkligen Ecke entstand dort keine durchgehende seitliche Störung. [GPS-Messungen in Ostindonesien](https://doi.org/10.1002/2016GL067941) zeigen, wie dort Überschiebungen, Blockdrehung und seitlicher Versatz zusammenwirken.
+- **Hinter dem Fragment** folgt zunächst der Ozeanboden derselben Platte. Wird das Fragment aufgehalten, kann die Platte langsamer werden oder sich verformen. Ob an der Rückseite eine neue Subduktion beginnt, hängt in den [Modellen von Zhong et al. 2020, Abschnitt 5](https://doi.org/10.1029/2019JB019288) unter anderem von anhaltendem Antrieb und Schwächezonen ab. [Worldbuilding Pasta](https://worldbuildingpasta.blogspot.com/2020/01/an-apple-pie-from-scratch-part-va.html#subductionjumping) zeigt diesen möglichen Grabensprung.
+
+**Woran erkennen wir eine Störung an der Flanke?** Die Form der Grenzlinie allein reicht dafür nicht aus. Wir vergleichen die Wege benachbarter Materialpunkte auf beiden Seiten. Verteilt sich die Verformung über eine Zone, prüfen wir deren Breite. Bei einem bleibenden Sprung suchen wir den Bruch und messen den Versatz. Bleibt der Sprung ohne Erklärung, ist die gemeinsame Prüfung gescheitert.
+
+**So verbinden wir die Einzelversuche.** Wir beginnen mit einem vorgegebenen Fragment. Für [D2](#d2) prüfen wir den Kontakt beider Ränder und die Subduktion zunächst einzeln und dann gemeinsam. Wie sich das Fragment gelöst hat und später anwächst, untersuchen wir in [F1](#f1). Ob es eine eigene Platte bildet, prüfen wir mit [F5](#f5).
+
+| Frage | Kombination | Gegenprobe |
+|---|---|---|
+| Wo beginnt der Kontakt und wie reagieren die Flanken? | [E1](#e1) → [E2](#e2), bei schrägem Kontakt zusätzlich [E3](#e3) | Ohne seitlichen Vorschub prüfen, ob sich das Material trotzdem seitlich verlagert. Gleiten an einer Grenze und Bewegung im Inneren getrennt messen. |
+| Wo taucht weiterhin Ozeanboden ab? | [D1](#d1) und [E2](#e2) → [D2](#d2) | Im Vergleichsfall trägt die Platte von Anfang an durchgehend Ozeanboden. Der Zufluss am Graben muss dann dem Einzelversuch zur Subduktion entsprechen. |
+| Ändert sich die Bewegung der ganzen Platte? | [A1](#a1) und [E2](#e2) → [A4](#a4) | Bei gleichem Kontakt einen Lauf mit festem Tempo und einen mit vorgegebenem Antrieb vergleichen. |
+| Wächst das Fragment ganz oder teilweise an? | [F1](#f1), danach [F2](#f2) | Die Bindung zur Unterlage ändern. Auch bei gleichem Kartenumriss prüfen, welche Kruste mit welcher Platte mitwandert. |
+| Entsteht auf der Rückseite ein neuer Graben? | [D2](#d2) mit [D5](#d5) | Nach dem Anwachsen dieselben Bodenstücke verfolgen. Ohne Relativbewegung quer zum Graben darf dort kein neuer Ozeanboden die Grenze überqueren. |
+
+Eine Umschließung im Kartenbild wirft zwei getrennte Fragen auf. Wo blieb der Ozeanboden zwischen den Flanken? Bewegt sich das Fragment inzwischen mit der aufnehmenden Platte oder bildet es eine [eigene Platte](#wann-ist-ein-block-eine-mikroplatte)? Ein Plattenwechsel, eine bleibende Naht und eine neue Subduktionszone brauchen jeweils einen eigenen Nachweis.
 
 ## F Plattenwechsel und Geschichte
 
-| Mögliches Feature | Offene Frage | Wie ließe sich das prüfen? |
-|---|---|---|
-| **F1** Kontinentalfragmente | Wann löst sich ein Stück Kontinent ab? Kann es später nur teilweise an eine andere Platte anwachsen? | Markierte Punkte auf dem Fragment vor und nach jeder Trennung oder Anlagerung verfolgen. Herkunft und heutige Zugehörigkeit getrennt ablesen. |
-| **F2** Alte Nähte | Was bleibt nach einer Vereinigung als Naht zwischen den Krustenblöcken erhalten? Begünstigt sie einen späteren Bruch? | Zwei gleich geformte Kontinente mit unterschiedlicher Vorgeschichte erneut belasten und die Bruchorte vergleichen. |
-| **F3** Neue Platten | Wann entsteht am Treffpunkt dreier Grenzen eine eigene Platte? Wann wechseln nur die Nachbarn? | Vor und nach dem Ereignis die Bewegungen und die Aufteilung der Kugeloberfläche vergleichen. Unbeabsichtigte Lücken und Doppelbelegungen suchen. |
-| **F4** Ozeanzyklen | Schließt sich der neu geöffnete Ozean wieder oder verschwindet ein älteres äußeres Becken? | Beide Becken nach Herkunft des Bodens verfolgen. Auch offene Restbecken und eine ausbleibende Wiedervereinigung zulassen. |
+| Feature | Braucht direkt | Offene Frage | Wie prüfen wir das? |
+|---|---|---|---|
+| **F1** Kontinentalfragmente<a id="f1" name="f1"></a> | [C2](#c2), [E2](#e2) | Wann löst sich ein Stück Kontinent ab? Kann es später nur teilweise an eine andere Platte anwachsen? | Markierte Punkte vom Aufbruch bis zur Anlagerung verfolgen. Für jeden Teil Herkunft, heutige Zugehörigkeit und verbliebene Materialmenge prüfen. |
+| **F2** Alte Nähte<a id="f2" name="f2"></a> | [F1](#f1) | Was bleibt nach einer Vereinigung als Naht zwischen den Krustenblöcken erhalten? Begünstigt sie einen späteren Bruch? | Nach der Anlagerung die Naht erneut belasten. Den Bruchort mit dem einer gleich geformten, durchgehend gleich festen Probe vergleichen. |
+| **F3** Platten am Tripelpunkt<a id="f3" name="f3"></a> | [C3](#c3), [F5](#f5) | Wann entsteht am Treffpunkt dreier Rücken eine eigene Platte? Wann wechseln nur die Nachbarn? | Für das neu umgrenzte Gebiet eine eigene Drehung und aktive Grenzen prüfen. Vor und nach dem Wechsel nach unbeabsichtigten Lücken und Doppelbelegungen auf der Kugel suchen. |
+| **F4** Ozeanzyklen<a id="f4" name="f4"></a> | [C2](#c2), [C5](#c5), [D1](#d1) | Schließt sich der neu geöffnete Ozean wieder oder verschwindet ein älteres äußeres Becken? | Ein Becken durch Aufbruch entstehen lassen. Die Herkunft und das Alter des Bodens in beiden Becken bis zur Subduktion verfolgen. Auch offene Restbecken zulassen. |
+| **F5** Mikroplatten<a id="f5" name="f5"></a> | [A3](#a3), [B3](#b3), [B4](#b4) | Wann grenzen Störungen und andere aktive Ränder eine selbständig bewegte Platte ab? Wann wächst sie wieder mit einer Nachbarplatte zusammen? | Dasselbe Stück mit seinen Nachbarn verfolgen. Eine eigene Drehung, die Verformung im Inneren und die Aktivität aller Ränder prüfen. Mit rein ozeanischer Kruste wiederholen. |
 
 **Quellen zum Nachgehen** · Worldbuilding Pasta veranschaulicht [Anlagerung](https://worldbuildingpasta.blogspot.com/2020/01/an-apple-pie-from-scratch-part-va.html#islandarcaccretion), [Plattenbildung am Tripelpunkt](https://worldbuildingpasta.blogspot.com/2020/01/an-apple-pie-from-scratch-part-va.html#triplejunctionoceanplateformation) und zwei mögliche Wege der Ozeanschließung, [Extroversion](https://worldbuildingpasta.blogspot.com/2020/01/an-apple-pie-from-scratch-part-va.html#extroversion) und [Introversion](https://worldbuildingpasta.blogspot.com/2020/01/an-apple-pie-from-scratch-part-va.html#introversion).
 
+### Wann ist ein Block eine Mikroplatte?
+
+[Worldbuilding Pasta, Kommentar vom 20. Dezember 2022](https://worldbuildingpasta.blogspot.com/2020/01/an-apple-pie-from-scratch-part-va.html?showComment=1671540377608#c4090984967373935875) beschreibt einen fließenden Übergang zwischen kleinen selbständigen Platten und Blöcken, die sich innerhalb einer breiten Verformungszone gegeneinander verschieben. Auch eine rein ozeanische Mikroplatte ist möglich. [Naar und Hey 1991, S. 7961 (PDF)](https://geodynamicsprogram.whoi.edu/wp-content/uploads/sites/14/2018/10/Naar_and_Hey_1991_250044.pdf#page=1) untersuchen die Entwicklung der Oster-Mikroplatte zwischen der Pazifischen und der Nazca-Platte.
+
+**F1 beschreibt das Material, F5 die Bewegung.** Ein Kontinentalfragment kann mit einer größeren Platte wandern und später die Platte wechseln, ohne jemals eine eigene zu bilden. In GPlates passen dazu das [Kontinentalfragment](https://www.gplates.org/docs/gpgim/#gpml:ContinentalFragment), die [geschlossene Plattengrenze mit Platten-ID](https://www.gplates.org/docs/gpgim/#gpml:TopologicalClosedPlateBoundary) und das [verformbare Netz](https://www.gplates.org/docs/gpgim/#gpml:TopologicalNetwork). Einen eigenen Typ `Microplate` führt das Register nicht.
+
+**Vorgeschlagene Prüfung** · Aus Punkten im Inneren eine gemeinsame Drehung bestimmen. An weiteren Punkten über mehrere Zeitschritte prüfen, ob diese Drehung ihre Bewegung besser erklärt als die der Nachbarplatten. Zugleich verfolgen, ob aktive Grenzen das Gebiet umschließen. Ändert sich hauptsächlich die Form im Inneren, bleibt eine Verformungszone als Erklärung offen. Bei gemeinsamer Bewegung mit einem Nachbarn prüfen, ob die trennende Grenze dauerhaft erlischt. Ein kurzer Stillstand allein genügt nicht. Die nötige Beobachtungsdauer und die zulässigen Abweichungen sind noch offen.
+
 ## G Karte und Bedienung
 
-| Mögliches Feature | Offene Frage | Wie ließe sich das prüfen? |
-|---|---|---|
-| **G1** Bewegung sichtbar machen | Woran erkennt man auf der Kugel gleichzeitig Annäherung und seitlichen Versatz? | Zwei Punkte beiderseits der Grenze auswählen. Ihre Wege, ihren Abstand und den Versatz entlang der Grenze in Karte und Schnitt vergleichen. |
-| **G2** Pause, Stopp und Entlastung | Was geschieht, wenn wir die Zeit anhalten, den Antrieb abschalten oder den Druck am Rand abbauen? | Vom selben Zustand aus alle drei Eingriffe vergleichen. Sichtbar machen, ob Zeit vergeht, Bewegung fortbesteht oder Verformung zurückgeht. |
-| **G3** Ereignisse nachvollziehen | Wie lässt sich an einem Ort erklären, warum etwas gerade dort und zu diesem Zeitpunkt passiert ist oder ausblieb? | Einen Punkt anklicken und Herkunft, Materialzustand, beteiligte Platten, Ereigniszeit und damals wirksame Bedingungen prüfen. |
-| **G4** Vektorflächen prüfen | Ist eine Kerbe oder ein schmaler Keil eine Spur im Material, ein Rechenfehler oder ein Zeichenfehler? | Erst dieselben Daten feiner zeichnen, dann die Rechnung verfeinern. Den Versuch auch über den 180. Längengrad und in Polnähe verschieben. Umrisse und Materialwerte vergleichen. |
-| **G5** Zeitreise und Vergleich | Lässt sich ab einem früheren Zeitpunkt nur ein Einfluss ändern und der weitere Verlauf vergleichen? | Einen unveränderten Lauf erneut abspielen, dann am selben Zeitpunkt genau einen Eingriff variieren. Die frühere Geschichte muss in beiden Läufen erhalten bleiben. |
+| Feature | Braucht direkt | Offene Frage | Wie prüfen wir das? |
+|---|---|---|---|
+| **G1** Bewegung sichtbar machen<a id="g1" name="g1"></a> | [A3](#a3) | Woran erkennt man auf der Kugel gleichzeitig Annäherung und seitlichen Versatz? | Zwei Punkte beiderseits der Grenze auswählen. Ihre Wege, ihren Abstand und den Versatz entlang der Grenze in Karte und Schnitt vergleichen. |
+| **G2** Pause, Stopp und Entlastung<a id="g2" name="g2"></a> | [A1](#a1), [B4](#b4) | Was geschieht, wenn wir die Zeit anhalten, den Antrieb abschalten oder den Druck am Rand abbauen? | Vom selben Zustand aus alle drei Eingriffe vergleichen. Sichtbar machen, ob Zeit vergeht, Bewegung fortbesteht oder Verformung zurückgeht. |
+| **G3** Ereignisse nachvollziehen<a id="g3" name="g3"></a> | [B1](#b1) | Wie lässt sich an einem Ort erklären, warum etwas gerade dort und zu diesem Zeitpunkt passiert ist oder ausblieb? | Für ein markiertes Stück Kruste Herkunft, Materialzustand, beteiligte Platten, wirksame Bedingungen und Zeitpunkt eines Ereignisses prüfen. |
+| **G4** Vektorflächen prüfen<a id="g4" name="g4"></a> | [A2](#a2), [B1](#b1) | Entsteht die Form einer Grenze durch Bewegung im Material, durch die Rechnung oder beim Zeichnen? | Erst dieselben Daten feiner zeichnen, dann die Rechnung verfeinern. Den Versuch über den 180. Längengrad und in Polnähe verschieben. |
+| **G5** Zeitreise und Vergleich<a id="g5" name="g5"></a> | [G3](#g3) | Lässt sich ab einem früheren Zeitpunkt nur ein Einfluss ändern und der weitere Verlauf vergleichen? | Bis zu einem Ereignis zurückgehen, den Verlauf unverändert wiederholen und dann genau eine Eingabe variieren. Die frühere Geschichte muss erhalten bleiben. |
 
 ## H Weitere Kandidaten
 
 Diese Themen sammeln wir mit. Ob sie für die tektonische Geschichte gebraucht werden, ist noch offen.
 
-| Mögliches Feature | Offene Frage | Woran würde man den Nutzen erkennen? |
-|---|---|---|
-| **H1** Vulkanbogen und Magmatismus | Wann reicht ein Bogen als Spur der Subduktion, wann brauchen wir einzelne Vulkane oder größere magmatische Gebiete? | Prüfen, ob sich die spätere Anlagerung eines Bogens oder nur die Kartenansicht ändert. |
-| **H2** Hotspots | Brauchen wir eine wandernde Spur als Hinweis auf die frühere Plattenbewegung? | Die Altersfolge einer möglichen Vulkankette mit dem zurückgelegten Weg der Platte vergleichen. |
-| **H3** Höhe, Abtrag und Küste | Reichen Krustendicke und Gebirgsfläche aus? Wofür wären Höhen, Erosion, Sedimente, Meeresspiegel oder Klima nötig? | Am selben Kontinentalrand unterscheiden, ob wir seine tektonische Geschichte, das heutige Relief oder eine Küstenlinie erklären wollen. |
-| **H4** Zusätzliche Daten | Welche Messwerte, Gesteinsproben und Austauschformate helfen bei einer konkreten Frage? | Für jede weitere Ebene benennen, welche Aussage wir damit prüfen könnten und welche Daten dafür fehlen. |
+| Feature | Braucht direkt | Offene Frage | Woran erkennen wir den Nutzen? |
+|---|---|---|---|
+| **H1** Vulkanbogen und Magmatismus<a id="h1" name="h1"></a> | [D1](#d1) | Wann reicht ein Bogen als Spur der Subduktion, wann brauchen wir einzelne Vulkane oder größere magmatische Gebiete? | Bei gleicher Subduktion den Bogen einmal als Spur und einmal mit eigener Krustenbildung betrachten. Die zusätzliche Krustenmenge und ihre Verteilung vergleichen. |
+| **H2** Hotspots<a id="h2" name="h2"></a> | [A2](#a2) | Brauchen wir eine wandernde Spur als Hinweis auf die frühere Plattenbewegung? | Die Altersfolge einer möglichen Vulkankette mit dem zurückgelegten Weg der Platte vergleichen. |
+| **H3** Höhe, Abtrag und Küste<a id="h3" name="h3"></a> | [B5](#b5) | Reichen Krustendicke und Gebirgsfläche aus? Wofür wären Höhen, Erosion, Sedimente, Meeresspiegel oder Klima nötig? | An demselben Rand die Krustendicke und das Relief getrennt betrachten. Prüfen, für welche Aussagen zusätzlich Abtrag oder ein Meeresspiegel nötig sind. |
+| **H4** Zusätzliche Daten<a id="h4" name="h4"></a> | — | Welche Messwerte, Gesteinsproben und Austauschformate helfen bei einer konkreten Frage? | Für jede Datenart die Frage, die benötigte Auflösung und den Nutzen für eine unabhängige Prüfung benennen. |
 
 **Quellen zum Nachgehen** · Worldbuilding Pasta zeigt [Hotspots](https://worldbuildingpasta.blogspot.com/2020/06/an-apple-pie-from-scratch-part-v.html#addinghotspots) und [magmatische Großprovinzen](https://worldbuildingpasta.blogspot.com/2020/06/an-apple-pie-from-scratch-part-v.html#addinglips). Das [GPlates-Informationsmodell](https://www.gplates.org/docs/gpgim/) führt auch Daten- und Kartentypen.
 
@@ -123,23 +206,23 @@ Die [Kürzeltabelle von GPlates 2.5](https://github.com/GPlates/GPlates/blob/GPl
 
 | Fragen | Thema | GPlates-Typ und zugehörige Kürzel |
 |---|---|---|
-| A2, F3 | Umriss und gemeinsame Grenzstücke | `ClosedPlateBoundary` · `TopologicalClosedPlateBoundary` |
-| B1 | Krustenarten und passiver Rand | `ContinentalCrust` · `OceanicCrust` · `PassiveContinentalBoundary` (CB, CM, CO) · `TransitionalCrust` (TC) |
-| B2, B4 | Festigkeit und Störungen | `Craton` (CR) · `Fault` (FT, NF, RF, SS, TH) |
-| B3, B5 | Verformung und Dicke | `TopologicalNetwork` · `StrainMarker` · `CrustalThickness` |
-| C1, C2 | Rift, gedehnte Kruste und Becken | `ContinentalRift` · `ExtendedContinentalCrust` (EC) · `Basin` (BS) |
-| C3, C4 | Spreizung, Versatz und Spuren | `MidOceanRidge` (RI, XR) · `Transform` (TF) · `FractureZone` (FZ) |
-| C5 | Alter und Wege ab dem Rücken | `OceanicAge` · `Isochron` (IC, IM, IS) · `Flowline` |
-| D1, D5 | Abtauchende Platte | `SubductionZone` (TR, XT) |
-| E4, E5 | Gebirgsgürtel | `OrogenicBelt` (OB, OR) |
-| F1, F2 | Fragmente und alte Grenzen | `ContinentalFragment` (CF) · `TerraneBoundary` (TB) · `Suture` (SU) · `InferredPaleoBoundary` (PB) |
-| G1 | Bahn eines Punktes | `MotionPath` |
-| H1 | Bögen, Vulkane und magmatische Gebiete | `IslandArc` (IA, IR, RA) · `Volcano` (VO) · `LargeIgneousProvince` (VP) · `Pluton` (PL) |
-| H1, H2 | Hotspots, Spuren und Meeresbodenformen | `HotSpot` (HS) · `HotSpotTrail` (HT) · `Seamount` (SM) · `AseismicRidge` (AR) |
-| H3 | Küste, Relief und Ablagerung | `Coastline` (CS) · `Topography` (TO) · `Bathymetry` (BA) · `SedimentThickness` (IP) |
-| H4 | Geophysik | `HeatFlow` (HF) · `Gravimetry` (GV) · `Magnetics` (MA) · `MagneticAnomalyIdentification` (PA, PC, PM) |
-| H4 | Gesteinsdaten | `BasicRockUnit` (OP) · `GeologicalLineation` (LI) · `NavdatSampleMafic` (N1) · `NavdatSampleIntermediate` (N2) · `NavdatSampleFelsicLow` (N3) · `NavdatSampleFelsicHigh` (N4) |
-| H4 | Karten und Datenaustausch | `PoliticalBoundary` (PO) · `OldPlatesGridMark` (GR) · `UnclassifiedFeature` (UN) |
+| [A2](#a2), [F3](#f3), [F5](#f5) | Umriss und gemeinsame Grenzstücke | `ClosedPlateBoundary` · `TopologicalClosedPlateBoundary` |
+| [B1](#b1) | Krustenarten und passiver Rand | `ContinentalCrust` · `OceanicCrust` · `PassiveContinentalBoundary` (CB, CM, CO) · `TransitionalCrust` (TC) |
+| [B2](#b2), [B4](#b4) | Festigkeit und Störungen | `Craton` (CR) · `Fault` (FT, NF, RF, SS, TH) |
+| [B3](#b3), [B5](#b5), [F5](#f5) | Verformung und Dicke | `TopologicalNetwork` · `StrainMarker` · `CrustalThickness` |
+| [C1](#c1), [C2](#c2) | Rift, gedehnte Kruste und Becken | `ContinentalRift` · `ExtendedContinentalCrust` (EC) · `Basin` (BS) |
+| [C3](#c3), [C4](#c4) | Spreizung, Versatz und Spuren | `MidOceanRidge` (RI, XR) · `Transform` (TF) · `FractureZone` (FZ) |
+| [C5](#c5) | Alter und Wege ab dem Rücken | `OceanicAge` · `Isochron` (IC, IM, IS) · `Flowline` |
+| [D1](#d1), [D5](#d5) | Abtauchende Platte | `SubductionZone` (TR, XT) |
+| [E4](#e4), [E5](#e5) | Gebirgsgürtel | `OrogenicBelt` (OB, OR) |
+| [F1](#f1), [F2](#f2) | Fragmente und alte Grenzen | `ContinentalFragment` (CF) · `TerraneBoundary` (TB) · `Suture` (SU) · `InferredPaleoBoundary` (PB) |
+| [G1](#g1) | Bahn eines Punktes | `MotionPath` |
+| [H1](#h1) | Bögen, Vulkane und magmatische Gebiete | `IslandArc` (IA, IR, RA) · `Volcano` (VO) · `LargeIgneousProvince` (VP) · `Pluton` (PL) |
+| [H1](#h1), [H2](#h2) | Hotspots, Spuren und Meeresbodenformen | `HotSpot` (HS) · `HotSpotTrail` (HT) · `Seamount` (SM) · `AseismicRidge` (AR) |
+| [H3](#h3) | Küste, Relief und Ablagerung | `Coastline` (CS) · `Topography` (TO) · `Bathymetry` (BA) · `SedimentThickness` (IP) |
+| [H4](#h4) | Geophysik | `HeatFlow` (HF) · `Gravimetry` (GV) · `Magnetics` (MA) · `MagneticAnomalyIdentification` (PA, PC, PM) |
+| [H4](#h4) | Gesteinsdaten | `BasicRockUnit` (OP) · `GeologicalLineation` (LI) · `NavdatSampleMafic` (N1) · `NavdatSampleIntermediate` (N2) · `NavdatSampleFelsicLow` (N3) · `NavdatSampleFelsicHigh` (N4) |
+| [H4](#h4) | Karten und Datenaustausch | `PoliticalBoundary` (PO) · `OldPlatesGridMark` (GR) · `UnclassifiedFeature` (UN) |
 
 Für CM und NF verwenden wir die bereinigten Typnamen `PassiveContinentalBoundary` und `Fault`. Die Varianten stehen in der [ursprünglichen Tabelle](https://raw.githubusercontent.com/GPlates/GPlates/GPlates-2.5/src/file-io/OgrUtils.cc). GPlates behandelt [UN als Sonderfall](https://github.com/GPlates/GPlates/blob/GPlates-2.5/src/qt-resources/gpgim/gpgim.xml#L242-L244). Hinter demselben Typnamen können unterschiedliche Zustände stehen, etwa [aktive und erloschene Rücken](https://github.com/GPlates/GPlates/blob/GPlates-2.5/src/file-io/PlatesLineFormatReader.cc#L1207-L1223).
 
