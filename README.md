@@ -9,6 +9,7 @@ Auf einer drehbaren 3D-Kugel wollen wir nachvollziehen, wie Kontinente auseinand
 - [Was beim Abtauchen einer Platte zuerst geprüft wird und was offen bleibt](vectorTectonic-Start.md#d-subduktion)
 - [Wie wir eine Kollision vom ersten Kontakt bis zur Gebirgsspur untersuchen](vectorTectonic-Start.md#e-kollision-und-gebirge)
 - [Wie sich ein Teilkontakt am Graben untersuchen lässt](vectorTectonic-Start.md#teilkontakt-am-graben)
+- [Wie wir einen Plattenwechsel erkennen und die Herkunft der Kruste verfolgen](vectorTectonic-Start.md#f-plattenwechsel-und-geschichte)
 - [Wann ein Krustenblock als Mikroplatte gilt](vectorTectonic-Start.md#wann-ist-ein-block-eine-mikroplatte)
 - [GPlates-Begriffe und zugehörige Fragen](vectorTectonic-Start.md#gplates-register)
 
