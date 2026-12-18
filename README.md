@@ -2,6 +2,10 @@
 
 Auf einer drehbaren 3D-Kugel wollen wir nachvollziehen, wie Kontinente auseinanderbrechen, Ozeanboden entsteht und Gebirge wachsen. Kruste und Platten werden als Vektorflächen beschrieben.
 
+**[Versuch 01 starten · Bewegung am Plattenrand](versuche/01-randbewegung/README.md)**
+
+Auf der Kugel kannst du messen, wo sich zwei Platten voneinander entfernen, einander annähern oder seitlich aneinander vorbeigleiten. Die Flächenprobe zeigt, welche Lücken und Überdeckungen entstehen, wenn wir die Umrisse starr weiterdrehen.
+
 **[Einstieg · Was wir zuerst prüfen und welche Regeln noch fehlen](vectorTectonic-Start.md#mindestumfang-und-offene-regeln)**
 
 - [Abhängigkeiten der 38 Features](vectorTectonic-Start.md#abhängigkeiten-der-38-features)

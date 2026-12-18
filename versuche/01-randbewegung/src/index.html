@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plattenbewegung · Versuch 01 · vectorTectonic</title>
+  <style>/* styles */</style>
+</head>
+<body>
+  <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.5 7.3M3 4v7h7"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5.5-6"/></symbol>
+    <symbol id="i-reverse" viewBox="0 0 24 24"><path d="M3 8h17l-4-4M21 16H4l4 4"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-fit" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5"/><circle cx="12" cy="12" r="4"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+    <symbol id="i-flow" viewBox="0 0 24 24"><path d="M3 8h17l-4-4M6 14h12l-3 3M3 20h6"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol>
+    <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M7 8c-3 1-5 2-5 4 0 3 5 5 10 5s10-2 10-5c0-2-2-3-5-4M9 14l3 3-3 3M12 4v7"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m6 4 13 8-13 8z" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+  </svg>
+
+  <header>
+    <div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.5"/><path d="M7 7C26 1 10 35 29 29M21 3C10 11 27 26 15 33M3 16c3 5 8 6 14 4M19 16c7-3 10-2 14 3"/></svg>vector<span>Tectonic</span></div>
+    <div class="title"><span>Versuch 01</span> <h1>Bewegung am Plattenrand</h1></div>
+    <div class="actions">
+      <button id="checks"><svg><use href="#i-check"/></svg> Prüfwerte</button>
+      <button id="reset" aria-label="Versuch zurücksetzen" title="Versuch zurücksetzen"><svg><use href="#i-reset"/></svg></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="stage" aria-label="Drehbare Kugel">
+      <div class="mode switch" role="group" aria-label="Versuch">
+        <button id="instant" aria-pressed="true"><svg><use href="#i-flow"/></svg>Bewegung</button>
+        <button id="coverage" aria-pressed="false"><svg><use href="#i-layers"/></svg>Flächenprobe</button>
+      </div>
+      <div id="world">
+        <canvas id="surface" aria-hidden="true"></canvas>
+        <canvas id="map" tabindex="0" aria-label="Kugel mit Plattengrenze. Ziehen zum Drehen, am Rand klicken zum Messen. Die Pfeiltasten bewegen den Messpunkt."></canvas>
+        <div id="labels"></div>
+        <div id="problem" role="alert" hidden>WebGL 2 ist nicht verfügbar. Öffne diese Datei in einem Browser mit Hardwarebeschleunigung.</div>
+      </div>
+      <div id="mag" hidden></div>
+      <div class="hints"><svg><use href="#i-rotate"/></svg><span>Ziehen zum Drehen</span><span id="pick-hint">Rand anklicken zum Messen</span></div>
+      <div class="view">
+        <button id="zoom-in" title="Vergrößern" aria-label="Vergrößern"><svg><use href="#i-plus"/></svg></button>
+        <button id="zoom-out" title="Verkleinern" aria-label="Verkleinern"><svg><use href="#i-minus"/></svg></button>
+        <button id="fit" title="Ansicht zentrieren" aria-label="Ansicht zentrieren"><svg><use href="#i-fit"/></svg></button>
+      </div>
+    </section>
+    <aside aria-label="Vorgaben und Messwerte">
+      <section class="control">
+        <div class="eyebrow">Vorgabe · Platte B</div>
+        <div class="speed-row">
+          <div><output for="speed" id="speed-value"></output> <span class="unit">mm/Jahr</span> <span id="direction"></span></div>
+          <button id="reverse" title="Richtung umkehren" aria-label="Richtung umkehren"><svg><use href="#i-reverse"/></svg></button>
+        </div>
+        <input id="speed" type="range" min="-40" max="40" step="1" value="20" aria-label="Geschwindigkeit am Drehäquator in Millimetern pro Jahr">
+        <div class="ticks" aria-hidden="true"><span id="negative">West</span><span>0</span><span id="positive">Ost</span></div>
+        <div class="axis-line">
+          <span>Drehachse</span>
+          <div class="switch" role="group" aria-label="Drehachse">
+            <button id="polar" aria-pressed="true">Nord–Süd</button>
+            <button id="central" aria-pressed="false">Durch A</button>
+          </div>
+        </div>
+        <p id="axis-info"></p>
+      </section>
+
+      <section id="measurement">
+        <div class="point-head">
+          <div><div class="eyebrow">Messpunkt</div><h2 id="site"></h2></div>
+          <div class="nav"><button id="prev" title="Vorheriger Messpunkt" aria-label="Vorheriger Messpunkt"><svg><use href="#i-next"/></svg></button>
+            <button id="next" title="Nächster Messpunkt" aria-label="Nächster Messpunkt"><svg><use href="#i-next"/></svg></button></div>
+        </div>
+        <div id="where"></div>
+        <div id="local">
+          <svg id="diagram" viewBox="0 0 300 142" role="img" aria-label="Aufteilung der Relativbewegung quer und längs zur Grenze"></svg>
+          <div class="measure-row"><i id="across-dot"></i><div><span id="across-name"></span><small>Quer zum Rand</small></div><b id="across"></b><span>mm/Jahr</span></div>
+          <div class="measure-row"><i class="slip"></i><div><span>Gleiten</span><small>Entlang des Rands</small></div><b id="along"></b><span>mm/Jahr</span></div>
+          <p id="meaning" aria-live="polite"></p>
+          <button class="link" id="to-interior">Kontinentalrand untersuchen <svg><use href="#i-next"/></svg></button>
+        </div>
+        <div id="interior" hidden>
+          <p>Kontinentale und ozeanische Kruste liegen hier auf derselben Platte A. Gegenüberliegende Punkte am gestrichelten Rand bewegen sich gemeinsam.</p>
+          <div class="measure-row"><i></i><div><span>Relativtempo</span><small>Beide Krustenarten</small></div><b id="passive-speed"></b><span>mm/Jahr</span></div>
+          <div class="eyebrow">Vorgegebene Küste</div>
+          <div class="switch" role="group" aria-label="Wasserstand">
+            <button id="low" aria-pressed="true">Niedriges Meer</button>
+            <button id="high" aria-pressed="false">Hohes Meer</button>
+          </div>
+          <p>Nur die helle Küstenlinie verschiebt sich. Die beiden Umrisse sind vorgegeben. Die Plattengrenze bleibt gleich.</p>
+          <button class="link" id="to-edge">Zurück zur Plattengrenze <svg><use href="#i-next"/></svg></button>
+        </div>
+      </section>
+
+      <section id="counter" hidden>
+        <div class="eyebrow">Gegenprobe · starre Umrisse</div>
+        <div class="speed-row"><h2><output for="time" id="years"></output> Mio. Jahre</h2>
+          <button id="play" aria-label="Gegenprobe abspielen"><svg><use href="#i-play"/></svg></button>
+        </div>
+        <input id="time" type="range" aria-label="Zeit seit Beginn in Millionen Jahren" min="0" max="1" value="1" step="0.01">
+        <div id="sections"></div>
+        <div class="testline"><span>△ Weg der Marke auf B</span><b id="travel"></b></div>
+        <label class="magnify"><input id="magnify" type="checkbox" checked> Versatz auf der Kugel ×60</label>
+        <p id="result" aria-live="polite"></p>
+        <button class="link" id="to-motion">Zur Bewegung <svg><use href="#i-next"/></svg></button>
+      </section>
+    </aside>
+  </main>
+  <dialog id="report" aria-labelledby="report-title">
+    <div class="point-head"><div class="eyebrow">Versuch 01 · Rechenprobe</div>
+      <button id="close" aria-label="Prüfwerte schließen"><svg><use href="#i-close"/></svg></button></div>
+    <h2 id="report-title">Prüfwerte</h2>
+    <div id="check-content"></div>
+  </dialog>
+  <script>/* app */</script>
+</body>
+</html>
