@@ -4,6 +4,8 @@ Wir wollen auf einer drehbaren 3D-Kugel sehen, wie eine Welt ihre tektonische Ge
 
 Wir prüfen einzelne Vorgänge an einfachen Formen und kombinieren sie schrittweise. Den Planetenkern und Strömungen im Planeteninneren lassen wir außen vor. Welche Kräfte wir zusammenfassen und welche Prozesse wir abbilden, ist offen. Für die Auswahl fragen wir bei jedem Vorschlag, was auf der Karte oder im weiteren Verlauf fehlen würde, wenn wir ihn weglassen.
 
+**[Mindestumfang und offene Regeln](#mindestumfang-und-offene-regeln)** · Welche drei Versuche führen von einer vorgegebenen Drehung zur örtlichen Verformung beider Ränder?
+
 ## Abhängigkeiten der 38 Features
 
 **Zum Einstieg** · Mit [A2](#a2) drehen wir eine markierte Fläche auf der Kugel. Mit [B1](#b1) unterscheiden wir die Ränder von Platten und Krustenarten. Zusammen reichen beide für [A3](#a3). Dort prüfen wir, ob sich entlang derselben Grenze gleichzeitig Abschnitte öffnen, schließen und seitlich verschieben können.
@@ -44,6 +46,77 @@ Ob sich zwei Ränder berühren, beantwortet [E1](#e1). Für die Verformung beide
 **Was halten wir fest?** Vor dem Versuch legen wir Ausgangslage, veränderte Eingabe, Erwartung und zulässige Abweichung fest. Danach dokumentieren wir Beobachtung und offene Fragen. Bei einem Ereignis halten wir Ort, Zeitpunkt, Auslöser und beteiligte Materialpunkte fest. Eine eingehaltene Materialbilanz, ein reproduzierter Einzelfall und eine Übereinstimmung mit geologischen Messungen sind drei getrennte Befunde. Die Regeln gelten schon bei der ersten Rechnung. Die Funktionen unter [G](#g-karte-und-bedienung) machen sie später sichtbar.
 
 **Quellen lesen** · Worldbuilding Pasta liefert Beispiele für tektonische Abläufe. GPlates liefert Begriffe und Methoden zur Rekonstruktion. Bei den Fachquellen unterscheiden wir Messungen, Laborexperimente und numerische Modelle. Die Abhängigkeiten und Versuchsideen sind unsere Vorschläge.
+
+## Mindestumfang und offene Regeln
+
+**Ergebnis der Prüfung** · Für die Bewegung und den ersten Kontakt können wir die erwarteten Ergebnisse vorab berechnen. Für die Verformung beider Seiten fehlt noch eine Entscheidung darüber, wie das Material auf eine Last reagiert. Wir schlagen deshalb drei aufeinander aufbauende Versuche vor.
+
+| Was wir zeigen wollen | Was hinzukommt | Wann der Versuch bestanden ist |
+|---|---|---|
+| 1. [Bewegung an einem gekrümmten Rand](#kann-sich-dieselbe-grenze-gleichzeitig-öffnen-und-schließen) | [A2](#a2), [B1](#b1), [A3](#a3) | Bei einer einzigen Drehung sehen wir an verschiedenen Stellen Öffnung, Annäherung und Gleiten. |
+| 2. [Erste Berührung](#wann-könnte-die-rechnung-eine-kollision-übersehen) | [E1](#e1) | Die Rechnung findet Ort und Zeit des ersten Kontakts, selbst wenn die Stücke an beiden Enden eines Rechenschritts getrennt sind. |
+| 3. [Örtliche Verformung beider Seiten](#wie-viel-gibt-jede-seite-nach) | [B2](#b2), [B5](#b5), [B3](#b3), [B4](#b4), [E2](#e2) | Ein Vorsprung belastet den anderen Rand. Wir können an beiden Seiten nachweisen, wo sich das Material verformt und was nach der Entlastung zurückfedert. |
+
+Bis zur ersten **elastischen Kollision** nutzen wir damit Teile von neun tektonischen Features. Wir geben die Bewegung fern vom Kontakt vor. Wie stark der Kontakt die ganze Platte bremst, wo sie bricht und wo dauerhaft Berge wachsen, gehört zu den [offenen Regeln](#welche-regeln-fehlen-für-den-weiteren-verlauf).
+
+**Auf der Kugel** · Wir wählen einen Grenzpunkt und sehen die Geschwindigkeiten beider Platten und der Grenze sowie die Bewegung quer und längs zum Rand ([G1](#g1)). Wir verfolgen eine Marke und können den ersten Kontakt aufrufen ([G3](#g3)). Vorgaben, berechnete Werte und unabhängige Prüfwerte bleiben unterscheidbar ([H4](#h4)). Wir wiederholen die Proben am Pol und am 180. Längengrad ([G4](#g4)). Der volle Funktionsumfang von G und H kann warten.
+
+### Kann sich dieselbe Grenze gleichzeitig öffnen und schließen?
+
+**Versuch 1** · Auf einer Kugel mit 6 371 km Radius markieren wir Platte A als kreisförmige Kappe. Ihr Mittelpunkt liegt auf dem Äquator bei 0° Länge, ihr Winkelradius beträgt 60°. Platte B bedeckt den Rest der Kugel. Ein Kontinentalrand liegt ganz innerhalb von A. Beide Seiten dieses inneren Randes bewegen sich gemeinsam.
+
+Im ersten Augenblick halten wir A und die Grenzlinie fest. Wir drehen B um die Nord-Süd-Achse nach Osten, am Äquator mit 20 mm/Jahr. Wir messen **B gegenüber A**. Quer zur Grenze zählen wir von A nach B positiv. Bei uns bedeutet ein positiver Wert Öffnung. Zum Vergleich mit der Annäherung in [pyGPlates](https://gplates.github.io/GPlates/pygplates/stable/generated/pygplates.PlateBoundaryStatistic.html#pygplates.PlateBoundaryStatistic.convergence_velocity_orthogonal) kehren wir das Vorzeichen um.
+
+- **Ostrand** · Bei 60° Ost bewegt sich B mit 20 mm/Jahr von A weg.
+- **Westrand** · Bei 60° West bewegt sich B mit 20 mm/Jahr auf A zu.
+- **Nord- und Südrand** · Bei 60° Nord und Süd gleitet B mit 10 mm/Jahr nach Osten. Das Tempo halbiert sich wegen des kleineren Breitenkreises. Quer zum Rand beträgt es null.
+- **Zwischen Ost und Nord** · Auf halbem Weg entlang des Kreisbogens öffnet sich die Grenze mit rund 14,14 mm/Jahr. Gleichzeitig gleiten die Seiten mit rund 7,07 mm/Jahr aneinander vorbei.
+
+Drehen wir B andersherum, tauschen Ost und West ihre Rollen. Kehren wir nur die Reihenfolge der Randpunkte um, muss die Aussage an jedem Ort gleich bleiben. Ob dabei Kruste entsteht oder abtaucht, bleibt offen.
+
+**Warum die Flächensumme täuschen kann** · Lassen wir A stehen und drehen den Umriss von B eine Million Jahre starr weiter, klafft am Äquator im Osten eine Lücke von 20 km. Im Westen überdecken sich die Flächen um 20 km. Die Summe beider Flächen ist trotzdem genau die Kugelfläche.
+
+Wir prüfen daher wie im [GPlates-Beispiel zu Lücken und Überdeckungen](https://gplates.github.io/GPlates/pygplates/stable/sample-code/pygplates_detect_topology_gaps_and_overlaps.html) die beiden Nachbarn jedes gemeinsamen Randstücks. Auf einer geschlossenen Plattenkarte muss jeder Ort abseits der Grenzen genau einem Oberflächengebiet zugeordnet sein. Untergeschobene Kruste darf im Schnitt darunterliegen. Ihre Masse bleibt in der Bilanz. Fehlt die Regel für den Übergang, markieren wir den betroffenen Abschnitt als ungeklärt. Automatisches Auffüllen oder Abschneiden würde den Fehler verdecken.
+
+### Wann könnte die Rechnung eine Kollision übersehen?
+
+**Versuch 2** · Für diese Geometrieprobe betrachten wir zwei kreisförmige Krustenstücke mit je 5 km Radius am Äquator. Ihre Mittelpunkte liegen 20 km auseinander. Beide bewegen sich mit je 20 mm/Jahr aufeinander zu. Die Lücke von 10 km schließt sich bei 40 km pro Million Jahre nach **250 000 Jahren**.
+
+Dürften die Stücke starr durcheinanderlaufen, hätten sie nach einer Million Jahren wieder 10 km Abstand. Eine Prüfung nur am Anfang und Ende dieses Schritts würde den Kontakt übersehen. Die Rechnung muss nach einem Viertel des Schritts die Berührung auf halber Strecke zwischen den Startpunkten melden. Dort endet diese Probe.
+
+**Gegenproben** · Bei halbem Tempo beider Stücke erwarten wir die Berührung nach 500 000 Jahren. Streifen sich die Ränder nur und entfernen sich danach wieder, muss die Berührung erkennbar sein, ohne dass Stauchung entsteht. Bei zwei gleichzeitigen Kontakten müssen wir beide finden, egal in welcher Reihenfolge wir die Stücke einlesen.
+
+**Genauigkeit der ersten beiden Proben** · Für die frei gewählten Beispiele schlagen wir als zulässige Abweichungen 0,01 mm/Jahr je Geschwindigkeitsanteil, 1 000 Jahre beim Erstkontakt und 50 m bei seinem Ort vor. Bei 40 mm/Jahr entspricht die Zeitabweichung 40 m Annäherung. Diese Grenzen dienen der Rechenprüfung.
+
+### Wie viel gibt jede Seite nach?
+
+**Versuch 3** · Jetzt belasten wir einen Vorsprung wie in [E2](#e2) mit einem kleinen Vorschub. Ab der ersten Berührung berechnen wir den Rest des Schritts mit einer Kontaktregel. Wir wählen elastisches Material und einen reibungsfreien Kontakt ohne Haftung.
+
+Getrennte Ränder üben keine Kontaktkraft aufeinander aus. Bei Kontakt können sie Druck übertragen und seitlich gleiten. Beim Trennen dürfen sie einander nicht mitziehen. Ein Durchdringen der Ränder wäre ein Fehler. Die Kontaktkräfte sind gleich groß und entgegengesetzt ([Yastrebov, Gleichung 4.38](https://cmet.yastrebov.fr/Lectures/Yastrebov_NMCM_Wiley_ISTE.pdf#page=143) und [S. 137](https://cmet.yastrebov.fr/Lectures/Yastrebov_NMCM_Wiley_ISTE.pdf#page=151)).
+
+**Einfache Kontrolle** · Zwei elastische Proben liegen hintereinander. B ist in Druckrichtung doppelt so steif wie A. Verkürzen wir die Anordnung um insgesamt 3 m, entfallen bei linearer Federwirkung **2 m auf A und 1 m auf B**. Denn bei gleicher Kraft gibt die weichere Probe doppelt so weit nach. Vertauschen wir die Steifigkeiten, vertauschen sich die Werte. Nach vollständiger Entlastung bleibt keine Verkürzung.
+
+**Staucht sich die ganze Platte?** Wir setzen den Vorsprung einmal links und einmal spiegelbildlich rechts auf einen sonst symmetrischen Rand. Der Vorschub ist so klein, dass die jeweils andere Stelle offen bleibt. Der Kontaktdruck muss die Seite wechseln. Die Abstände der Marken messen wir am Vorsprung, an beiden Flanken und im Hinterland. Eine überall identische Verkürzung würde die örtliche Belastung verfehlen. Auch abseits des Kontakts kann sich Material verformen.
+
+Die Federprobe prüft nur die Aufteilung der Verkürzung. Die Reichweite der Verformung auf der Kugel soll sich aus der Kraftübertragung im Material ergeben. Dafür müssen wir noch die Beziehung zwischen Spannung und Verformung wählen. Bei konstanter Dichte und ohne Materialaustausch muss das Volumen jeder Seite erhalten bleiben.
+
+### Welche Regeln fehlen für den weiteren Verlauf?
+
+Die 56 direkten Abhängigkeiten der 38 Features ergeben sieben Stufen ohne Zirkelschlüsse. Sie gelten für die Einzelversuche. Bei Kombinationen müssen wir zusätzlich prüfen, woher die Eingaben kommen. Ein bereits aktiver Graben genügt zum Messen des Zuflusses. Für einen Graben, der im Lauf der Simulation entsteht, brauchen wir eine Regel für seinen Beginn.
+
+| Frage | Befund und nächste Prüfung |
+|---|---|
+| Wer bestimmt nach dem Kontakt das Tempo? | Bei vorgegebener Bewegung messen wir die Reaktion am Rand. Bei vorgegebenem Antrieb fehlt noch die Beziehung zwischen Drehmoment, Widerstand und Drehung ([A1](#a1), [A4](#a4)). Erst damit können wir die Wirkung von „Antrieb ausschalten“ auf das Tempo untersuchen ([G2](#g2)). Wir vergleichen beide Fälle aus demselben Zustand ([G5](#g5)). |
+| Wo entsteht tatsächlich neuer Ozeanboden? | Zwischen Dehnung, Trennung und erster Krustenbildung fehlt das örtliche Kriterium ([C1](#c1), [C2](#c2)). Am vorgegebenen Rücken können wir schon Zuwachs, Versatz und Alter prüfen ([C3](#c3), [C4](#c4), [C5](#c5)). Bei zwei Becken muss jedes die Bedingung für Neubildung unabhängig erfüllen. |
+| Was passiert an den Enden eines Grabens? | [D1](#d1) prüft den Zufluss, [D3](#d3) die Wanderung quer zum Graben und [D5](#d5) den Neubeginn oder Seitenwechsel. Zusätzlich verfolgen wir, ob sich ein aktives Ende längs des Randes ausbreitet oder stehen bleibt. Wir ändern dafür nur die Festigkeit des benachbarten Abschnitts. |
+| Wie wird aus Berührung eine bleibende Spur? | Beim [Teilkontakt](#teilkontakt-am-graben) gelten dieselben Regeln vorn und an beiden Flanken ([D2](#d2)). Bei schrägem Kontakt unterscheiden wir zusätzlich Gleiten von innerer Scherung ([E3](#e3)). Für [E4](#e4) und [E5](#e5) fehlt noch die Regel für bleibende Verformung. Ein Kontakt allein erzeugt keinen Gebirgsgürtel. |
+| Wann ändern sich die Nachbarn? | Treffen Rücken und Graben zusammen ([D4](#d4)) oder drei Rücken aufeinander ([F3](#f3)), müssen wir vor und nach dem Ereignis alle angrenzenden Stücke zuordnen. Welche Randstücke sich wann trennen und neu verbinden, ist offen. Eine Lücke im Netz begründet keine Mikroplatte ([F5](#f5)). |
+| Wann ist ein Becken geschlossen? | Die Flächenbilanz aus [F4](#f4) kann stimmen, obwohl noch ein schmaler Streifen Ozeanboden übrig ist. Für die Berührung der Ränder brauchen wir zusätzlich [E1](#e1). Für das Anwachsen einzelner Schichten ([F1](#f1)) und eine bleibende Naht ([F2](#f2)) müssen wir danach prüfen, welche Stücke verbunden bleiben. |
+| Was kann warten? | Vulkanisches Material ([H1](#h1)), Hotspot-Spuren ([H2](#h2)) und berechnete Küsten ([H3](#h3)) brauchen wir für die drei Versuche nicht. Für die Unterscheidung der Ränder in [B1](#b1) genügen vorgegebene Küstenlinien. |
+
+**Abgleich mit Worldbuilding Pasta** · Die [Verlängerung eines Grabens beim Aufbruch](https://worldbuildingpasta.blogspot.com/2020/01/an-apple-pie-from-scratch-part-va.html#rotationandarcformation) und das [Vordringen in ein benachbartes Becken](https://worldbuildingpasta.blogspot.com/2020/01/an-apple-pie-from-scratch-part-va.html#subductioninvasion) machen die Frage nach den Enden besonders wichtig. In den dreidimensionalen Modellen von [Zhou et al. 2020, Abb. 5](https://pmc.ncbi.nlm.nih.gov/articles/PMC7056308/#F5) breitet sich die Subduktion je nach Ausgangslage seitlich aus, die abtauchende Platte reißt am Rand ein oder der Vorgang bricht ab. Wir lassen daher auch den Fall zu, dass der Nachbarabschnitt inaktiv bleibt.
+
+Die [großräumige Scherung eines Kontinents](https://worldbuildingpasta.blogspot.com/2020/01/an-apple-pie-from-scratch-part-va.html#continentalmegashear), [Ozeane vom Tethys-Typ](https://worldbuildingpasta.blogspot.com/2020/01/an-apple-pie-from-scratch-part-va.html#tethystypeoceans) und [komplexe Kollisionen](https://worldbuildingpasta.blogspot.com/2020/01/an-apple-pie-from-scratch-part-va.html#complexcollisions) behandeln wir als spätere Kombinationen. Für jeden einzelnen Übergang müssen dieselben Regeln und Gegenproben gelten wie im kleinen Versuch.
 
 ## A Plattenbewegung
 

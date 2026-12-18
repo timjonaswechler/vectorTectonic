@@ -2,8 +2,9 @@
 
 Auf einer drehbaren 3D-Kugel wollen wir nachvollziehen, wie Kontinente auseinanderbrechen, Ozeanboden entsteht und Gebirge wachsen. Kruste und Platten werden als Vektorflächen beschrieben.
 
-**[Einstieg · Abhängigkeiten der 38 Features](vectorTectonic-Start.md#abhängigkeiten-der-38-features)**
+**[Einstieg · Was wir zuerst prüfen und welche Regeln noch fehlen](vectorTectonic-Start.md#mindestumfang-und-offene-regeln)**
 
+- [Abhängigkeiten der 38 Features](vectorTectonic-Start.md#abhängigkeiten-der-38-features)
 - [Wie wir Grundregeln und zusammengesetzte Vorgänge prüfen](vectorTectonic-Start.md#wie-prüfen-wir-zusammengesetzte-vorgänge)
 - [Wo ein Kontinent aufbricht und wie Ozeanboden entsteht](vectorTectonic-Start.md#c-rift-und-ozeanboden)
 - [Was beim Abtauchen einer Platte zuerst geprüft wird und was offen bleibt](vectorTectonic-Start.md#d-subduktion)
