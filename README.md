@@ -18,7 +18,7 @@ npm test
 npm run build
 ```
 
-Der Build erzeugt vier eigenständige HTML-Dateien. Öffne für die Kugelkarte `dist/vektorflaechen.html` direkt im Browser. Auf dem Mac geht das mit `open dist/vektorflaechen.html`.
+Der Build erzeugt fünf eigenständige HTML-Dateien. Öffne für die Kugelkarte `dist/vektorflaechen.html` direkt im Browser. Auf dem Mac geht das mit `open dist/vektorflaechen.html`.
 
 1. Tippe in der Ausgangslage auf P. Die Ortsabfrage zeigt Kruste K mit Herkunft k1 auf A.
 2. Teile XY bei M und wähle **180. Längengrad**. Beide Umläufe enthalten M in entgegengesetzter Richtung. Der angeklickte Ort liegt jetzt auf B, während P bei K auf A bleibt.
@@ -57,7 +57,17 @@ Die [Dreiecksrechnung](src/elasticity.js) löst eine [ebene Materialprobe](docs/
 2. Wechsle zwischen **Oben** und **Unten**. Die feinen Dreiecke wandern mit der Last. Das Fragezeichen an der anderen Flanke markiert widersprüchliche Vorzeichen zwischen den Netzen.
 3. Wähle **Ganzer Rand**. Alle Strecken verkürzen sich um 200 mm. Das regionale Netz bleibt bei 128 Dreiecken. Wähle anschließend im Druckmenü **Entlasten**.
 
-Die [Versuchsbeschreibung](docs/konzept/kraftuebertragung.md) erklärt, wie die [Verfeinerung](src/refinement.js) aus Dehnungsunterschieden folgt. Die [Tests](test/localLoad.test.js) vergleichen die Netze bis zu 2.048 Dreiecken. Der Druck ist vorgegeben. Der beidseitige Kontakt am Vorsprung bleibt offen.
+Die [Versuchsbeschreibung](docs/konzept/kraftuebertragung.md) erklärt, wie die [Verfeinerung](src/refinement.js) aus Dehnungsunterschieden folgt. Die [Tests](test/localLoad.test.js) vergleichen die Netze bis zu 2.048 Dreiecken. Der Druck ist hier vorgegeben. In E2.3 ergibt er sich aus dem Kontakt.
+
+## E2.3 Kontakt am Vorsprung
+
+Öffne nach dem Build `dist/vorsprung.html` im Browser. Auf dem Mac geht das mit `open dist/vorsprung.html`.
+
+1. Wähle **Gerade Kante** bei 3 m Vorschub. Vergleiche **Verschiebung**, **Verkürzung** und **Druckspannung**. Die beiden Seiten verkürzen sich unterschiedlich stark. In jeder Probe bleibt die Druckspannung von der Fuge bis ins Hinterland gleich.
+2. Wähle **Vorsprung mittig**. Vergleiche die drei Messstrecken und wechsle zur oberen Messreihe. **Steifigkeiten tauschen** wechselt die stärker nachgebende Seite.
+3. Vergleiche die Netzstufen. Die gelben Punkte tragen Druck. **Entlasten** führt zurück zur ersten Berührung, **Öffnen** trennt die Proben.
+
+Die [Kontaktrechnung](src/bilateral.js) koppelt die Randpunkte nur dort, wo sie sich unter dem Vorschub berühren. [Messwerte und Grenzen](docs/konzept/vorsprung.md) erklären die geschätzte Kontaktbreite. Die [Tests](test/bilateral.test.js) prüfen auch die Kräfte beider Seiten und das Spiegeln des Vorsprungs.
 
 ## Konzept und offene Fragen
 

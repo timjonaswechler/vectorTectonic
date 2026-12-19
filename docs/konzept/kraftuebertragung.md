@@ -51,6 +51,6 @@ Für eine Wiederholung nach `npm ci` im Projektordner genügt `node --test test/
 ## Vom Rechennetz zur Weltkarte
 
 - **Jetzt** verfeinern wir einmal pro statischer Probe. Bei jeder Laständerung beginnen wir wieder mit der Ausgangsform. Das ist keine dauerhafte Vergröberung eines bewegten Netzes.
-- **Am Vorsprung in E2.3** müssen die berührten Abschnitte und die Kräfte beider Seiten aus der Kontaktrechnung folgen. Wir sollten prüfen, ob sich Ort und Breite des Kontakts bei weiterer Verfeinerung stabilisieren. Eine auffällige Flanke braucht eine lokale Gegenprobe, auch wenn der mittlere Fehler sinkt.
+- **[Am Vorsprung in E2.3](vorsprung.md)** ergeben sich die berührten Abschnitte und die Kräfte beider Seiten aus der Kontaktrechnung. Die geschätzte Kontaktbreite reagiert noch auf die Netzauflösung. Eine auffällige Flanke braucht eine lokale Gegenprobe, auch wenn der mittlere Fehler sinkt.
 - **Bei der Materialbilanz in E2.4** müssen Herkunft, Masse, Fläche und Dicke über eine Netzänderung hinweg nachvollziehbar bleiben. Vor einer späteren Vergröberung brauchen wir zusätzlich eine Prüfung, ob eine bleibende Spur verloren ginge.
 - **Auf der Kugel** müssen [gemeinsame Randbögen](gemeinsame-plattengrenzen.md) und die [Materialgeschichte](materialgeschichte.md) erhalten bleiben. Die ebene Probe speichert keine dauerhaften Küsten, Störungen oder Gebirge. Für solche Vektorformen braucht es ein erklärbares geologisches Ereignis und eine Regel dafür, welche Form nach Entlastung bleibt.

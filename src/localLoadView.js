@@ -83,12 +83,14 @@ function display() {
   const rms = (key) => fmt(1000 * deviation(results[key], results.uniform));
   get("rms").innerHTML =
     `<b>Abweichung vom feinen Netz</b><br>Grob ${rms("coarse")} mm · Regional ${rms("regional")} mm<small>Quadratisches Mittel über alle neun Strecken. Auch das feine Netz ist eine Näherung.</small>`;
+  const sample = results[net];
+  const shift = (x) => fmt(sample.u[2 * sample.nodes.findIndex(([a, b]) => a === x && b === 0)]);
   const extra = results.regional.faces.length - results.coarse.faces.length;
   get("note").textContent =
     pressure() === 0
       ? "Ohne Last bleiben alle Abstände erhalten. Die Rechnung startet wieder mit dem groben Netz."
       : extra === 0
-        ? "Alle Dreiecke werden gleich stark gestaucht. Das grobe Netz reicht hier aus."
+        ? `Der vordere Rand wandert um ${shift(0)} m, die Mitte um ${shift(4000)} m. Hinten hält die Stütze den Rand fest. Die Verkürzung je Kilometer und die Druckspannung von ${pressure() / 1e6} MPa sind überall gleich.`
         : `Die regionale Rechnung ergänzt ${extra} Dreiecke. Wechsle zwischen „Oben“ und „Unten“ und beobachte, wohin sich die feinen Dreiecke verschieben.`;
   const warning = get("warning");
   warning.hidden = !uncertain.some(Boolean);

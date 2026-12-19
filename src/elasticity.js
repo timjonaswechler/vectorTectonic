@@ -28,10 +28,14 @@ function assemble(K, nodes, { corners, young, poisson: nu, thickness }) {
 function solve(K, rhs) {
   for (let i = 0; i < K.length; i++) {
     if (!(K[i][i] > 0)) throw Error("Keine eindeutige elastische Lösung");
-    for (let j = i + 1; j < K.length; j++) {
+    // Symmetrie des verbleibenden Systems. Außerhalb der letzten
+    // belegten Spalte ändert dieser Eliminationsschritt keine Einträge.
+    let last = K.length - 1;
+    while (last > i && !K[i][last] && !K[last][i]) last--;
+    for (let j = i + 1; j <= last; j++) {
       if (!K[j][i]) continue;
       const scale = K[j][i] / K[i][i];
-      for (let k = i + 1; k < K.length; k++) K[j][k] -= scale * K[i][k];
+      for (let k = i + 1; k <= last; k++) K[j][k] -= scale * K[i][k];
       rhs[j] -= scale * rhs[i];
     }
   }
@@ -46,14 +50,33 @@ function solve(K, rhs) {
 // Reaktionen vor dem Zusammenfassen auswerten, damit beide Kräfte messbar bleiben.
 // loads enthält äußere Knotenkräfte in N. forces = K·u enthält diese Kräfte
 // an freien Knoten und die erforderlichen Kräfte an vorgegebenen Wegen.
-export function equilibrium(nodes, triangles, prescribed, paired = new Map(), loads = new Map()) {
+// Bei einer anfangs offenen Fuge gilt in einem aktiven Paar
+// u[i] = u[paired.get(i)] + offset[i]. Den bekannten Weg vor dem
+// Zusammenfassen von der rechten Seite abziehen (K · offset).
+export function equilibrium(
+  nodes,
+  triangles,
+  prescribed,
+  paired = new Map(),
+  loads = new Map(),
+  offset = new Map(),
+) {
   const K = matrix(2 * nodes.length);
   const elements = triangles.map((triangle) => assemble(K, nodes, triangle));
+  // Benachbarte Zeilen des Netzes gemeinsam eliminieren. Neue Knoten
+  // werden in Verfeinerungsreihenfolge angehängt, liegen aber oft weit
+  // voneinander entfernt. Die ursprünglichen Kennungen bleiben erhalten.
+  const order = Array.from(K.keys()).sort((a, b) => nodes[a >> 1][1] - nodes[b >> 1][1]);
   const free = new Map();
+  for (const i of order) {
+    if (prescribed.has(i)) continue;
+    const id = paired.get(i) ?? i;
+    if (!free.has(id)) free.set(id, free.size);
+  }
   const indices = K.map((_, i) => {
     if (prescribed.has(i)) return -1;
     const id = paired.get(i) ?? i;
-    if (!free.has(id)) free.set(id, free.size);
+
     return free.get(id);
   });
   const reduced = matrix(free.size);
@@ -62,6 +85,7 @@ export function equilibrium(nodes, triangles, prescribed, paired = new Map(), lo
     const r = indices[i];
     if (r < 0) continue;
     rhs[r] += loads.get(i) ?? 0;
+    for (const [j, value] of offset) rhs[r] -= row[j] * value;
     for (let j = 0; j < row.length; j++) {
       const col = indices[j];
       if (col < 0) rhs[r] -= row[j] * prescribed.get(j);
@@ -69,7 +93,7 @@ export function equilibrium(nodes, triangles, prescribed, paired = new Map(), lo
     }
   }
   const solution = solve(reduced, rhs);
-  const u = indices.map((r, i) => (r < 0 ? prescribed.get(i) : solution[r]));
+  const u = indices.map((r, i) => (r < 0 ? prescribed.get(i) : solution[r] + (offset.get(i) ?? 0)));
   const forces = K.map((row) => row.reduce((sum, k, j) => sum + k * u[j], 0));
   const strains = elements.map((columns) => {
     let xx = 0,
