@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Randbewegung an der 60°-Kappe · vectorTectonic</title>
+<style>
+  body { margin:0; color:var(--foreground, #17283b); font:15px/1.45 var(--font-sans, system-ui),sans-serif }
+  main { max-width:790px; margin:auto }
+  h1 { font-size:1.13rem; margin:0 0 4px }
+  p { margin:4px 0 10px }
+  .plots,.values { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px }
+  .plots { background:#102135; border-radius:var(--radius,12px); padding:16px; color:#f2f7ff }
+  svg { width:100%; display:block; font-size:14px; fill:currentColor }
+  .key { font-size:13px; grid-column:1/-1; text-align:center }
+  .values { margin:8px 0; font-variant-numeric:tabular-nums }
+  .values div { padding:8px 12px; background:var(--secondary,#edf2f7); border-radius:8px; font-size:13px }
+  strong { display:block; font-size:17px }
+  label { display:grid; grid-template-columns:160px 1fr 74px; gap:10px; align-items:center; min-height:36px }
+  input { margin:0; min-width:0; width:100%; accent-color:var(--primary,#126b8a) }
+  output { text-align:right; font-variant-numeric:tabular-nums }
+  nav { display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 }
+  button { font:inherit; font-size:14px; color:inherit; padding:5px 9px; background:transparent; border:1px solid var(--border,#9bacc0); border-radius:8px; cursor:pointer }
+  button[aria-pressed=true] { color:var(--primary-foreground,white); background:var(--primary,#126b8a) }
+  #rates { margin-top:10px; font-size:14px; border-top:1px solid var(--border,#9bacc0); padding-top:8px }
+  @media(max-width:520px) {
+    .plots { grid-template-columns:1fr; gap:0 }
+    svg { max-width:285px; margin:auto }
+    label { grid-template-columns:130px 1fr 58px; font-size:13px; gap:4px }
+    strong { font-size:15px }
+  }
+</style>
+</head>
+<body>
+<main>
+<h1>Eine Drehung, verschiedene Bewegungen am Rand</h1>
+<p>A ruht. Für B gilt positives Tempo nach Osten. Der weiße Pfeil zeigt B relativ zu A. Alle Geschwindigkeiten in mm/Jahr.</p>
+<div class="plots">
+  <svg viewBox="0 0 290 222" role="img" aria-label="Blick auf die kreisförmige Platte A. Der helle Punkt markiert die Messstelle.">
+    <text x="145" y="13" text-anchor="middle">Richtung auf der Kugel</text>
+    <g transform="translate(145 119)" text-anchor="middle">
+      <circle r="96" fill="#284665" stroke="#69849e"/>
+      <circle r="83.1384" fill="#155251"/>
+      <g fill="none" stroke="#a9c6d0" stroke-opacity=".33">
+        <ellipse rx="48" ry="96"/><path d="M0 -96V96M-96 0H96M-83 -48H83M-83 48H83"/>
+      </g>
+      <path id="west" fill="none" stroke-width="5" d="M0 -83.1384 A83.1384 83.1384 0 0 0 0 83.1384"/>
+      <path id="east" fill="none" stroke-width="5" d="M0 -83.1384 A83.1384 83.1384 0 0 1 0 83.1384"/>
+      <text y="6" font-size="21">A</text><text x="116" y="-58" font-size="18">B</text>
+      <text y="-48">N</text><text y="58">S</text><text x="-44" y="5">W</text><text x="44" y="5">O</text>
+      <path id="projected" stroke="white" stroke-width="2.5" marker-end="url(#tip)"/>
+      <circle id="point" r="6" stroke="#102135" stroke-width="2" fill="white"/>
+    </g>
+  </svg>
+  <svg viewBox="0 0 290 222" role="img" aria-label="Lokale Ansicht. Nach rechts geht es von A nach B, nach oben am Rand entlang. Der weiße Pfeil zeigt B relativ zu A.">
+    <defs>
+      <marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L6 3L0 6Z" fill="white"/></marker>
+    </defs>
+    <text x="145" y="13" text-anchor="middle">Lokale Sicht · A liegt links</text>
+    <rect x="6" y="31" width="139" height="174" rx="6" fill="#155251"/>
+    <rect x="145" y="31" width="139" height="174" rx="6" fill="#284665"/>
+    <path d="M145 31V205M9 119H281" stroke="#b3c9dc" stroke-opacity=".7" stroke-dasharray="4 4"/>
+    <text x="20" y="53">A</text><text x="260" y="53">B</text>
+    <text x="137" y="49" text-anchor="end">+ längs ↑</text><text x="272" y="204" text-anchor="end">+ quer →</text>
+    <path id="across" stroke-width="3"/><path id="along" stroke="#ffd474" stroke-width="3"/>
+    <path id="arrow" stroke="white" stroke-width="2" marker-end="url(#tip)"/>
+    <circle cx="145" cy="119" r="4" fill="white"/>
+    <path id="drift" stroke="white" stroke-width="1.5" stroke-dasharray="3 2" marker-end="url(#tip)"/>
+    <text x="16" y="192" font-size="12">Rand</text>
+    <circle cx="145" cy="188" r="2.5" fill="white"/>
+  </svg>
+  <div class="key"><span style="color:#56e3cd">━ Öffnung</span>　<span style="color:#ff9977">━ Annäherung</span>　<span style="color:#ffd474">━ Gleiten</span></div>
+</div>
+<div class="values" aria-live="polite">
+  <div>Quer zum Rand<strong id="normal"></strong></div>
+  <div>Am Rand entlang<strong id="parallel"></strong></div>
+</div>
+<nav aria-label="Messstelle">
+  <button data-angle="0">Ost</button><button data-angle="45">Nordost</button><button data-angle="90">Nord</button>
+  <button data-angle="180">West</button><button data-angle="270">Süd</button>
+</nav>
+<label>Position am Rand<input id="angle" type="range" min="0" max="360" value="45"><output for="angle" id="position"></output></label>
+<label>B am Äquator<input id="speed" type="range" min="-30" max="30" value="20"><output for="speed" id="equator"></output></label>
+<label>Grenze quer A → B<input id="migration" type="range" min="-20" max="20" value="0"><output for="migration" id="boundary"></output></label>
+<div id="rates" aria-live="polite"><b>Querbewegung relativ zur Grenzlinie</b><div id="rateA"></div><div id="rateB"></div></div>
+<details><summary>Kontrollrechnung mit 3D-Vektoren</summary><p id="check"></p></details>
+</main>
+<script>
+"use strict";
+// Blick entlang der x-Achse auf die Kappe. Winkel ab Osten, positiv nach Norden.
+// Die Grenze hat eine eigene lokale Geschwindigkeit. Sie ändert nur den
+// Abstand des Materials zur Linie, nicht die Relativgeschwindigkeit B minus A.
+function ratesAt(angle, speed, migration) {
+  const phi = angle * Math.PI / 180;
+  const c = Math.cos(phi), s = Math.sin(phi);
+  const normal = speed * c;
+  const parallel = -speed * 0.5 * s; // cos(60°) ist der x-Anteil des Randpunkts.
+  return { c, s, normal, parallel, approachA: -migration, approachB: migration - normal };
+}
+
+// Gegenprobe zur geschlossenen Lösung. Die Vektoren sind kartesisch.
+// Bei 30 mm/Jahr lässt 1e-10 mm/Jahr Spielraum für Rundung und liegt
+// weit unter der letzten angezeigten Stelle (0,01 mm/Jahr).
+function checkCapMotion() {
+  const dot = (a,b) => a[0]*b[0] + a[1]*b[1] + a[2]*b[2];
+  const cross = ([x,y,z],[u,v,w]) => [y*w-z*v, z*u-x*w, x*v-y*u];
+  const unit = a => a.map(x => x / Math.hypot(...a));
+  const compare = (actual, expected, angle) => {
+    if (!Number.isFinite(actual) || Math.abs(actual - expected) > 1e-10)
+      throw new Error("Abweichung bei " + angle + "°");
+  };
+  for (let angle = 0; angle < 360; angle++) {
+    const phi = angle * Math.PI / 180;
+    const radius = Math.sin(Math.PI/3);
+    const p = [Math.cos(Math.PI/3), radius*Math.cos(phi), radius*Math.sin(phi)];
+    // Aus der Kappenachse und dem Punkt folgt die Tangente.
+    const tangent = unit(cross([1,0,0], p));
+    const outward = cross(tangent, p);
+    for (const speed of [-20, 0, 20]) {
+      const velocity = cross([0,0,speed], p);
+      for (const migration of [-5, 0, 5]) {
+        const rates = ratesAt(angle, speed, migration);
+        const relative = velocity.map((v,i) => v - migration*outward[i]);
+        compare(rates.normal, dot(velocity, outward), angle);
+        compare(rates.parallel, dot(velocity, tangent), angle);
+        compare(rates.approachB, -dot(relative, outward), angle);
+        compare(rates.approachA + rates.approachB, -rates.normal, angle);
+      }
+    }
+  }
+}
+</script>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const number = new Intl.NumberFormat("de-DE", { maximumFractionDigits: 2 });
+const format = value => number.format(Math.abs(value) < 1e-10 ? 0 : value);
+const color = value => value > 0 ? "#56e3cd" : value < 0 ? "#ff9977" : "#b3c9dc";
+function approach(value) {
+  if (Math.abs(value) < 1e-10) return "hält den Abstand zur Grenze.";
+  return "bewegt sich mit " + format(Math.abs(value)) + " mm/Jahr " +
+    (value > 0 ? "auf die Grenze zu." : "von der Grenze weg.");
+}
+function draw() {
+  const angle = +byId("angle").value;
+  const speed = +byId("speed").value;
+  const migration = +byId("migration").value;
+  const { c, s, normal, parallel, approachA, approachB } = ratesAt(angle, speed, migration);
+  byId("position").value = angle + "°";
+  byId("equator").value = format(speed);
+  byId("boundary").value = format(migration);
+  const px = 96 * Math.sin(Math.PI/3) * c, py = -96 * Math.sin(Math.PI/3) * s;
+  byId("point").setAttribute("cx", px);
+  byId("point").setAttribute("cy", py);
+  // Orthografische Ansicht entlang x. Von vB bleibt auf dem Bildschirm
+  // nur die y-Komponente V cos(60°). Hier zeigen wir allein die Richtung.
+  byId("projected").setAttribute("d", speed === 0 ? "" : "M" + px + " " + py + "h" + (24 * Math.sign(speed)));
+  byId("east").setAttribute("stroke", color(speed));
+  byId("west").setAttribute("stroke", color(-speed));
+  // Im lokalen Diagramm entsprechen vier Zeicheneinheiten einem mm/Jahr.
+  const x = 145 + 4 * normal, y = 119 - 4 * parallel;
+  byId("across").setAttribute("stroke", color(normal));
+  byId("across").setAttribute("d", "M145 119H" + x);
+  byId("along").setAttribute("d", "M" + x + " 119V" + y);
+  byId("arrow").setAttribute("d", speed === 0 ? "" : "M145 119L" + x + " " + y);
+  byId("drift").setAttribute("d", migration === 0 ? "" : "M145 188H" + (145 + 4 * migration));
+  byId("normal").textContent = Math.abs(normal) < 1e-10 ? "0" :
+    format(Math.abs(normal)) + (normal > 0 ? " Öffnung" : " Annäherung");
+  byId("parallel").textContent = format(parallel) + (Math.abs(parallel) < 1e-10 ? "" : " Gleiten");
+  byId("rateA").textContent = "A " + approach(approachA);
+  byId("rateB").textContent = "B " + approach(approachB);
+  document.querySelectorAll("button").forEach(button =>
+    button.setAttribute("aria-pressed", +button.dataset.angle === angle % 360));
+}
+document.querySelectorAll("button").forEach(button => button.onclick = () => {
+  byId("angle").value = button.dataset.angle;
+  draw();
+});
+document.querySelectorAll("input").forEach(input => input.oninput = draw);
+draw();
+try {
+  checkCapMotion();
+  byId("check").textContent = "Bestanden. 360 Positionen, drei Drehtempi und drei Grenzgeschwindigkeiten stimmen bis auf 10⁻¹⁰ mm/Jahr überein.";
+} catch (error) {
+  byId("check").textContent = error.message;
+  document.querySelector("details").open = true;
+  throw error;
+}
+</script>
+</body>
+</html>

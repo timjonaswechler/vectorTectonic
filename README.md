@@ -15,6 +15,7 @@ Das [Projektdokument](vectorTectonic-Start.md) bündelt das Ziel, Erkenntnisse a
 - [Abhängigkeiten der 38 Features](vectorTectonic-Start.md#abhängigkeiten-der-38-features)
 - [Wie zwei Platten bei lokaler Verfeinerung dieselbe Grenze behalten](docs/konzept/gemeinsame-plattengrenzen.md)
 - [Wie die Kruste bei einem Plattenwechsel ihre Herkunft behält](docs/konzept/materialgeschichte.md)
+- [Wo sich eine Grenze öffnet, schließt und seitlich verschiebt](docs/konzept/bewegungsregeln.md) · [Interaktive Rechenprobe zum lokalen Öffnen](docs/konzept/randbewegung.html)
 - [Wie wir Grundregeln und zusammengesetzte Vorgänge prüfen](vectorTectonic-Start.md#wie-prüfen-wir-zusammengesetzte-vorgänge)
 - [Wo ein Kontinent aufbricht und wie Ozeanboden entsteht](vectorTectonic-Start.md#c-rift-und-ozeanboden)
 - [Was beim Abtauchen einer Platte zuerst geprüft wird und was offen bleibt](vectorTectonic-Start.md#d-subduktion)

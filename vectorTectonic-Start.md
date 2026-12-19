@@ -92,6 +92,8 @@ Bis zur ersten **elastischen Kollision** nutzen wir damit Teile von neun tektoni
 
 ### Kann sich dieselbe Grenze gleichzeitig öffnen und schließen?
 
+Die [Bewegungsregeln](docs/konzept/bewegungsregeln.md) leiten die Werte für den gesamten Rand her. In der [lokalen Rechenprobe](docs/konzept/randbewegung.html) lassen sich Messort, Drehung und Wanderung der Grenzlinie getrennt verändern.
+
 **Beispiel für die Randbewegung** · Auf einer Kugel mit 6 371 km Radius markieren wir Platte A als kreisförmige Kappe. Ihr Mittelpunkt liegt auf dem Äquator bei 0° Länge, ihr Winkelradius beträgt 60°. Platte B bedeckt den Rest der Kugel. Ein Kontinentalrand liegt ganz innerhalb von A. Beide Seiten dieses inneren Randes bewegen sich gemeinsam.
 
 Im ersten Augenblick halten wir A und die Grenzlinie fest. Wir drehen B um die Nord-Süd-Achse nach Osten, am Äquator mit 20 mm/Jahr. Wir messen **B gegenüber A**. Quer zur Grenze zählen wir von A nach B positiv. Bei uns bedeutet ein positiver Wert Öffnung. Zum Vergleich mit der Annäherung in [pyGPlates](https://gplates.github.io/GPlates/pygplates/stable/generated/pygplates.PlateBoundaryStatistic.html#pygplates.PlateBoundaryStatistic.convergence_velocity_orthogonal) kehren wir das Vorzeichen um.
