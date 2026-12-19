@@ -4,6 +4,10 @@
 
 [Projektziel](vectorTectonic-Start.md#projektziel) · [Erfolgskriterien](vectorTectonic-Start.md#woran-wir-den-generator-messen) · [Quellen](#quellen)
 
+## Woran arbeiten wir gerade?
+
+Die [Roadmap #15](https://github.com/timjonaswechler/vectorTectonic/issues/15) zeigt den Weg zur spielbaren Welt. In den [laufenden Arbeitspaketen](https://github.com/timjonaswechler/vectorTectonic/issues?q=is%3Aissue%20is%3Aopen%20label%3Ain-arbeit) stehen die aktuelle Frage, der letzte Befund und die nächste Prüfung. Über die verlinkten Commits und Tests lässt sich nachvollziehen, wie eine Regel im Code umgesetzt wurde.
+
 ## Konzept und offene Fragen
 
 Das [Projektdokument](vectorTectonic-Start.md) bündelt das Ziel, Erkenntnisse aus den Quellen und unsere Vorschläge für Regeln und Gegenproben. Der [Mindestumfang](vectorTectonic-Start.md#mindestumfang-und-offene-regeln) beschreibt, welche Zusammenhänge wir zuerst prüfen wollen.
