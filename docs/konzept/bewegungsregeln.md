@@ -103,7 +103,7 @@ Die lokale Funktion `checkCapMotion` in der [Rechenprobe](randbewegung.html) ver
 
 Bei einer separaten lokalen Gegenrechnung blieben q und g auch nach gemeinsamer Drehung der Anordnung, Wechsel in einen rotierenden Bezugsrahmen und Umkehr der gespeicherten Kantenrichtung mit anschließender Ausrichtung an A gleich. Die Probe auf derselben starren Platte ergab null. Eine absichtliche Vorzeichenumkehr bei g ließ die Kontrolle scheitern.
 
-**Für die Umsetzung im Simulator** bleiben diese Prüfungen als eigene Tests zu übernehmen. Dazu kommen die Flächen- und Längenprüfung am starr gedrehten [Kugeldreieck](gemeinsame-plattengrenzen.md#der-erste-ausführbare-test) und die Verfolgung der Marke über Pol und Datumsgrenze. Ein Positionsschritt darf die beiden Seiten einer gemeinsamen Kante nicht unabhängig fortschreiben.
+**In der ersten Umsetzung** prüfen die [Geometrietests](../../test/surface.test.js) die 3D-Geschwindigkeiten für die Kappe und an einer gemeinsam genutzten Kante. Dazu kommen die Flächen- und Längenprüfung am starr gedrehten [Kugeldreieck](gemeinsame-plattengrenzen.md#der-erste-ausführbare-test) und die Verfolgung der Marke über Pol und Datumsgrenze. Die Kugelansicht dreht die gesamte Anordnung gemeinsam. Wie sich die Karte bei einer Relativbewegung beider Seiten ändert, ist noch offen.
 
 **Grenze der Aussage** · Die Messung liefert die lokale Bewegungstendenz. Welcher Antrieb die Drehung bewirkt, wie die Grenze wandert und wie die Kruste reagiert, braucht weitere Regeln. Ohne diese Regeln bleibt der Materialübergang offen. Weder ein neuer Ozean noch Subduktion, eine Störung oder ein Gebirge folgt allein aus dem Vorzeichen eines Pfeils.
 

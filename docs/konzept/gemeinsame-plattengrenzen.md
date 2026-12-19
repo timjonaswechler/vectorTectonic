@@ -3,7 +3,7 @@
 **Vorschlag für [#14](https://github.com/timjonaswechler/vectorTectonic/issues/14) · Weltmodell**
 Wir speichern jeden Abschnitt einer Plattengrenze einmal. Beide Flächen verweisen darauf und lesen ihn in entgegengesetzter Richtung. Wenn an einer Bucht mehr Detail nötig wird, teilt eine gemeinsame Operation den Abschnitt für beide Seiten. Ob sich dort Material bewegt oder verformt, entscheidet eine eigene Regel.
 
-Die folgenden Werte sind mathematische Erwartungen für den ersten Test. Die Umsetzung steht aus.
+Die [erste Umsetzung](../../src/surface.js) und ihre [Tests](../../test/surface.test.js) prüfen die folgenden Erwartungen mit kurzen Großkreisbögen. Die exakte Kleinkreiskappe wird als eigene Kurve geprüft. Die [Anleitung zur Kugelansicht](../../README.md#vektorflächen-ausprobieren) führt durch Teilung und Drehung.
 
 ![Zwei Platten A und B mit Kontinent K, Materialmarke P und dem zusätzlichen Randpunkt M. Rechts stehen die Daten beider Varianten.](plattengrenze.svg)
 

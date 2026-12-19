@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vektorflächen auf der Kugel · vectorTectonic</title>
+<style>
+  * { box-sizing:border-box }
+  body { margin:0; color:var(--foreground,#142d40); font:15px/1.45 var(--font-sans,system-ui),sans-serif }
+  main { max-width:860px; margin:auto }
+  h1 { font-size:1.2rem; margin:0 0 4px }
+  p { margin:4px 0 12px }
+  section { display:grid; grid-template-columns: minmax(0,1.5fr) minmax(220px,1fr); gap:18px; align-items:center }
+  figure { background:#0b1c2d; color:#e7f2ff; border-radius:var(--radius,14px); margin:0; padding:16px }
+  svg { width:100%; display:block; touch-action:none; cursor:grab; user-select:none }
+  svg:active { cursor:grabbing }
+  svg text { paint-order:stroke; stroke:#0b1c2d; stroke-width:4; stroke-linejoin:round; font-size:16px; font-weight:650; fill:white }
+  figcaption { display:flex; flex-wrap:wrap; justify-content:center; gap:4px 15px; font-size:13px }
+  figcaption span::before { content:""; display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:5px; background:var(--swatch) }
+  button,select { font:inherit; font-size:14px; padding:7px 10px; border-radius:8px; border:1px solid var(--border,#bfcdd5); background:var(--background,white); color:inherit; cursor:pointer }
+  button[aria-pressed=true], #split { color:var(--primary-foreground,white); background:var(--primary,#126b71); border-color:transparent }
+  nav { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 12px }
+  aside { min-width:0; font-variant-numeric:tabular-nums }
+  h2 { font-size:15px; margin:0 0 6px }
+  dl { display:grid; grid-template-columns:auto auto; margin:0 0 14px; gap:6px; font-size:14px }
+  dd { text-align:right; margin:0; font-weight:600 }
+  .controls { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:6px 0 }
+  #split { flex:1 }
+  .ring { font-size:14px; font-family:var(--font-mono,monospace); padding:7px 10px; border-radius:8px; background:var(--secondary,#edf3f5); line-height:1.75 }
+  footer { margin:12px 0; border-top:1px solid var(--border,#bfcdd5); padding-top:10px }
+  #note { margin-bottom:6px }
+  label,small { font-size:13px }
+  @media(max-width:620px) { section {grid-template-columns:1fr; gap:12px} svg {max-width:380px;margin:auto} }
+</style>
+<main>
+<h1>Eine Grenze für zwei Platten</h1>
+<p>Ziehe die Kugel zum Drehen oder tippe einen Ort an. Die drei Lagen drehen das Modell samt Kruste und Marke.</p>
+<nav aria-label="Lage des Modells">
+  <button data-pose="start">Ausgangslage</button>
+  <button data-pose="date">180. Längengrad</button>
+  <button data-pose="pole">P am Nordpol</button>
+  <button id="focus">Ansicht zentrieren</button>
+</nav>
+<section>
+  <figure>
+    <svg viewBox="0 0 400 400" role="img" aria-label="Drehbare Kugel mit zwei Platten, dem Kontinent K und der Materialmarke P">
+      <defs>
+        <radialGradient id="depth" cx=".39" cy=".32" r=".7">
+          <stop stop-color="#bffbff" stop-opacity=".13"/>
+          <stop offset=".64" stop-color="#132139" stop-opacity="0"/>
+          <stop offset="1" stop-color="#031125" stop-opacity=".51"/>
+        </radialGradient>
+      </defs>
+      <circle cx="200" cy="200" r="187" fill="#32628c"/>
+      <path id="plate" fill="#1c948d"/>
+      <path id="crust" fill="#eac478" stroke="#fff1ce" stroke-width="1.5"/>
+      <path id="grid" fill="none" stroke="#e5f4ff" opacity=".23"/>
+      <path id="date" fill="none" stroke="#f4f9ff" stroke-dasharray="5 5" opacity=".9" stroke-width="2"/>
+      <circle cx="200" cy="200" r="187" fill="url(#depth)" stroke="#97b9d1"/>
+      <path id="rim" fill="none" stroke="#bafbf3" stroke-width="2"/>
+      <path id="selected" fill="none" stroke="#ff8766" stroke-width="4" stroke-linecap="round"/>
+      <g id="points"></g>
+      <circle id="probe" r="8" fill="none" stroke="#fff" stroke-width="2" visibility="hidden"/>
+    </svg>
+    <figcaption>
+      <span style="--swatch:#1c948d">Platte A</span>
+      <span style="--swatch:#32628c">Platte B</span>
+      <span style="--swatch:#eac478">Kruste K</span>
+    </figcaption>
+  </figure>
+  <aside>
+    <h2>Flächenanteil der Kugel</h2>
+    <dl><dt>Platte A</dt><dd id="a"></dd><dt>Platte B</dt><dd id="b"></dd>
+        <dt>Marke P</dt><dd id="owner"></dd><dt>Breite von P</dt><dd id="latitude"></dd></dl>
+    <h2>Gemeinsamer Bogen</h2>
+    <div class="controls">
+      <select aria-label="Bogen auswählen" id="edge"><option>XY</option><option>YZ</option><option>ZX</option></select>
+      <button id="split"></button>
+    </div>
+    <dl><dt>Teilbögen</dt><dd id="parts"></dd><dt>Winkel gesamt</dt><dd id="length"></dd></dl>
+    <h2>Umläufe beider Platten</h2>
+    <div class="ring" id="rings" aria-live="polite"></div>
+  </aside>
+</section>
+<footer>
+  <p id="query" aria-live="polite"></p>
+  <p id="note"></p>
+  <label><input id="fine" type="checkbox"> Feiner zeichnen · 128 statt 8 Abschnitte je Kante</label>
+  <p><small>Die rote Linie ist der gewählte Bogen, die gestrichelte Linie der 180. Längengrad. Die Platten bleiben relativ zueinander in Ruhe.</small></p>
+</footer>
+</main>
+<!-- bundle -->
+</html>

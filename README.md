@@ -8,6 +8,26 @@
 
 Die [Roadmap #15](https://github.com/timjonaswechler/vectorTectonic/issues/15) zeigt den Weg zur spielbaren Welt. In den [laufenden Arbeitspaketen](https://github.com/timjonaswechler/vectorTectonic/issues?q=is%3Aissue%20is%3Aopen%20label%3Ain-arbeit) stehen die aktuelle Frage, der letzte Befund und die nächste Prüfung. Über die verlinkten Commits und Tests lässt sich nachvollziehen, wie eine Regel im Code umgesetzt wurde.
 
+## Vektorflächen ausprobieren
+
+Für die lokale Kugelansicht brauchst du Node.js und npm. Die folgenden Befehle wurden im Projektordner mit Node.js 26.7.0 getestet.
+
+```sh
+npm ci
+npm test
+npm run build
+```
+
+Öffne anschließend `dist/vektorflaechen.html` direkt im Browser. Die erzeugte Datei enthält alle Abhängigkeiten und lässt sich offline öffnen. Auf dem Mac geht das mit `open dist/vektorflaechen.html`.
+
+1. Tippe in der Ausgangslage auf P. Die Ortsabfrage zeigt Kruste K mit Herkunft k1 auf A.
+2. Teile XY bei M und wähle **180. Längengrad**. Beide Umläufe enthalten M in entgegengesetzter Richtung. Der angeklickte Ort liegt jetzt auf B, während P bei K auf A bleibt.
+3. Wähle **P am Nordpol** und ändere die Zeichenauflösung. A behält 12,5 % der Kugelfläche und B 87,5 %. Entferne M, um den ursprünglichen Umlauf wiederherzustellen.
+
+Die erste [Implementierung](src/surface.js) prüft kleine geschlossene Karten aus einfachen Ringen mit kurzen Großkreisbögen. Die beiden Platten drehen sich hier gemeinsam. Der [Geometriecode](src/sphere.js) berechnet die [Bewegung beider Seiten](docs/konzept/bewegungsregeln.md) an einem Ort und behandelt die 60°-Kappe separat als Kleinkreis. Die Karte unterstützt noch keine gemischten Kurventypen, Löcher, Kollisionen oder Verformung. Die Prüfung aller Kantenpaare ist für kleine Versuche ausgelegt.
+
+Die [Tests](test/surface.test.js) prüfen auch eine Bucht, eine Karte mit vier Flächen, fehlerhafte Zuordnungen und den Unterschied zwischen Modell- und Zeichenpunkten. Three.js liefert die 3D-Vektoren und Drehungen. D3 Geo projiziert die Flächen für die SVG-Ansicht.
+
 ## Konzept und offene Fragen
 
 Das [Projektdokument](vectorTectonic-Start.md) bündelt das Ziel, Erkenntnisse aus den Quellen und unsere Vorschläge für Regeln und Gegenproben. Der [Mindestumfang](vectorTectonic-Start.md#mindestumfang-und-offene-regeln) beschreibt, welche Zusammenhänge wir zuerst prüfen wollen.
