@@ -521,6 +521,8 @@ Die Zeitsteuerung orientiert sich an [GPlates](https://www.gplates.org/docs/user
 
 ### Woher kommt eine scharfe Kante?
 
+Der [Vorschlag für gemeinsame Plattengrenzen](docs/konzept/gemeinsame-plattengrenzen.md) zeigt an einem Kugeldreieck, wie wir eine Kante teilen und wieder zusammenführen wollen. Getrennte Prüfungen sollen fehlerhafte Verknüpfungen, verschobene Bögen und verlorene Materialmarken erkennen.
+
 **G4 · Dieselbe Vektorfläche in drei Prüfungen.** [Worldbuilding Pasta](https://worldbuildingpasta.blogspot.com/2020/06/an-apple-pie-from-scratch-part-v.html#addingmidoceanridgesandplatetopologies) zeigt beim Zusammenfügen einer Plattengrenze, wie eine falsche Reihenfolge der Abschnitte quer durch die Platte führen kann. Wir wollen eine auffällige Kante anklicken und ihre Endpunkte, die angrenzenden Flächen und die Wege der Materialpunkte sehen.
 
 1. **Darstellung** · Wir halten die Rechnung fest und ändern nur Kamera, Zoom und die Anzahl der Dreiecke zum Zeichnen. Fehlt die Kante in der berechneten Vektorfläche, suchen wir den Fehler beim Zeichnen.

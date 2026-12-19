@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="340" viewBox="0 0 720 340" role="img" aria-labelledby="title desc">
+  <title id="title">Zwei Platten teilen sich den Bogen X–Y</title>
+  <desc id="desc">Im Inneren der türkisfarbenen Platte A liegt die Materialmarke P auf dem Kontinent K. B umgibt A. Der gelbe Punkt M unterteilt den gemeinsamen Rand. Zwei Polygonringe speichern M doppelt, zwei gerichtete Verweise nutzen dasselbe M.</desc>
+  <defs>
+    <radialGradient id="ocean" cx="30%" cy="20%" r="80%">
+      <stop stop-color="#335b7a"/><stop offset="1" stop-color="#142d47"/>
+    </radialGradient>
+    <style>
+      text { font-family: system-ui, sans-serif; font-size: 15px; fill: #f0f6ff }
+      .head { font-size: 18px; font-weight: 650 }
+      .mono { font-family: monospace; font-size: 17px }
+      .muted { fill: #becddd; font-size: 14px }
+      .gold { fill: #ffd164; font-weight: bold }
+    </style>
+  </defs>
+  <rect width="720" height="340" rx="14" fill="#101c2c"/>
+  <circle cx="170" cy="166" r="140" fill="url(#ocean)" stroke="#6688a4"/>
+  <path d="M71 223.16 A140 80.83 0 0 0 269 223.16 A140 80.83 60 0 0 170 51.69 A140 80.83 -60 0 0 71 223.16Z" fill="#166562" stroke="#a2ece3" stroke-width="2"/>
+  <path d="M110.3 200.47 A140 38.10 0 0 0 229.7 200.47 A140 38.10 60 0 0 170 97.07 A140 38.10 -60 0 0 110.3 200.47Z" fill="#bce3ba" stroke="#efffce" stroke-width="1.5"/>
+  <circle cx="170" cy="166" r="4.5" fill="#132f35"/>
+  <text x="179" y="170" style="fill:#132f35;font-weight:bold">P</text>
+  <text x="162" y="196" style="fill:#132f35">K</text>
+  <text class="head" x="90" y="164">A</text>
+  <text class="head" x="251" y="108">B</text>
+  <path d="M71 223.16 A140 80.83 0 0 0 269 223.16" fill="none" stroke="#ffd164" stroke-width="4"/>
+  <g fill="#f3f8ff">
+    <circle cx="71" cy="223.16" r="5"/><circle cx="269" cy="223.16" r="5"/><circle cx="170" cy="51.69" r="5"/>
+  </g>
+  <circle cx="170" cy="246.83" r="6" fill="#ffd164" stroke="#101c2c" stroke-width="2"/>
+  <text x="51" y="238">X</text><text x="280" y="238">Y</text><text x="182" y="48">Z</text>
+  <text class="gold" x="163" y="273">M</text>
+  <g transform="translate(337 44)">
+    <text class="head">Zwei getrennte Polygonringe</text>
+    <text y="32" class="mono">A   X → <tspan class="gold">Mₐ</tspan> → Y → Z → X</text>
+    <text y="59" class="mono">B   Y → <tspan class="gold">Mᵦ</tspan> → X → Z → Y</text>
+    <text y="87" class="muted">Beide Kopien müssen übereinstimmen.</text>
+    <path d="M0 109H354" stroke="#3b5064"/>
+    <text y="145" class="head">Ein gemeinsamer Rand</text>
+    <text y="178" class="mono">A   X → <tspan class="gold">M</tspan> → Y     +e₁  +e₂</text>
+    <text y="205" class="mono">B   Y → <tspan class="gold">M</tspan> → X     −e₂  −e₁</text>
+    <text y="233" class="muted">Beide lesen dieselben zwei Teilstücke</text>
+    <text y="254" class="muted">in entgegengesetzter Richtung.</text>
+  </g>
+</svg>
