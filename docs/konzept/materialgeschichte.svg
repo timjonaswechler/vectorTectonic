@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="308" viewBox="0 0 720 308" role="img" aria-labelledby="title desc">
+  <title id="title">Was geschieht mit der Marke P?</title>
+  <desc id="desc">Links liegt P in der Zelle UVD. In der Mitte wechselt nur der untere Teil zu B. Rechts liegt P genau auf der Trennlinie, die Zuordnung ist offen. Die drei Ansichten zeigen die flache Materialkarte.</desc>
+  <style>
+    text {font: 14px system-ui, sans-serif;fill: #d3e2f1;text-anchor:middle}
+    .head {font-size:16px;font-weight:650;fill:white}
+    .label {font-weight:650;fill:#fff}
+    .point {fill:#ffda75;font-weight:bold}
+  </style>
+  <defs>
+    <g id="triangle">
+      <path d="M120 59L24 218H216Z" fill="#14675e" stroke="#90d5cc" stroke-width="1.5"/>
+      <text x="120" y="52">U</text><text x="20" y="236">V</text><text x="220" y="236">W</text>
+    </g>
+    <g id="mark">
+      <circle cx="120" cy="165" r="6" fill="#ffda75" stroke="#18283c" stroke-width="2"/>
+      <text class="point" x="106" y="169">P</text>
+    </g>
+  </defs>
+  <rect width="720" height="308" rx="14" fill="#101c2c"/>
+  <path d="M240 22V285 M480 22V285" stroke="#374b62"/>
+  <g>
+    <text class="head" x="120" y="25">Neues Rechennetz</text>
+    <use href="#triangle"/>
+    <path d="M120 59L158.4 186.2L24 218M158.4 186.2L216 218" stroke="#bfebe5" stroke-dasharray="4 3" fill="none"/>
+    <circle cx="158.4" cy="186.2" r="3.5" fill="#eff"/>
+    <text x="155" y="207" class="label">D</text>
+    <use href="#mark"/>
+    <text class="label" x="120" y="261">P liegt jetzt in UVD.</text>
+    <text x="120" y="283">Das ganze Stück bleibt bei A.</text>
+  </g>
+  <g transform="translate(240)">
+    <text class="head" x="120" y="25">Teilwechsel</text>
+    <use href="#triangle"/>
+    <path d="M72 138.5H168L216 218H24Z" fill="#355495" stroke="#abc5ff" stroke-width="1.5"/>
+    <text x="120" y="122" class="label">A</text><text x="120" y="201" class="label">B</text>
+    <use href="#mark"/>
+    <text class="label" x="120" y="261">P wechselt zu B.</text>
+    <text x="120" y="283">24,3 % der Masse bleiben bei A.</text>
+  </g>
+  <g transform="translate(480)">
+    <text class="head" x="120" y="25">Schnitt durch P</text>
+    <use href="#triangle"/>
+    <path d="M72 138.5L216 218H24Z" fill="#355495" stroke="#abc5ff" stroke-width="1.5"/>
+    <text x="120" y="122" class="label">A</text><text x="120" y="201" class="label">B</text>
+    <use href="#mark"/>
+    <text class="label" x="120" y="261">Die Seite von P bleibt offen.</text>
+    <text x="120" y="283">Es gibt weiterhin nur eine Marke.</text>
+  </g>
+</svg>

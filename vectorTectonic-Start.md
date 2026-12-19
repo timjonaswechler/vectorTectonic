@@ -395,6 +395,8 @@ Eine Umschließung im Kartenbild wirft zwei getrennte Fragen auf. Wo blieb der O
 
 ## F Plattenwechsel und Geschichte
 
+Der [Modellvorschlag zur Materialgeschichte](docs/konzept/materialgeschichte.md) verfolgt dieselbe Marke durch Randverfeinerung, Netzwechsel und einen vorgegebenen Plattenwechsel. Bei einer Teilung prüfen wir auch die Masse des Stücks, auf dem keine Marke liegt.
+
 **Unser Plan** · Wir markieren ein Stück Kruste und verfolgen es vom Aufbruch bis zur Kollision. Es kann sich von einem Kontinent lösen, mit einer größeren Platte weiterwandern und später teilweise an eine andere anwachsen. Ob es zwischendurch eine eigene Platte bildet, prüfen wir unabhängig davon.
 
 - **Wir geben vor**, welche Stücke zu Beginn zusammenhängen und wie wir sie im Einzelversuch bewegen oder belasten.
