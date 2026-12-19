@@ -1,10 +1,39 @@
-# vectorTectonic · Fragen, Features und Abhängigkeiten
+# vectorTectonic · Projektziel, Fragen und Erkenntnisse
 
-Wir wollen auf einer drehbaren 3D-Kugel sehen, wie eine Welt ihre tektonische Geschichte entwickelt. Kontinente und Ozeanboden sind Vektorflächen. Ändert sich die Bewegung, sollen die Folgen vom Ort, vom Material und von der bisherigen Geschichte abhängen. Wo und wann Gebirge entstehen, bleibt dem Verlauf überlassen.
+[Projektziel](#projektziel) · [Erfolgskriterien](#woran-wir-den-generator-messen) · [Features und Abhängigkeiten](#abhängigkeiten-der-38-features) · [Versuche und offene Regeln](#mindestumfang-und-offene-regeln) · [Quellen und lokale Kopien](README.md#quellen)
+
+## Projektziel
+
+**vectorTectonic soll glaubwürdige, unterschiedliche Spielwelten erzeugen, deren Geografie sich aus ihrer tektonischen Geschichte erklären lässt.** Als Ausgangspunkt soll ein Seed oder eine selbst entworfene Welt dienen. Am Ende soll ein Spiel die entstandenen Vektorflächen, Grenzen und regionalen Merkmale für einen gewählten Zeitpunkt übernehmen können. Auf einer drehbaren 3D-Kugel wollen wir nachvollziehen, wie sie entstanden sind.
+
+### Warum wir das bauen
+
+Bei rauschbasierten Weltgeneratoren stören uns wiederkehrende Muster und die viele Handarbeit, bis eine Welt glaubwürdig wirkt. Auch ein gleichmäßig dichtes Netz auf der Kugel stellt uns vor eine Wahl. Ein grobes Netz verschluckt regionale Besonderheiten. Speichern wir ein feines Netz vollständig, belegen selbst große, gleichförmige Gebiete viele Datenpunkte.
+
+Der Anstoß war ein Video, in dem ein Worldbuilder die Geschichte seiner Welt mit GPlates entwarf, die tektonischen Veränderungen anhand von Worldbuilding Pasta von Hand durchspielte und die Vektorkarte in Illustrator verfeinerte. Wir wollen die Entscheidungen hinter diesen Arbeitsschritten in überprüfbare Regeln übersetzen.
+
+### Wie die Welt an Detail gewinnt
+
+- **Die Karte** beschreibt [Platten und Krustenarten](#b1) als getrennte Ebenen von Vektorflächen. Wir wollen große, ruhige Bereiche grob beschreiben. Wo sich ein Rand stark krümmt oder benachbarte Materialstücke zunehmend unterschiedlich verformen, soll die Rechnung örtlich feiner werden. Das kann auch im Hinterland geschehen.
+- **Die Regeln** entwickeln wir aus einzelnen Szenarien von Worldbuilding Pasta. Für jedes Szenario halten wir fest, was der Autor von Hand entscheidet, welche Größen wir messen, welche mathematische Regel wir vorschlagen und welche Gegenprobe sie widerlegen könnte. GPlates liefert Begriffe und geometrische Verfahren. Fachquellen helfen uns, die geologische Plausibilität zu prüfen. Beim [Kombinieren der Regeln](#wie-prüfen-wir-zusammengesetzte-vorgänge) bleiben die Einzelprüfungen gültig.
+- **Die Geschichte** entsteht über viele Schritte. Der Seed bestimmt die Ausgangsbedingungen. Wo sich später ein Becken öffnet, ein Gebirge wächst oder eine vulkanische Region entsteht, soll von Bewegung, Material und bisherigen Ereignissen abhängen. Für jedes neue Merkmal wollen wir den Auslöser bis zu den betroffenen Krustenstücken zurückverfolgen.
+
+**Beispiel für eine Entscheidung im Hinterland** · Neben einem bestehenden Ozean dehnt sich ein Plateau an zwei Stellen. Welche Zone bleibt aktiv? Bleibt es bei einem gedehnten Becken oder entsteht ein zweiter Ozean? Wir prüfen an beiden Stellen dieselben [Regeln für Dehnung, Aufbruch und neue Kruste](#wo-ein-kontinent-aufbricht). Die Zahl der Ozeane ist ein Ergebnis. Zusätzliche Stützpunkte allein erzeugen noch keinen Ozean.
+
+### Woran wir den Generator messen
+
+**Erster vorgeschlagener Nachweis für eine Spielwelt** · Wir lassen zwei vorab gewählte Seeds je zweimal bis zum selben Modellalter laufen, ohne die Karte von Hand nachzuzeichnen. Ein Spiel kann beide Welten laden. Jeder Seed wiederholt seine eigene Geschichte. Zwischen den Welten unterscheidet sich mindestens eine großräumige Verbindung, etwa die Trennung zweier Landmassen durch ein neues Meeresbecken. Für eine solche Veränderung können wir die auslösenden Ereignisse zeigen. Für Aussagen über Vielfalt und Realismus brauchen wir anschließend eine größere Stichprobe.
+
+| Ziel | Wie wir es prüfen wollen |
+|---|---|
+| Wiederholbare Welt | Gleicher Seed, gleiche Modellversion, Parameter und Eingriffe ergeben dieselben Materialstücke und dieselbe Ereignisfolge. Für Orte, Zeiten und Flächen gelten vorab festgelegte Toleranzen. Auch [Speichern und Fortsetzen](#g5) muss das Ergebnis erhalten. |
+| Unterschiedliche Welten | Für eine feste Reihe von Seeds vergleichen wir die Verbindungen zwischen Landmassen, die Verteilung der Beckengrößen und die Abfolge von Aufbrüchen und Kollisionen. Eine bloß gedrehte oder umbenannte Welt zählt als dieselbe. |
+| Glaubwürdige Geografie | Für ausgewählte Regionen prüfen wir Ursache und Verlauf anhand der Einzelszenarien und unabhängiger geologischer Beispiele. Wir halten fest, welche Regionen von Hand korrigiert werden müssten und warum. |
+| Im Spiel nutzbare Daten | Ein Testprogramm kann für einen gewählten Zeitpunkt die Vektorflächen laden, ihre Nachbarn bestimmen und für eine Position Krustenart und Herkunft abfragen. Wir prüfen auch den Pol und den 180. Längengrad. |
 
 Wir prüfen einzelne Vorgänge an einfachen Formen und kombinieren sie schrittweise. Den Planetenkern und Strömungen im Planeteninneren lassen wir außen vor. Welche Kräfte wir zusammenfassen und welche Prozesse wir abbilden, ist offen. Für die Auswahl fragen wir bei jedem Vorschlag, was auf der Karte oder im weiteren Verlauf fehlen würde, wenn wir ihn weglassen.
 
-**[Mindestumfang und offene Regeln](#mindestumfang-und-offene-regeln)** · Welche drei Versuche führen von einer vorgegebenen Drehung zur örtlichen Verformung beider Ränder?
+**[Mindestumfang und offene Regeln](#mindestumfang-und-offene-regeln)** · Welche Grundmechanismen brauchen wir, damit sich die Welt aus ihrer Geschichte entwickelt?
 
 ## Abhängigkeiten der 38 Features
 
@@ -45,11 +74,11 @@ Ob sich zwei Ränder berühren, beantwortet [E1](#e1). Für die Verformung beide
 
 **Was halten wir fest?** Vor dem Versuch legen wir Ausgangslage, veränderte Eingabe, Erwartung und zulässige Abweichung fest. Danach dokumentieren wir Beobachtung und offene Fragen. Bei einem Ereignis halten wir Ort, Zeitpunkt, Auslöser und beteiligte Materialpunkte fest. Eine eingehaltene Materialbilanz, ein reproduzierter Einzelfall und eine Übereinstimmung mit geologischen Messungen sind drei getrennte Befunde. Die Regeln gelten schon bei der ersten Rechnung. Die Funktionen unter [G](#g-karte-und-bedienung) machen sie später sichtbar.
 
-**Quellen lesen** · Worldbuilding Pasta liefert Beispiele für tektonische Abläufe. GPlates liefert Begriffe und Methoden zur Rekonstruktion. Bei den Fachquellen unterscheiden wir Messungen, Laborexperimente und numerische Modelle. Die Abhängigkeiten und Versuchsideen sind unsere Vorschläge.
+**[Quellen und lokale Kopien](README.md#quellen)** · Die Fachquellen stehen direkt bei den jeweiligen Fragen. Wir unterscheiden Messungen, Laborexperimente und numerische Modelle. Die Abhängigkeiten und Versuchsideen sind unsere Vorschläge.
 
 ## Mindestumfang und offene Regeln
 
-**Ergebnis der Prüfung** · Für die Bewegung und den ersten Kontakt können wir die erwarteten Ergebnisse vorab berechnen. Für die Verformung beider Seiten fehlt noch eine Entscheidung darüber, wie das Material auf eine Last reagiert. Wir schlagen deshalb drei aufeinander aufbauende Versuche vor.
+**Vorgeschlagene Grundprüfungen** · Aus der Geometrie können wir für einfache Formen die Bewegung und den ersten Kontakt vorhersagen. Mit zwei elastischen Proben wollen wir anschließend prüfen, wie sich Druck überträgt und wie das Material zurückfedert. Was bei einer Kollision dauerhaft zurückbleibt, ist offen.
 
 | Was wir zeigen wollen | Was hinzukommt | Wann der Versuch bestanden ist |
 |---|---|---|
@@ -63,9 +92,7 @@ Bis zur ersten **elastischen Kollision** nutzen wir damit Teile von neun tektoni
 
 ### Kann sich dieselbe Grenze gleichzeitig öffnen und schließen?
 
-**[Versuch 01 ausprobieren](versuche/01-randbewegung/README.md)** · Der Prototyp berechnet die örtliche Bewegung und zeigt die Gegenprobe mit starren Umrissen. Die Reaktion des Materials bleibt offen.
-
-**Versuch 1** · Auf einer Kugel mit 6 371 km Radius markieren wir Platte A als kreisförmige Kappe. Ihr Mittelpunkt liegt auf dem Äquator bei 0° Länge, ihr Winkelradius beträgt 60°. Platte B bedeckt den Rest der Kugel. Ein Kontinentalrand liegt ganz innerhalb von A. Beide Seiten dieses inneren Randes bewegen sich gemeinsam.
+**Beispiel für die Randbewegung** · Auf einer Kugel mit 6 371 km Radius markieren wir Platte A als kreisförmige Kappe. Ihr Mittelpunkt liegt auf dem Äquator bei 0° Länge, ihr Winkelradius beträgt 60°. Platte B bedeckt den Rest der Kugel. Ein Kontinentalrand liegt ganz innerhalb von A. Beide Seiten dieses inneren Randes bewegen sich gemeinsam.
 
 Im ersten Augenblick halten wir A und die Grenzlinie fest. Wir drehen B um die Nord-Süd-Achse nach Osten, am Äquator mit 20 mm/Jahr. Wir messen **B gegenüber A**. Quer zur Grenze zählen wir von A nach B positiv. Bei uns bedeutet ein positiver Wert Öffnung. Zum Vergleich mit der Annäherung in [pyGPlates](https://gplates.github.io/GPlates/pygplates/stable/generated/pygplates.PlateBoundaryStatistic.html#pygplates.PlateBoundaryStatistic.convergence_velocity_orthogonal) kehren wir das Vorzeichen um.
 
@@ -82,7 +109,7 @@ Wir prüfen daher wie im [GPlates-Beispiel zu Lücken und Überdeckungen](https:
 
 ### Wann könnte die Rechnung eine Kollision übersehen?
 
-**Versuch 2** · Für diese Geometrieprobe betrachten wir zwei kreisförmige Krustenstücke mit je 5 km Radius am Äquator. Ihre Mittelpunkte liegen 20 km auseinander. Beide bewegen sich mit je 20 mm/Jahr aufeinander zu. Die Lücke von 10 km schließt sich bei 40 km pro Million Jahre nach **250 000 Jahren**.
+**Beispiel für den Erstkontakt** · Für diese Geometrieprobe betrachten wir zwei kreisförmige Krustenstücke mit je 5 km Radius am Äquator. Ihre Mittelpunkte liegen 20 km auseinander. Beide bewegen sich mit je 20 mm/Jahr aufeinander zu. Die Lücke von 10 km schließt sich bei 40 km pro Million Jahre nach **250 000 Jahren**.
 
 Dürften die Stücke starr durcheinanderlaufen, hätten sie nach einer Million Jahren wieder 10 km Abstand. Eine Prüfung nur am Anfang und Ende dieses Schritts würde den Kontakt übersehen. Die Rechnung muss nach einem Viertel des Schritts die Berührung auf halber Strecke zwischen den Startpunkten melden. Dort endet diese Probe.
 
@@ -92,7 +119,7 @@ Dürften die Stücke starr durcheinanderlaufen, hätten sie nach einer Million J
 
 ### Wie viel gibt jede Seite nach?
 
-**Versuch 3** · Jetzt belasten wir einen Vorsprung wie in [E2](#e2) mit einem kleinen Vorschub. Ab der ersten Berührung berechnen wir den Rest des Schritts mit einer Kontaktregel. Wir wählen elastisches Material und einen reibungsfreien Kontakt ohne Haftung.
+**Beispiel für die Verformung** · Jetzt belasten wir einen Vorsprung wie in [E2](#e2) mit einem kleinen Vorschub. Ab der ersten Berührung berechnen wir den Rest des Schritts mit einer Kontaktregel. Wir wählen elastisches Material und einen reibungsfreien Kontakt ohne Haftung.
 
 Getrennte Ränder üben keine Kontaktkraft aufeinander aus. Bei Kontakt können sie Druck übertragen und seitlich gleiten. Beim Trennen dürfen sie einander nicht mitziehen. Ein Durchdringen der Ränder wäre ein Fehler. Die Kontaktkräfte sind gleich groß und entgegengesetzt ([Yastrebov, Gleichung 4.38](https://cmet.yastrebov.fr/Lectures/Yastrebov_NMCM_Wiley_ISTE.pdf#page=143) und [S. 137](https://cmet.yastrebov.fr/Lectures/Yastrebov_NMCM_Wiley_ISTE.pdf#page=151)).
 
@@ -100,7 +127,7 @@ Getrennte Ränder üben keine Kontaktkraft aufeinander aus. Bei Kontakt können 
 
 **Staucht sich die ganze Platte?** Wir setzen den Vorsprung einmal links und einmal spiegelbildlich rechts auf einen sonst symmetrischen Rand. Der Vorschub ist so klein, dass die jeweils andere Stelle offen bleibt. Der Kontaktdruck muss die Seite wechseln. Die Abstände der Marken messen wir am Vorsprung, an beiden Flanken und im Hinterland. Eine überall identische Verkürzung würde die örtliche Belastung verfehlen. Auch abseits des Kontakts kann sich Material verformen.
 
-Die Federprobe prüft nur die Aufteilung der Verkürzung. Die Reichweite der Verformung auf der Kugel soll sich aus der Kraftübertragung im Material ergeben. Dafür müssen wir noch die Beziehung zwischen Spannung und Verformung wählen. Bei konstanter Dichte und ohne Materialaustausch muss das Volumen jeder Seite erhalten bleiben.
+**Offene Modellfrage** · Für einen kleinen Ausschnitt können wir den [ebenen Spannungszustand](https://comet-fenics.readthedocs.io/en/latest/demo/elasticity/2D_elasticity.py.html#constitutive-relation) als Näherung untersuchen. Wie weit reicht diese Näherung auf der Kugel? Wir messen die [Flächenänderung](https://gplates.github.io/GPlates/pygplates/stable/generated/pygplates.Strain.html#pygplates.Strain.get_dilatation) jedes markierten Stücks. Verkürzt es sich und weicht zugleich seitlich aus, kann seine Fläche sogar wachsen. Für die [Dickenänderung](#b5) zählt beides.
 
 ### Welche Regeln fehlen für den weiteren Verlauf?
 
@@ -187,7 +214,9 @@ Für diese Näherung gilt **Volumen ≈ Kugelfläche des Stücks × mittlere Dic
 
 **C1 · Zwei mögliche Becken.** Worldbuilding Pasta beschreibt, wie sich [einzelne Riftarme verbinden](https://worldbuildingpasta.blogspot.com/2020/01/an-apple-pie-from-scratch-part-va.html#extroversion). Im [GPlates-Beispiel](https://worldbuildingpasta.blogspot.com/2020/06/an-apple-pie-from-scratch-part-v.html#makingarift) zeichnet der Autor den Hauptriss und die stecken gebliebenen Arme von Hand. [Heine und Brune 2014, Abb. 2 (PDF)](https://earthbyte.org/Resources/Pdf/Heine_Brune_2014_Oblique_rifting_Atlantic.pdf#page=3) modellieren die Öffnung des äquatorialen Atlantiks und eine konkurrierende Riftzone in Westafrika. Zunächst dehnen sich beide Zonen. Später konzentriert sich die Dehnung in ihrem Modell auf die Zone des künftigen Atlantiks. Dort weicht die Zugrichtung stärker von der Senkrechten zur Riftzone ab.
 
-**Versuch** · Wir markieren kleine Dreiecke in beiden Zonen. Bei starrer Drehung bleiben ihre Seitenlängen gleich. Dann ziehen wir die Ränder auseinander und messen Seitenlängen, Fläche und Krustendicke. So sehen wir, ob beide Zonen gleichzeitig nachgeben und wann sich die Dehnung verlagert. Ein überflutetes Becken kann weiterhin aus Kontinentalkruste bestehen ([B1](#b1)).
+**Was auf der Karte sichtbar bleiben soll** · In [Worldbuilding Pasta, Teil VIIa · Continental Rift](https://worldbuildingpasta.blogspot.com/2021/07/an-apple-pie-from-scratch-part-viia.html#continentalrift) besteht eine Riftzone aus mehreren Störungen mit abgesunkenen und höher liegenden Bereichen. Mehrere Täler können parallel verlaufen. Eines kann zur Plattengrenze werden, während die anderen inaktiv werden.
+
+**Unsere Gegenprobe** · Wir markieren kleine Dreiecke in beiden Zonen. Bei starrer Drehung bleiben ihre Seitenlängen gleich. Dann ziehen wir die Ränder auseinander und messen Seitenlängen, Fläche und Krustendicke. Lässt die Dehnung in einer Zone nach, verfolgen wir dort die bereits entstandenen Strukturen weiter. Ob in der anderen Zone Ozeanboden entsteht, prüfen wir separat in [C2](#c2). Ein überflutetes Becken kann weiterhin aus Kontinentalkruste bestehen ([B1](#b1)).
 
 **C2 · Welcher Arm bleibt aktiv?** In den [Laborversuchen und Modellen von Schmid et al. 2023, Abb. 9 und Abschnitt 5](https://se.copernicus.org/articles/14/389/2023/#section5) können zwei Riftspitzen voneinander abbiegen. Wächst ihnen ein dritter Abschnitt entgegen, kann sich die Verformung auf einen Arm konzentrieren. Ein Beispiel aus Ostafrika liefern [Corti et al. 2019](https://doi.org/10.1038/s41467-019-09335-2). Sie erklären das Ende des Ririba-Rifts damit, dass sich die Riftzonen Äthiopiens und Kenias an anderer Stelle verbanden.
 
@@ -301,11 +330,11 @@ Die Lücke ist 75 km breit und schließt sich um 30 km pro Million Jahre. **Nach
 
 Bei Schritten von einer Million Jahren liegt die Berührung mitten im dritten Schritt. Ließen wir beide Flächen bis zum Schrittende starr weiterlaufen, würden sich ihre Ränder am Äquator bereits um 15 km überlappen. Im kombinierten Versuch berechnen wir deshalb die zweite Hälfte dieses Schritts schon mit der Verformung aus [E2](#e2).
 
-Derselbe Versuch muss auch über den 180. Längengrad funktionieren. Danach ersetzen wir einen Kreisrand durch einen unregelmäßigen Rand mit Vorsprung und versetzen die Stützpunkte entlang derselben Kontur.
+**Gegenprobe** · Wir drehen die Anordnung samt Bewegungsachse an den 180. Längengrad und an den Nordpol. Der Kontakt muss zur selben Zeit am entsprechend gedrehten Ort eintreten. Bei einem Vorsprung variieren wir zusätzlich die Abstände der Stützpunkte und prüfen, ob der Kontaktort stabil bleibt.
 
 **E2 · Was beim weiteren Vorschub passiert.** Wir markieren auf beiden Seiten kleine Dreiecke an der Kontaktstelle, an den Flanken und im Hinterland. Auf der Kugel verfolgen wir ihre Form und Fläche. Im Querschnitt verfolgen wir dieselben Stücke, auch wenn eines unter das andere gerät. [Seismische Profile aus dem Himalaya und Tibet, Dey et al. 2024, Abb. 8 und 9](https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2023JB028292) zeigen, wie indische Kruste unter tibetische reicht. Die [GPS-Auswertung von Wang und Shen 2020, Abb. 4b](https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2019JB018774) zeigt für den Messzeitraum deutliche Flächenabnahme am Himalaya und geringe Flächenänderung in weiten Teilen Zentraltibets.
 
-Für die erste Probe wählen wir auf beiden Seiten gleiches Material. Dann verringern wir nur auf einer Seite die elastische Steifigkeit. Wir vergleichen die Abstände der Marken vom Kontakt bis ins Hinterland. Bewegen sich weit entfernte Marken gemeinsam, ohne ihre Abstände zu ändern, zeigt das dort keine Stauchung. Ob die ganze Platte langsamer wird, prüfen wir in [A4](#a4).
+Wir ändern nur die elastische Steifigkeit einer Seite und vergleichen die Abstände der Marken vom Kontakt bis ins Hinterland. Bewegen sich weit entfernte Marken gemeinsam, ohne ihre Abstände zu ändern, zeigt das dort keine Stauchung. Ob die ganze Platte langsamer wird, prüfen wir in [A4](#a4).
 
 [Worldbuilding Pasta](https://worldbuildingpasta.blogspot.com/2020/06/an-apple-pie-from-scratch-part-v.html#collidingcontinents) zeichnet die betroffenen Ränder von Hand um. Für unseren Versuch muss sich jede Änderung am Rand anhand der Marken erklären lassen. Verschwindet eine Marke von der Oberfläche, suchen wir sie im Querschnitt. Jedes Stück zählt [genau einmal](#b5).
 
@@ -335,6 +364,10 @@ Auch seitliches Ausweichen kann eine Verkürzung ausgleichen. Bleibt dabei die F
 - **Wo wurde die Kruste früher verformt?** Die Zeiträume bleibender Verformung bleiben den beteiligten Stücken zugeordnet, auch wenn sie weiterwandern.
 
 Verlagert sich die Stauchung, muss die bisherige Spur bei den schon verformten Stücken bleiben. Eine neue Spur kommt dort hinzu, wo sich weiteres Material dauerhaft verformt.
+
+**Von der Geschichte zum Gelände** · In [Worldbuilding Pasta, Teil VIIc · Schritt 2](https://worldbuildingpasta.blogspot.com/2023/03/an-apple-pie-from-scratch-part-viic.html#step2interpretingthetectonichistory) verfolgt der Autor Krustenstücke durch verschiedene Zeitabschnitte. Er zeichnet für Stauchung, Dehnung und seitliche Verschiebung eigene Einflussgebiete ein und schätzt deren Ausdehnung teilweise von Hand. Daraus entwirft er in der [ersten Geländeskizze](https://worldbuildingpasta.blogspot.com/2023/03/an-apple-pie-from-scratch-part-viic.html#firstsketch) unter anderem verzweigte Gebirgskämme.
+
+**Unsere Gegenprobe** · Zwei Regionen liegen heute gleich weit von einer ruhenden Grenze entfernt. Nur eine wurde früher dauerhaft gestaucht. Können wir sie anhand der Materialgeschichte unterscheiden, auch nachdem beide Regionen mit der Platte weitergewandert sind? Wie sich diese Spur auf die heutige Höhe auswirkt, bleibt eine eigene Frage für [H3](#h3).
 
 Die [Gebirgsgürtel in GPlates](https://www.gplates.org/docs/gpgim/#gpml:OrogenicBelt) geben uns einen Begriff für die Kartendarstellung. Für den ersten Versuch zeigen wir die Verformung und die Dicke als kontinuierliche Werte. Welche Schwelle einen Gürtel auf der Karte abgrenzt, bleibt offen. Eine Änderung der Darstellung darf die Bewegung und die Materialbilanz nicht beeinflussen.
 

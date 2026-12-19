@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Örtliche Verformung · Versuch 03 · vectorTectonic</title>
+  <style>/* styles */</style>
+</head>
+<body>
+  <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.5 7.3M3 4v7h7"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5.5-6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-fit" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5"/><circle cx="12" cy="12" r="4"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m6 4 13 8-13 8z" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  </svg>
+
+  <header>
+    <div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.5"/><path d="M7 7C26 1 10 35 29 29M21 3C10 11 27 26 15 33M3 16c3 5 8 6 14 4M19 16c7-3 10-2 14 3"/></svg>vector<span>Tectonic</span></div>
+    <div class="title"><span>Versuch 03</span> <h1>Örtliche Verformung</h1></div>
+    <div class="actions">
+      <button id="checks"><svg><use href="#i-check"/></svg> Prüfwerte</button>
+      <button id="reset" aria-label="Versuch zurücksetzen" title="Versuch zurücksetzen"><svg><use href="#i-reset"/></svg></button>
+    </div>
+  </header>
+
+<main>
+    <article>
+      <nav class="row" aria-label="Versuchsaufbau und Ansicht">
+        <div class="group" id="shape" role="group" aria-label="Rand von A">
+          <button data-shape="left" title="Vorsprung links"><svg viewBox="0 0 32 18"><path d="M1 14h2c4 0 3-10 8-10s4 10 8 10h12"/></svg>Links</button>
+          <button data-shape="center" title="Vorsprung in der Mitte"><svg viewBox="0 0 32 18"><path d="M1 14h7c4 0 3-10 8-10s4 10 8 10h7"/></svg>Mitte</button>
+          <button data-shape="right" title="Vorsprung rechts"><svg viewBox="0 0 32 18"><path d="M1 14h12c4 0 3-10 8-10s4 10 8 10h2"/></svg>Rechts</button>
+          <button data-shape="flat" title="Zwei gerade Ränder"><svg viewBox="0 0 32 18"><path d="M1 14h30"/></svg>Gerade</button>
+        </div>
+        <div class="group" id="view" role="group" aria-label="Ansicht">
+          <button data-view="map">Karte</button><button data-view="tilt">3D</button><button data-view="profile">Schnitt</button>
+        </div>
+      </nav>
+      <section id="stage" aria-label="Verformung der Proben">
+        <div id="map-tools" class="row">
+          <select id="field" aria-label="Farbe der Flächen">
+            <option value="strain">Stauchung</option><option value="thickness">Dickenänderung</option><option value="material">Steifigkeit</option>
+          </select>
+          <label><input id="mesh" type="checkbox"> Netz</label>
+          <label title="Gestrichelter Umriss beider Proben ohne Last"><input id="reference" type="checkbox"> <span>Umriss bei Berührung</span></label>
+          <label title="Verändert nur das Bild"><input id="magnify" type="checkbox" checked> Profil &amp; Vorschub ×60</label>
+        </div>
+        <div id="viewport">
+          <canvas id="surface" aria-hidden="true"></canvas>
+          <svg id="map" role="img" aria-label="Messstrecken auf A und B"></svg>
+          <button id="fit" title="3D-Ansicht zurücksetzen" aria-label="3D-Ansicht zurücksetzen" hidden><svg><use href="#i-fit"/></svg></button>
+        </div>
+        <div id="legend"></div>
+        <div id="local"></div>
+        <div id="section" hidden>
+          <div class="row"><h2>Dickenänderung</h2><select id="line" aria-label="Schnitt durch Messstrecke"></select></div>
+          <p id="cross-caption"></p>
+          <svg id="plot" role="img" aria-label="Dickenänderung von A und B zwischen Rand und Hinterland"></svg>
+          <p id="cross-note"></p>
+        </div>
+        <div id="error" role="alert" hidden></div>
+      </section>
+      <section id="loading" aria-label="Vorschub">
+        <div class="row">
+          <label for="travel">Gesamtvorschub <output id="amount" for="travel"></output></label>
+          <span id="state"></span>
+        </div>
+        <div class="slider">
+          <input id="travel" type="range" min="-3" max="6" step=".05" value="3">
+          <div class="ticks"><span>−3 m</span><button id="touch">0 · Berührung</button><button id="three">3 m</button><span>6 m</span></div>
+        </div>
+        <div id="drive" class="row">
+          <button id="load"><svg><use href="#i-play"/></svg>Belasten</button>
+          <button id="hold" title="Vorschub festhalten"><svg><use href="#i-pause"/></svg>Halten</button>
+          <button id="release">Entlasten</button>
+          <button id="pull">Trennen</button>
+        </div>
+        <p id="explain"></p>
+      </section>
+    </article>
+    <aside aria-label="Material und Messungen">
+      <section id="material">
+        <h2>Steifigkeit der Proben</h2>
+        <div id="ratio" role="group" class="group" aria-label="Steifigkeit des Grundmaterials">
+          <button data-ratio="a">A doppelt</button><button data-ratio="equal">Gleich</button><button data-ratio="b">B doppelt</button>
+        </div>
+        <label class="row">Aufbau von A
+          <select id="structure" aria-label="Aufbau von A">
+            <option value="homogeneous">Einheitlich</option>
+            <option value="core">Steifer Kern</option>
+            <option value="belt">Kern + weiche Zone</option>
+          </select>
+        </label>
+        <div id="split">
+          <div class="row"><strong id="split-title"></strong><span>Über 3 km</span></div>
+          <div class="row"><output class="a" id="split-a"></output><output class="b" id="split-b"></output></div>
+          <div class="splitbar"><i></i><i></i></div>
+        </div>
+      </section>
+      <section id="gauges">
+        <div class="row"><h2>Verkürzung je Messstrecke</h2><span>mm</span></div>
+        <div class="columns"><span>Ort wählen</span><b class="a">A</b><b class="b">B</b></div>
+        <div id="probes" role="group" aria-label="Messstrecke wählen"></div>
+      </section>
+      <section id="detail">
+        <div class="row"><h2 id="where"></h2><button class="subtle" id="show-section">Zum Schnitt →</button></div>
+        <table aria-label="Messwerte der gewählten Strecke">
+          <thead><tr><th>Messwert</th><th class="a">A</th><th class="b">B</th></tr></thead>
+          <tbody id="metrics"></tbody>
+        </table>
+        <p id="reading"></p>
+      </section>
+      <section id="config">
+        <label class="row">Lage der Probe
+          <select id="location"><option value="equator">Äquator</option><option value="seam">180° Länge</option><option value="pole">Nordpol</option></select>
+        </label>
+        <label class="row">Abschnitte je Rand
+          <select id="resolution"><option>32</option><option selected>64</option><option>96</option></select>
+        </label>
+      </section>
+    </aside>
+  </main>
+  <dialog id="report" aria-labelledby="report-title">
+    <div class="row"><h2 id="report-title">Prüfwerte</h2><button id="close" aria-label="Schließen"><svg><use href="#i-close"/></svg></button></div>
+    <div id="results"></div>
+  </dialog>
+  <script>/* app */</script>
+</body>
+</html>

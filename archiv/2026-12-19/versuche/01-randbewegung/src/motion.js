@@ -1,9 +1,10 @@
 import { Vector3, Quaternion } from 'three'
+import { RADIUS, DEG, EPS, velocity, resolveMotion, advect } from '../../gemeinsam/sphere.mjs'
 
-export const RADIUS = 6371 // km
+export { RADIUS, DEG, EPS, velocity, resolveMotion, advect }
+export { latLon, distance, triangleArea } from '../../gemeinsam/sphere.mjs'
+
 export const CAP = Math.PI / 3
-export const DEG = Math.PI / 180
-export const EPS = 1e-9
 export const GLOBE_AREA = 4 * Math.PI * RADIUS ** 2
 
 // Right handed. At the reference centre +x is east, +y north, +z radial.
@@ -34,37 +35,6 @@ export function circlePoint(frame, angle, radius = CAP) {
 
 export function angleAt(frame, point) {
   return Math.atan2(point.dot(frame.north), point.dot(frame.east))
-}
-
-export function latLon(p) {
-  const lat = Math.atan2(p.y, Math.hypot(p.x, p.z)) / DEG
-  const lon = Math.hypot(p.x, p.z) < EPS ? null : Math.atan2(p.x, p.z) / DEG
-  return { lat, lon }
-}
-
-export function velocity(omegaR, point) {
-  return new Vector3().crossVectors(omegaR, point)
-}
-
-// The normal points from the cap into its complement, independent of vertex order.
-// The positive tangent runs counterclockwise when looking straight at the cap.
-export function resolveMotion(point, normal, a, b, edge) {
-  const tangent = new Vector3().crossVectors(point, normal).normalize()
-  const va = velocity(a, point)
-  const vb = velocity(b, point)
-  const ve = velocity(edge, point)
-  const relative = vb.clone().sub(va)
-  return {
-    point,
-    normal,
-    tangent,
-    va,
-    vb,
-    ve,
-    relative,
-    across: relative.dot(normal),
-    along: relative.dot(tangent),
-  }
 }
 
 export function measure(frame, angle) {
@@ -98,13 +68,6 @@ export function passiveMotion(frame, angle) {
   return resolveMotion(p, outward, frame.a, frame.a, frame.a)
 }
 
-// Finite rotation of a material point. One mm/yr sustained for one Myr is one km.
-export function advect(point, omegaR, myr) {
-  const norm = omegaR.length()
-  if (!norm) return point.clone()
-  return point.clone().applyAxisAngle(omegaR.clone().divideScalar(norm), (norm * myr) / RADIUS)
-}
-
 // Marked material on B. Arc length follows its small circle around the
 // rotation axis. The endpoints' great-circle distance would be shorter.
 export function marker(frame, myr) {
@@ -120,15 +83,6 @@ export function marker(frame, myr) {
     point: advect(start, frame.b, myr),
     path: velocity(frame.b, start).length() * myr,
   }
-}
-
-export function distance(a, b) {
-  return RADIUS * Math.atan2(new Vector3().crossVectors(a, b).length(), a.dot(b))
-}
-
-export function triangleArea(a, b, c) {
-  const triple = a.dot(new Vector3().crossVectors(b, c))
-  return 2 * RADIUS ** 2 * Math.atan2(Math.abs(triple), 1 + a.dot(b) + b.dot(c) + c.dot(a))
 }
 
 export function capArea(radius) {

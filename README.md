@@ -1,12 +1,12 @@
 # vectorTectonic
 
-Auf einer drehbaren 3D-Kugel wollen wir nachvollziehen, wie Kontinente auseinanderbrechen, Ozeanboden entsteht und Gebirge wachsen. Kruste und Platten werden als Vektorflächen beschrieben.
+**Wir wollen aus einem Seed oder einer selbst entworfenen Ausgangswelt glaubwürdige Spielwelten erzeugen.** Auf einer Kugel simulieren wir die tektonische Geschichte von Vektorflächen. Wo sich die Kruste verändert, sollen nach und nach regionale Details entstehen.
 
-**[Versuch 01 starten · Bewegung am Plattenrand](versuche/01-randbewegung/README.md)**
+[Projektziel](vectorTectonic-Start.md#projektziel) · [Erfolgskriterien](vectorTectonic-Start.md#woran-wir-den-generator-messen) · [Quellen](#quellen)
 
-Auf der Kugel kannst du messen, wo sich zwei Platten voneinander entfernen, einander annähern oder seitlich aneinander vorbeigleiten. Die Flächenprobe zeigt, welche Lücken und Überdeckungen entstehen, wenn wir die Umrisse starr weiterdrehen.
+## Konzept und offene Fragen
 
-**[Einstieg · Was wir zuerst prüfen und welche Regeln noch fehlen](vectorTectonic-Start.md#mindestumfang-und-offene-regeln)**
+Das [Projektdokument](vectorTectonic-Start.md) bündelt das Ziel, Erkenntnisse aus den Quellen und unsere Vorschläge für Regeln und Gegenproben. Der [Mindestumfang](vectorTectonic-Start.md#mindestumfang-und-offene-regeln) beschreibt, welche Zusammenhänge wir zuerst prüfen wollen.
 
 - [Abhängigkeiten der 38 Features](vectorTectonic-Start.md#abhängigkeiten-der-38-features)
 - [Wie wir Grundregeln und zusammengesetzte Vorgänge prüfen](vectorTectonic-Start.md#wie-prüfen-wir-zusammengesetzte-vorgänge)
@@ -22,4 +22,21 @@ Auf der Kugel kannst du messen, wo sich zwei Platten voneinander entfernen, eina
 
 ## Quellen
 
-[Worldbuilding Pasta](https://worldbuildingpasta.blogspot.com/2020/01/an-apple-pie-from-scratch-part-va.html) beschreibt mögliche tektonische Abläufe. Die [Anleitung zu GPlates](https://worldbuildingpasta.blogspot.com/2020/06/an-apple-pie-from-scratch-part-v.html) zeigt, wie sie sich auf der Kugel darstellen lassen. Das [GPlates-Informationsmodell](https://www.gplates.org/docs/gpgim/) definiert die geologischen Objekte. Fachstudien und Messungen stehen direkt bei den jeweiligen Fragen.
+### Worldbuilding Pasta
+
+Aus der [Beitragsübersicht](https://worldbuildingpasta.blogspot.com/p/blog-page.html) verwenden wir vier Texte der Reihe *An Apple Pie From Scratch*.
+
+| Beitrag | Welche Frage er uns stellt |
+|---|---|
+| [Va · Tectonics](https://worldbuildingpasta.blogspot.com/2020/01/an-apple-pie-from-scratch-part-va.html) | Was passiert, wenn an einer Stelle schon Kontinente zusammenstoßen und daneben noch Ozeanboden abtaucht? Siehe [Teilkontakt](vectorTectonic-Start.md#teilkontakt-am-graben). |
+| [Ergänzung zu V · Using GPlates](https://worldbuildingpasta.blogspot.com/2020/06/an-apple-pie-from-scratch-part-v.html) | Welche Entscheidungen trifft der Autor von Hand, wenn er [Plattengrenzen zeichnet und verändert](vectorTectonic-Start.md#was-die-bewegung-verrät)? |
+| [VIIa · Tectonics and Volcanism](https://worldbuildingpasta.blogspot.com/2021/07/an-apple-pie-from-scratch-part-viia.html#continentalrift) | Welche Spuren hinterlassen parallele Riftzonen, wenn nur eine weiter aufbricht? Siehe [Rift und Ozeanboden](vectorTectonic-Start.md#wo-ein-kontinent-aufbricht). |
+| [VIIc · Constructing Global Terrain](https://worldbuildingpasta.blogspot.com/2023/03/an-apple-pie-from-scratch-part-viic.html#step2interpretingthetectonichistory) | Wie wird die Geschichte einer Region in ihrem Relief sichtbar? Siehe [Gebirgsspuren](vectorTectonic-Start.md#e5). |
+
+### Weitere Quellen
+
+- **GPlates** definiert die geologischen Objekte im [Informationsmodell](https://www.gplates.org/docs/gpgim/). Unser [GPlates-Register](vectorTectonic-Start.md#gplates-register) ordnet die Begriffe und Kürzel den Projektfragen zu.
+- **Gelände als Vektoren** · [Vector-based Terrain Modelling](https://perso.liris.cnrs.fr/apeytavi/website/publication/hal-05104719/) ist bei [Relief und Küste](vectorTectonic-Start.md#h3) eingeordnet.
+- **Fachstudien und Rechenverfahren** sind direkt bei den Aussagen verlinkt, die sie stützen, etwa beim [Teilkontakt am Graben](vectorTectonic-Start.md#teilkontakt-am-graben) und bei der [Verformung beider Seiten](vectorTectonic-Start.md#wie-viel-gibt-jede-seite-nach).
+
+**Lokale Kopien** · Auf dem Mac liegen ein Auszug aus Teil Va ab „Patterns of Plate Motion“ in `sources/worldbuilding-pasta/post.md`, die Abbildungen in `sources/worldbuilding-pasta/imgs/` und die Arbeit zum Vektorgelände in `sources/Vector_based_Terrain_Modelling.pdf`. Der Ordner `sources/` ist in [.gitignore](.gitignore) ausgenommen und fehlt bei einem frischen Checkout.
