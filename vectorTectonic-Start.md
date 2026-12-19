@@ -18,6 +18,8 @@ Der Anstoß war ein Video, in dem ein Worldbuilder die Geschichte seiner Welt mi
 - **Die Regeln** entwickeln wir aus einzelnen Szenarien von Worldbuilding Pasta. Für jedes Szenario halten wir fest, was der Autor von Hand entscheidet, welche Größen wir messen, welche mathematische Regel wir vorschlagen und welche Gegenprobe sie widerlegen könnte. GPlates liefert Begriffe und geometrische Verfahren. Fachquellen helfen uns, die geologische Plausibilität zu prüfen. Beim [Kombinieren der Regeln](#wie-prüfen-wir-zusammengesetzte-vorgänge) bleiben die Einzelprüfungen gültig.
 - **Die Geschichte** entsteht über viele Schritte. Der Seed bestimmt die Ausgangsbedingungen. Wo sich später ein Becken öffnet, ein Gebirge wächst oder eine vulkanische Region entsteht, soll von Bewegung, Material und bisherigen Ereignissen abhängen. Für jedes neue Merkmal wollen wir den Auslöser bis zu den betroffenen Krustenstücken zurückverfolgen.
 
+**Erste Prüfung des regionalen Detailgrads** · In [E2.2](docs/konzept/kraftuebertragung.md) teilen wir Dreiecke dort, wo sich die berechnete Dehnung zwischen Nachbarn deutlich ändert. Eine gleichmäßig gestauchte Fläche bleibt grob. Bisher gilt das für eine ebene Probe und einen Rechenschritt. Für bleibende Formen auf der Kugel müssen wir auch die Herkunft und Geschichte des Materials beim Netzwechsel erhalten.
+
 **Beispiel für eine Entscheidung im Hinterland** · Neben einem bestehenden Ozean dehnt sich ein Plateau an zwei Stellen. Welche Zone bleibt aktiv? Bleibt es bei einem gedehnten Becken oder entsteht ein zweiter Ozean? Wir prüfen an beiden Stellen dieselben [Regeln für Dehnung, Aufbruch und neue Kruste](#wo-ein-kontinent-aufbricht). Die Zahl der Ozeane ist ein Ergebnis. Zusätzliche Stützpunkte allein erzeugen noch keinen Ozean.
 
 ### Woran wir den Generator messen
@@ -130,6 +132,8 @@ Getrennte Ränder üben keine Kontaktkraft aufeinander aus. Bei Kontakt können 
 **Einfache Kontrolle** · Zwei elastische Proben liegen hintereinander. B ist in Druckrichtung doppelt so steif wie A. Verkürzen wir die Anordnung um insgesamt 3 m, entfallen bei linearer Federwirkung **2 m auf A und 1 m auf B**. Denn bei gleicher Kraft gibt die weichere Probe doppelt so weit nach. Vertauschen wir die Steifigkeiten, vertauschen sich die Werte. Nach vollständiger Entlastung bleibt keine Verkürzung.
 
 **Stand E2.1** · Die [ebene Materialprobe](docs/konzept/elastizitaet.md) bestätigt diese Aufteilung bei drei Netzauflösungen. Die ersten 100 Jahre nach dem Treffer aus E1 liefern die 3 m Vorschub. Die gesamte gerade Kante der Probe steht unter Druck. [In der Ansicht](README.md#e21-elastische-proben-ausprobieren) lassen sich Halten, Entlasten und Öffnen unterscheiden.
+
+**Stand E2.2** · Eine [Last auf 2 km eines 8 km langen Rands](docs/konzept/kraftuebertragung.md) führt zu unterschiedlich starker Verkürzung an der Laststelle, den Flanken und im Hinterland. An der fernen Flanke hängt bei versetzter Last sogar das Vorzeichen einer kleinen Änderung von der Auflösung ab. Der Druck ist in dieser Probe vorgegeben.
 
 **Staucht sich die ganze Platte?** Wir setzen den Vorsprung einmal links und einmal spiegelbildlich rechts auf einen sonst symmetrischen Rand. Der Vorschub ist so klein, dass die jeweils andere Stelle offen bleibt. Der Kontaktdruck muss die Seite wechseln. Die Abstände der Marken messen wir am Vorsprung, an beiden Flanken und im Hinterland. Eine überall identische Verkürzung würde die örtliche Belastung verfehlen. Auch abseits des Kontakts kann sich Material verformen.
 

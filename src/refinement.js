@@ -1,0 +1,79 @@
+// Die Spitzen beider Dreiecke referenzieren dieselben Knoten. Die
+// ungerichtete Kante wird nur einmal geteilt, auch bei umgekehrtem Umlauf.
+const key = (i, j) => (i < j ? i + ":" + j : j + ":" + i);
+const edges = (face) => face.map((a, i) => key(a, face[(i + 1) % 3]));
+
+// Heuristik für eine Verfeinerungsstufe. Die Frobeniusnorm berücksichtigt
+// beide Scheranteile und ist unabhängig von der Wahl der Koordinatenachsen.
+export function markedFaces(faces, strains) {
+  const first = new Map(),
+    jumps = [];
+  let peak = 0;
+  for (const [i, face] of faces.entries()) {
+    for (const edge of edges(face)) {
+      if (!first.has(edge)) {
+        first.set(edge, i);
+        continue;
+      }
+      const j = first.get(edge),
+        a = strains[i],
+        b = strains[j];
+      const jump = Math.hypot(a.xx - b.xx, a.yy - b.yy, Math.SQRT2 * (a.xy - b.xy));
+      jumps.push({ i, j, jump });
+      peak = Math.max(peak, jump);
+    }
+  }
+  const marked = new Set();
+  // Untergrenze gegen Rundungsreste bei konstantem Dehnungsfeld.
+  for (const { i, j, jump } of jumps)
+    if (jump > 1e-12 && jump >= 0.25 * peak) {
+      marked.add(i);
+      marked.add(j);
+    }
+  return marked;
+}
+
+export function refine({ nodes, faces }, marked) {
+  const split = new Set(),
+    sides = faces.map(edges);
+  for (const i of marked) for (const edge of sides[i]) split.add(edge);
+  // Bei zwei geteilten Seiten die dritte mitnehmen. So bleiben nur
+  // Halbierung und Vierteilung, ohne willkürliche Diagonale beim Spiegeln.
+  let previous;
+  do {
+    previous = split.size;
+    for (const trio of sides)
+      if (trio.filter((k) => split.has(k)).length === 2) for (const edge of trio) split.add(edge);
+  } while (previous !== split.size);
+
+  const points = nodes.slice(),
+    children = [],
+    midpoints = new Map();
+  function half(i, j) {
+    const edge = key(i, j);
+    if (!midpoints.has(edge)) {
+      midpoints.set(edge, points.length);
+      points.push(nodes[i].map((v, d) => (v + nodes[j][d]) / 2));
+    }
+    return midpoints.get(edge);
+  }
+  for (const [i, face] of faces.entries()) {
+    const k = sides[i].findIndex((edge) => split.has(edge));
+    if (k < 0) {
+      children.push(face);
+      continue;
+    }
+    const a = face[k],
+      b = face[(k + 1) % 3],
+      c = face[(k + 2) % 3],
+      ab = half(a, b);
+    if (!split.has(key(b, c))) {
+      children.push([a, ab, c], [ab, b, c]);
+    } else {
+      const bc = half(b, c),
+        ca = half(c, a);
+      children.push([a, ab, ca], [ab, b, bc], [ca, bc, c], [ab, bc, ca]);
+    }
+  }
+  return { nodes: points, faces: children };
+}

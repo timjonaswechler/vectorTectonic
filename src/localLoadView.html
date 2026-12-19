@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E2.2 · Regionale Verfeinerung</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:var(--foreground,#162e41);font:15px/1.45 var(--font-sans,system-ui),sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:860px;margin:auto}
+h1{font-size:20px;margin:0 0 6px}
+p{margin:4px 0 10px}
+button,select{font:inherit;font-size:14px;color:inherit;background:var(--background,#fff);border:1px solid var(--border,#b5c3cb);border-radius:8px;padding:6px 9px;cursor:pointer}
+button:hover,select:hover{border-color:var(--primary,#126b71)}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0}
+button[aria-pressed=true]{color:var(--primary-foreground,#fff);background:var(--primary,#126b71);border-color:transparent}
+.row label{margin-left:auto}
+.layout{display:grid;grid-template-columns:1.55fr 1fr;gap:16px}
+figure{margin:0;background:#0b1c2d;border-radius:var(--radius,14px);padding:12px;color:#c3d9ec}
+svg{display:block;width:100%;font-size:15px;fill:#fff;text-anchor:middle;font-weight:600}
+svg text{paint-order:stroke;stroke:#0b1c2d;stroke-width:4px;stroke-linejoin:round}
+figcaption{font-size:13px;margin:5px 4px 0}
+aside{display:flex;flex-direction:column;gap:6px;font-size:14px}
+aside button{text-align:left;padding:9px 10px}
+aside button div{display:flex;justify-content:space-between}
+.track{margin-top:7px;display:block;background:color-mix(in srgb,currentColor 13%,transparent);border-radius:2px;height:5px}
+.track i{display:block;height:100%;background:currentColor;border-radius:2px}
+small{display:block;font-size:13px}
+#note{margin-top:10px}
+#warning[hidden]{display:none}#warning{border-left:3px solid #e6a045;padding-left:9px}
+#rms{margin-top:8px}
+.foot{margin-top:12px;border-top:1px solid var(--border,#b5c3cb);padding-top:10px}
+@media(max-width:640px){.layout{grid-template-columns:1fr;gap:10px}.row label{margin-left:0}figure{padding:9px}svg{font-size:17px}aside{display:grid;grid-template-columns:repeat(3,1fr)}aside>*{grid-column:1/-1}aside button{grid-column:auto;padding:7px 6px;font-size:13px}aside button div{display:block}aside button b{display:block}}
+</style>
+<main>
+<h1>E2.2 · Wo braucht die Fläche mehr Details?</h1>
+<p>Wähle, wo der Druck am linken Rand wirkt. Wo sich benachbarte Dreiecke unterschiedlich verformen, teilt die Rechnung das Netz und löst die Aufgabe erneut.</p>
+<div class="row" aria-label="Belasteter Abschnitt">
+  <button data-position="2000">Oben</button><button data-position="0">Mitte</button><button data-position="-2000">Unten</button><button data-position="all">Ganzer Rand</button>
+  <label>Druck <select id="pressure"><option value="6">6 MPa</option><option value="3">3 MPa</option><option value="0">Entlasten</option></select></label>
+</div>
+<div class="layout">
+<figure>
+<svg viewBox="0 -18 430 436" role="img" aria-label="Vektornetz mit neun Messstrecken vom belasteten Rand links bis ins Hinterland rechts"></svg>
+<figcaption>Jede Messstrecke war 1 km lang. Die Zahl zeigt die Verkürzung in mm. Minus bedeutet Verlängerung.</figcaption>
+</figure>
+<aside aria-live="polite">
+<b>Netze vergleichen</b>
+<button data-net="coarse"><div>Grob <b></b></div><span class="track"><i></i></span></button>
+<button data-net="regional"><div>Regional <b></b></div><span class="track"><i></i></span></button>
+<button data-net="uniform"><div>Überall fein <b></b></div><span class="track"><i></i></span></button>
+<small>Balken zeigen die Zahl der Dreiecke.</small>
+<div id="rms"></div>
+<p id="note"></p>
+<small id="warning" hidden></small>
+</aside>
+</div>
+<small class="foot">Ebene Probe von 8 × 8 km. Die rechte Seite ist in Druckrichtung gehalten. Verschiebungen sind 600-fach vergrößert. Die Farbe zeigt die örtliche Stauchung in Druckrichtung von dunkelblau bis orange. Türkis zeigt Dehnung.</small>
+</main>
+<!-- bundle -->
+</html>

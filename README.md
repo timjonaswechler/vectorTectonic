@@ -18,7 +18,7 @@ npm test
 npm run build
 ```
 
-Der Build erzeugt drei eigenständige HTML-Dateien. Öffne für die Kugelkarte `dist/vektorflaechen.html` direkt im Browser. Auf dem Mac geht das mit `open dist/vektorflaechen.html`.
+Der Build erzeugt vier eigenständige HTML-Dateien. Öffne für die Kugelkarte `dist/vektorflaechen.html` direkt im Browser. Auf dem Mac geht das mit `open dist/vektorflaechen.html`.
 
 1. Tippe in der Ausgangslage auf P. Die Ortsabfrage zeigt Kruste K mit Herkunft k1 auf A.
 2. Teile XY bei M und wähle **180. Längengrad**. Beide Umläufe enthalten M in entgegengesetzter Richtung. Der angeklickte Ort liegt jetzt auf B, während P bei K auf A bleibt.
@@ -47,7 +47,17 @@ Die [Kontaktsuche](src/contact.js) arbeitet direkt auf den Krustenrändern. Sie 
 2. Wähle **Tauschen**. Jetzt gibt B stärker nach. Ändere das Netz oder aktiviere **2 m seitlich gleiten**. Der Druck bleibt bei 6 MPa.
 3. Ziehe den Regler auf 1,5 m. Der Druck sinkt auf 3 MPa. **Entlasten** bringt beide Proben zur druckfreien Berührung zurück. **Öffnen** lässt einen Spalt entstehen.
 
-Die [Dreiecksrechnung](src/elasticity.js) löst eine [ebene Materialprobe](docs/konzept/elastizitaet.md) mit durchgehendem Kontakt. Aus E1 kommt die Bewegung am Treffer. Die [Tests](test/compression.test.js) prüfen die Verformung der Proben unabhängig von der Ansicht. Wie sich eine örtliche Last ins Hinterland ausbreitet, ist die nächste Frage.
+Die [Dreiecksrechnung](src/elasticity.js) löst eine [ebene Materialprobe](docs/konzept/elastizitaet.md) mit durchgehendem Kontakt. Aus E1 kommt die Bewegung am Treffer. Die [Tests](test/compression.test.js) prüfen die Verformung der Proben unabhängig von der Ansicht. Die Kraftübertragung ins Hinterland untersuchen wir in E2.2.
+
+## E2.2 Örtliche Last und regionale Details
+
+Öffne nach dem Build `dist/kraftuebertragung.html` im Browser. Auf dem Mac geht das mit `open dist/kraftuebertragung.html`.
+
+1. Wähle **Mitte** bei 6 MPa. Wechsle zwischen **Grob**, **Regional** und **Überall fein**. Die neun Messstrecken bleiben an denselben Materialpunkten. Vergleiche die Verkürzung am Rand und im Hinterland.
+2. Wechsle zwischen **Oben** und **Unten**. Die feinen Dreiecke wandern mit der Last. Das Fragezeichen an der anderen Flanke markiert widersprüchliche Vorzeichen zwischen den Netzen.
+3. Wähle **Ganzer Rand**. Alle Strecken verkürzen sich um 200 mm. Das regionale Netz bleibt bei 128 Dreiecken. Wähle anschließend im Druckmenü **Entlasten**.
+
+Die [Versuchsbeschreibung](docs/konzept/kraftuebertragung.md) erklärt, wie die [Verfeinerung](src/refinement.js) aus Dehnungsunterschieden folgt. Die [Tests](test/localLoad.test.js) vergleichen die Netze bis zu 2.048 Dreiecken. Der Druck ist vorgegeben. Der beidseitige Kontakt am Vorsprung bleibt offen.
 
 ## Konzept und offene Fragen
 

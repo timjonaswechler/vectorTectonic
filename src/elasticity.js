@@ -20,6 +20,7 @@ function assemble(K, nodes, { corners, young, poisson: nu, thickness }) {
   for (const [i, x, y, s] of columns)
     for (const [j, u, v, t] of columns)
       K[i][j] += scale * (x * (u + nu * v) + y * (v + nu * u) + (s * t * (1 - nu)) / 2);
+  return columns;
 }
 
 // Nach dem Festlegen der Starrkörperbewegungen ist die freie Matrix positiv
@@ -43,9 +44,11 @@ function solve(K, rhs) {
 
 // prescribed enthält Wege in m, paired koppelt je zwei freie Komponenten.
 // Reaktionen vor dem Zusammenfassen auswerten, damit beide Kräfte messbar bleiben.
-export function equilibrium(nodes, triangles, prescribed, paired = new Map()) {
+// loads enthält äußere Knotenkräfte in N. forces = K·u enthält diese Kräfte
+// an freien Knoten und die erforderlichen Kräfte an vorgegebenen Wegen.
+export function equilibrium(nodes, triangles, prescribed, paired = new Map(), loads = new Map()) {
   const K = matrix(2 * nodes.length);
-  for (const triangle of triangles) assemble(K, nodes, triangle);
+  const elements = triangles.map((triangle) => assemble(K, nodes, triangle));
   const free = new Map();
   const indices = K.map((_, i) => {
     if (prescribed.has(i)) return -1;
@@ -58,6 +61,7 @@ export function equilibrium(nodes, triangles, prescribed, paired = new Map()) {
   for (const [i, row] of K.entries()) {
     const r = indices[i];
     if (r < 0) continue;
+    rhs[r] += loads.get(i) ?? 0;
     for (let j = 0; j < row.length; j++) {
       const col = indices[j];
       if (col < 0) rhs[r] -= row[j] * prescribed.get(j);
@@ -67,5 +71,16 @@ export function equilibrium(nodes, triangles, prescribed, paired = new Map()) {
   const solution = solve(reduced, rhs);
   const u = indices.map((r, i) => (r < 0 ? prescribed.get(i) : solution[r]));
   const forces = K.map((row) => row.reduce((sum, k, j) => sum + k * u[j], 0));
-  return { u, forces };
+  const strains = elements.map((columns) => {
+    let xx = 0,
+      yy = 0,
+      xy = 0;
+    for (const [i, x, y, s] of columns) {
+      xx += x * u[i];
+      yy += y * u[i];
+      xy += (s * u[i]) / 2; // Tensoranteil, halbe technische Scherdehnung
+    }
+    return { xx, yy, xy };
+  });
+  return { u, forces, strains };
 }
