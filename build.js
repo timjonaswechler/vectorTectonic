@@ -27,3 +27,4 @@ async function bundle(entry, file) {
 }
 await bundle("view", "vektorflaechen");
 await bundle("contactView", "erstkontakt");
+await bundle("compressionView", "elastizitaet");

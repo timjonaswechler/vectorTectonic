@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E2.1 · Elastische Proben</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:var(--foreground,#162e41);font:15px/1.45 var(--font-sans,system-ui),sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:820px;margin:auto}
+h1{font-size:20px;margin:0 0 5px}
+p{margin:5px 0 12px}
+button,select{font:inherit;font-size:14px;color:inherit;background:var(--background,#fff);border:1px solid var(--border,#b5c3cb);border-radius:8px;padding:6px 9px;cursor:pointer}
+button:hover,select:hover{border-color:var(--primary,#126b71)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+#load{color:var(--primary-foreground,#fff);background:var(--primary,#126b71);border-color:transparent}
+figure{margin:0;background:#0b1c2d;border-radius:var(--radius,14px);padding:12px 16px;color:#c3d9ec}
+svg{display:block;width:100%;font-size:17px;fill:#fff;text-anchor:middle;font-weight:600}
+figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;font-size:13px;gap:4px}
+#drive{flex:1;min-width:100px;accent-color:var(--primary,#126b71);cursor:pointer}
+output{font-weight:650;min-width:70px;text-align:right}
+.results{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.results div{background:var(--secondary,#edf3f5);padding:9px 12px;border-radius:8px;font-size:13px}
+.results div:first-child{border-left:4px solid #21bfae}
+.results div:nth-child(2){border-left:4px solid #efa343}
+strong{font-size:18px;display:block}
+label,small{font-size:13px}
+label select{margin-left:4px}
+#meshLabel{margin-left:auto}
+@media(max-width:570px){.results{gap:4px}.results div{padding:7px;font-size:12px}strong{font-size:15px}figure{padding:9px}svg{font-size:23px}#meshLabel{margin-left:0}.row{gap:6px}button,select{padding:5px 7px}}
+</style>
+<main>
+<h1>E2.1 · Wie viel gibt jede Seite nach?</h1>
+<p id="source"></p>
+<div class="row">
+<label>Steifigkeit A<select id="a"><option>15</option><option selected>30</option><option>60</option><option>90</option></select> GPa</label>
+<button id="swap">Tauschen</button>
+<label>Steifigkeit B<select id="b"><option>15</option><option>30</option><option selected>60</option><option>90</option></select> GPa</label>
+<label id="meshLabel">Netz<select id="mesh"><option value="2">grob</option><option value="4" selected>mittel</option><option value="8">fein</option></select></label>
+</div>
+<figure>
+<svg viewBox="0 -18 680 284" role="img" aria-label="Zwei Proben mit gestrichelter Ausgangsform und verformtem Dreiecksnetz"></svg>
+<figcaption><span>┄ Ausgangsform bei Berührung</span><span id="scale"></span></figcaption>
+</figure>
+<div class="row">
+<label for="drive">Vorschub</label><input id="drive" type="range" min="-2" max="6" step="0.1" value="3"><output id="value" for="drive"></output>
+</div>
+<div class="row">
+<button id="load">100 Jahre ab E1</button>
+<button id="release">Entlasten</button>
+<button id="openGap">Öffnen</button>
+<label><input type="checkbox" id="slip"> 2 m seitlich gleiten</label>
+</div>
+<div class="results" aria-live="polite">
+<div>A verkürzt sich um<strong id="da"></strong></div>
+<div>B verkürzt sich um<strong id="db"></strong></div>
+<div>Kontaktdruck<strong id="pressure"></strong></div>
+</div>
+<p id="explain"></p>
+<small>Zwei ebene Proben von je 10 × 5 km. Bei Druck wird die ganze Kante gleichmäßig belastet. Wie sich Druck von einer einzelnen Spitze ausbreitet, ist noch offen.</small>
+</main>
+<!-- bundle -->
+</html>

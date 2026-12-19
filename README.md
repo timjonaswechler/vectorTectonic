@@ -18,7 +18,7 @@ npm test
 npm run build
 ```
 
-Der Build erzeugt zwei eigenständige HTML-Dateien. Öffne für die Kugelkarte `dist/vektorflaechen.html` direkt im Browser. Auf dem Mac geht das mit `open dist/vektorflaechen.html`.
+Der Build erzeugt drei eigenständige HTML-Dateien. Öffne für die Kugelkarte `dist/vektorflaechen.html` direkt im Browser. Auf dem Mac geht das mit `open dist/vektorflaechen.html`.
 
 1. Tippe in der Ausgangslage auf P. Die Ortsabfrage zeigt Kruste K mit Herkunft k1 auf A.
 2. Teile XY bei M und wähle **180. Längengrad**. Beide Umläufe enthalten M in entgegengesetzter Richtung. Der angeklickte Ort liegt jetzt auf B, während P bei K auf A bleibt.
@@ -38,6 +38,16 @@ Die [Tests](test/surface.test.js) prüfen auch eine Bucht, eine Karte mit vier F
 4. Vergleiche **Streifen** und **Vorbeiflug**. Der zweite Fall lässt einen Meter Abstand. Den Unterschied erkennt die Rechnung auch dann, wenn er auf dem Bildschirm unsichtbar ist.
 
 Die [Kontaktsuche](src/contact.js) arbeitet direkt auf den Krustenrändern. Sie hält alle Stücke beim frühesten Treffer an. Die [Tests](test/contact.test.js) prüfen auch Kontakt am Pol, an der Datumsgrenze und an mehreren Stellen zugleich. [Verfahren und Grenzen](docs/konzept/erstkontakt.md) beschreiben die Übergabe an E2. Die Probe verformt noch keine Kruste.
+
+## E2.1 Elastische Proben ausprobieren
+
+Öffne nach dem Build `dist/elastizitaet.html` im Browser. Auf dem Mac geht das mit `open dist/elastizitaet.html`. Die Ansicht vergrößert alle Verschiebungen um den Faktor 1.000.
+
+1. **100 Jahre ab E1** übernimmt den Vorschub am Vorsprung von 3 m. Bei 30 GPa für A und 60 GPa für B verkürzt sich A um 2 m und B um 1 m.
+2. Wähle **Tauschen**. Jetzt gibt B stärker nach. Ändere das Netz oder aktiviere **2 m seitlich gleiten**. Der Druck bleibt bei 6 MPa.
+3. Ziehe den Regler auf 1,5 m. Der Druck sinkt auf 3 MPa. **Entlasten** bringt beide Proben zur druckfreien Berührung zurück. **Öffnen** lässt einen Spalt entstehen.
+
+Die [Dreiecksrechnung](src/elasticity.js) löst eine [ebene Materialprobe](docs/konzept/elastizitaet.md) mit durchgehendem Kontakt. Aus E1 kommt die Bewegung am Treffer. Die [Tests](test/compression.test.js) prüfen die Verformung der Proben unabhängig von der Ansicht. Wie sich eine örtliche Last ins Hinterland ausbreitet, ist die nächste Frage.
 
 ## Konzept und offene Fragen
 

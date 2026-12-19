@@ -1,0 +1,71 @@
+// Kleine ebene Versuche, SI-Einheiten. Je Knoten folgen x und y aufeinander.
+const matrix = (n) => Array.from({ length: n }, () => new Float64Array(n));
+
+// Lineares Dreieck mit konstanter Dehnung, ebener Spannungszustand.
+// Jede Spalte von B enthält [εxx, εyy, 2εxy] für einen Freiheitsgrad.
+// K = Dicke · Fläche · Bᵀ D B. Jeder Knoten gehört allen angrenzenden Dreiecken.
+function assemble(K, nodes, { corners, young, poisson: nu, thickness }) {
+  const [a, b, c] = corners.map((i) => nodes[i]);
+  const twiceArea = (b[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (b[1] - a[1]);
+  if (!(twiceArea > 0)) throw Error("Dreieck muss gegen den Uhrzeigersinn umlaufen");
+  const columns = [];
+  for (const [i, node] of corners.entries()) {
+    const p = nodes[corners[(i + 1) % 3]],
+      q = nodes[corners[(i + 2) % 3]];
+    const x = (p[1] - q[1]) / twiceArea,
+      y = (q[0] - p[0]) / twiceArea;
+    columns.push([2 * node, x, 0, y], [2 * node + 1, 0, y, x]);
+  }
+  const scale = (((thickness * twiceArea) / 2) * young) / (1 - nu * nu);
+  for (const [i, x, y, s] of columns)
+    for (const [j, u, v, t] of columns)
+      K[i][j] += scale * (x * (u + nu * v) + y * (v + nu * u) + (s * t * (1 - nu)) / 2);
+}
+
+// Nach dem Festlegen der Starrkörperbewegungen ist die freie Matrix positiv
+// definit. Gauß-Elimination ohne Pivotwechsel für diese kleinen, dichten Systeme.
+function solve(K, rhs) {
+  for (let i = 0; i < K.length; i++) {
+    if (!(K[i][i] > 0)) throw Error("Keine eindeutige elastische Lösung");
+    for (let j = i + 1; j < K.length; j++) {
+      if (!K[j][i]) continue;
+      const scale = K[j][i] / K[i][i];
+      for (let k = i + 1; k < K.length; k++) K[j][k] -= scale * K[i][k];
+      rhs[j] -= scale * rhs[i];
+    }
+  }
+  for (let i = K.length - 1; i >= 0; i--) {
+    for (let j = i + 1; j < K.length; j++) rhs[i] -= K[i][j] * rhs[j];
+    rhs[i] /= K[i][i];
+  }
+  return rhs;
+}
+
+// prescribed enthält Wege in m, paired koppelt je zwei freie Komponenten.
+// Reaktionen vor dem Zusammenfassen auswerten, damit beide Kräfte messbar bleiben.
+export function equilibrium(nodes, triangles, prescribed, paired = new Map()) {
+  const K = matrix(2 * nodes.length);
+  for (const triangle of triangles) assemble(K, nodes, triangle);
+  const free = new Map();
+  const indices = K.map((_, i) => {
+    if (prescribed.has(i)) return -1;
+    const id = paired.get(i) ?? i;
+    if (!free.has(id)) free.set(id, free.size);
+    return free.get(id);
+  });
+  const reduced = matrix(free.size);
+  const rhs = new Float64Array(free.size);
+  for (const [i, row] of K.entries()) {
+    const r = indices[i];
+    if (r < 0) continue;
+    for (let j = 0; j < row.length; j++) {
+      const col = indices[j];
+      if (col < 0) rhs[r] -= row[j] * prescribed.get(j);
+      else reduced[r][col] += row[j];
+    }
+  }
+  const solution = solve(reduced, rhs);
+  const u = indices.map((r, i) => (r < 0 ? prescribed.get(i) : solution[r]));
+  const forces = K.map((row) => row.reduce((sum, k, j) => sum + k * u[j], 0));
+  return { u, forces };
+}
