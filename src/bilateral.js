@@ -8,7 +8,7 @@ import { initialMesh, stations, subdivideAll, size } from "./specimen.js";
 
 // Versuch in m. Sanft gerundete Spitze: 1 m Rücksprung in 2 km
 // seitlichem Abstand. Auf jeder Netzstufe dasselbe Profil abtasten.
-const clearance = (y, center) => (center === null ? 0 : ((y - center) / 2000) ** 2);
+export const clearance = (y, center) => (center === null ? 0 : ((y - center) / 2000) ** 2);
 
 // Lokal liegt die Spitze auf dem Äquator. Die Längen sind in km,
 // der erste Abstand ist 45 km wie in der E1-Probe. B hat eine gerade Kante.
@@ -164,6 +164,7 @@ function solve(mesh, marks, { approach, center, youngA, youngB }) {
   }
   return {
     mesh,
+    center,
     A: body(0, -1, youngA),
     B: body(count, 1, youngB),
     rim,

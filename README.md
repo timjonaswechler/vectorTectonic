@@ -18,7 +18,7 @@ npm test
 npm run build
 ```
 
-Der Build erzeugt fünf eigenständige HTML-Dateien. Öffne für die Kugelkarte `dist/vektorflaechen.html` direkt im Browser. Auf dem Mac geht das mit `open dist/vektorflaechen.html`.
+Der Build erzeugt sechs eigenständige HTML-Dateien. Öffne für die Kugelkarte `dist/vektorflaechen.html` direkt im Browser. Auf dem Mac geht das mit `open dist/vektorflaechen.html`.
 
 1. Tippe in der Ausgangslage auf P. Die Ortsabfrage zeigt Kruste K mit Herkunft k1 auf A.
 2. Teile XY bei M und wähle **180. Längengrad**. Beide Umläufe enthalten M in entgegengesetzter Richtung. Der angeklickte Ort liegt jetzt auf B, während P bei K auf A bleibt.
@@ -68,6 +68,16 @@ Die [Versuchsbeschreibung](docs/konzept/kraftuebertragung.md) erklärt, wie die 
 3. Vergleiche die Netzstufen. Die gelben Punkte tragen Druck. **Entlasten** führt zurück zur ersten Berührung, **Öffnen** trennt die Proben.
 
 Die [Kontaktrechnung](src/bilateral.js) koppelt die Randpunkte nur dort, wo sie sich unter dem Vorschub berühren. [Messwerte und Grenzen](docs/konzept/vorsprung.md) erklären die geschätzte Kontaktbreite. Die [Tests](test/bilateral.test.js) prüfen auch die Kräfte beider Seiten und das Spiegeln des Vorsprungs.
+
+## E2.4 Materialbilanz und Krustendicke
+
+Öffne nach dem Build `dist/materialbilanz.html` im Browser. Auf dem Mac geht das mit `open dist/materialbilanz.html`.
+
+1. Verfolge A1 bei 3 m Vorschub. Wechsle das Netz von **Regional × 2** auf **Grob**. Die Zellnummer und der Mittelwert der Zelle ändern sich. Der Weg der Marke und die Bilanz beider Krustenstücke bleiben gleich.
+2. Wähle **Neue Rechnung**. Jetzt übernimmt die Ansicht die auf dem groben Netz berechnete Verformung bei gleichem Vorschub. Vergleiche den Weg von A1 und die mittlere Dickenänderung von A.
+3. Wähle **Entlasten** und wechsle erneut das Netz. Beide Stücke erreichen wieder die gewählte Anfangsdicke von 32 km. Die Fläche zwischen geraden Randabschnitten und der Parabel hängt weiterhin von der Auflösung ab.
+
+Die [Materialbilanz](docs/konzept/materialbilanz.md) erklärt die Annahme konstanter Dichte und die Grenzen der Dickenrechnung. Der [Code](src/material.js) verfolgt feste Materialadressen. Die [Tests](test/material.test.js) prüfen auch seitliches Ausweichen und die Rückkehr vom groben ins feine Netz.
 
 ## Konzept und offene Fragen
 
