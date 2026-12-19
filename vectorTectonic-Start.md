@@ -111,6 +111,8 @@ Wir prüfen daher wie im [GPlates-Beispiel zu Lücken und Überdeckungen](https:
 
 ### Wann könnte die Rechnung eine Kollision übersehen?
 
+Die [erste Umsetzung von E1](docs/konzept/erstkontakt.md) prüft den gesamten Zeitschritt. In der [Offline-Ansicht](README.md#e1-erste-berührung-ausprobieren) lässt sich die Suche bei unterschiedlichem Tempo und mit verschieden fein unterteilten Rändern vergleichen.
+
 **Beispiel für den Erstkontakt** · Für diese Geometrieprobe betrachten wir zwei kreisförmige Krustenstücke mit je 5 km Radius am Äquator. Ihre Mittelpunkte liegen 20 km auseinander. Beide bewegen sich mit je 20 mm/Jahr aufeinander zu. Die Lücke von 10 km schließt sich bei 40 km pro Million Jahre nach **250 000 Jahren**.
 
 Dürften die Stücke starr durcheinanderlaufen, hätten sie nach einer Million Jahren wieder 10 km Abstand. Eine Prüfung nur am Anfang und Ende dieses Schritts würde den Kontakt übersehen. Die Rechnung muss nach einem Viertel des Schritts die Berührung auf halber Strecke zwischen den Startpunkten melden. Dort endet diese Probe.

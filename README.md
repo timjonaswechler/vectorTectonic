@@ -18,7 +18,7 @@ npm test
 npm run build
 ```
 
-Öffne anschließend `dist/vektorflaechen.html` direkt im Browser. Die erzeugte Datei enthält alle Abhängigkeiten und lässt sich offline öffnen. Auf dem Mac geht das mit `open dist/vektorflaechen.html`.
+Der Build erzeugt zwei eigenständige HTML-Dateien. Öffne für die Kugelkarte `dist/vektorflaechen.html` direkt im Browser. Auf dem Mac geht das mit `open dist/vektorflaechen.html`.
 
 1. Tippe in der Ausgangslage auf P. Die Ortsabfrage zeigt Kruste K mit Herkunft k1 auf A.
 2. Teile XY bei M und wähle **180. Längengrad**. Beide Umläufe enthalten M in entgegengesetzter Richtung. Der angeklickte Ort liegt jetzt auf B, während P bei K auf A bleibt.
@@ -27,6 +27,17 @@ npm run build
 Die erste [Implementierung](src/surface.js) prüft kleine geschlossene Karten aus einfachen Ringen mit kurzen Großkreisbögen. Die beiden Platten drehen sich hier gemeinsam. Der [Geometriecode](src/sphere.js) berechnet die [Bewegung beider Seiten](docs/konzept/bewegungsregeln.md) an einem Ort und behandelt die 60°-Kappe separat als Kleinkreis. Die Karte unterstützt noch keine gemischten Kurventypen, Löcher, Kollisionen oder Verformung. Die Prüfung aller Kantenpaare ist für kleine Versuche ausgelegt.
 
 Die [Tests](test/surface.test.js) prüfen auch eine Bucht, eine Karte mit vier Flächen, fehlerhafte Zuordnungen und den Unterschied zwischen Modell- und Zeichenpunkten. Three.js liefert die 3D-Vektoren und Drehungen. D3 Geo projiziert die Flächen für die SVG-Ansicht.
+
+## E1 Erste Berührung ausprobieren
+
+Öffne nach dem Build `dist/erstkontakt.html` im Browser. Auf dem Mac geht das mit `open dist/erstkontakt.html`. Die Ansicht vergrößert einen kleinen Ausschnitt der Kugel. Die beiden Krustenstücke drehen sich unabhängig voneinander.
+
+1. Wähle **Kurzer Kontakt** und **Zum Kontakt**. Bei einfachem Tempo stoppt der erste Millionenschritt nach 250.000 Jahren. Für die spätere Materialreaktion bleiben 750.000 Jahre.
+2. Halbiere das Tempo. Die Anfangslücke bleibt 10 km, die Berührung verschiebt sich auf 500.000 Jahre.
+3. Wähle bei einfachem Tempo **Vorsprung**. Ändere erst den Zeitschritt, dann die Zahl der Teilbögen. Die Spitze trifft nach 1,5 Mio. Jahren, während die Flanken noch zurückliegen.
+4. Vergleiche **Streifen** und **Vorbeiflug**. Der zweite Fall lässt einen Meter Abstand. Den Unterschied erkennt die Rechnung auch dann, wenn er auf dem Bildschirm unsichtbar ist.
+
+Die [Kontaktsuche](src/contact.js) arbeitet direkt auf den Krustenrändern. Sie hält alle Stücke beim frühesten Treffer an. Die [Tests](test/contact.test.js) prüfen auch Kontakt am Pol, an der Datumsgrenze und an mehreren Stellen zugleich. [Verfahren und Grenzen](docs/konzept/erstkontakt.md) beschreiben die Übergabe an E2. Die Probe verformt noch keine Kruste.
 
 ## Konzept und offene Fragen
 

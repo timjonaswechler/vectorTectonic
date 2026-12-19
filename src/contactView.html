@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E1 · Erstkontakt auf der Kugel</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:var(--foreground,#162e41);font:15px/1.45 var(--font-sans,system-ui),sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:860px;margin:auto}
+h1{font-size:20px;margin:0 0 5px}
+p{margin:6px 0 12px}
+button,select{font:inherit;font-size:14px;color:inherit;background:var(--background,#fff);border:1px solid var(--border,#b5c3cb);border-radius:8px;padding:7px 10px;cursor:pointer}
+nav,.controls{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+nav button[aria-pressed=true],#run{color:var(--primary-foreground,#fff);background:var(--primary,#126b71);border-color:transparent}
+figure{margin:0;background:#0b1c2d;border-radius:var(--radius,14px);padding:16px;color:#c3d9ec}
+svg{display:block;width:100%;font-size:16px;fill:#fff}
+svg text{paint-order:stroke;stroke:#0b1c2d;stroke-width:3px;stroke-linejoin:round;font-weight:600}
+figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;font-size:13px;gap:6px}
+#elapsed{margin-left:auto;font-weight:650}
+input{width:100%;margin:2px 0;accent-color:var(--primary,#126b71);cursor:pointer}
+.results{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 6px}
+.results div{background:var(--secondary,#edf3f5);padding:10px 12px;border-radius:8px;font-size:13px}
+strong{font-size:17px;display:block}
+label,small{font-size:13px}
+label select{margin-left:4px}
+@media(max-width:520px){.results{gap:4px}.results div{padding:7px;font-size:12px}strong{font-size:14px}#elapsed{width:100%;margin:4px 0 0}figure{padding:10px}svg{font-size:23px}}
+</style>
+<main>
+<h1>E1 · Wann berühren sich die Krustenstücke?</h1>
+<nav aria-label="Versuch">
+  <button data-case="fast">Kurzer Kontakt</button>
+  <button data-case="large">Große Kreise</button>
+  <button data-case="tip">Vorsprung</button>
+  <button data-case="graze">Streifen</button>
+  <button data-case="miss">Vorbeiflug</button>
+</nav>
+<div class="controls">
+<label>Tempo beider Stücke<select id="speed"><option value="0.5">½-fach</option><option value="1" selected>einfach</option><option value="2">doppelt</option></select></label>
+<label>Schritt<select id="dt"><option value="1">1 Mio. J.</option><option value="0.4">400.000 J.</option><option value="0.1">100.000 J.</option></select></label>
+<label id="mesh">Bögen pro Seite<select id="parts"><option>1</option><option>2</option><option>8</option></select></label>
+</div>
+<figure>
+<svg viewBox="0 0 660 264" role="img" aria-label="Lokaler Ausschnitt der Kugel. Gestrichelte Umrisse zeigen die Startlage.">
+  <defs>
+    <pattern id="grid" width="33" height="33" patternUnits="userSpaceOnUse"><path d="M33 0H0V33" fill="none" stroke="#7193ac" stroke-opacity=".22"/></pattern>
+  </defs>
+  <rect width="660" height="264" fill="url(#grid)"/>
+  <g id="drawing"></g>
+</svg>
+<figcaption><span>┄ Startlage　 <span style="color:#ffdc76">● Berührung</span></span><span id="status"></span></figcaption>
+</figure>
+<div class="controls">
+<button id="reset">Zurück</button><button id="run">Abspielen</button><button id="end">Zum Kontakt</button>
+<output id="elapsed" for="time"></output>
+</div>
+<input aria-label="Zeit bis zum Ende der Probe" type="range" min="0" max="1000" value="0" id="time">
+<div class="results">
+<div id="event"><span>Erstkontakt</span><strong id="when"></strong></div>
+<div>Rechenschritt<strong id="step"></strong></div>
+<div>Rest im Schritt<strong id="rest"></strong></div>
+</div>
+<p id="explain"></p>
+<small>Die Karte zeigt einen vergrößerten Ausschnitt der Kugel. E1 endet bei der ersten Berührung. Die übrige Schrittzeit bleibt für die spätere Materialreaktion erhalten.</small>
+</main>
+<!-- bundle -->
+</html>
