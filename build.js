@@ -1,3 +1,4 @@
+import { slidingStudy } from "./src/slidingStudy.js";
 import { migrationStudy } from "./src/migration.js";
 import { checkEnds, relativeWidth } from "./src/contactEnds.js";
 import { contactRounds } from "./src/contactRounds.js";
@@ -50,6 +51,10 @@ await bundle("layerView", "datenlayer", meshLicenses);
 
 await bundle("migrationView", "druckwanderung", [], {
   MIGRATION_STUDY: JSON.stringify(migrationStudy()),
+});
+
+await bundle("slidingView", "kontaktwechsel", [], {
+  SLIDING_STUDY: JSON.stringify({ ...slidingStudy(), forceLimit: limits.force }),
 });
 
 await writeFile("dist/kontaktmodell.json", JSON.stringify(contactModel(), null, 2));

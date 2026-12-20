@@ -27,7 +27,7 @@ function assemble(K, nodes, { corners, young, poisson: nu, thickness }) {
 // Zur Elimination brauchen nur die aktuell gekoppelten Zeilen ein
 // Arbeitsfeld. Noch nicht berührte Zeilen bleiben dünn besetzt. Für das
 // Rückwärtseinsetzen speichern wir nur die verbleibenden Kopplungen.
-function solve(K, rhs) {
+export function solvePositive(K, rhs) {
   const n = K.length,
     pool = [],
     active = Array(n),
@@ -125,7 +125,7 @@ export function equilibrium(
       else reduced[r].set(col, (reduced[r].get(col) ?? 0) + row.get(j));
     }
   }
-  const solution = solve(reduced, rhs);
+  const solution = solvePositive(reduced, rhs);
   const u = indices.map((r, i) => (r < 0 ? prescribed.get(i) : solution[r] + (offset.get(i) ?? 0)));
   const forces = K.map((row, i) => columns[i].reduce((sum, j) => sum + row.get(j) * u[j], 0));
   const strains = elements.map((columns) => {

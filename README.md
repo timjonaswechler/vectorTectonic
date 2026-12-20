@@ -18,7 +18,7 @@ npm test
 npm run build
 ```
 
-Der Build erzeugt fünfzehn eigenständige HTML-Dateien sowie zwei Materialproben und ein Kontaktmodell als JSON. Öffne für die Kugelkarte `dist/vektorflaechen.html` direkt im Browser. Auf dem Mac geht das mit `open dist/vektorflaechen.html`.
+Der Build erzeugt sechzehn eigenständige HTML-Dateien sowie zwei Materialproben und ein Kontaktmodell als JSON. Öffne für die Kugelkarte `dist/vektorflaechen.html` direkt im Browser. Auf dem Mac geht das mit `open dist/vektorflaechen.html`.
 
 1. Tippe in der Ausgangslage auf P. Die Ortsabfrage zeigt Kruste K mit Herkunft k1 auf A.
 2. Teile XY bei M und wähle **180. Längengrad**. Beide Umläufe enthalten M in entgegengesetzter Richtung. Der angeklickte Ort liegt jetzt auf B, während P bei K auf A bleibt.
@@ -168,6 +168,16 @@ Die [Vergröberung](src/coarsen.js) schützt die Außenkontur und alle Marken. D
 3. Setze die Spitze auf **Mittig**. Der Kraftschwerpunkt bleibt stehen, während sich das Material an den Flanken bewegt. Mit **2 km links** spiegelst du die erste Probe.
 
 [Messwerte und Grenzen](docs/konzept/druckwanderung.md) · [Berechnung](src/migration.js) · [Gegenproben](test/migration.test.js)
+
+## E2.14 Wechsel der Kontaktpartner
+
+Öffne nach dem Build `dist/kontaktwechsel.html`. Auf dem Mac geht das mit `open dist/kontaktwechsel.html`.
+
+1. Lass die Marke auf der Spitze bei +2 km. Bei +1.250 m Versatz liegt ihr auf B ein Punkt mit der Ausgangsadresse +751 m gegenüber. Die gelbe Raute folgt weiterhin der ursprünglichen Marke auf B.
+2. Schiebe B auf −3.500 m. Die Spitze verliert ihr Gegenüber. Die hellen Striche zeigen, wo die Fuge weiter Druck überträgt.
+3. Wähle **1 m Öffnung**. Die Ränder liegen abschnittsweise noch gegenüber, die Kraft fällt auf null. Unter **Kraftbilanz und Materialvolumen** kannst du beide Seiten prüfen.
+
+[Modell und Grenzen](docs/konzept/kontaktwechsel.md) · [Berechnung](src/sliding.js) · [Gegenproben](test/sliding.test.js)
 
 ## Konzept und offene Fragen
 

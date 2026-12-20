@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E2.14 · Wechsel der Kontaktpartner</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:var(--foreground,#203143);font:15px/1.45 var(--font-sans,system-ui),sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:820px;margin:auto}
+h1{font-size:20px;margin:6px 0}
+p{margin:6px 0 10px}
+.controls,.slide{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}
+label{display:grid;gap:3px;flex:1 1 138px}
+label,small,figcaption{font-size:13px}
+select,button{cursor:pointer;font:inherit;color:inherit;border:1px solid var(--border,#b5c3cb);background:var(--background,#fff);border-radius:7px;padding:6px}
+button{padding:5px 12px}
+button:disabled{opacity:.35;cursor:default}
+.slide label{display:flex;align-items:center;flex:auto;gap:12px;font-size:14px}
+input{flex:1;min-width:60px;accent-color:#18aa9c}
+output{min-width:72px;text-align:right;font-weight:600}
+figure{margin:0;background:#102234;color:#dcebf6;padding:14px 16px;border-radius:var(--radius,14px)}
+figcaption{display:flex;gap:4px 16px;flex-wrap:wrap}
+svg{display:block;width:100%;font:15px system-ui;fill:#dcebf6}
+.gold{color:#ffc071}.mint{color:#59dfd1}
+.warn{border-left:3px solid #e08b36;padding:8px 12px;background:var(--secondary,#edf3f5);font-weight:600}
+#result{border-left:3px solid #21bfae;background:var(--secondary,#edf3f5);padding:10px 12px;margin:10px 0}
+.metrics{display:flex;gap:6px 18px;flex-wrap:wrap;margin:12px 0}
+.metrics div{flex:auto}
+strong{font-size:18px;display:block}
+small{display:block}
+details{border-top:1px solid var(--border,#b5c3cb);padding:8px 0;font-size:14px}
+summary{cursor:pointer}
+@media(max-width:540px){body{font-size:14px}figure{padding:10px}svg{font-size:20px}.slide label{gap:4px}.slide{gap:4px}button{padding:5px 8px}strong{font-size:16px}.metrics{gap:8px}}
+</style>
+<main>
+<h1>E2.14 · Wer liegt der Marke auf A gegenüber?</h1>
+<p>Verschiebe B entlang der Fuge. Die Raute folgt dem ursprünglichen Punkt auf B. Die senkrechte Linie zeigt, welcher Punkt heute der Marke auf A gegenüberliegt.</p>
+<div class="controls">
+<label>Rand von A <select id="shape"><option>Gerade</option><option selected>Spitze bei +2 km</option></select></label>
+<label>Marke auf A <select id="mark"><option>−2 km</option><option>0 km</option><option selected>+2 km</option></select></label>
+<label>Antrieb <select id="drive"><option value="3">3 m Vorschub</option><option value="0">0 m Vorschub</option><option value="-1">1 m Öffnung</option></select></label>
+<label>Knotenabstand <select id="net"><option value="250">250 m</option><option value="125">125 m</option></select></label>
+</div>
+<div class="slide"><button id="prev" aria-label="B weiter nach links">←</button><label>Versatz B <input id="slide" type="range" min="0" step="1"><output id="distance" for="slide"></output></label><button id="next" aria-label="B weiter nach rechts">→</button></div>
+<figure>
+<svg id="map" role="img" aria-label="Projektion der beiden Ränder mit ursprünglichem und aktuellem Gegenüber" viewBox="0 0 660 206"></svg>
+<figcaption><span class="gold">◆ Gleiche Ausgangsadresse auf B</span><span class="mint">● Heutiges Gegenüber</span><span>│ Druckkraft</span></figcaption>
+</figure>
+<p id="result" aria-live="polite"></p>
+<div class="metrics">
+<div><small>Gemeinsamer Abschnitt</small><strong id="length"></strong></div>
+<div><small>Kraft je 1 m Tiefe</small><strong id="force"></strong></div>
+<div><small>Spalt an der Marke</small><strong id="gap"></strong></div>
+</div>
+<small>Die Streifen zeigen die Lage entlang der Fuge. Ihr Abstand dient der Lesbarkeit. Die hellen Striche markieren Orte mit Druck, ihre Anzahl hängt vom Netz ab.</small>
+<p id="compare"></p>
+<details><summary>Kraftbilanz und Materialvolumen</summary><p id="balance"></p><p id="volume"></p><small>Ebene, reibungsfreie Probe. Der seitliche Versatz ist vorgegeben. Die elastische Verformung und die Zuordnung der Kontaktpartner werden gemeinsam neu berechnet.</small></details>
+</main>
+<!-- bundle -->
+</html>
