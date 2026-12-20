@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E2.18 · Örtliche Stauchung</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#163040;background:#f4f7f8;font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:930px;margin:auto;padding:20px}
+header,.buttons,.drive,.metrics,.legend,.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header{color:#006e68;font-weight:700;font-size:13px}
+h1{font-size:clamp(23px,4vw,31px);letter-spacing:-.04em;margin:4px 0}
+p{margin:5px 0 12px}
+select,button{cursor:pointer;background:white;font:inherit;color:#163040;border:1px solid #b2c5cf;border-radius:7px;padding:7px 10px}
+button:hover,select:hover{border-color:#037467}
+button.primary{background:#087467;color:white;border-color:#087467}
+.buttons,.controls{font-size:14px;margin:12px 0}
+.controls label{display:grid;font-size:13px;font-weight:600;gap:3px;flex:1}
+.drive{margin:14px 0;font-weight:600}
+input{accent-color:#087467;cursor:pointer;flex:1;min-width:80px}
+output{min-width:64px;text-align:right}
+figure{margin:0;border-radius:14px;background:#0d2636;color:#f1fafc;padding:16px}
+.metrics{text-align:center;gap:2px}
+.metrics div{flex:1;font-size:13px;color:#c5dbe5}
+.metrics b{display:block;color:white;font-size:clamp(17px,3vw,24px)}
+.metrics #force{color:#79e3d6}
+.metrics #gap{color:#ffcb75}
+svg{display:block;width:100%;font:15px system-ui;fill:#effcff}
+.panels{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin:15px 0}
+.panels section{min-width:0}
+.legend,small,summary{font-size:13px}
+.legend{color:#c5dbe5;justify-content:center;margin:5px 0}
+#bar{display:flex}
+#bar i{display:block;width:18px;height:10px}
+#message{border-left:4px solid #087467;background:#dfefeb;margin:12px 0;padding:10px 12px}
+#probe{color:#d7e8ef;text-align:center;font-size:14px}
+#map rect{cursor:pointer}
+small{display:block;color:#435e70;margin-top:8px}
+summary{cursor:pointer;margin-top:12px;font-weight:600}
+details{font-size:14px}
+@media(max-width:680px){
+main{padding:12px}figure{padding:12px 8px}body{font-size:14px}
+.metrics div{flex:1 1 43%;font-size:12px}.buttons{gap:6px}button{padding:7px}
+.panels{grid-template-columns:1fr}.panels section:last-child{width:205px;margin:auto}
+#probe{font-size:13px}.controls label{flex:1 1 200px;min-width:0}select{width:100%;min-width:0}
+}
+</style>
+<main>
+<header>vectorTectonic · E2.18</header>
+<h1>Wo bleiben die Platten gestaucht?</h1>
+<p>Die Probe startet bei 3 m Vorschub. Fahre auf <b>0 m</b> zurück und dann auf <b>0,5 m</b> vor. Vergleiche die Kraft mit einer frischen Probe beim selben Vorschub.</p>
+<div class="controls">
+<label>Ausgangsform<select id="shape"><option>Mittiger Vorsprung</option><option>Vorsprung oben</option><option>Vorsprung unten</option><option>Gerade Fuge</option></select></label>
+<label>Material<select id="law"><option>Mit bleibender Stauchung</option><option>Rein elastisch</option></select></label>
+<label>Karteninhalt<select id="field"><option>Bleibende Stauchung</option><option>Aktuelle Spannung</option></select></label>
+</div>
+<figure>
+<div class="metrics">
+<div>Vorschub<b id="driveNow"></b></div>
+<div>Kleinster Spalt<b id="gap"></b></div>
+<div>Kontaktkraft<b id="force"></b></div>
+<div>Frische Probe<b id="fresh"></b></div>
+</div>
+<div class="panels">
+<section>
+<svg id="map" viewBox="0 0 538 286" aria-label="Feste Materialzellen auf A und B, anklicken für Messwerte"></svg>
+<div class="legend"><span id="low"></span><span id="bar"></span><span id="high"></span></div>
+</section>
+<section>
+<svg id="profile" viewBox="0 0 269 286" role="img" aria-label="Tatsächliche Randpositionen mit vergrößertem Spalt"></svg>
+<div class="legend"><span style="color:#ffcf63">●</span> Kraftübertragung</div>
+</section>
+</div>
+<div id="probe"></div>
+<label class="legend"><input type="checkbox" id="showMesh" style="flex:none;min-width:0"> Rechennetz zeigen</label>
+</figure>
+<label class="drive">Vorschub einstellen<input id="drive" type="range" min="0" max="6" step="0.1" value="3"><output id="target" for="drive"></output></label>
+<div class="buttons">
+<button id="unload" class="primary">Zurück auf 0 m</button><button data-d="0.5">Auf 0,5 m</button><button data-d="1">Auf 1 m</button><button data-d="3">Auf 3 m</button><button data-d="6">Auf 6 m</button><button id="reset">Neue Probe</button>
+</div>
+<p id="message" aria-live="polite"></p>
+<small>Die Karte zeigt feste Materialadressen. Wähle eine Zelle für ihre Werte. Das Profil zeigt dieselben Ränder von oben nach unten, quer zur Fuge stark vergrößert. Die Kräfte gelten je Meter Tiefe.</small>
+<details><summary>Was bleibt beim Umschalten erhalten?</summary>
+<p>Die Karte und die Zellenauswahl ändern die Rechnung nicht. Der Schieberegler übernimmt beim Loslassen einen neuen Lastschritt. Zurückfahren erhält die bisherige Stauchung. „Neue Probe“ startet unbelastet. Änderungen an Material oder Ausgangsform beginnen einen neuen Versuch bei 3 m.</p>
+<p>Pro Seite sind 64 Zellen in der Materialkarte je 1 km breit und lang. Acht Dreiecke pro Zelle berechnen die Verformung. Die Farbe zeigt wahlweise die bleibende Stauchung in Millimetern je Kilometer oder die mittlere Normalspannung in Vorschubrichtung. Druck zählt positiv, Zug negativ. Auch bei offener Fuge können innere Spannungen bleiben.</p>
+<p>Die Ansicht verwendet 500 m Knotenabstand und frei gewählte Testwerte. Das Fließen ist auf die Vorschubrichtung beschränkt. Beim erneuten Vorschub auf 1 m nach 3 m Last unterscheiden sich die Kontaktkräfte am mittigen Vorsprung auf dem 500-m- und 250-m-Netz um rund 3,5 %.</p>
+</details>
+</main>
+<!-- bundle -->
+</html>

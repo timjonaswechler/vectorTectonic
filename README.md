@@ -18,7 +18,7 @@ npm test
 npm run build
 ```
 
-Der Build erzeugt zwanzig eigenständige HTML-Dateien sowie zwei Materialproben und ein Kontaktmodell als JSON. Zum Einstieg in die Kontaktversuche öffne den [visuellen Prüfstand](#visueller-prüfstand) mit `open dist/pruefstand.html`. Öffne für die Kugelkarte `dist/vektorflaechen.html` direkt im Browser. Auf dem Mac geht das mit `open dist/vektorflaechen.html`.
+Der Build erzeugt einundzwanzig eigenständige HTML-Dateien sowie zwei Materialproben und ein Kontaktmodell als JSON. Zum Einstieg in die Kontaktversuche öffne den [visuellen Prüfstand](#visueller-prüfstand) mit `open dist/pruefstand.html`. Öffne für die Kugelkarte `dist/vektorflaechen.html` direkt im Browser. Auf dem Mac geht das mit `open dist/vektorflaechen.html`.
 
 1. Tippe in der Ausgangslage auf P. Die Ortsabfrage zeigt Kruste K mit Herkunft k1 auf A.
 2. Teile XY bei M und wähle **180. Längengrad**. Beide Umläufe enthalten M in entgegengesetzter Richtung. Der angeklickte Ort liegt jetzt auf B, während P bei K auf A bleibt.
@@ -219,6 +219,16 @@ Die [Vergröberung](src/coarsen.js) schützt die Außenkontur und alle Marken. D
 4. Bei **Auf 9 m** geben beide Seiten bleibend nach. Vergleiche den Versuch mit **Rein elastisch** und vertauschten Materialien.
 
 [Handrechnung und Grenzen](docs/konzept/entlastung.md) · [Berechnung](src/loadCycle.js) · [Gegenproben](test/loadCycle.test.js)
+
+## E2.18 Örtliche Stauchung
+
+Öffne nach dem Build `dist/stauchung.html` mit `open dist/stauchung.html`.
+
+1. Beim Start mit 3 m Vorschub zeigt die Karte, wo sich beide Seiten bleibend verkürzen. Klicke auf eine Randzelle und eine weiter im Inneren. **Rechennetz zeigen** blendet die Dreiecke ein.
+2. Wähle **Zurück auf 0 m**, dann **Auf 0,5 m**. Der mittige Vorsprung erreicht die Gegenseite noch nicht. **Auf 1 m** zeigt, wie viel Kraft die vorbelastete Probe im Vergleich mit frischem Material trägt.
+3. Schalte zwischen bleibender Stauchung und aktueller Spannung um. Die Materialgeschichte bleibt erhalten. Ein Wechsel der Ausgangsform oder des Materials beginnt einen neuen Versuch.
+
+[Modell und Grenzen](docs/konzept/stauchung.md) · [Berechnung](src/localCycle.js) · [Gegenproben](test/localCycle.test.js)
 
 ## Konzept und offene Fragen
 

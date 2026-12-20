@@ -91,9 +91,13 @@ export function equilibrium(
   paired = new Map(),
   loads = new Map(),
   offset = new Map(),
+  adjust,
 ) {
   const K = Array.from({ length: 2 * nodes.length }, () => new Map());
   const elements = triangles.map((triangle) => assemble(K, nodes, triangle));
+  // Für Material mit Vorgeschichte kann die innere Kraft auch bei u=0
+  // ungleich null sein. Auf einem linearen Ast gilt f = K·u + f₀.
+  const initial = adjust?.(K, elements, nodes, triangles);
   // Benachbarte Zeilen des Netzes gemeinsam eliminieren. Neue Knoten
   // werden in Verfeinerungsreihenfolge angehängt, liegen aber oft weit
   // voneinander entfernt. Die ursprünglichen Kennungen bleiben erhalten.
@@ -117,7 +121,7 @@ export function equilibrium(
   for (const [i, row] of K.entries()) {
     const r = indices[i];
     if (r < 0) continue;
-    rhs[r] += loads.get(i) ?? 0;
+    rhs[r] += (loads.get(i) ?? 0) - (initial?.[i] ?? 0);
     for (const [j, value] of offset) rhs[r] -= (row.get(j) ?? 0) * value;
     for (const j of columns[i]) {
       const col = indices[j];
@@ -127,7 +131,9 @@ export function equilibrium(
   }
   const solution = solvePositive(reduced, rhs);
   const u = indices.map((r, i) => (r < 0 ? prescribed.get(i) : solution[r] + (offset.get(i) ?? 0)));
-  const forces = K.map((row, i) => columns[i].reduce((sum, j) => sum + row.get(j) * u[j], 0));
+  const forces = K.map((row, i) =>
+    columns[i].reduce((sum, j) => sum + row.get(j) * u[j], initial?.[i] ?? 0),
+  );
   const strains = elements.map((columns) => {
     let xx = 0,
       yy = 0,

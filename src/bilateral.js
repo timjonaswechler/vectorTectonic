@@ -37,8 +37,10 @@ export function driveFromTip(center, years) {
 
 // Reibungsfreier Kontakt in linearer Näherung. Nur die x-Komponenten
 // gegenüberliegender Knoten koppeln, seitliches Gleiten bleibt frei.
-function contactSystem(nodes, triangles, fixed, rim, approach) {
-  if (approach <= 0) {
+function contactSystem(nodes, triangles, fixed, rim, approach, adjust) {
+  // Bei bleibender Stauchung können auch ohne Vorschub innere Kräfte
+  // und verschobene Ränder übrig bleiben.
+  if (approach <= 0 && !adjust) {
     // Druckfreie Berührung oder Öffnung. Beide Körper folgen ihrem Antrieb starr.
     for (const p of rim) {
       p.gap = p.initial - approach;
@@ -62,7 +64,7 @@ function contactSystem(nodes, triangles, fixed, rim, approach) {
       paired.set(a, b);
       offset.set(a, initial);
     }
-    const state = equilibrium(nodes, triangles, fixed, paired, undefined, offset);
+    const state = equilibrium(nodes, triangles, fixed, paired, undefined, offset, adjust);
     let changed = false;
     for (const p of rim) {
       p.gap = p.initial + state.u[p.b] - state.u[p.a];
@@ -81,7 +83,7 @@ function contactSystem(nodes, triangles, fixed, rim, approach) {
   throw Error("Kontaktmenge nicht konvergiert");
 }
 
-function solve(mesh, marks, { approach, center, youngA, youngB }) {
+function solve(mesh, marks, { approach, center, youngA, youngB }, adjust) {
   const { nodes: reference, faces } = mesh;
   const nodes = [],
     triangles = [],
@@ -108,7 +110,7 @@ function solve(mesh, marks, { approach, center, youngA, youngB }) {
     }
   }
   rim.sort((a, b) => a.y - b.y);
-  const { u, forces, strains } = contactSystem(nodes, triangles, fixed, rim, approach);
+  const { u, forces, strains } = contactSystem(nodes, triangles, fixed, rim, approach, adjust);
   // Breite der tragenden Knotenzellen entlang der Referenzkante.
   // Auch eine einzige Kraft hat eine Zellenbreite, keinen exakten Fußabdruck.
   let width = 0,
@@ -190,8 +192,8 @@ function parameters({ center = 0, approach = 3, youngA = 30e9, youngB = 60e9 } =
 
 // Freie Netze müssen keine Knoten an den Messstationen von E2.3 haben.
 // Dort folgen wir den Materialmarken mit der Interpolation aus E2.4.
-export function solveContact(mesh, options) {
-  return solve(mesh, [], parameters(options));
+export function solveContact(mesh, options, adjust) {
+  return solve(mesh, [], parameters(options), adjust);
 }
 
 export function bilateral(options) {
