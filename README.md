@@ -18,7 +18,7 @@ npm test
 npm run build
 ```
 
-Der Build erzeugt sechs eigenständige HTML-Dateien. Öffne für die Kugelkarte `dist/vektorflaechen.html` direkt im Browser. Auf dem Mac geht das mit `open dist/vektorflaechen.html`.
+Der Build erzeugt sieben eigenständige HTML-Dateien und zwei Materialproben als JSON. Öffne für die Kugelkarte `dist/vektorflaechen.html` direkt im Browser. Auf dem Mac geht das mit `open dist/vektorflaechen.html`.
 
 1. Tippe in der Ausgangslage auf P. Die Ortsabfrage zeigt Kruste K mit Herkunft k1 auf A.
 2. Teile XY bei M und wähle **180. Längengrad**. Beide Umläufe enthalten M in entgegengesetzter Richtung. Der angeklickte Ort liegt jetzt auf B, während P bei K auf A bleibt.
@@ -78,6 +78,16 @@ Die [Kontaktrechnung](src/bilateral.js) koppelt die Randpunkte nur dort, wo sie 
 3. Wähle **Entlasten** und wechsle erneut das Netz. Beide Stücke erreichen wieder die gewählte Anfangsdicke von 32 km. Die Fläche zwischen geraden Randabschnitten und der Parabel hängt weiterhin von der Auflösung ab.
 
 Die [Materialbilanz](docs/konzept/materialbilanz.md) erklärt die Annahme konstanter Dichte und die Grenzen der Dickenrechnung. Der [Code](src/material.js) verfolgt feste Materialadressen. Die [Tests](test/material.test.js) prüfen auch seitliches Ausweichen und die Rückkehr vom groben ins feine Netz.
+
+## E2.5 und E2.6 Netz vereinfachen und auf der Kugel prüfen
+
+Öffne nach dem Build `dist/netzwechsel.html` im Browser. Auf dem Mac geht das mit `open dist/netzwechsel.html`.
+
+1. Wähle **Netz vereinfachen** und vergleiche A mit B. Bei 10 mm für den Weg und 2 m für die mittlere Dicke bleiben von je 818 Dreiecken auf A 316 und auf B 174. Stell die Grenzen auf **1 mm / 0,2 m**. Welche Details dürfen jetzt noch entfallen?
+2. **JSON speichern** exportiert die gewählte Probe. Der Build legt die beiden Standardproben als `dist/kruste-A.json` und `dist/kruste-B.json` ab. Der [Ladeversuch](docs/konzept/netzwechsel.md) braucht nur die jeweilige Datei und den Auswertungscode.
+3. Wähle **Kugelbilanz**. Bei **Eckstück an U** liegt P auf einer gemeinsamen Kante. Wechsle zu **Innenpunkt D** und drehe die Region zum Nordpol. Der Ort im Material und das Gesamtvolumen bleiben erhalten. Schiebe W um 20 % vor. Die mittlere Dicke wächst von 32 auf 40,760 km.
+
+Die [Vergröberung](src/coarsen.js) schützt die Außenkontur und alle Marken. Die [Kugelrechnung](src/sphericalMaterial.js) prüft die Flächenbilanz bei vorgegebener Bewegung. Die Tests für [erneutes Laden](test/coarsen.test.js) und [Kugelflächen](test/sphericalMaterial.test.js) laufen unabhängig von der Anzeige.
 
 ## Konzept und offene Fragen
 

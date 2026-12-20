@@ -1,4 +1,5 @@
 import { clearance } from "./bilateral.js";
+import { cross, triangle, weights, intersection } from "./overlay.js";
 import { size } from "./specimen.js";
 
 // B5: abgeschlossene Säule mit konstanter Dichte. Sämtliche Eingaben in SI.
@@ -10,7 +11,6 @@ export function thickness(volume, area) {
   return volume / area;
 }
 
-const cross = ([x, y], [a, b], [c, d]) => (a - x) * (d - y) - (b - y) * (c - x);
 const midpoint = ([x, y], [a, b]) => [(x + a) / 2, (y + b) / 2];
 
 // Alle erlaubten Rechennetze überdecken dieselbe rechteckige Materialkarte.
@@ -38,56 +38,10 @@ function checkMesh(mesh) {
 
 function triangles(mesh) {
   checkMesh(mesh);
-  return mesh.faces.map((face) => {
-    const corners = face.map((i) => mesh.nodes[i]);
-    if (!(cross(...corners) > 0)) throw Error("Ungültiges Materialdreieck");
-    const xs = corners.map((p) => p[0]),
-      ys = corners.map((p) => p[1]);
-    return {
-      corners,
-      left: Math.min(...xs),
-      right: Math.max(...xs),
-      low: Math.min(...ys),
-      high: Math.max(...ys),
-    };
-  });
+  return mesh.faces.map((face) => triangle(face.map((i) => mesh.nodes[i])));
 }
 
-// Schnitt in der festen Materialkarte (Abstand vom Rand, Position entlang
-// des Rands). Die drei linken Halbebenen des Zieldreiecks begrenzen die Zelle.
-function intersection(source, target) {
-  if (
-    source.right <= target.left ||
-    source.left >= target.right ||
-    source.high <= target.low ||
-    source.low >= target.high
-  )
-    return [];
-  let points = source.corners;
-  for (let k = 0; k < 3 && points.length >= 3; k++) {
-    const a = target.corners[k],
-      b = target.corners[(k + 1) % 3];
-    const inside = [];
-    for (const [i, p] of points.entries()) {
-      const q = points.at(i - 1),
-        u = cross(a, b, q),
-        v = cross(a, b, p);
-      if ((u < 0 && v > 0) || (u > 0 && v < 0)) {
-        const t = u / (u - v);
-        inside.push([q[0] + t * (p[0] - q[0]), q[1] + t * (p[1] - q[1])]);
-      }
-      if (v >= 0) inside.push(p);
-    }
-    points = inside;
-  }
-  return points;
-}
-
-function weights([a, b, c], p) {
-  const area = cross(a, b, c);
-  return [cross(p, b, c) / area, cross(p, c, a) / area, cross(p, a, b) / area];
-}
-function position(field, patch, address) {
+export function position(field, patch, address) {
   const [depth, y] = address;
   const x = field.sign * (depth + clearance(y, field.center) * (1 - depth / size));
   const w = weights(patch.corners, address);
@@ -103,7 +57,7 @@ function position(field, patch, address) {
 // Fläche = Umlaufintegral x dy. Auf einer geraden Materialkante ist x
 // höchstens kubisch, y sowie beide Verschiebungen sind linear. Simpson
 // integriert deshalb auch den gekrümmten Rand ohne Sehnenfehler.
-function areas(field, patch, polygon) {
+export function areas(field, patch, polygon) {
   const points = polygon.map((p) => position(field, patch, p));
   let reference = 0,
     current = 0;
@@ -174,7 +128,7 @@ export function recalculate({ material }, sample) {
   return transfer({ material, field }, sample.mesh);
 }
 
-export function transfer({ material, field }, mesh) {
+export function transfer({ material, field }, mesh, measure = areas) {
   if (material.origin !== field.origin) throw Error("Falsche Herkunft");
   const coverage = new Float64Array(field.patches.length);
   let chordArea = 0,
@@ -182,6 +136,7 @@ export function transfer({ material, field }, mesh) {
     totalCurrent = 0;
   const cells = triangles(mesh).map((target) => {
     let reference = 0,
+      materialArea = 0,
       current = 0,
       covered = 0;
     for (const [i, patch] of field.patches.entries()) {
@@ -191,9 +146,12 @@ export function transfer({ material, field }, mesh) {
       for (let j = 2; j < polygon.length; j++)
         flat += cross(polygon[0], polygon[j - 1], polygon[j]) / 2;
       if (flat <= 1e-8) continue;
-      const part = areas(field, patch, polygon);
+      const part = measure(field, patch, polygon);
       if (!(part.current > 0)) throw Error("Umgekehrte Materialfläche");
       reference += part.reference;
+      // Eine Projektion auf die Kugel ändert die dargestellte Fläche,
+      // nicht die Menge des ursprünglichen Materials im Schnittpolygon.
+      materialArea += measure === areas ? part.reference : areas(field, patch, polygon).reference;
       current += part.current;
       coverage[i] += flat;
       covered += flat;
@@ -205,7 +163,7 @@ export function transfer({ material, field }, mesh) {
     totalCurrent += current;
     // Bei gleichmäßiger Ausgangsdicke trägt jede Zelle den Anteil
     // ihrer ursprünglichen Fläche am unveränderten Materialvolumen.
-    const volume = material.volume * (reference / material.area);
+    const volume = material.volume * (materialArea / material.area);
     return { ...target, ...summary(reference, current, volume) };
   });
   for (const [i, p] of field.patches.entries())

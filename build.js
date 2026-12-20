@@ -1,3 +1,6 @@
+import { bilateral } from "./src/bilateral.js";
+import { compact } from "./src/coarsen.js";
+import { materialState } from "./src/material.js";
 import { build } from "esbuild";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 
@@ -31,3 +34,10 @@ await bundle("compressionView", "elastizitaet");
 await bundle("localLoadView", "kraftuebertragung");
 await bundle("bilateralView", "vorsprung");
 await bundle("materialView", "materialbilanz");
+await bundle("checkpointView", "netzwechsel");
+
+const sample = bilateral().regional2;
+for (const side of ["A", "B"]) {
+  const { json } = compact(materialState(sample, side));
+  await writeFile("dist/kruste-" + side + ".json", json);
+}
