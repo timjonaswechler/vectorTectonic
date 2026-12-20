@@ -67,7 +67,7 @@ export function strainSources({ mesh, A, B }, min) {
 // Symmetrische Referenzprobe. Eine Hälfte triangulieren und entlang
 // der Mittellinie spiegeln, um eine numerische Vorzugsrichtung zu vermeiden.
 export function gradedContact(coarse, spacing = 250) {
-  if (![0, null].includes(coarse.center) || ![125, 250, 500].includes(spacing))
+  if (![0, null].includes(coarse.center) || ![62.5, 125, 250, 500].includes(spacing))
     throw Error("Ungültige Netzprobe");
   const sources = [
     { a: [0, -size / 2], b: [0, size / 2], h: spacing },

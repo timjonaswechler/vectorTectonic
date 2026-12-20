@@ -1,4 +1,4 @@
-import { bilateral, driveFromTip } from "./bilateral.js";
+import { bilateral, loadThreshold, driveFromTip } from "./bilateral.js";
 const get = (id) => document.getElementById(id);
 const fmt = (n, d = 2) =>
   (Math.abs(n) < 0.5 * 10 ** -d ? 0 : n).toLocaleString("de-DE", {
@@ -60,7 +60,7 @@ function draw(s, row) {
     );
   };
   const contacts = s.rim
-    .filter((p) => p.force > 0.01)
+    .filter((p) => p.force > loadThreshold)
     .map(
       (p) =>
         `<circle cx="${x(s.A.points[p.a / 2])}" cy="${y(p.y)}" r="3.5" stroke="#162639" fill="#ffdc68"/>`,

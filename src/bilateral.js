@@ -6,6 +6,8 @@ import { equilibrium } from "./elasticity.js";
 import { markedFaces, refine } from "./refinement.js";
 import { initialMesh, stations, subdivideAll, size } from "./specimen.js";
 
+export const loadThreshold = 0.01; // N, Rundungsgrenze für die Kontaktkraft je Knoten
+
 // Versuch in m. Sanft gerundete Spitze: 1 m Rücksprung in 2 km
 // seitlichem Abstand. Auf jeder Netzstufe dasselbe Profil abtasten.
 export const clearance = (y, center) => (center === null ? 0 : ((y - center) / 2000) ** 2);
@@ -66,7 +68,7 @@ function contactSystem(nodes, triangles, fixed, rim, approach) {
       p.gap = p.initial + state.u[p.b] - state.u[p.a];
       // Druck wirkt auf B nach rechts. Offene Stellen tragen keine Kraft.
       p.force = active.has(p) ? state.forces[p.b] : 0;
-      if (p.force < -0.01) {
+      if (p.force < -loadThreshold) {
         active.delete(p);
         changed = true;
       } else if (!active.has(p) && p.gap < -1e-9) {
@@ -116,7 +118,7 @@ function solve(mesh, marks, { approach, center, youngA, youngB }) {
     p.lo = ((rim[i - 1]?.y ?? p.y) + p.y) / 2;
     p.hi = ((rim[i + 1]?.y ?? p.y) + p.y) / 2;
     p.pressure = p.force / (p.hi - p.lo); // N / (Länge in m × 1 m Tiefe)
-    if (p.force > 0.01) width += p.hi - p.lo;
+    if (p.force > loadThreshold) width += p.hi - p.lo;
     force += p.force;
     moment += p.force * p.y;
   }
@@ -170,7 +172,7 @@ function solve(mesh, marks, { approach, center, youngA, youngB }) {
     rim,
     width,
     force,
-    centerOfForce: force > 0.01 ? moment / force : null,
+    centerOfForce: force > loadThreshold ? moment / force : null,
   };
 }
 

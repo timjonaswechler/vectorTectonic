@@ -39,4 +39,4 @@ Die örtliche Rechnung benötigt in diesem Fall 112 Dreiecke weniger je Seite. G
 - **0,1 mm Toleranz bei 3 m Vorschub** · Am Mindestabstand bleiben 0,244 mm. Die Ansicht meldet die verfehlte Toleranz.
 - **Material und Kräfte** · Wir prüfen in jeder Standardrunde die Volumina je Herkunft, die Zuordnung aller sechs Marken, die entgegengesetzten Kontaktkräfte und die Reaktionen an den Außenrändern. Durch die neue Lastrechnung können sich die Wege der Marken ändern.
 
-Die Prüfung gilt für kleine Verschiebungen bei gleicher ursprünglicher Randkoordinate. Bei endlichem seitlichem Gleiten müssen wir die tatsächlich gegenüberliegenden Stellen neu bestimmen. Ebenfalls offen sind die Kontaktrechnung auf der Kugel und eine eigene Genauigkeitsprüfung der Kräfte und der Kontaktbreite.
+Die Prüfung gilt für kleine Verschiebungen bei gleicher ursprünglicher Randkoordinate. Bei endlichem seitlichem Gleiten müssen wir die tatsächlich gegenüberliegenden Stellen neu bestimmen. In [E2.9](kontaktgenauigkeit.md) prüfen wir die Stabilität von Kraft und Kontaktbreite auf mehreren Netzen. Die Kontaktrechnung auf der Kugel bleibt offen.

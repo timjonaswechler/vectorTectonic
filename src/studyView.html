@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E2.9 · Kontaktkraft und Kontaktbreite</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:var(--foreground,#203143);font:15px/1.45 var(--font-sans,system-ui),sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:860px;margin:auto}
+h1{font-size:21px;margin:6px 0}
+p{margin:6px 0 12px}
+h2{font-size:16px;margin:16px 0 4px}
+button,select{font:inherit;font-size:14px;color:inherit;background:var(--background,#fff);border:1px solid var(--border,#b5c3cb);border-radius:8px;padding:6px 9px;cursor:pointer}
+button:hover,select:hover{border-color:var(--primary,#126b71)}
+.row,nav{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:10px 0}
+button[aria-pressed=true]{color:var(--primary-foreground,#fff);background:var(--primary,#126b71);border-color:transparent}
+figure{margin:0;background:#112435;border-radius:var(--radius,14px);padding:10px;color:#c3d9ec}
+svg{display:block;width:100%;font-size:15px;fill:#dcebf6;font-family:inherit}
+figcaption{font-size:13px;margin:4px}
+small,label{font-size:13px}
+label{cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:9px 0}
+td,th{padding:5px 7px;text-align:right;border-bottom:1px solid var(--border,#b5c3cb)}
+th:first-child{text-align:left}details,summary{margin-top:8px}summary{cursor:pointer} .scroll{overflow-x:auto}
+#summary{border-left:3px solid #21bfae;padding:6px 10px;background:var(--secondary,#edf3f5);font-size:14px}
+#summary.warn{border-color:#f59748}
+input{accent-color:var(--primary,#126b71);vertical-align:middle}
+@media(max-width:550px){body{font-size:14px}figure{padding:6px}svg{font-size:20px}button,select{font-size:13px;padding:5px 7px}td,th{padding:4px 2px;font-size:12px}.row,nav{gap:5px}}
+</style>
+<main>
+<h1>E2.9 · Wie stabil sind Kraft und Kontaktbreite?</h1>
+<div class="row"><label for="scenario">Lastfall</label><select id="scenario"></select></div>
+<p id="summary" aria-live="polite"></p>
+<small>Wir prüfen, wie stark sich die drei Netze bei 125 und 62,5 m unterscheiden und wie viel die letzte Verfeinerung je Netz verändert. Die Grenzen sind für diesen Versuch gewählt.</small>
+<h2>Wo endet der Druck?</h2>
+<nav id="levels" aria-label="Randabstand der Vergleichsnetze"></nav>
+<figure>
+<svg id="chart" role="img" aria-label="Drucktragende und freie Randpunkte auf der positiven Hälfte der Fuge"></svg>
+<figcaption>Eine Flanke der symmetrischen Fuge, gemessen ab der Mitte. Türkis trägt Druck, hohle Kreise sind frei. Der gelbe Strich markiert das geschätzte Ende der Druckzone.</figcaption>
+</figure>
+<div class="scroll"><table>
+<thead><tr><th>Netz</th><th>Punkte¹</th><th>Kraft</th><th>Breite</th><th>Überlappung</th></tr></thead>
+<tbody id="results"></tbody>
+</table></div>
+<small>¹ Randpunkte je Seite. Die Kraft gilt für 1 m Tiefe. „Örtlich“ verfeinert nach der Überlappung. „Rand“ hat überall den gewählten Randabstand. „Innen fein“ hat dieselben Randpunkte und feinere Dreiecke im Inneren.</small>
+<p id="compare"></p>
+<label id="probeControl"><input id="probe" type="checkbox"> Nur die beiden Übergänge des örtlichen Netzes teilen</label>
+<p id="detail"></p>
+<details><summary>Alle vier Stufen vergleichen</summary>
+<div class="scroll"><table><thead><tr><th>Randabstand</th><th>Profilziel¹</th><th>Kraftstreuung</th><th>Breitendifferenz</th></tr></thead>
+<tbody id="all"></tbody></table></div>
+<small>¹ Größte erlaubte Überlappung im örtlichen Netz. Die Streuung ist der Abstand zwischen größtem und kleinstem Messwert der drei Netze, bei der Kraft bezogen auf den größten Wert. Die zusätzliche Teilung dient nur als Gegenprobe. Der Build berechnet die Messreihen für die Offline-Ansicht.</small>
+<h2>Änderung von 125 auf 62,5 m</h2>
+<div class="scroll"><table><thead><tr><th>Netz</th><th>Kraft</th><th>Breite</th></tr></thead><tbody id="changes"></tbody></table></div>
+</details>
+</main>
+<!-- bundle -->
+</html>

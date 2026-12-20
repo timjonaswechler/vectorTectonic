@@ -1,5 +1,5 @@
 import { islands, gradedContact, minGap } from "./meshExperiment.js";
-import { bilateral, solveContact } from "./bilateral.js";
+import { bilateral, loadThreshold, solveContact } from "./bilateral.js";
 import { materialState, transfer, locateMark, initialThickness } from "./material.js";
 
 const el = (id) => document.getElementById(id);
@@ -58,7 +58,7 @@ function plot(sample, x, title) {
       .join("");
   }
   for (const p of sample.rim)
-    if (p.force > 0.01)
+    if (p.force > loadThreshold)
       svg += `<path d="M${at(0, p.lo, 1)}L${at(0, p.hi, 1)}" stroke="#ffdf53" stroke-width="5"/>`;
   return svg;
 }

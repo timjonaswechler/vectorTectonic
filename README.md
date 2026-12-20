@@ -18,7 +18,7 @@ npm test
 npm run build
 ```
 
-Der Build erzeugt neun eigenständige HTML-Dateien und zwei Materialproben als JSON. Öffne für die Kugelkarte `dist/vektorflaechen.html` direkt im Browser. Auf dem Mac geht das mit `open dist/vektorflaechen.html`.
+Der Build erzeugt zehn eigenständige HTML-Dateien und zwei Materialproben als JSON. Öffne für die Kugelkarte `dist/vektorflaechen.html` direkt im Browser. Auf dem Mac geht das mit `open dist/vektorflaechen.html`.
 
 1. Tippe in der Ausgangslage auf P. Die Ortsabfrage zeigt Kruste K mit Herkunft k1 auf A.
 2. Teile XY bei M und wähle **180. Längengrad**. Beide Umläufe enthalten M in entgegengesetzter Richtung. Der angeklickte Ort liegt jetzt auf B, während P bei K auf A bleibt.
@@ -108,6 +108,16 @@ Die [Vergröberung](src/coarsen.js) schützt die Außenkontur und alle Marken. D
 3. Probiere **0,1 mm** Toleranz am belasteten Vorsprung. Der Versuch meldet die verbleibende Überlappung am kleinsten zugelassenen Abstand. Bei **Gerade** oder **Entlasten** genügt bereits das Startnetz.
 
 [Verfahren und Grenzen](docs/konzept/nachverfeinerung.md) · [Kontaktrechnung mit Nachverfeinerung](src/adaptiveContact.js) · [Gegenproben](test/adaptiveContact.test.js)
+
+## E2.9 Kontaktkraft und Kontaktbreite
+
+Öffne nach dem Build `dist/kontaktgenauigkeit.html` im Browser. Auf dem Mac geht das mit `open dist/kontaktgenauigkeit.html`. Der Build berechnet die Messreihen für fünf Lastfälle und bettet sie in die Datei ein.
+
+1. Wähle **Vorsprung · 3 m** und **62,5 m**. Der Punkt bei 2.125 m trägt in zwei Netzen Druck. Im örtlich verfeinerten Netz ist er frei. Vergleiche die gelben Markierungen und die geschätzte Breite.
+2. Aktiviere **Nur die beiden Übergänge des örtlichen Netzes teilen**. Die beiden neuen Punkte verändern die Breitenschätzung um 62,5 m. Die Kraft ändert sich um rund 0,01 %.
+3. Wechsle zu **Vorsprung · 1,5 m** und öffne **Alle vier Stufen vergleichen**. Die letzte Verfeinerung verändert die Kraft in jedem einzelnen Verfahren nur wenig. Zwischen den Verfahren bleibt ein größerer Unterschied. Prüfe anschließend die gerade Fuge und die Entlastung.
+
+[Messreihe und Grenzen](docs/konzept/kontaktgenauigkeit.md) · [Berechnung](src/contactStudy.js) · [Gegenproben](test/contactStudy.test.js)
 
 ## Konzept und offene Fragen
 
