@@ -1,3 +1,4 @@
+import { contactModel } from "./src/layers.js";
 import { contactStudy, limits } from "./src/contactStudy.js";
 import { bilateral } from "./src/bilateral.js";
 import { compact } from "./src/coarsen.js";
@@ -41,6 +42,9 @@ await bundle("checkpointView", "netzwechsel");
 const meshLicenses = ["delaunator", "@kninnug/constrainautor", "robust-predicates"];
 await bundle("gradedView", "dreiecksnetz", meshLicenses);
 await bundle("adaptiveView", "nachverfeinerung", meshLicenses);
+await bundle("layerView", "datenlayer", meshLicenses);
+
+await writeFile("dist/kontaktmodell.json", JSON.stringify(contactModel(), null, 2));
 
 const sample = bilateral().regional2;
 for (const side of ["A", "B"]) {

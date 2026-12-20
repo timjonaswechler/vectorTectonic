@@ -18,7 +18,7 @@ npm test
 npm run build
 ```
 
-Der Build erzeugt zehn eigenständige HTML-Dateien und zwei Materialproben als JSON. Öffne für die Kugelkarte `dist/vektorflaechen.html` direkt im Browser. Auf dem Mac geht das mit `open dist/vektorflaechen.html`.
+Der Build erzeugt elf eigenständige HTML-Dateien sowie zwei Materialproben und ein Kontaktmodell als JSON. Öffne für die Kugelkarte `dist/vektorflaechen.html` direkt im Browser. Auf dem Mac geht das mit `open dist/vektorflaechen.html`.
 
 1. Tippe in der Ausgangslage auf P. Die Ortsabfrage zeigt Kruste K mit Herkunft k1 auf A.
 2. Teile XY bei M und wähle **180. Längengrad**. Beide Umläufe enthalten M in entgegengesetzter Richtung. Der angeklickte Ort liegt jetzt auf B, während P bei K auf A bleibt.
@@ -118,6 +118,16 @@ Die [Vergröberung](src/coarsen.js) schützt die Außenkontur und alle Marken. D
 3. Wechsle zu **Vorsprung · 1,5 m** und öffne **Alle vier Stufen vergleichen**. Die letzte Verfeinerung verändert die Kraft in jedem einzelnen Verfahren nur wenig. Zwischen den Verfahren bleibt ein größerer Unterschied. Prüfe anschließend die gerade Fuge und die Entlastung.
 
 [Messreihe und Grenzen](docs/konzept/kontaktgenauigkeit.md) · [Berechnung](src/contactStudy.js) · [Gegenproben](test/contactStudy.test.js)
+
+## Datenlayer am Kontakt
+
+Öffne nach dem Build `dist/datenlayer.html`. Auf dem Mac geht das mit `open dist/datenlayer.html`. Der Abstand der beiden Materialkarten schafft Platz für das Druckdiagramm.
+
+1. Wähle **A1** und wechsle von **128** auf **512 Dreiecke**. Die weiß umrandete Zelle wird kleiner. Ihre mittlere Dickenänderung steigt von 11,59 auf 14,00 m. Der Punkt selbst bewegt sich in beiden Auswertungen gleich weit.
+2. Wechsle bei **Fuge** von 8 auf 64 Abschnitte. Der höchste mittlere Druck nimmt zu. Die Gesamtkraft bleibt gleich. Blende das **Rechennetz** ein und vergleiche es mit den farbigen Flächen.
+3. Wähle unten **Ganzer Rand**. Erst jetzt erhöht sich die Nummer der Rechnung. Vergleiche die Kontaktbreite und wähle anschließend **Entlasten**.
+
+[Welche Daten bleiben erhalten?](docs/konzept/datenlayer.md) · [Datenlayer](src/layers.js) · [Gegenproben](test/layers.test.js)
 
 ## Konzept und offene Fragen
 

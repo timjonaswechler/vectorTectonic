@@ -75,37 +75,47 @@ function summary(reference, current, volume) {
   return { reference, current, volume, thickness: thickness(volume, current) };
 }
 
+// Kennungen und Adressen gehören zur Ausgangsprobe. Eine Nummer
+// im Rechennetz wäre nach der ersten Verfeinerung mehrdeutig.
+export function materialDefinition(side) {
+  if (!["A", "B"].includes(side)) throw Error("Unbekannte Probe");
+  return {
+    origin: "K-" + side,
+    thickness: initialThickness,
+    marks: [
+      [415, 175],
+      [5415, 175],
+      [415, 2175],
+    ].map((address, i) => ({ id: side + (i + 1), address })),
+  };
+}
+
+export function createMaterial(side, center, definition = materialDefinition(side)) {
+  const { origin, marks, thickness } = definition;
+  // Unabhängige Anfangsbilanz über die ganze Breite. Die quadratische
+  // Profilfunktion ist im Mittel exakt durch die drei Stützwerte bestimmt.
+  const gap = (y) => (side === "A" ? clearance(y, center) : 0);
+  const area = size * (size - (gap(-size / 2) + 4 * gap(0) + gap(size / 2)) / 6);
+  return Object.freeze({
+    side,
+    origin,
+    center,
+    formedAt: null,
+    marks: Object.freeze(
+      marks.map(({ id, address }) =>
+        Object.freeze({ id, origin, address: Object.freeze([...address]) }),
+      ),
+    ),
+    area,
+    volume: area * thickness,
+  });
+}
+
 // Ein Materialzustand enthält die ursprüngliche Lösungsfläche. Die
 // Zielzellen sind nur eine weitere Aufteilung. Eine spätere Vergröberung
 // darf lokale Gradienten und feste Marken nicht durch Zellmittel ersetzen.
 export function materialState(sample, side) {
-  if (!["A", "B"].includes(side)) throw Error("Unbekannte Probe");
-  const origin = "K-" + side;
-  const marks = [
-    [415, 175],
-    [5415, 175],
-    [415, 2175],
-  ].map(([depth, y], i) =>
-    Object.freeze({
-      id: side + (i + 1),
-      origin,
-      address: Object.freeze([depth, y]),
-    }),
-  );
-  // Unabhängige Anfangsbilanz über die ganze Breite. Die quadratische
-  // Profilfunktion ist im Mittel exakt durch die drei Stützwerte bestimmt.
-  const gap = (y) => (side === "A" ? clearance(y, sample.center) : 0);
-  const area = size * (size - (gap(-size / 2) + 4 * gap(0) + gap(size / 2)) / 6);
-  const material = Object.freeze({
-    side,
-    origin,
-    center: sample.center,
-    formedAt: null,
-    marks: Object.freeze(marks),
-    area,
-    volume: area * initialThickness,
-  });
-  return recalculate({ material }, sample);
+  return recalculate({ material: createMaterial(side, sample.center) }, sample);
 }
 
 // Neue elastische Gleichgewichtslage auf derselben Ausgangsform. Das

@@ -20,6 +20,8 @@ Der Anstoß war ein Video, in dem ein Worldbuilder die Geschichte seiner Welt mi
 
 **Erste Prüfung des regionalen Detailgrads** · In [E2.2](docs/konzept/kraftuebertragung.md) teilen wir Dreiecke dort, wo sich die berechnete Dehnung zwischen Nachbarn deutlich ändert. Eine gleichmäßig gestauchte Fläche bleibt grob. In [E2.7](docs/konzept/dreiecksnetz.md) erzeugen wir das Netz aus der Vektorkontur und örtlichen Zielabständen neu. Bisher gilt das für ebene Proben und einen Rechenschritt. Für bleibende Formen auf der Kugel müssen wir auch die Herkunft und Geschichte des Materials beim Netzwechsel erhalten.
 
+**Datenlayer** · Im [Kontaktversuch](docs/konzept/datenlayer.md) haben Materialpunkte, Randdruck und Krustendicke eigene Geometrien. Eine feinere Auswertung des Drucks entlang der Fuge lässt die Materialflächen unverändert. Wir speichern die Ausgangsprobe unabhängig vom Rechennetz. Welche bleibenden Veränderungen wir nach einem Zeitschritt auf der Kugel festhalten müssen, ist noch offen.
+
 **Beispiel für eine Entscheidung im Hinterland** · Neben einem bestehenden Ozean dehnt sich ein Plateau an zwei Stellen. Welche Zone bleibt aktiv? Bleibt es bei einem gedehnten Becken oder entsteht ein zweiter Ozean? Wir prüfen an beiden Stellen dieselben [Regeln für Dehnung, Aufbruch und neue Kruste](#wo-ein-kontinent-aufbricht). Die Zahl der Ozeane ist ein Ergebnis. Zusätzliche Stützpunkte allein erzeugen noch keinen Ozean.
 
 ### Woran wir den Generator messen
