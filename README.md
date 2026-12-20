@@ -18,7 +18,7 @@ npm test
 npm run build
 ```
 
-Der Build erzeugt zwölf eigenständige HTML-Dateien sowie zwei Materialproben und ein Kontaktmodell als JSON. Öffne für die Kugelkarte `dist/vektorflaechen.html` direkt im Browser. Auf dem Mac geht das mit `open dist/vektorflaechen.html`.
+Der Build erzeugt dreizehn eigenständige HTML-Dateien sowie zwei Materialproben und ein Kontaktmodell als JSON. Öffne für die Kugelkarte `dist/vektorflaechen.html` direkt im Browser. Auf dem Mac geht das mit `open dist/vektorflaechen.html`.
 
 1. Tippe in der Ausgangslage auf P. Die Ortsabfrage zeigt Kruste K mit Herkunft k1 auf A.
 2. Teile XY bei M und wähle **180. Längengrad**. Beide Umläufe enthalten M in entgegengesetzter Richtung. Der angeklickte Ort liegt jetzt auf B, während P bei K auf A bleibt.
@@ -138,6 +138,16 @@ Die [Vergröberung](src/coarsen.js) schützt die Außenkontur und alle Marken. D
 3. Bei **Vorsprung · 0,1 m** bleibt der Breitenunterschied mit beiden Verfeinerungen unter 125 m. Die Kraft streut weiterhin um mehr als 1 %. Vergleiche die drei Ausgangsnetze.
 
 [Verfahren und Messwerte](docs/konzept/lastuebergaenge.md) · [Berechnung](src/contactRefinement.js) · [Gegenproben](test/contactRefinement.test.js)
+
+## E2.11 Automatische Verfeinerung
+
+Öffne nach dem Build `dist/kontaktrunden.html`. Auf dem Mac geht das mit `open dist/kontaktrunden.html`.
+
+1. Wähle **Vorsprung · 0,1 m** und **Runde 1**. Die Kraftstreuung von 4,755 % entspricht der kombinierten Verfeinerung aus E2.10. Vergleiche sie mit der Änderung zur Vorrunde.
+2. Wechsle zwischen **Runde 3**, **4** und **5**. In der vierten Runde liegen alle Werte innerhalb der Grenzen. Erst die fünfte bestätigt das Ergebnis. Vergleiche bei **125 m** die Kontaktbreite im Netz **Innen fein**.
+3. Prüfe **Gerade · 3 m** und **Entlastet**. Beide Fälle kommen ohne zusätzliche Punkte aus.
+
+[Entscheidungsregel und Messwerte](docs/konzept/kontaktrunden.md) · [Berechnung](src/contactRounds.js) · [Gegenproben](test/contactRounds.test.js)
 
 ## Konzept und offene Fragen
 

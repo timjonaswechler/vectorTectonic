@@ -1,3 +1,4 @@
+import { contactRounds } from "./src/contactRounds.js";
 import { contactModel } from "./src/layers.js";
 import { refinementStudy } from "./src/contactRefinement.js";
 import { contactSamples, summarizeContact, limits } from "./src/contactStudy.js";
@@ -53,7 +54,7 @@ for (const side of ["A", "B"]) {
   await writeFile("dist/kruste-" + side + ".json", json);
 }
 
-// E2.9 und E2.10 nutzen dieselben Ausgangslösungen. Beide Ansichten
+// E2.9 bis E2.11 nutzen dieselben Ausgangslösungen. Die Ansichten
 // erhalten bei jedem Build frisch berechnete Messwerte und bleiben offline.
 const samples = [{}, { approach: 1.5 }, { approach: 0.1 }, { center: null }, { approach: 0 }].map(
   contactSamples,
@@ -64,4 +65,14 @@ await bundle("studyView", "kontaktgenauigkeit", [], {
 });
 await bundle("refinementView", "lastuebergaenge", [], {
   REFINEMENT_STUDY: JSON.stringify({ studies: samples.map(refinementStudy), limits }),
+});
+
+// E2.11 untersucht den schwachen Kontakt samt beiden Gegenproben.
+const runs = samples
+  .filter(
+    ({ options }) => options.approach === 0.1 || options.center === null || options.approach === 0,
+  )
+  .map((input) => contactRounds(input));
+await bundle("roundsView", "kontaktrunden", [], {
+  CONTACT_ROUNDS: JSON.stringify({ runs, limits }),
 });

@@ -150,3 +150,53 @@ test("Reject incompatible material and a full geological step in the small-strai
     assert.throws(() => compress({ approach: 3, ...params }), /Ungültige|kleine/);
   }
 });
+
+test("Eliminating interior nodes preserves coupled loads across a nonuniform patch", () => {
+  // Vorgegebene, nicht affine Wege bestimmen die Lasten direkt über K·u
+  // ohne freie Unbekannte. Mit diesen Lasten muss die freie Rechnung
+  // dieselben Wege finden, auch bei neuen Kopplungen während der Elimination.
+  const nodes = [
+    [0, 0],
+    [2, 0],
+    [4, 0],
+    [0, 2],
+    [1, 1],
+    [4, 2],
+    [0, 3],
+    [2, 4],
+    [4, 4],
+  ];
+  const faces = [
+    [0, 1, 4],
+    [0, 4, 3],
+    [1, 2, 5],
+    [1, 5, 4],
+    [3, 4, 7],
+    [4, 5, 7],
+    [3, 7, 6],
+    [5, 8, 7],
+  ];
+  const triangles = faces.map((corners, i) => ({
+    corners,
+    young: (20 + i) * 1e9,
+    poisson: 0.25,
+    thickness: 1,
+  }));
+  const expected = nodes.flatMap(([x, y]) => [x * y * 0.0001, (x * x - y) * 0.0002]);
+  const all = new Map(expected.map((v, i) => [i, v]));
+  const { forces } = equilibrium(nodes, triangles, all);
+  const fixed = new Map([0, 1, 5].map((i) => [i, expected[i]]));
+  const loads = new Map(forces.map((f, i) => [i, f]));
+  const actual = equilibrium(
+    nodes,
+    triangles,
+    fixed,
+    new Map([[8, 16]]),
+    loads,
+    new Map([[8, expected[8] - expected[16]]]),
+  );
+  for (const [i, u] of actual.u.entries()) {
+    near(u, expected[i]);
+    near(actual.forces[i], forces[i], 0.01);
+  }
+});

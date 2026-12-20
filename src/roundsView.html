@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E2.11 · Automatische Verfeinerung</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:var(--foreground,#203143);font:15px/1.45 var(--font-sans,system-ui),sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:820px;margin:auto}
+p{margin:6px 0 10px}
+h1{font-size:20px;margin:6px 0}
+h2{font-size:16px;margin:13px 0 4px}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}
+label,small,figcaption{font-size:13px}
+select,button{cursor:pointer;font:inherit;color:inherit;border:1px solid var(--border,#b5c3cb);background:var(--background,#fff);border-radius:7px;padding:5px 10px}
+button[aria-pressed=true]{color:var(--primary-foreground,#fff);background:var(--primary,#126b71);border-color:transparent}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:right;border-bottom:1px solid var(--border,#b5c3cb);padding:5px 6px}
+th:first-child{text-align:left}
+.fail{color:var(--destructive,#b44721);font-weight:bold}
+#message{padding:9px 12px;border-left:3px solid #21bfae;background:var(--secondary,#edf3f5)}
+#message.warn{border-color:#f59748}
+figure{margin:0;background:#102234;color:#dcebf6;padding:12px 16px;border-radius:var(--radius,14px)}
+svg{width:100%;display:block;fill:#edf5ff;font:15px system-ui}
+figcaption{display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap}
+.key{color:#59dfd1}.key2{color:#ffc071}
+#detail{font-size:14px;margin:9px 0}
+@media(max-width:540px){body{font-size:14px}table,figcaption{font-size:12px}figure{padding:8px}svg{font-size:20px}th,td{padding:6px 2px}.row{gap:6px}}
+</style>
+<main>
+<h1>E2.11 · Wann genügt die Auflösung?</h1>
+<div class="row"><label>Lastfall <select id="load">
+<option>Vorsprung · 0,1 m</option><option>Gerade · 3 m</option><option>Entlastet</option>
+</select></label></div>
+<p id="message" aria-live="polite"></p>
+<div id="progress">
+<figure>
+<figcaption><b>Kontaktkraft</b><span class="key">● Streuung der Netze</span><span class="key2">◆ Änderung zur Vorrunde</span></figcaption>
+<svg id="chart" role="img" aria-label="Kraftunterschiede in Prozent über den Verfeinerungsrunden"></svg>
+</figure>
+<div id="buttons" class="row" role="group" aria-label="Verfeinerungsrunde"></div>
+</div>
+<table>
+<thead><tr><th id="round"></th><th>Kraft</th><th>Breite</th></tr></thead>
+<tbody id="metrics"></tbody>
+</table>
+<p id="verdict"></p>
+<small>Wir prüfen bei gleichem Vorschub die größten Unterschiede zwischen den Netzen und die größte Änderung eines einzelnen Netzes. Zwei Runden in Folge müssen alle Grenzen einhalten.</small>
+<h2>Welche Werte melden die drei Netze?</h2>
+<div class="row"><label>Ausgangsstufe <select id="level"><option>125 m</option><option selected>62,5 m</option></select></label><small id="target"></small></div>
+<table>
+<thead><tr><th>Netz</th><th>Punkte</th><th>Kraft</th><th>Breite</th><th>Überlappung</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+<p id="detail"></p>
+<small>Alle Kräfte gelten für 1 m Tiefe. Die Punkte zählen je Seite. Das Profilziel gilt auf der gesamten Fuge. Die Runden verfeinern einen einzigen Zeitpunkt.</small>
+</main>
+<!-- bundle -->
+</html>

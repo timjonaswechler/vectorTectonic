@@ -37,4 +37,4 @@ Für jede Variante gilt die [Auswertung aus E2.9](../../src/contactStudy.js). Wi
 
 ## Was bleibt offen?
 
-Nach jeder neuen Gleichgewichtslage müssen wir die ganze Fuge erneut prüfen. Als Nächstes bietet sich der schwache Kontakt bei 0,1 m an. Bleibt die Kraftstreuung über 1 %, wenn wir die Dehnungssprünge und Lastübergänge nach jeder Runde neu bestimmen? Dabei sollten wir auch die Änderung von Runde zu Runde messen. Die Ergebnisse dieser ebenen, elastischen Probe sind noch keine Regel für bleibende Verformung oder für den Kontakt auf der Kugel.
+Nach jeder neuen Gleichgewichtslage müssen wir die ganze Fuge erneut prüfen. Der [Folgeversuch E2.11](kontaktrunden.md) bestimmt die Dehnungssprünge und Lastübergänge nach jeder Runde neu und vergleicht den schwachen Kontakt bei 0,1 m mit der Vorrunde. Die Ergebnisse dieser ebenen, elastischen Probe sind noch keine Regel für bleibende Verformung oder für den Kontakt auf der Kugel.

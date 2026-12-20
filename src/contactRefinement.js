@@ -35,8 +35,15 @@ function interiorEdges({ mesh, A, B }) {
 
 // Ausschließlich gemeinsame Innenkanten teilen. Die beiden Nachbarn
 // erhalten dieselbe Knoten-ID. Die Fuge bleibt exakt wie zuvor.
-export function refineInterior(sample) {
-  const split = new Set(interiorEdges(sample).map((e) => e.key));
+export function refineInterior(sample, budget = Infinity) {
+  const edges = interiorEdges(sample);
+  // Bei gleichem Gewicht beide Flanken mitnehmen. 10⁻⁸ relativ
+  // vermeidet eine Bevorzugung durch Rundungsreste im Gleichgewicht.
+  const cutoff =
+    edges.length > budget
+      ? edges.sort((a, b) => b.weight - a.weight)[budget - 1].weight * (1 - 1e-8)
+      : 0;
+  const split = new Set(edges.filter((e) => e.weight >= cutoff).map((e) => e.key));
   return refineEdges(sample.mesh, split);
 }
 

@@ -6,7 +6,7 @@ import { initialMesh, size, subdivideAll } from "./specimen.js";
 // Vergleichswerte aus #28. Die relative Spannweite verwendet den
 // größten Betrag als Nenner. Die Breite messen wir in m.
 export const limits = { force: 0.01, width: 125 };
-const loaded = (point) => point.force > loadThreshold;
+export const loaded = (point) => point.force > loadThreshold;
 
 export function spread(rows) {
   const forces = rows.map((r) => r.force),
@@ -65,12 +65,19 @@ export function measure(sample) {
 // zwischen belastet und frei die Randkante und ihr Dreieck halbieren.
 // Die Innenpunkte und alle anderen Dreiecke behalten ihre Lage.
 export function splitTransitions({ mesh, rim }, floor = minSpacing) {
-  const nodes = mesh.nodes.slice(),
-    faces = mesh.faces.slice();
+  const intervals = [];
   for (let i = 1; i < rim.length; i++) {
     const a = rim[i - 1],
       b = rim[i];
-    if (loaded(a) === loaded(b) || b.y - a.y <= floor) continue;
+    if (loaded(a) !== loaded(b) && b.y - a.y > floor) intervals.push({ a, b });
+  }
+  return bisectRim(mesh, intervals);
+}
+
+export function bisectRim(mesh, intervals) {
+  const nodes = mesh.nodes.slice(),
+    faces = mesh.faces.slice();
+  for (const { a, b } of intervals) {
     // a.a und b.a sind die x-Freiheitsgrade von A (zwei pro Knoten).
     const left = a.a / 2,
       right = b.a / 2;
