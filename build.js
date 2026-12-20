@@ -45,6 +45,7 @@ await bundle("materialView", "materialbilanz");
 await bundle("checkpointView", "netzwechsel");
 
 const meshLicenses = ["delaunator", "@kninnug/constrainautor", "robust-predicates"];
+await bundle("benchView", "pruefstand", meshLicenses);
 await bundle("gradedView", "dreiecksnetz", meshLicenses);
 await bundle("adaptiveView", "nachverfeinerung", meshLicenses);
 await bundle("layerView", "datenlayer", meshLicenses);

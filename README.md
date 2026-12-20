@@ -18,7 +18,7 @@ npm test
 npm run build
 ```
 
-Der Build erzeugt sechzehn eigenständige HTML-Dateien sowie zwei Materialproben und ein Kontaktmodell als JSON. Öffne für die Kugelkarte `dist/vektorflaechen.html` direkt im Browser. Auf dem Mac geht das mit `open dist/vektorflaechen.html`.
+Der Build erzeugt siebzehn eigenständige HTML-Dateien sowie zwei Materialproben und ein Kontaktmodell als JSON. Zum Einstieg in die Kontaktversuche öffne den [visuellen Prüfstand](#visueller-prüfstand) mit `open dist/pruefstand.html`. Öffne für die Kugelkarte `dist/vektorflaechen.html` direkt im Browser. Auf dem Mac geht das mit `open dist/vektorflaechen.html`.
 
 1. Tippe in der Ausgangslage auf P. Die Ortsabfrage zeigt Kruste K mit Herkunft k1 auf A.
 2. Teile XY bei M und wähle **180. Längengrad**. Beide Umläufe enthalten M in entgegengesetzter Richtung. Der angeklickte Ort liegt jetzt auf B, während P bei K auf A bleibt.
@@ -178,6 +178,16 @@ Die [Vergröberung](src/coarsen.js) schützt die Außenkontur und alle Marken. D
 3. Wähle **1 m Öffnung**. Die Ränder liegen abschnittsweise noch gegenüber, die Kraft fällt auf null. Unter **Kraftbilanz und Materialvolumen** kannst du beide Seiten prüfen.
 
 [Modell und Grenzen](docs/konzept/kontaktwechsel.md) · [Berechnung](src/sliding.js) · [Gegenproben](test/sliding.test.js)
+
+## Visueller Prüfstand
+
+Öffne nach dem Build `dist/pruefstand.html` direkt im Browser. Auf dem Mac geht das mit `open dist/pruefstand.html`.
+
+1. Vergleiche **40 %** und **60 %** in der Voreinstellung. Der Vorschub ist gleich. Bei 40 % berührt die Marke A1 die Gegenseite. Bei 60 % hat sich an A1 ein Spalt von rund 21 cm geöffnet. Andere Stellen tragen weiter Druck.
+2. Schalte **Ohne Widerstand** ein. Die gestrichelten Konturen zeigen, wo die Ränder ohne die elastische Gegenkraft lägen. Schalte die **Fugenlupe** aus, um die beiden Flächen im gleichen Maßstab auf beiden Achsen zu sehen.
+3. Setze **Max. Vorschub** auf **0 m**. Lass den Versuch von Anfang an durchlaufen. B bewegt sich weiter an A vorbei, die Druckfarben und gelben Kontaktpunkte bleiben aus.
+
+[Versuch und Grenzen](docs/konzept/pruefstand.md) · [Berechnung](src/bench.js) · [Karte](src/benchMap.js) · [Gegenproben](test/bench.test.js)
 
 ## Konzept und offene Fragen
 

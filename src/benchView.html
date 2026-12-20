@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prüfstand · Plattenkontakt</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:var(--foreground,#203143);font:15px/1.45 var(--font-sans,system-ui),sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:920px;margin:auto}
+h1{font-size:21px;letter-spacing:-.03em;margin:4px 0}
+p{margin:4px 0 10px}
+button,select{cursor:pointer;font:inherit;border:1px solid var(--border,#b5c3cb);border-radius:8px;color:inherit;background:var(--background,#fff);padding:6px 9px}
+button:hover,select:hover{border-color:#168e8c}
+button:disabled{opacity:.5;cursor:default}
+fieldset{padding:0;border:none;margin:0}
+.row,fieldset,.tools,.playback,.legend,.status{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tools{justify-content:space-between;font-size:13px;margin:12px 0}
+label{display:flex;align-items:center;gap:5px;cursor:pointer}
+input{accent-color:#11877d;cursor:pointer;margin:0}
+input[type=checkbox]{width:15px;height:15px}
+figure{margin:0;background:#0c2434;border-radius:var(--radius,14px);overflow:hidden;color:#f5fbff}
+svg{display:block;width:100%;text-anchor:middle;fill:white;font:14px system-ui}
+.plate{fill:#fff;font-size:28px;font-weight:800;paint-order:stroke;stroke:#182f3f80;stroke-width:4}
+.status{justify-content:space-between;padding:11px 15px 0;font-size:13px}
+#state{color:#fdd670;font-weight:650}
+.legend{padding:0 15px 12px;gap:5px 12px;font-size:12px;color:#cbe1eb}
+#scale{display:flex;gap:6px;align-items:center}
+#colors{display:flex}
+#colors i{width:13px;height:9px}
+#force{font-weight:bold}
+.playback{margin-top:10px;font-size:14px}
+#play{background:#08786f;color:white;min-width:100px;border-color:transparent;font-weight:600}
+#time{flex:1;min-width:78px}
+#clock{min-width:45px;text-align:right}
+#jump{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+#jump button{font-size:12px;padding:4px 8px}
+fieldset{gap:9px 16px;font-size:14px;border-bottom:1px solid var(--border,#c5d3dd);padding:12px 0}
+#explain{margin:6px 0}#tracking{margin:10px 0 6px;font-weight:600}
+small,summary,details{font-size:13px}
+summary{cursor:pointer;font-weight:600}
+details{margin-top:9px}
+[hidden]{display:none!important}
+@media(max-width:540px){body{font-size:14px}.tools,.status,.legend{font-size:12px}.tools{gap:6px}.row{gap:6px}fieldset{font-size:13px;gap:8px}.status{padding:9px 10px 0}.legend{padding:0 10px 10px}.playback{gap:5px}#play{min-width:83px}button,select{padding:5px}#jump{gap:4px}.plate{font-size:32px}}
+</style>
+<main>
+<h1>Was passiert beim Zusammenstoß?</h1>
+<p>Vergleiche 40 % mit 60 % der Versuchszeit. Bleibt die Marke A1 in Kontakt, wenn B an ihr vorbeigleitet?</p>
+<div class="tools">
+<label>Bewegung von B <select id="direction"><option value="1">Nach oben ↑</option><option value="-1">Nach unten ↓</option><option value="0">Ohne Versatz</option></select></label>
+<label>Max. Vorschub <select id="peak"><option value="0">0 m</option><option value="2">2 m</option><option selected value="3">3 m</option><option value="4">4 m</option></select></label>
+</div>
+<figure>
+<div class="status"><span id="state"></span><span id="force"></span></div>
+<svg viewBox="0 0 760 480" role="img" aria-label="Draufsicht auf zwei elastische Flächen mit beweglichen Rändern">
+<defs>
+<linearGradient id="landA" x1="0" x2="1" y1="0" y2=".5"><stop stop-color="#298783"/><stop offset="1" stop-color="#86c7ac"/></linearGradient>
+<linearGradient id="landB" x1="1" x2="0" y1="0" y2=".5"><stop stop-color="#637bb4"/><stop offset="1" stop-color="#a8bce0"/></linearGradient>
+<pattern id="grid" width="35" height="35" patternUnits="userSpaceOnUse"><path d="M0 0V35M0 0H35" stroke="#799bb7" opacity=".18"/><circle r="2" fill="#afdaf5" opacity=".32"/></pattern>
+</defs>
+<rect width="760" height="480" fill="url(#grid)"/>
+<g id="scene"></g>
+</svg>
+<figcaption class="legend"><span id="scale">Druck <span id="colors"></span> 1 bis ≥12 MPa</span><span id="dots" style="color:#ffe266">● Kontakt</span><span id="zoom"></span></figcaption>
+</figure>
+<div class="playback"><button id="play">▶ Start</button><button id="prev" aria-label="Einen Schritt zurück">‹</button><input id="time" type="range" min="0" max="200" value="80" aria-label="Versuchszeit"><button id="next" aria-label="Einen Schritt vor">›</button><output for="time" id="clock"></output></div>
+<div id="jump"><button data-step="0">Anfang</button><button data-step="80">40 %</button><button data-step="100">Mitte</button><button data-step="120">60 %</button><button data-step="200">Ende</button></div>
+<fieldset aria-label="Ebenen"><label><input id="pressure" type="checkbox" checked>Druck</label><label><input id="net" type="checkbox" checked>Netz</label><label><input id="marks" type="checkbox" checked>Marken</label><label><input id="reference" type="checkbox">Ohne Widerstand</label><label><input id="lens" type="checkbox" checked>Fugenlupe</label></fieldset>
+<p id="tracking"></p><p id="explain"></p>
+<small id="data"></small>
+<details><summary>Wie lese ich die Karte?</summary>
+<p>Die Fugenlupe streckt einen 12 m breiten Streifen waagerecht um den Faktor 400. Schalte sie für den echten Maßstab aus. Die Pfeile zeigen die Richtungen des Antriebs. A1 und B1 markieren immer dieselben Materialpunkte. Die gestrichelten Konturen zeigen unter Last, wo die Ränder ohne Widerstand lägen.</p>
+<p>Gelbe Punkte tragen Kraft. Die Farben zeigen die geglättete Druckspannung quer zur Fuge. Die Gesamtlast gilt je Meter Tiefe. Bei 0 m maximalem Vorschub bleibt der Versuch druckfrei.</p>
+<p>Die Zeit ist ein Anteil des Versuchs. Die äußere Bewegung ist vorgegeben. Für jeden Schritt berechnen wir das elastische Gleichgewicht neu. Die Probe ist eben und reibungsfrei. Dauerhafte Verformung und Gebirgsbildung sind hier offen.</p>
+</details>
+</main>
+<!-- bundle -->
+</html>
