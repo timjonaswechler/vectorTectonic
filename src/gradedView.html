@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E2.7 · Abgestufte Dreiecksnetze</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:var(--foreground,#203143);font:15px/1.45 var(--font-sans,system-ui),sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:860px;margin:auto}
+h1{font-size:20px;margin:12px 0 4px;line-height:1.26}
+p{margin:6px 0 12px}
+button,select{font:inherit;font-size:14px;color:inherit;background:var(--background,#fff);border:1px solid var(--border,#b5c3cb);border-radius:8px;padding:6px 9px;cursor:pointer}
+button:hover,select:hover{border-color:var(--primary,#126b71)}
+.row,nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+button[aria-pressed=true]{color:var(--primary-foreground,#fff);background:var(--primary,#126b71);border-color:transparent}
+figure{margin:0;background:#142332;border-radius:var(--radius,14px);padding:10px;color:#c3d9ec}
+svg{display:block;width:100%;border-radius:5px}
+figcaption{font-size:13px;margin:6px 4px 0}
+small,label{font-size:13px}
+label{cursor:pointer}
+input{accent-color:var(--primary,#126b71);vertical-align:middle}
+#band{display:block;width:100%;margin:8px 0}
+#metrics{display:flex;justify-content:space-between;gap:6px;margin:12px 0}
+#metrics span{font-size:13px}
+#metrics b{display:block;font-size:18px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0}
+td,th{padding:5px 8px;text-align:right;border-bottom:1px solid var(--border,#b5c3cb)}
+th:first-child{text-align:left}
+#diagnostic{border-left:3px solid #21bfae;padding:6px 10px;background:var(--secondary,#edf3f5);font-size:14px}
+@media(max-width:550px){body{font-size:14px}figure{padding:6px}#metrics b{font-size:15px}#metrics span{font-size:12px}button,select{font-size:13px;padding:5px 7px}td,th{padding:4px 2px;font-size:12px}}
+</style>
+<main>
+<nav><button id="geoTab" aria-pressed="true">E2.7 · Freie Konturen</button><button id="loadTab" aria-pressed="false">Kontaktvergleich</button></nav>
+<section id="geo">
+<h1>Wie weit soll das feine Netz reichen?</h1>
+<p>Die drei Vektorflächen sind vorgegeben. Entlang ihrer Ränder liegen die Punkte dicht. In engen Kurven wird der Abstand noch kleiner.</p>
+<figure>
+<svg id="map" viewBox="0 0 16000 8400" role="img" aria-label="Abgestuftes Netz um eine zerklüftete Küste und zwei Inseln"></svg>
+<figcaption>Türkis zeigt die gemeinsame Grenze. Jede ihrer Kanten gehört zu zwei Dreiecken.</figcaption>
+</figure>
+<div class="row"><label for="band"><b>Breite der feinen Zone</b></label><label style="margin-left:auto"><input id="show" type="checkbox" checked> Netz</label><label><input id="zoom" type="checkbox"> Ausschnitt</label></div>
+<input type="range" min="0" max="6" step="1" value="3" id="band" aria-label="Breite der feinen Zone">
+<div style="display:flex;justify-content:space-between"><small>Schmal</small><small>Breit</small></div>
+<div id="metrics" aria-live="polite"></div>
+<small>Der Regler verändert, wie schnell die Dreiecke mit der Entfernung wachsen. Die Fläche bleibt gleich. Die Zahlen beziehen sich immer auf die gesamte Karte. Der Kontaktvergleich prüft die gleiche Methode an zwei elastischen Proben.</small>
+</section>
+<section id="load" hidden>
+<h1>Ändert das Netz die Kontaktrechnung?</h1>
+<p>Wir berechnen dieselbe Belastung zweimal. Links können sich vorhandene Dreiecke in bis zu zwei Durchgängen teilen. Rechts bestimmen Randabstand und örtliche Dehnungsunterschiede, wo wir Punkte setzen.</p>
+<div class="row">
+<label>Fuge <select id="shape"><option value="tip">Vorsprung</option><option value="flat">Gerade</option></select></label>
+<label>Vorschub <select id="drive"><option value="3">3 m</option><option value="1.5">1,5 m</option><option value="0">Entlasten</option></select></label>
+<label>Neuer Randabstand <select id="spacing"><option value="500">500 m</option><option value="250" selected>250 m</option><option value="125">125 m</option></select></label>
+</div>
+<figure>
+<svg id="pair" viewBox="0 0 720 222" role="img" aria-label="Bisheriges und neues Netz mit Druckzonen auf beiden Seiten der Fuge"></svg>
+<figcaption>Jeweils A links und B rechts in Materialkoordinaten. Orange zeigt Druckspannung in Vorschubrichtung bis 14 MPa. Gelb markiert die geschätzte tragende Breite.</figcaption>
+</figure>
+<table><thead><tr><th>Neue Lastrechnung</th><th>Bisher</th><th>Abgestuft</th></tr></thead><tbody id="results"></tbody></table>
+<p id="diagnostic"></p>
+<small id="remap"></small>
+</section>
+</main>
+<!-- bundle -->
+</html>

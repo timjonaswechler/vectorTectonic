@@ -5,6 +5,10 @@ const edges = (face) => face.map((a, i) => key(a, face[(i + 1) % 3]));
 
 // Heuristik für eine Verfeinerungsstufe. Die Frobeniusnorm berücksichtigt
 // beide Scheranteile und ist unabhängig von der Wahl der Koordinatenachsen.
+export function strainJump(a, b) {
+  return Math.hypot(a.xx - b.xx, a.yy - b.yy, Math.SQRT2 * (a.xy - b.xy));
+}
+
 export function markedFaces(faces, strains) {
   const first = new Map(),
     jumps = [];
@@ -18,7 +22,7 @@ export function markedFaces(faces, strains) {
       const j = first.get(edge),
         a = strains[i],
         b = strains[j];
-      const jump = Math.hypot(a.xx - b.xx, a.yy - b.yy, Math.SQRT2 * (a.xy - b.xy));
+      const jump = strainJump(a, b);
       jumps.push({ i, j, jump });
       peak = Math.max(peak, jump);
     }

@@ -18,7 +18,7 @@ npm test
 npm run build
 ```
 
-Der Build erzeugt sieben eigenständige HTML-Dateien und zwei Materialproben als JSON. Öffne für die Kugelkarte `dist/vektorflaechen.html` direkt im Browser. Auf dem Mac geht das mit `open dist/vektorflaechen.html`.
+Der Build erzeugt acht eigenständige HTML-Dateien und zwei Materialproben als JSON. Öffne für die Kugelkarte `dist/vektorflaechen.html` direkt im Browser. Auf dem Mac geht das mit `open dist/vektorflaechen.html`.
 
 1. Tippe in der Ausgangslage auf P. Die Ortsabfrage zeigt Kruste K mit Herkunft k1 auf A.
 2. Teile XY bei M und wähle **180. Längengrad**. Beide Umläufe enthalten M in entgegengesetzter Richtung. Der angeklickte Ort liegt jetzt auf B, während P bei K auf A bleibt.
@@ -88,6 +88,16 @@ Die [Materialbilanz](docs/konzept/materialbilanz.md) erklärt die Annahme konsta
 3. Wähle **Kugelbilanz**. Bei **Eckstück an U** liegt P auf einer gemeinsamen Kante. Wechsle zu **Innenpunkt D** und drehe die Region zum Nordpol. Der Ort im Material und das Gesamtvolumen bleiben erhalten. Schiebe W um 20 % vor. Die mittlere Dicke wächst von 32 auf 40,760 km.
 
 Die [Vergröberung](src/coarsen.js) schützt die Außenkontur und alle Marken. Die [Kugelrechnung](src/sphericalMaterial.js) prüft die Flächenbilanz bei vorgegebener Bewegung. Die Tests für [erneutes Laden](test/coarsen.test.js) und [Kugelflächen](test/sphericalMaterial.test.js) laufen unabhängig von der Anzeige.
+
+## E2.7 Abgestufte Dreiecksnetze
+
+Öffne nach dem Build `dist/dreiecksnetz.html` im Browser. Auf dem Mac geht das mit `open dist/dreiecksnetz.html`.
+
+1. Verschiebe unter **Freie Konturen** den Regler von **Schmal** nach **Breit**. Aktiviere **Ausschnitt** und blende das Netz aus. Die Kontur der drei Flächen bleibt gleich, obwohl sich die Dreiecke zu beiden Seiten neu anordnen.
+2. Wechsle zu **Kontaktvergleich**. Bei 3 m Vorschub und 250 m Randabstand schätzen beide Netze die tragende Breite auf 4.250 m. Vergleiche die Kraft und stelle den Randabstand auf 125 m. Beobachte, wie sich die Überlappung zwischen den Knoten verändert.
+3. Wähle **Gerade** und dann **Entlasten**. Die Druckspannung verschwindet. Die Verfeinerung entlang der geometrischen Grenze bleibt bestehen.
+
+[Verfahren und Messwerte](docs/konzept/dreiecksnetz.md) · [Netzerzeugung](src/gradedMesh.js) · [Gegenproben](test/gradedMesh.test.js)
 
 ## Konzept und offene Fragen
 

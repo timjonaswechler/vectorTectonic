@@ -174,7 +174,7 @@ function solve(mesh, marks, { approach, center, youngA, youngB }) {
   };
 }
 
-export function bilateral({ center = 0, approach = 3, youngA = 30e9, youngB = 60e9 } = {}) {
+function parameters({ center = 0, approach = 3, youngA = 30e9, youngB = 60e9 } = {}) {
   if (
     ![null, -2000, 0, 2000].includes(center) ||
     !Number.isFinite(approach) ||
@@ -183,9 +183,20 @@ export function bilateral({ center = 0, approach = 3, youngA = 30e9, youngB = 60
     ![youngA, youngB].every((e) => Number.isFinite(e) && e >= 15e9 && e <= 90e9)
   )
     throw Error("Ungültige Eingabe für E2.3");
+  return { center, approach, youngA, youngB };
+}
+
+// Freie Netze müssen keine Knoten an den Messstationen von E2.3 haben.
+// Dort folgen wir den Materialmarken mit der Interpolation aus E2.4.
+export function solveContact(mesh, options) {
+  return solve(mesh, [], parameters(options));
+}
+
+export function bilateral(options) {
+  const params = parameters(options);
   const mesh = initialMesh(),
     marks = stations(mesh);
-  const run = (m) => solve(m, marks, { center, approach, youngA, youngB });
+  const run = (m) => solve(m, marks, params);
   const coarse = run(mesh);
   function adapt(sample) {
     const { mesh, A, B } = sample;

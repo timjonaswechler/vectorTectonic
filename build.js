@@ -4,7 +4,7 @@ import { materialState } from "./src/material.js";
 import { build } from "esbuild";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 
-async function bundle(entry, file) {
+async function bundle(entry, file, extraLicenses = []) {
   const { outputFiles } = await build({
     entryPoints: ["src/" + entry + ".js"],
     bundle: true,
@@ -15,7 +15,7 @@ async function bundle(entry, file) {
   });
   const page = await readFile("src/" + entry + ".html", "utf8");
   const licenses = await Promise.all(
-    ["three", "d3-geo", "d3-array", "internmap"].map(
+    ["three", "d3-geo", "d3-array", "internmap", ...extraLicenses].map(
       async (name) => name + "\n" + (await readFile("node_modules/" + name + "/LICENSE", "utf8")),
     ),
   );
@@ -35,6 +35,12 @@ await bundle("localLoadView", "kraftuebertragung");
 await bundle("bilateralView", "vorsprung");
 await bundle("materialView", "materialbilanz");
 await bundle("checkpointView", "netzwechsel");
+
+await bundle("gradedView", "dreiecksnetz", [
+  "delaunator",
+  "@kninnug/constrainautor",
+  "robust-predicates",
+]);
 
 const sample = bilateral().regional2;
 for (const side of ["A", "B"]) {
