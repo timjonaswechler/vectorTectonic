@@ -1,3 +1,4 @@
+import { checkEnds, relativeWidth } from "./src/contactEnds.js";
 import { contactRounds } from "./src/contactRounds.js";
 import { contactModel } from "./src/layers.js";
 import { refinementStudy } from "./src/contactRefinement.js";
@@ -54,7 +55,7 @@ for (const side of ["A", "B"]) {
   await writeFile("dist/kruste-" + side + ".json", json);
 }
 
-// E2.9 bis E2.11 nutzen dieselben Ausgangslösungen. Die Ansichten
+// E2.9 bis E2.12 nutzen dieselben Ausgangslösungen. Die Ansichten
 // erhalten bei jedem Build frisch berechnete Messwerte und bleiben offline.
 const samples = [{}, { approach: 1.5 }, { approach: 0.1 }, { center: null }, { approach: 0 }].map(
   contactSamples,
@@ -75,4 +76,25 @@ const runs = samples
   .map((input) => contactRounds(input));
 await bundle("roundsView", "kontaktrunden", [], {
   CONTACT_ROUNDS: JSON.stringify({ runs, limits }),
+});
+
+// E2.11 nachträglich mit den strengeren Kriterien auswerten. Nur der
+// zweite Lauf setzt zusätzliche Nachbarpunkte und nutzt die neue Stoppregel.
+const weak = samples.find((s) => s.options.approach === 0.1);
+const reference = runs.find((r) => r.approach === 0.1);
+const improved = contactRounds(weak, { relative: true });
+function endSeries({ history }) {
+  return history.map((step, i) => {
+    const ends = step.ends ?? checkEnds(step.levels, history[i - 1]?.levels);
+    const widths = step.levels.flatMap((l) => l.rows.map((r) => r.bands[0]));
+    return { ends, widths, pass: step.pass && ends.pass, force: step.peak.force };
+  });
+}
+await bundle("endsView", "druckzone", [], {
+  CONTACT_ENDS: JSON.stringify({
+    series: [endSeries(reference), endSeries(improved)],
+    relativeWidth,
+    limits,
+    status: improved.status,
+  }),
 });

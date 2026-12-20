@@ -28,15 +28,17 @@ Der Start hat keine Vorrunde. Gibt es keine Kanten zum Teilen, endet der Lauf mi
 
 ## Messreihe am Vorsprung
 
+Die Tabelle verwendet die in [E2.12 korrigierte Diagonalenwahl](druckzone.md#warum-musste-die-triangulierung-korrigiert-werden). Die feste 125-m-Grenze und die Verfeinerungsregel aus E2.11 bleiben für diesen Vergleich erhalten.
+
 | Runde | Kraft zwischen Netzen | Kraft zur Vorrunde | Breite zwischen Netzen | Breite zur Vorrunde |
 |---|---:|---:|---:|---:|
 | Start | 9,324 % | – | 125 m | – |
 | 1 | 4,755 % | 6,382 % | 62,5 m | 125 m |
-| 2 | 2,489 % | 2,967 % | 31,25 m | 62,5 m |
-| 3 | 1,072 % | 1,543 % | 31,25 m | 78,125 m |
-| 4 | 0,739 % | 0,430 % | 74,219 m | 78,125 m |
-| 5 | 0,492 % | 0,297 % | 31,25 m | 70,313 m |
+| 2 | 2,489 % | 2,979 % | 31,25 m | 62,5 m |
+| 3 | 1,072 % | 1,543 % | 15,625 m | 31,25 m |
+| 4 | 0,740 % | 0,410 % | 78,125 m | 78,125 m |
+| 5 | 0,494 % | 0,295 % | 19,531 m | 70,313 m |
 
 Runde eins reproduziert die kombinierte Verfeinerung aus E2.10. Die Kraftstreuung nimmt danach weiter ab. Die Breitendifferenz wächst zwischen Runde drei und vier vorübergehend. Ein einzelner zusätzlicher drucktragender Punkt kann die geschätzte Grenze verschieben. Alle sechs Netze halten durchgehend ihre Profilziele ein.
 
-**Offene Frage** · Bei rund 600 m Kontaktbreite erlauben 125 m Unterschied ungefähr ein Fünftel der Druckzone. Die beobachtete Übereinstimmung ist keine Fehlerschranke für die wirkliche Breite. Vor einer Nutzung als Auslöser geologischer Vorgänge sollten wir prüfen, wie genau wir die beiden Enden einer schmalen Druckzone bestimmen können. Der Versuch behandelt eine symmetrische, ebene, rein elastische Probe.
+**Offene Frage** · Bei rund 600 m Kontaktbreite erlauben 125 m Unterschied ungefähr ein Fünftel der Druckzone. Die beobachtete Übereinstimmung ist keine Fehlerschranke für die wirkliche Breite. [E2.12](druckzone.md) prüft die Lage beider Enden relativ zur Zonenbreite. Der Versuch behandelt eine symmetrische, ebene, rein elastische Probe.

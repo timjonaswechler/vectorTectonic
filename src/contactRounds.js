@@ -1,3 +1,4 @@
+import { checkEnds, flankIntervals } from "./contactEnds.js";
 import { solveContact } from "./bilateral.js";
 import { refineInterior } from "./contactRefinement.js";
 import { assess, bisectRim, limits, loaded, measure, spread } from "./contactStudy.js";
@@ -11,9 +12,11 @@ export const budget = { rounds: 8, nodes: 2400 };
 // Auch zwischen zwei tragenden oder zwei freien Knoten kann das
 // quadratische Profil die Toleranz in m verletzen. Pro Runde jede
 // betroffene Kante nur einmal teilen, auch bei gleichzeitigem Lastwechsel.
-export function nextMesh(sample, tolerance) {
-  const intervals = gapIntervals(sample).filter(
-    ({ a, b, gap }) => loaded(a) !== loaded(b) || gap < -tolerance,
+export function nextMesh(sample, tolerance, neighbors = false) {
+  const gaps = gapIntervals(sample);
+  const extra = neighbors ? flankIntervals(sample, gaps) : null;
+  const intervals = gaps.filter(
+    (i) => loaded(i.a) !== loaded(i.b) || i.gap < -tolerance || extra?.has(i),
   );
   return bisectRim(refineInterior(sample, interiorBudget), intervals);
 }
@@ -46,7 +49,7 @@ export function checkRound(levels, previous) {
 // Eine angefangene Runde zählt erst nach vollständiger Prüfung aller Netze.
 export function contactRounds(
   { options, stages },
-  { rounds = budget.rounds, nodes = budget.nodes } = {},
+  { rounds = budget.rounds, nodes = budget.nodes, relative = false, neighbors = relative } = {},
 ) {
   if (!Number.isSafeInteger(rounds) || rounds < 0 || !Number.isSafeInteger(nodes) || nodes < 1)
     throw Error("Ungültiges Rechenbudget");
@@ -64,10 +67,12 @@ export function contactRounds(
       return { spacing, tolerance, rows, spread: spread(rows) };
     });
     const check = checkRound(levels, previous?.levels);
-    history.push({ levels, ...check });
-    if (check.pass && previous.pass) return result("stable");
+    const ends = relative ? checkEnds(levels, previous?.levels) : null;
+    const pass = check.pass && (!ends || ends.pass);
+    history.push({ levels, ...check, ends, pass });
+    if (pass && previous.pass) return result("stable");
 
-    const planned = current.map((l) => l.samples.map((s) => nextMesh(s, l.tolerance)));
+    const planned = current.map((l) => l.samples.map((s) => nextMesh(s, l.tolerance, neighbors)));
     const required = Math.max(...planned.flat().map((m) => m.nodes.length));
     const unchanged = planned.every((meshes, i) =>
       meshes.every((m, j) => m.nodes.length === levels[i].rows[j].count),

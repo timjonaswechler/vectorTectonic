@@ -85,7 +85,14 @@ export function refineEdges({ nodes, faces }, split) {
       const bc = half(b, c);
       const distance = (i, j) => Math.hypot(points[i][0] - points[j][0], points[i][1] - points[j][1]);
       children.push([ab, b, bc]);
-      if (distance(a, bc) < distance(c, ab)) children.push([a, ab, bc], [a, bc, c]);
+      // Bei Gleichstand entscheidet die Materialadresse des Eckpunkts.
+      // Beide Hälften der Probe teilen die Achse y = 0 als Kantenkette.
+      // Tiefe und Abstand zur Achse bleiben beim Spiegeln erhalten.
+      const order =
+        distance(a, bc) - distance(c, ab) ||
+        points[a][0] - points[c][0] ||
+        Math.abs(points[a][1]) - Math.abs(points[c][1]);
+      if (order < 0) children.push([a, ab, bc], [a, bc, c]);
       else children.push([a, ab, c], [ab, bc, c]);
     } else {
       const bc = half(b, c),

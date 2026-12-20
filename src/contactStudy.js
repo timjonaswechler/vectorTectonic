@@ -23,16 +23,27 @@ export function spread(rows) {
 // Knoten ergibt jeweils den geschätzten Rand. An der Probenkante
 // gibt es keine weitere halbe Knotenzelle außerhalb des Materials.
 export function contactBands(rim) {
+  return sampledBands(rim).map(({ from, to }) => ({ from, to }));
+}
+
+// Knotenabstände an den beiden Übergängen in m. An der äußeren
+// Probenkante ist das Ende des beobachteten Bereichs fest.
+export function sampledBands(rim, carries = loaded) {
   const bands = [];
   for (let i = 0; i < rim.length; i++) {
-    if (!loaded(rim[i])) continue;
+    if (!carries(rim[i])) continue;
     const first = i;
-    while (i + 1 < rim.length && loaded(rim[i + 1])) i++;
+    while (i + 1 < rim.length && carries(rim[i + 1])) i++;
     const left = rim[first],
       right = rim[i];
     const before = rim[first - 1] ?? left,
       after = rim[i + 1] ?? right;
-    bands.push({ from: (before.y + left.y) / 2, to: (right.y + after.y) / 2 });
+    bands.push({
+      from: (before.y + left.y) / 2,
+      to: (right.y + after.y) / 2,
+      leftStep: left.y - before.y,
+      rightStep: after.y - right.y,
+    });
   }
   return bands;
 }

@@ -18,7 +18,7 @@ npm test
 npm run build
 ```
 
-Der Build erzeugt dreizehn eigenständige HTML-Dateien sowie zwei Materialproben und ein Kontaktmodell als JSON. Öffne für die Kugelkarte `dist/vektorflaechen.html` direkt im Browser. Auf dem Mac geht das mit `open dist/vektorflaechen.html`.
+Der Build erzeugt vierzehn eigenständige HTML-Dateien sowie zwei Materialproben und ein Kontaktmodell als JSON. Öffne für die Kugelkarte `dist/vektorflaechen.html` direkt im Browser. Auf dem Mac geht das mit `open dist/vektorflaechen.html`.
 
 1. Tippe in der Ausgangslage auf P. Die Ortsabfrage zeigt Kruste K mit Herkunft k1 auf A.
 2. Teile XY bei M und wähle **180. Längengrad**. Beide Umläufe enthalten M in entgegengesetzter Richtung. Der angeklickte Ort liegt jetzt auf B, während P bei K auf A bleibt.
@@ -148,6 +148,16 @@ Die [Vergröberung](src/coarsen.js) schützt die Außenkontur und alle Marken. D
 3. Prüfe **Gerade · 3 m** und **Entlastet**. Beide Fälle kommen ohne zusätzliche Punkte aus.
 
 [Entscheidungsregel und Messwerte](docs/konzept/kontaktrunden.md) · [Berechnung](src/contactRounds.js) · [Gegenproben](test/contactRounds.test.js)
+
+## E2.12 Schmale Druckzonen
+
+Öffne nach dem Build `dist/druckzone.html`. Auf dem Mac geht das mit `open dist/druckzone.html`.
+
+1. Wähle **Wie E2.11**, **Runde 5** und **Innen fein · 125 m**. Die beiden Enden rücken um je 35,16 m zur Mitte. Die neue relative Prüfung erlaubt hier nur 15,43 m je Ende.
+2. Wechsle auf **Mit Nachbarkanten**. Die geschätzten Enden ändern sich im selben Netz um je 1,95 m. Die Tabelle darunter prüft alle sechs Netze.
+3. Vergleiche **Runde 3**, **4** und **5**. Die letzten beiden Runden bestätigen die Lage der Druckzone innerhalb der gewählten Grenzen.
+
+[Verfahren und Messwerte](docs/konzept/druckzone.md) · [Prüfung der Enden](src/contactEnds.js) · [Gegenproben](test/contactEnds.test.js)
 
 ## Konzept und offene Fragen
 

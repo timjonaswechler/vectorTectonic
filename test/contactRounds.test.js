@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { checkRound, contactRounds, nextMesh } from "../src/contactRounds.js";
 import { contactSamples, spread } from "../src/contactStudy.js";
 import { solveContact } from "../src/bilateral.js";
+import { checkEnds } from "../src/contactEnds.js";
 import { initialMesh } from "../src/specimen.js";
 
 test("An unchanged mesh spread cannot mask a moving solution or a profile violation", () => {
@@ -95,4 +96,10 @@ test("Weak contact needs two consecutive passes across six meshes and their prev
     assert.equal(passes === 2, i === run.history.length - 1);
   }
   assert.equal(passes, 2);
+  // Die pauschalen 125 m erlauben hier einen Sprung über 5 % der
+  // schmaleren Druckzone. E2.12 muss denselben Vergleich ablehnen.
+  const ends = checkEnds(run.history.at(-1).levels, run.history.at(-2).levels);
+  assert.ok(ends.net.pass);
+  assert.ok(ends.change.width.delta > ends.change.width.limit);
+  assert.equal(ends.pass, false);
 });

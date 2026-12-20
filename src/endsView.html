@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E2.12 · Schmale Druckzonen</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:var(--foreground,#203143);font:15px/1.45 var(--font-sans,system-ui),sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:820px;margin:auto}
+p{margin:6px 0 10px}
+h1{font-size:20px;margin:6px 0}
+h2{font-size:16px;margin:13px 0 4px}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}
+label,small,figcaption{font-size:13px}
+select,button{cursor:pointer;font:inherit;color:inherit;border:1px solid var(--border,#b5c3cb);background:var(--background,#fff);border-radius:7px;padding:5px 10px}
+button[aria-pressed=true]{color:var(--primary-foreground,#fff);background:var(--primary,#126b71);border-color:transparent}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:right;border-bottom:1px solid var(--border,#b5c3cb);padding:5px 6px}
+th:first-child{text-align:left}
+.fail{color:var(--destructive,#b44721);font-weight:bold}
+#message{padding:9px 12px;border-left:3px solid #21bfae;background:var(--secondary,#edf3f5)}
+#message.warn{border-color:#f59748}
+figure{margin:0;background:#102234;color:#dcebf6;padding:12px 16px;border-radius:var(--radius,14px)}
+svg{width:100%;display:block;fill:#edf5ff;font:15px system-ui}
+figcaption{display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap}
+.key{color:#59dfd1}.key2{color:#ffc071}
+td span{color:var(--muted-foreground,#78899a);font-weight:400} #detail{font-size:14px;margin:9px 0}
+@media(max-width:540px){body{font-size:14px}table,figcaption{font-size:12px}figure{padding:8px}svg{font-size:19px}th,td{padding:6px 2px}.row{gap:6px}}
+</style>
+<main>
+<h1>E2.12 · Wo endet die Druckzone?</h1>
+<p>Bei 0,1 m Vorschub tragen rund 600 m der Fuge Druck. Die bisherige Grenze von 125 m erlaubt dabei gut ein Fünftel Unterschied.</p>
+<div class="row"><label>Verfeinerung <select id="mode">
+<option>Wie E2.11</option><option selected>Mit Nachbarkanten</option></select></label></div>
+<div class="row" id="rounds" role="group" aria-label="Runde"></div>
+<p id="message" aria-live="polite"></p>
+<figure>
+<svg id="map" role="img" aria-label="Druckzone an der Fuge im Vergleich zur Vorrunde"></svg>
+<figcaption><span class="key2">● Vorrunde</span><span class="key">● Gewählte Runde</span><span>Abstand zur Fugenmitte in m</span></figcaption>
+</figure>
+<div class="row"><label>Ausschnitt <select id="net"></select></label></div>
+<p id="detail"></p>
+<h2>Prüfung über alle sechs Netze</h2>
+<small>Jeweils Unterschied und zulässiger Wert in Metern. Entscheidend ist das Paar, das seine Grenze am stärksten ausschöpft.</small>
+<table>
+<thead><tr><th></th><th>Zwischen Netzen</th><th>Zur Vorrunde</th></tr></thead>
+<tbody id="results"></tbody>
+</table>
+<p id="sampling"></p>
+<small>Wir erlauben 5 % der schmaleren Zone, höchstens 125 m. Jedes Ende erhält die Hälfte. Beide Läufe werden hier an diesen Grenzen gemessen. Die Runden betreffen denselben Zeitpunkt.</small>
+</main>
+<!-- bundle -->
+</html>
