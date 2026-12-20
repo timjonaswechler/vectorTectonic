@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E2.17 · Be- und Entlastung</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#163040;background:#f4f7f8;font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:920px;margin:auto;padding:20px}
+header,.buttons,.drive,.metrics,.head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,.head{justify-content:space-between}
+header{color:#006e68;font-weight:700;font-size:13px}
+h1{font-size:clamp(23px,4vw,31px);letter-spacing:-.04em;margin:4px 0}
+h2{font-size:16px;margin:0 0 6px}
+p{margin:5px 0 12px}
+select,button{cursor:pointer;background:white;font:inherit;color:#163040;border:1px solid #b2c5cf;border-radius:7px;padding:7px 10px}
+button:hover,select:hover{border-color:#037467}
+button.primary{background:#087467;color:white;border-color:#087467}
+.buttons{font-size:14px;margin:8px 0 12px}
+.drive{margin:14px 0;font-weight:600}
+input{accent-color:#087467;cursor:pointer;flex:1;min-width:80px}
+output{min-width:74px;text-align:right}
+figure{margin:0;border-radius:14px;background:#0d2636;color:#f1fafc;padding:16px}
+.metrics{text-align:center;gap:2px}
+.metrics div{flex:1;font-size:13px;color:#c5dbe5}
+.metrics b{display:block;color:white;font-size:clamp(17px,3vw,24px)}
+.metrics #plastic{color:#ffcb75}
+.metrics #elastic{color:#79e3d6}
+svg{display:block;width:100%;font:15px system-ui}
+figcaption,small,summary{font-size:13px}
+figcaption{color:#c5dbe5;text-align:center}
+#message{border-left:4px solid #087467;background:#dfefeb;margin:12px 0;padding:10px 12px}
+.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:14px}
+section{min-width:0;background:white;border-radius:12px;border:1px solid #dae2e6;padding:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{text-align:right;border-bottom:1px solid #d5e0e5;padding:6px 0}
+th:first-child{text-align:left;font-weight:500}
+small{display:block;color:#435e70;margin-top:8px}
+summary{cursor:pointer;margin-top:12px;font-weight:600}
+details{font-size:14px}
+@media(max-width:680px){
+main{padding:12px}.grid{grid-template-columns:1fr}figure{padding:12px 8px}body{font-size:14px}
+.metrics div{flex:1 1 43%;font-size:12px}figcaption{font-size:12px}.buttons{gap:6px}button{padding:7px}
+}
+</style>
+<main>
+<header><span>vectorTectonic · E2.17</span>
+<label>Probe <select id="mode">
+<option>A gibt zuerst nach</option>
+<option>Materialien vertauscht</option>
+<option>Rein elastisch</option>
+</select></label></header>
+<h1>Was bleibt nach der Entlastung?</h1>
+<p>Starte mit 3 m Vorschub. Wähle erst <b>Halten</b>, dann <b>Druck abbauen</b> und zuletzt <b>Zurück auf 0 m</b>. Beobachte den Spalt zwischen A und B.</p>
+<figure>
+<div class="metrics">
+<div>Druck<b id="pressure"></b></div>
+<div>Federt zurück<b id="elastic"></b></div>
+<div>Bleibt verkürzt<b id="plastic"></b></div>
+<div>Spalt<b id="gap"></b></div>
+</div>
+<svg id="blocks" viewBox="0 0 600 130" role="img" aria-label="Zwei Proben mit verschiebbaren Außenrändern und markierter Ausgangslage"></svg>
+<figcaption>Je 10 km Ausgangslänge · Wege 1 000-fach vergrößert · gestrichelt ist die Ausgangslage</figcaption>
+</figure>
+<label class="drive">Vorschub <input id="drive" type="range" min="0" max="9" value="3" step="any"><output id="distance" for="drive"></output></label>
+<div class="buttons">
+<button id="push">Auf 3 m</button><button id="hold">Halten</button><button class="primary" id="release">Druck abbauen</button><button id="open">Zurück auf 0 m</button><button id="peak">Auf 9 m</button><button id="reset">Neue Probe</button>
+</div>
+<p id="message" aria-live="polite"></p>
+<div class="grid">
+<section>
+<h2>Druck bei gleichem Vorschub</h2>
+<svg id="chart" viewBox="0 0 380 188" role="img" aria-label="Druckverlauf bei Belastung einer frischen und der aktuellen Probe"></svg>
+<small>Grau gestrichelt zeigt die erste Belastung. Grün zeigt, wie die Probe mit ihrer bisherigen Verkürzung auf Entlasten und erneuten Vorschub reagiert. Der Punkt markiert den aktuellen Zustand.</small>
+</section>
+<section>
+<h2>Verkürzung je Seite</h2>
+<table>
+<thead><tr><th>Anteil</th><th>A</th><th>B</th></tr></thead>
+<tbody id="parts"></tbody>
+</table>
+<small id="material"></small>
+<small>„Neue Probe“ startet bei 0 m. Ein Materialwechsel startet eine frische Probe bei 3 m. Zurückfahren erhält die Vorgeschichte.</small>
+</section>
+</div>
+<details><summary>Was prüfen wir hier?</summary>
+<p>Beide Außenränder legen jeweils den halben Vorschub zurück. Die Proben übertragen denselben Druck. Oberhalb ihrer jeweiligen Fließgrenze bleibt ein Teil der Verkürzung bestehen. Mit zunehmender bleibender Verkürzung steigt die Grenze. Wir verwenden dafür eine lineare Verfestigung von 20 GPa als Testwert.</p>
+<p>Halten fixiert die Ränder. Beim Druckabbau fahren sie nur so weit zurück, bis die Flächen einander gerade noch berühren. Bei einer offenen Fuge entsteht kein Zug. Der Regler gibt den gesamten Vorschub ab der ersten Berührung an.</p>
+<p>Der Versuch betrachtet nur eine Richtung und enthält keine zeitabhängige Entspannung. Er verwendet frei gewählte Materialwerte. Er berechnet keine Krustendicke oder Gebirgshöhe.</p>
+</details>
+</main>
+<!-- bundle -->
+</html>

@@ -18,7 +18,7 @@ npm test
 npm run build
 ```
 
-Der Build erzeugt neunzehn eigenständige HTML-Dateien sowie zwei Materialproben und ein Kontaktmodell als JSON. Zum Einstieg in die Kontaktversuche öffne den [visuellen Prüfstand](#visueller-prüfstand) mit `open dist/pruefstand.html`. Öffne für die Kugelkarte `dist/vektorflaechen.html` direkt im Browser. Auf dem Mac geht das mit `open dist/vektorflaechen.html`.
+Der Build erzeugt zwanzig eigenständige HTML-Dateien sowie zwei Materialproben und ein Kontaktmodell als JSON. Zum Einstieg in die Kontaktversuche öffne den [visuellen Prüfstand](#visueller-prüfstand) mit `open dist/pruefstand.html`. Öffne für die Kugelkarte `dist/vektorflaechen.html` direkt im Browser. Auf dem Mac geht das mit `open dist/vektorflaechen.html`.
 
 1. Tippe in der Ausgangslage auf P. Die Ortsabfrage zeigt Kruste K mit Herkunft k1 auf A.
 2. Teile XY bei M und wähle **180. Längengrad**. Beide Umläufe enthalten M in entgegengesetzter Richtung. Der angeklickte Ort liegt jetzt auf B, während P bei K auf A bleibt.
@@ -208,6 +208,17 @@ Die [Vergröberung](src/coarsen.js) schützt die Außenkontur und alle Marken. D
 3. Bei **−5,5 km** bleibt die Fuge offen. Beide Netze liefern null Druckspannung.
 
 [Messwerte und Grenzen](docs/konzept/messflaechen.md) · [Berechnung](src/stressWindows.js) · [Gegenproben](test/stressWindows.test.js)
+
+## E2.17 Belasten und entlasten
+
+Öffne nach dem Build `dist/entlastung.html` mit `open dist/entlastung.html`.
+
+1. Beim Start sind die Außenränder zusammen um 3 m vorgerückt. **Halten** lässt den Druck von 5 MPa bestehen.
+2. **Druck abbauen** lässt 2,5 m zurückfedern. A bleibt 0,5 m kürzer. **Zurück auf 0 m** öffnet die Fuge um diese 0,5 m.
+3. Stelle den Vorschub auf **1 m**. Der Druck beträgt 1 MPa. Wähle **Neue Probe** und stelle denselben Vorschub ein. Jetzt sind es 2 MPa.
+4. Bei **Auf 9 m** geben beide Seiten bleibend nach. Vergleiche den Versuch mit **Rein elastisch** und vertauschten Materialien.
+
+[Handrechnung und Grenzen](docs/konzept/entlastung.md) · [Berechnung](src/loadCycle.js) · [Gegenproben](test/loadCycle.test.js)
 
 ## Konzept und offene Fragen
 

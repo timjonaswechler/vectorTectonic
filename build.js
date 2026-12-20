@@ -42,6 +42,7 @@ async function bundle(entry, file, extraLicenses = [], define = {}) {
 await bundle("view", "vektorflaechen");
 await bundle("contactView", "erstkontakt");
 await bundle("compressionView", "elastizitaet");
+await bundle("loadCycleView", "entlastung");
 await bundle("localLoadView", "kraftuebertragung");
 await bundle("bilateralView", "vorsprung");
 await bundle("materialView", "materialbilanz");
