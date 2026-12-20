@@ -36,11 +36,9 @@ await bundle("bilateralView", "vorsprung");
 await bundle("materialView", "materialbilanz");
 await bundle("checkpointView", "netzwechsel");
 
-await bundle("gradedView", "dreiecksnetz", [
-  "delaunator",
-  "@kninnug/constrainautor",
-  "robust-predicates",
-]);
+const meshLicenses = ["delaunator", "@kninnug/constrainautor", "robust-predicates"];
+await bundle("gradedView", "dreiecksnetz", meshLicenses);
+await bundle("adaptiveView", "nachverfeinerung", meshLicenses);
 
 const sample = bilateral().regional2;
 for (const side of ["A", "B"]) {

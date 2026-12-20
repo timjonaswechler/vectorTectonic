@@ -88,14 +88,24 @@ export function gradedContact(coarse, spacing = 250) {
 // wie im Kontaktmodell). Die Parabel liegt um t(1−t)·(L/2000 m)² m
 // unter der Sehne. Zwischen Knoten sind die Verschiebungen linear.
 // Minimum der quadratischen Lücke inklusive der Intervallgrenzen.
-export function minGap({ rim, center }) {
-  let minimum = Infinity;
+export function gapIntervals({ rim, center }) {
+  const intervals = [];
   for (let i = 1; i < rim.length; i++) {
     const a = rim[i - 1],
       b = rim[i];
     const sag = clearance(b.y - a.y, center === null ? null : 0);
-    const t = sag ? Math.max(0, Math.min(1, 0.5 + (a.gap - b.gap) / (2 * sag))) : 0;
-    minimum = Math.min(minimum, a.gap, b.gap, (1 - t) * a.gap + t * b.gap - t * (1 - t) * sag);
+    const t = sag
+      ? Math.max(0, Math.min(1, 0.5 + (a.gap - b.gap) / (2 * sag)))
+      : a.gap <= b.gap
+        ? 0
+        : 1;
+    const gap = (1 - t) * a.gap + t * b.gap - t * (1 - t) * sag;
+    if (!Number.isFinite(gap)) throw Error("Ungültige Kontaktlücke");
+    intervals.push({ a, b, sag, t, gap });
   }
-  return minimum;
+  return intervals;
+}
+
+export function minGap(sample) {
+  return Math.min(...gapIntervals(sample).map((i) => i.gap));
 }

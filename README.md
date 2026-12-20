@@ -18,7 +18,7 @@ npm test
 npm run build
 ```
 
-Der Build erzeugt acht eigenständige HTML-Dateien und zwei Materialproben als JSON. Öffne für die Kugelkarte `dist/vektorflaechen.html` direkt im Browser. Auf dem Mac geht das mit `open dist/vektorflaechen.html`.
+Der Build erzeugt neun eigenständige HTML-Dateien und zwei Materialproben als JSON. Öffne für die Kugelkarte `dist/vektorflaechen.html` direkt im Browser. Auf dem Mac geht das mit `open dist/vektorflaechen.html`.
 
 1. Tippe in der Ausgangslage auf P. Die Ortsabfrage zeigt Kruste K mit Herkunft k1 auf A.
 2. Teile XY bei M und wähle **180. Längengrad**. Beide Umläufe enthalten M in entgegengesetzter Richtung. Der angeklickte Ort liegt jetzt auf B, während P bei K auf A bleibt.
@@ -98,6 +98,16 @@ Die [Vergröberung](src/coarsen.js) schützt die Außenkontur und alle Marken. D
 3. Wähle **Gerade** und dann **Entlasten**. Die Druckspannung verschwindet. Die Verfeinerung entlang der geometrischen Grenze bleibt bestehen.
 
 [Verfahren und Messwerte](docs/konzept/dreiecksnetz.md) · [Netzerzeugung](src/gradedMesh.js) · [Gegenproben](test/gradedMesh.test.js)
+
+## E2.8 Automatische Nachverfeinerung
+
+Öffne nach dem Build `dist/nachverfeinerung.html` im Browser. Auf dem Mac geht das mit `open dist/nachverfeinerung.html`.
+
+1. Wähle **Start**, **Runde 1** und **Runde 2**. Bei 3 m Vorschub sinkt die größte Überlappung von 15,625 auf 0,977 mm. Alle Runden gehören zum selben Zeitpunkt.
+2. Stelle **1,5 m** Vorschub und **0,25 mm** Toleranz ein. Vergleiche Runde 2 und 3. Die größte Überlappung bleibt zunächst gleich, doch sie liegt jetzt an anderen Stellen. Erst Runde 4 erreicht die Toleranz.
+3. Probiere **0,1 mm** Toleranz am belasteten Vorsprung. Der Versuch meldet die verbleibende Überlappung am kleinsten zugelassenen Abstand. Bei **Gerade** oder **Entlasten** genügt bereits das Startnetz.
+
+[Verfahren und Grenzen](docs/konzept/nachverfeinerung.md) · [Kontaktrechnung mit Nachverfeinerung](src/adaptiveContact.js) · [Gegenproben](test/adaptiveContact.test.js)
 
 ## Konzept und offene Fragen
 

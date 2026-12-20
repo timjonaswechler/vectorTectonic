@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E2.8 · Automatische Nachverfeinerung</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:var(--foreground,#203143);font:15px/1.45 var(--font-sans,system-ui),sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:860px;margin:auto}
+h1{font-size:21px;margin:6px 0}
+p{margin:6px 0 12px}
+button,select{font:inherit;font-size:14px;color:inherit;background:var(--background,#fff);border:1px solid var(--border,#b5c3cb);border-radius:8px;padding:6px 9px;cursor:pointer}
+button:hover,select:hover{border-color:var(--primary,#126b71)}
+.row,nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+button[aria-pressed=true]{color:var(--primary-foreground,#fff);background:var(--primary,#126b71);border-color:transparent}
+figure{margin:0;background:#112435;border-radius:var(--radius,14px);padding:10px;color:#c3d9ec}
+svg{display:block;width:100%;font-size:14px;fill:#dcebf6;font-family:inherit}
+figcaption{font-size:13px;margin:6px 4px 0}
+small,label{font-size:13px}
+label{cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0}
+td,th{padding:5px 8px;text-align:right;border-bottom:1px solid var(--border,#b5c3cb)}
+th:first-child{text-align:left}
+#summary{border-left:3px solid #21bfae;padding:6px 10px;background:var(--secondary,#edf3f5);font-size:14px}
+#summary.limit{border-color:#f59748}
+@media(max-width:550px){body{font-size:14px}figure{padding:6px}svg{font-size:20px}button,select{font-size:13px;padding:5px 7px}td,th{padding:4px 2px;font-size:12px}.row,nav{gap:5px}}
+</style>
+<main>
+<h1>E2.8 · Wo braucht die Fuge mehr Punkte?</h1>
+<p>Wir starten mit 500 m Abstand. Wo sich die Ränder zu weit überlappen, halbieren wir den Abstand und berechnen die Kräfte auf beiden Seiten neu. Der Vorschub bleibt dabei gleich.</p>
+<div class="row">
+<label>Fuge <select id="shape"><option value="tip">Vorsprung</option><option value="flat">Gerade</option></select></label>
+<label>Vorschub <select id="drive"><option value="3">3 m</option><option value="1.5">1,5 m</option><option value="0.1">0,1 m</option><option value="0">Entlasten</option></select></label>
+<label>Toleranz <select id="tolerance"><option value="4">4 mm</option><option value="1" selected>1 mm</option><option value=".25">0,25 mm</option><option value=".1">0,1 mm</option></select></label>
+</div>
+<p id="summary" aria-live="polite"></p>
+<nav id="steps" aria-label="Rechenschritt anzeigen"></nav>
+<figure>
+<svg id="mesh" viewBox="0 0 680 342" role="img" aria-label="Ausschnitt beider Netze an der Fuge und Überlappung über die volle Randlänge"></svg>
+<figcaption>Oben siehst du die Netze an der Fuge. Türkise Punkte sind neu. Unten zeigt jeder Bogen die Überlappung zwischen zwei Randpunkten. Grau bleibt das Startprofil zum Vergleich sichtbar. Die gestrichelte Linie zeigt die Toleranz.</figcaption>
+</figure>
+<p id="action"></p>
+<table>
+<thead><tr><th>Messwert</th><th>Start</th><th id="current"></th></tr></thead>
+<tbody id="results"></tbody>
+</table>
+<small>Die Probe misst die Überlappung am gekrümmten Profil bei gleicher ursprünglicher Randkoordinate. Kraft und Kontaktbreite bleiben Schätzungen. Bei 62,5 m endet die Verfeinerung auch dann, wenn noch Fehler übrig sind.</small>
+</main>
+<!-- bundle -->
+</html>

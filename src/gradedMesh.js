@@ -107,6 +107,13 @@ export function gradedMesh(box, contours, target) {
       radii.push(h);
     }
   }
+  const faces = triangulate(nodes, edges, boundary.length);
+  return { nodes, faces, rings, boundary };
+}
+
+// Vorgaben sind zunächst Innenkanten, gefolgt von den gerichteten
+// Außenkanten (falls vorgegeben). Der Rand des Rechtecks ist konvex.
+export function triangulate(nodes, edges, boundaryCount = 0) {
   const del = Delaunator.from(nodes);
   new Constrainautor(del, edges);
   const faces = [],
@@ -121,9 +128,9 @@ export function gradedMesh(box, contours, target) {
       .add(b + ":" + a);
   }
   for (const [i, [a, b]] of edges.entries()) {
-    const internal = i < edges.length - boundary.length;
+    const internal = i < edges.length - boundaryCount;
     if (!directed.has(a + ":" + b) || internal !== directed.has(b + ":" + a))
       throw Error("Falsche Nachbarschaft am Rand");
   }
-  return { nodes, faces, rings, boundary };
+  return faces;
 }

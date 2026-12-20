@@ -51,4 +51,4 @@ g(t) = (1 − t) g₀ + t g₁ − t (1 − t) × (L / 2.000 m)² × 1 m
 
 Sind beide Endlücken null, liegt das Minimum in der Mitte. Bei 250 m ergibt sich −3,90625 mm. Eine Halbierung des Abstands viertelt den Betrag. Bei ungleichen Endlücken prüfen wir auch ein verschobenes Minimum. Das ist eine Diagnose im linearisierten Modell. Sie berücksichtigt keinen endlichen seitlichen Versatz und korrigiert die Kräfte noch nicht.
 
-**Nächste Prüfung** · Die negative Lücke sollte eine örtliche Nachverfeinerung oder einen zusätzlichen Kontakt auslösen. Wir müssen dann das Gleichgewicht erneut lösen und die Wirkung auf die Kräfte messen. Für eine bewegte Kugel, versetzte Vorsprünge und einen langen Verlauf ist das Verfahren noch nicht nachgewiesen.
+**Folgeversuch** · In [E2.8](nachverfeinerung.md) löst die negative Lücke eine örtliche Nachverfeinerung aus. Wir berechnen daraufhin das Gleichgewicht erneut und prüfen die gesamte Fuge. Für eine bewegte Kugel, versetzte Vorsprünge und einen langen Verlauf ist das Verfahren noch offen.
