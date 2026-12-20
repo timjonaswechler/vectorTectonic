@@ -1,3 +1,4 @@
+import { migrationStudy } from "./src/migration.js";
 import { checkEnds, relativeWidth } from "./src/contactEnds.js";
 import { contactRounds } from "./src/contactRounds.js";
 import { contactModel } from "./src/layers.js";
@@ -46,6 +47,10 @@ const meshLicenses = ["delaunator", "@kninnug/constrainautor", "robust-predicate
 await bundle("gradedView", "dreiecksnetz", meshLicenses);
 await bundle("adaptiveView", "nachverfeinerung", meshLicenses);
 await bundle("layerView", "datenlayer", meshLicenses);
+
+await bundle("migrationView", "druckwanderung", [], {
+  MIGRATION_STUDY: JSON.stringify(migrationStudy()),
+});
 
 await writeFile("dist/kontaktmodell.json", JSON.stringify(contactModel(), null, 2));
 

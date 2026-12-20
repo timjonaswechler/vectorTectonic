@@ -39,4 +39,4 @@ Bei der ersten Messung endete eine symmetrische Druckzone bei −308,59 und +300
 
 ## Was bleibt offen?
 
-Die Prozentwerte sind gewählte Vergleichsgrenzen. Die genaue physikalische Lage der Enden ist unbekannt. Für die symmetrische Probe ändern sich die Enden spiegelbildlich. Gleichgerichtete Verschiebungen und getrennte Zonen prüfen wir bisher mit vorgegebenen Intervallen. Ein nächster Versuch könnte eine asymmetrische Fuge unter Last berechnen und die Verschiebung der Druckzone mit dem seitlichen Gleiten des Materials vergleichen.
+Die Prozentwerte sind gewählte Vergleichsgrenzen. Die genaue physikalische Lage der Enden ist unbekannt. Für die symmetrische Probe ändern sich die Enden spiegelbildlich. Gleichgerichtete Verschiebungen und getrennte Zonen prüfen wir bisher mit vorgegebenen Intervallen. [E2.13](druckwanderung.md) untersucht an einer asymmetrisch belasteten Fuge, wie sich die beiden Enden, der Kraftschwerpunkt und einzelne Materialmarken bewegen.

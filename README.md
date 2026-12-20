@@ -18,7 +18,7 @@ npm test
 npm run build
 ```
 
-Der Build erzeugt vierzehn eigenständige HTML-Dateien sowie zwei Materialproben und ein Kontaktmodell als JSON. Öffne für die Kugelkarte `dist/vektorflaechen.html` direkt im Browser. Auf dem Mac geht das mit `open dist/vektorflaechen.html`.
+Der Build erzeugt fünfzehn eigenständige HTML-Dateien sowie zwei Materialproben und ein Kontaktmodell als JSON. Öffne für die Kugelkarte `dist/vektorflaechen.html` direkt im Browser. Auf dem Mac geht das mit `open dist/vektorflaechen.html`.
 
 1. Tippe in der Ausgangslage auf P. Die Ortsabfrage zeigt Kruste K mit Herkunft k1 auf A.
 2. Teile XY bei M und wähle **180. Längengrad**. Beide Umläufe enthalten M in entgegengesetzter Richtung. Der angeklickte Ort liegt jetzt auf B, während P bei K auf A bleibt.
@@ -158,6 +158,16 @@ Die [Vergröberung](src/coarsen.js) schützt die Außenkontur und alle Marken. D
 3. Vergleiche **Runde 3**, **4** und **5**. Die letzten beiden Runden bestätigen die Lage der Druckzone innerhalb der gewählten Grenzen.
 
 [Verfahren und Messwerte](docs/konzept/druckzone.md) · [Prüfung der Enden](src/contactEnds.js) · [Gegenproben](test/contactEnds.test.js)
+
+## E2.13 Druck und Materialbewegung
+
+Öffne nach dem Build `dist/druckwanderung.html`. Auf dem Mac geht das mit `open dist/druckwanderung.html`.
+
+1. Lass die Spitze 2 km rechts der Mitte. Von 0,5 auf 3 m Vorschub wächst die Druckzone links stärker als rechts. Ihr Kraftschwerpunkt wandert nach links. Beide Marken an der Spitze bewegen sich nach rechts.
+2. Wähle **Beide gleich** bei der Steifigkeit. Die Marken bewegen sich jetzt fast gemeinsam. Die Druckverteilung verlagert sich weiterhin.
+3. Setze die Spitze auf **Mittig**. Der Kraftschwerpunkt bleibt stehen, während sich das Material an den Flanken bewegt. Mit **2 km links** spiegelst du die erste Probe.
+
+[Messwerte und Grenzen](docs/konzept/druckwanderung.md) · [Berechnung](src/migration.js) · [Gegenproben](test/migration.test.js)
 
 ## Konzept und offene Fragen
 
