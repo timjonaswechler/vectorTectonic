@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E2.15 · Am freien Rand</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:var(--foreground,#203143);font:15px/1.45 var(--font-sans,system-ui),sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:920px;margin:auto}
+h1{font-size:21px;letter-spacing:-.03em;margin:4px 0}
+p{margin:5px 0 10px}
+button,select{cursor:pointer;font:inherit;border:1px solid var(--border,#b5c3cb);border-radius:7px;color:inherit;background:var(--background,#fff);padding:5px 8px}
+button:hover,select:hover{border-color:#168e8c}
+button[aria-pressed=true]{color:white;background:#08786f;border-color:transparent}
+.row,.legend{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.row{margin:10px 0;font-size:13px}
+label{display:grid;gap:2px;flex:1 1 124px}
+#rounds button{min-width:32px}
+#report{padding:9px 12px;border-left:3px solid #21bfae;background:var(--secondary,#edf3f5);font-size:14px}
+#report.warn{border-color:#e48c45}
+figure{margin:0;background:#0c2434;border-radius:var(--radius,14px);padding:12px;color:#f5fbff}
+.panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.panels section{min-width:0}
+svg{display:block;width:100%;margin:6px 0;fill:white;font:16px system-ui}
+.legend{margin-top:12px;color:#d9e8ef;font-size:12px;gap:6px 14px}
+#scale{display:flex;align-items:center;gap:6px}
+#colors{display:flex}
+#colors i{width:12px;height:9px}
+small,.detail,summary,details{display:block;font-size:13px}
+.detail{color:#d9e8ef}
+summary{cursor:pointer;font-weight:600;display:list-item}
+details{margin-top:9px}
+#remark{font-size:14px;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+th,td{text-align:right;border-bottom:1px solid var(--border,#b5c3cb);padding:4px 6px}
+th:first-child{text-align:left}
+tr.active{background:var(--secondary,#edf3f5);font-weight:600}
+@media(max-width:560px){body{font-size:14px}.row{gap:6px}table{font-size:12px}th,td{padding:5px 2px}.panels{grid-template-columns:1fr}figure{padding:10px}.panels svg{max-width:340px;margin:6px auto}.detail{font-size:12px}}
+</style>
+<main>
+<h1>E2.15 · Wie fein muss das Netz am Rand sein?</h1>
+<p>Platte B endet an der gelben Markierung, A reicht weiter. Wähle Runde 0 und dann die letzte Runde. Das Rechennetz wird am Ende feiner. Die Materialzellen bleiben gleich.</p>
+<div class="row">
+<label>Versatz von B <select id="slide"><option>−5 km</option><option>−3,5 km</option><option>−5,5 km · offen</option></select></label>
+<label>Startabstand <select id="spacing"><option>250 m</option><option selected>125 m</option></select></label>
+<label>Messgröße <select id="field"><option>Druckspannung</option><option>Dickenänderung</option></select></label>
+<label>Materialnetz <select id="material"><option>128 Zellen</option><option selected>512 Zellen</option></select></label>
+</div>
+<div class="row" id="rounds" role="group" aria-label="Runde der örtlichen Verfeinerung"></div>
+<figure>
+<div class="panels">
+<section><b>Rechennetz</b><svg id="mesh" role="img" aria-label="Beide Rechennetze am Rand" viewBox="0 0 340 218"></svg><div class="detail" id="solver"></div></section>
+<section><b>Materialnetz</b><svg id="cells" role="img" aria-label="Flächenmittel auf festen Materialzellen" viewBox="0 0 340 218"></svg><div class="detail" id="average"></div></section>
+</div>
+<figcaption class="legend"><span id="scale"><span id="low"></span><span id="colors"></span><span id="high"></span></span><span style="color:#ffdc6b">◆ Ende von B</span><span id="width"></span></figcaption>
+</figure>
+<div class="row"><label>Ausschnitt <select id="zoom"><option>3 km Breite</option><option>400 m Breite</option></select></label><span id="count"></span></div>
+<p id="report" aria-live="polite"></p>
+<table>
+<thead><tr><th>Runde</th><th>Start 250 m</th><th>Start 125 m</th><th>Differenz</th><th>Vorrunde</th></tr></thead>
+<tbody id="results"></tbody>
+</table>
+<small>Beide Kräfte in GN je Meter Tiefe. Für zwei Runden in Folge müssen der Netzunterschied und die größte Änderung zur Vorrunde jeweils höchstens 1 % betragen.</small>
+<p id="remark"></p>
+<details><summary>Was genau zeigen die Karten?</summary>
+<p>Beide Karten zeigen denselben Ausschnitt in Materialkoordinaten, ausgerichtet am Ende von B. Der schmale Trennstrich dient der Lesbarkeit. Alle Runden gehören zum selben Zeitpunkt bei 3 m Vorschub.</p>
+<p>Die Maxima beziehen sich auf die ganze Platte B. Die Druckspannung wirkt quer zur Fuge. Für jeden Mittelwert zählt der Flächenanteil eines Rechendreiecks in der jeweiligen Materialzelle. Die Dickenänderung folgt aus dem erhaltenen Volumen und der verformten Fläche bei 32 km Ausgangsdicke.</p>
+<p id="volume"></p>
+</details>
+</main>
+<!-- bundle -->
+</html>

@@ -35,4 +35,4 @@ Die [Kontaktrechnung aus E2.14](kontaktwechsel.md) bestimmt für jede Stellung n
 
 ## Welche Fragen bleiben offen?
 
-Die Probe ist eben, reibungsfrei und elastisch. Nach einer Entlastung bleibt keine bleibende Verformung zurück. Der Zeitregler beschreibt einen Versuch und hat keine geologische Zeitskala. Druckfarbe bedeutet hier weder Geländehebung noch Gebirgsbildung. Für die neuen Umrisse gibt es noch keinen Genauigkeitsnachweis über mehrere Netze. Die in E2.14 beobachtete Abweichung am freien Rand ist weiterhin offen.
+Die Probe ist eben, reibungsfrei und elastisch. Nach einer Entlastung bleibt keine bleibende Verformung zurück. Der Zeitregler beschreibt einen Versuch und hat keine geologische Zeitskala. Druckfarbe bedeutet hier weder Geländehebung noch Gebirgsbildung. Für die neuen Umrisse gibt es noch keinen Genauigkeitsnachweis über mehrere Netze. [E2.15](freier-rand.md) prüft den freien Rand der rechteckigen Probe aus E2.14. Im visuellen Prüfstand bleiben die Netze während eines Durchlaufs fest.

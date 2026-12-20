@@ -47,7 +47,7 @@ function pairs(a, b) {
   return locations.map((y) => ({ y, a: weights(a, y), b: weights(b, y) }));
 }
 
-function plate(mesh, side, center) {
+export function slidingPlate(mesh, side, center) {
   const sign = side === "A" ? -1 : 1;
   const fixed = new Map(),
     rim = [];
@@ -77,15 +77,22 @@ export function elasticMargin({ nodes, faces, rim, fixed }, side) {
   const run = (loads) => equilibrium(nodes, triangles, fixed, undefined, loads);
   // Die Antwort auf 1 GN pro Randknoten einmal berechnen. Die
   // Linearität erlaubt das Überlagern auch bei wechselnden Partnern.
-  const response = rim.map((i) => {
+  // Eine lange freie Fuge braucht nur die Einheitslasten der tatsächlich
+  // geprüften Lastpunkte. Die Antworten gelten nur für dieses Netz.
+  const cache = new Map();
+  function response(index) {
+    if (cache.has(index)) return cache.get(index);
+    const i = rim[index];
     const { u, forces, strains } = run(new Map([[2 * i, unit]]));
     let reaction = 0;
     for (const k of fixed.keys()) if (k % 2 === 0) reaction += forces[k];
     // Druck in x positiv, Pa im ebenen Spannungszustand wie E2.3.
     const stress = strains.map((s) => (-young * (s.xx + poisson * s.yy)) / (1 - poisson ** 2));
-    return { u, reaction, stress };
-  });
-  const compliance = (w, v) => interpolate(w, (i) => interpolate(v, (j) => response[i].u[2 * rim[j]]));
+    const result = { u, reaction, stress };
+    cache.set(index, result);
+    return result;
+  }
+  const compliance = (w, v) => interpolate(w, (i) => interpolate(v, (j) => response(j).u[2 * rim[i]]));
   const initial = (w) => interpolate(w, (i) => nodes[rim[i]][0]);
   const edge = (points) =>
     rim.map((i) => ({
@@ -102,7 +109,7 @@ export function elasticMargin({ nodes, faces, rim, fixed }, side) {
     let reaction = 0;
     for (const [i, f] of loads.entries()) {
       if (!f) continue;
-      const r = response[i];
+      const r = response(i);
       reaction += f * r.reaction;
       for (let j = 0; j < u.length; j++) u[j] += f * r.u[j];
       for (let j = 0; j < stress.length; j++) stress[j] += f * r.stress[j];
@@ -122,14 +129,18 @@ export function elasticMargin({ nodes, faces, rim, fixed }, side) {
 // Kraft negativ, nur bis zur ersten Entlastung gehen und dort lösen.
 function contact(rows, A, B, approach) {
   const gap = rows.map((r) => B.initial(r.b) - A.initial(r.a) - approach);
-  const H = rows.map((r) => rows.map((s) => A.compliance(r.a, s.a) + B.compliance(r.b, s.b)));
+  const columns = [];
+  function column(j) {
+    const s = rows[j];
+    return (columns[j] ??= rows.map((r) => A.compliance(r.a, s.a) + B.compliance(r.b, s.b)));
+  }
   const f = rows.map(() => 0),
     active = [];
   for (let iter = 0; iter < 10 * rows.length + 1; iter++) {
     let worst = -gapTolerance,
       next = -1;
     for (let i = 0; i < rows.length; i++) {
-      const g = active.reduce((sum, j) => sum + H[i][j] * f[j], gap[i]);
+      const g = active.reduce((sum, j) => sum + column(j)[i] * f[j], gap[i]);
       if (g < worst) {
         worst = g;
         next = i;
@@ -142,7 +153,7 @@ function contact(rows, A, B, approach) {
     if (active.includes(next)) break;
     active.push(next);
     while (active.length) {
-      const K = active.map((i) => new Map(active.map((j, k) => [k, H[i][j]])));
+      const K = active.map((i) => new Map(active.map((j, k) => [k, column(j)[i]])));
       const trial = solvePositive(
         K,
         active.map((i) => -gap[i]),
@@ -169,8 +180,8 @@ function contact(rows, A, B, approach) {
 export function slidingExperiment({ center = null, spacing = 250 } = {}) {
   if (![null, 0, 2000, -2000].includes(center)) throw Error("Ungültige Lage der Spitze");
   const mesh = gradedContact(solveContact(initialMesh(), { approach: 0 }), spacing);
-  const A = plate(mesh, "A", center),
-    B = plate(mesh, "B", center);
+  const A = slidingPlate(mesh, "A", center),
+    B = slidingPlate(mesh, "B", center);
   const materials = { A: createMaterial("A", center), B: createMaterial("B", center) };
   return function solve({ slide = 0, approach = 3 } = {}) {
     const result = solveSliding(A, B, { slide, approach });

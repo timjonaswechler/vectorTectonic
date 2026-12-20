@@ -1,3 +1,4 @@
+import { freeEdgeStudy, materialMeshes } from "./src/freeEdge.js";
 import { slidingStudy } from "./src/slidingStudy.js";
 import { migrationStudy } from "./src/migration.js";
 import { checkEnds, relativeWidth } from "./src/contactEnds.js";
@@ -49,6 +50,14 @@ await bundle("benchView", "pruefstand", meshLicenses);
 await bundle("gradedView", "dreiecksnetz", meshLicenses);
 await bundle("adaptiveView", "nachverfeinerung", meshLicenses);
 await bundle("layerView", "datenlayer", meshLicenses);
+
+await bundle("freeEdgeView", "freier-rand", [], {
+  FREE_EDGE: JSON.stringify({
+    studies: [-5000, -3500, -5500].map((slide) => freeEdgeStudy(slide)),
+    materialMeshes,
+    limit: limits.force,
+  }),
+});
 
 await bundle("migrationView", "druckwanderung", [], {
   MIGRATION_STUDY: JSON.stringify(migrationStudy()),

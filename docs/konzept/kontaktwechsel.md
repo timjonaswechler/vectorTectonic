@@ -31,7 +31,7 @@ Die Spitze von A liegt bei +2 km. Alle Werte gelten bei 3 m Vorschub und 1 m mec
 | −3.500 m | keines | 14,109 GN | 13,931 GN |
 | −5.000 m | keines | 3,193 GN | 2,790 GN |
 
-Bei −3.500 m unterscheiden sich die Kräfte um **1,26 %**, bei −5.000 m um **12,60 %**, jeweils bezogen auf den größeren Wert vor Rundung. Damit überschreiten diese beiden Fälle die Vergleichsgrenze von 1 % aus [E2.9](../../src/contactStudy.js). Die verbleibende Kraft kommt aus dem Kontakt neben der Spitze. Wie genau die Last am freien Ende aufgelöst ist, muss eine lokale Verfeinerung zeigen.
+Bei −3.500 m unterscheiden sich die Kräfte um **1,26 %**, bei −5.000 m um **12,60 %**, jeweils bezogen auf den größeren Wert vor Rundung. Damit überschreiten diese beiden Fälle die Vergleichsgrenze von 1 % aus [E2.9](../../src/contactStudy.js). Die verbleibende Kraft kommt aus dem Kontakt neben der Spitze. [E2.15](freier-rand.md) untersucht die Kraft und die lokale Druckspannung nach zusätzlicher Verfeinerung am freien Ende.
 
 Eine weitere [Gegenprobe](../../test/sliding.test.js) trennt den Verlust des letzten Kontakts von der Unsicherheit der Kraft. Bei −5.500 m Versatz reicht B nur noch bis −1.500 m. Dort liegt der Rand von A um 3,0625 m zurück. Nach 3 m Vorschub bleiben mindestens 62,5 mm Spalt. Auf beiden Netzen fällt die Kraft auf null, obwohl noch 2,5 km der Ränder einander gegenüberliegen.
 

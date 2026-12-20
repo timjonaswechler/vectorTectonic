@@ -138,7 +138,12 @@ export function recalculate({ material }, sample) {
   return transfer({ material, field }, sample.mesh);
 }
 
-export function transfer({ material, field }, mesh, measure = areas) {
+// Eine optionale Größe pro Lösungsdreieck (z.B. Spannung in Pa) wird
+// nach der Ausgangsfläche gemittelt. Die Werte gehören zu field.patches,
+// auch wenn die Materialkarte schon einmal umgeteilt wurde.
+export function transfer({ material, field }, mesh, measure = areas, values) {
+  if (values && (values.length !== field.patches.length || !values.every(Number.isFinite)))
+    throw Error("Feld passt nicht zum Lösungsnetz");
   if (material.origin !== field.origin) throw Error("Falsche Herkunft");
   const coverage = new Float64Array(field.patches.length);
   let chordArea = 0,
@@ -147,6 +152,7 @@ export function transfer({ material, field }, mesh, measure = areas) {
   const cells = triangles(mesh).map((target) => {
     let reference = 0,
       materialArea = 0,
+      integral = 0,
       current = 0,
       covered = 0;
     for (const [i, patch] of field.patches.entries()) {
@@ -161,7 +167,9 @@ export function transfer({ material, field }, mesh, measure = areas) {
       reference += part.reference;
       // Eine Projektion auf die Kugel ändert die dargestellte Fläche,
       // nicht die Menge des ursprünglichen Materials im Schnittpolygon.
-      materialArea += measure === areas ? part.reference : areas(field, patch, polygon).reference;
+      const weight = measure === areas ? part.reference : areas(field, patch, polygon).reference;
+      materialArea += weight;
+      if (values) integral += weight * values[i];
       current += part.current;
       coverage[i] += flat;
       covered += flat;
@@ -174,7 +182,9 @@ export function transfer({ material, field }, mesh, measure = areas) {
     // Bei gleichmäßiger Ausgangsdicke trägt jede Zelle den Anteil
     // ihrer ursprünglichen Fläche am unveränderten Materialvolumen.
     const volume = material.volume * (materialArea / material.area);
-    return { ...target, ...summary(reference, current, volume) };
+    const cell = { ...target, ...summary(reference, current, volume) };
+    if (values) cell.mean = integral / materialArea;
+    return cell;
   });
   for (const [i, p] of field.patches.entries())
     if (Math.abs(coverage[i] - cross(...p.corners) / 2) > 1e-6)

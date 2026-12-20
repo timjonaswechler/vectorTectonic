@@ -18,7 +18,7 @@ npm test
 npm run build
 ```
 
-Der Build erzeugt siebzehn eigenständige HTML-Dateien sowie zwei Materialproben und ein Kontaktmodell als JSON. Zum Einstieg in die Kontaktversuche öffne den [visuellen Prüfstand](#visueller-prüfstand) mit `open dist/pruefstand.html`. Öffne für die Kugelkarte `dist/vektorflaechen.html` direkt im Browser. Auf dem Mac geht das mit `open dist/vektorflaechen.html`.
+Der Build erzeugt achtzehn eigenständige HTML-Dateien sowie zwei Materialproben und ein Kontaktmodell als JSON. Zum Einstieg in die Kontaktversuche öffne den [visuellen Prüfstand](#visueller-prüfstand) mit `open dist/pruefstand.html`. Öffne für die Kugelkarte `dist/vektorflaechen.html` direkt im Browser. Auf dem Mac geht das mit `open dist/vektorflaechen.html`.
 
 1. Tippe in der Ausgangslage auf P. Die Ortsabfrage zeigt Kruste K mit Herkunft k1 auf A.
 2. Teile XY bei M und wähle **180. Längengrad**. Beide Umläufe enthalten M in entgegengesetzter Richtung. Der angeklickte Ort liegt jetzt auf B, während P bei K auf A bleibt.
@@ -188,6 +188,16 @@ Die [Vergröberung](src/coarsen.js) schützt die Außenkontur und alle Marken. D
 3. Setze **Max. Vorschub** auf **0 m**. Lass den Versuch von Anfang an durchlaufen. B bewegt sich weiter an A vorbei, die Druckfarben und gelben Kontaktpunkte bleiben aus.
 
 [Versuch und Grenzen](docs/konzept/pruefstand.md) · [Berechnung](src/bench.js) · [Karte](src/benchMap.js) · [Gegenproben](test/bench.test.js)
+
+## E2.15 Lokale Verfeinerung am freien Rand
+
+Öffne nach dem Build `dist/freier-rand.html`. Auf dem Mac geht das mit `open dist/freier-rand.html`.
+
+1. Vergleiche bei **−5 km** Runde 0 mit Runde 5. Die beiden Startnetze kommen bei der gesamten Kontaktkraft von 12,60 % auf 0,094 % Unterschied. Alle Runden gehören zum selben Zeitpunkt.
+2. Schalte das **Materialnetz** zwischen 128 und 512 Zellen um. Die mittlere Druckspannung pro Zelle ändert sich, die berechnete Gesamtkraft bleibt gleich. Mit **Dickenänderung** siehst du, wie sich das erhaltene Materialvolumen auf die verformte Fläche verteilt.
+3. Wähle **−5,5 km** als Gegenprobe. Die beiden Ränder bleiben 62,5 mm auseinander. Die Verfeinerung bleibt aus.
+
+[Messwerte und Grenzen](docs/konzept/freier-rand.md) · [Berechnung](src/freeEdge.js) · [Gegenproben](test/freeEdge.test.js)
 
 ## Konzept und offene Fragen
 
