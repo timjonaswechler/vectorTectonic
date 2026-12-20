@@ -37,7 +37,7 @@ export function contactBands(rim) {
   return bands;
 }
 
-function measure(sample) {
+export function measure(sample) {
   const { rim, force, width, A, B, mesh } = sample;
   const bands = contactBands(rim);
   const length = bands.reduce((sum, b) => sum + b.to - b.from, 0);
@@ -64,13 +64,13 @@ function measure(sample) {
 // Separate Gegenprobe zur Abtastung. Ausschließlich an Übergängen
 // zwischen belastet und frei die Randkante und ihr Dreieck halbieren.
 // Die Innenpunkte und alle anderen Dreiecke behalten ihre Lage.
-export function splitTransitions({ mesh, rim }) {
+export function splitTransitions({ mesh, rim }, floor = minSpacing) {
   const nodes = mesh.nodes.slice(),
     faces = mesh.faces.slice();
   for (let i = 1; i < rim.length; i++) {
     const a = rim[i - 1],
       b = rim[i];
-    if (loaded(a) === loaded(b) || b.y - a.y <= minSpacing) continue;
+    if (loaded(a) === loaded(b) || b.y - a.y <= floor) continue;
     // a.a und b.a sind die x-Freiheitsgrade von A (zwei pro Knoten).
     const left = a.a / 2,
       right = b.a / 2;
@@ -97,7 +97,7 @@ const levels = [
   [125, 0.001],
   [62.5, 0.00025],
 ];
-export function contactStudy({ center = 0, approach = 3 } = {}) {
+export function contactSamples({ center = 0, approach = 3 } = {}) {
   const options = { center, approach };
   let previous = initialMesh();
   const coarse = solveContact(previous, options);
@@ -105,21 +105,32 @@ export function contactStudy({ center = 0, approach = 3 } = {}) {
     const local = adaptiveContact({ ...options, tolerance });
     if (local.status !== "reached") throw Error("Profilziel der Messreihe verfehlt");
     const mesh = gradedContact(coarse, spacing);
-    const edge = measure(solveContact(mesh, options));
+    const edge = solveContact(mesh, options);
     // Voriges Vergleichsnetz überall vierteln. Dadurch erhalten beide
     // Netze exakt dieselben Randpunkte, aber unterschiedliche Innenknoten.
-    const interior = measure(solveContact(subdivideAll(previous), options));
+    const interior = solveContact(subdivideAll(previous), options);
     previous = mesh;
     if (edge.rim.length !== interior.rim.length || edge.rim.some((p, i) => p.y !== interior.rim[i].y))
       throw Error("Abweichende Randkoordinaten");
-    const sample = local.steps.at(-1).sample;
-    const rows = [measure(sample), edge, interior];
+    return { spacing, tolerance, samples: [local.steps.at(-1).sample, edge, interior] };
+  });
+  return { options, stages };
+}
+
+export function contactStudy(options) {
+  return summarizeContact(contactSamples(options));
+}
+
+export function summarizeContact({ options, stages: inputs }) {
+  const stages = inputs.map(({ spacing, tolerance, samples }) => {
+    const sample = samples[0];
+    const rows = samples.map(measure);
     const split = splitTransitions(sample);
     const probe =
       split.nodes.length > sample.mesh.nodes.length ? measure(solveContact(split, options)) : null;
     return { spacing, tolerance, rows, spread: spread(rows), probe };
   });
-  return { center, approach, stages, ...assess(stages) };
+  return { ...options, stages, ...assess(stages) };
 }
 
 export function assess(stages) {

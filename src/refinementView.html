@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E2.10 · Lastübergänge und Hinterland</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:var(--foreground,#203143);font:15px/1.45 var(--font-sans,system-ui),sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:820px;margin:auto}
+p{margin:6px 0 10px}
+h1{font-size:20px;margin:6px 0}
+h2{font-size:16px;margin:14px 0 4px}
+.row{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin:9px 0}
+label,small,figcaption{font-size:13px}
+select,button{cursor:pointer;font:inherit;color:inherit;border:1px solid var(--border,#b5c3cb);background:var(--background,#fff);border-radius:7px;padding:5px 7px}
+button{border:none;background:none;text-align:left;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:right;border-bottom:1px solid var(--border,#b5c3cb);padding:5px 7px}
+th:first-child{text-align:left}
+tbody th{padding:2px 0}
+tbody tr{cursor:pointer}
+tbody tr:hover,tbody tr.active{background:var(--secondary,#edf3f5)}
+.active button{box-shadow:inset 3px 0 #20b49f}
+.fail{color:var(--destructive,#b44721);font-weight:bold}
+#message{padding:8px 12px;border-left:3px solid #21bfae;background:var(--secondary,#edf3f5)}
+#message.warn{border-color:#f59748}
+figure{margin:0;background:#102234;color:#dcebf6;padding:10px 14px;border-radius:var(--radius,14px)}
+svg{width:100%;display:block;fill:#edf5ff;font:15px system-ui}
+figcaption{margin-top:5px}
+#values{font-size:14px}
+@media(max-width:550px){body{font-size:14px}figure{padding:8px}svg{font-size:20px}table,figcaption{font-size:12px}th,td{padding:5px 2px}button{padding:5px 6px}.row{gap:6px}}
+</style>
+<main>
+<h1>E2.10 · Wo helfen zusätzliche Punkte?</h1>
+<div class="row"><label>Lastfall <select id="load">
+<option>Vorsprung · 3 m</option><option>Vorsprung · 1,5 m</option><option>Vorsprung · 0,1 m</option><option>Gerade · 3 m</option><option>Entlastet</option>
+</select></label></div>
+<p id="message" aria-live="polite"></p>
+<small>Jede Zeile vergleicht drei Netze auf zwei Stufen. Angegeben ist jeweils der größte Unterschied. Ziel sind höchstens 1 % bei der Kraft und 125 m bei der Breite. Das Profil prüft die Überlappung zwischen Randpunkten.</small>
+<table>
+<thead><tr><th>Verfeinerung</th><th>Kraft</th><th>Breite</th><th>Profil</th></tr></thead>
+<tbody id="results"></tbody>
+</table>
+<h2>Welche Punkte kommen hinzu?</h2>
+<small>Wähle oben eine Zeile. Links siehst du die Ausgangsdreiecke einer Seite, rechts einen Abschnitt der Fuge vor und nach der Rechnung.</small>
+<div class="row">
+<label>Ausgangsnetz <select id="mesh"><option>Örtlich</option><option>Rand</option><option>Innen fein</option></select></label>
+<label>Stufe <select id="level"><option>125 m</option><option selected>62,5 m</option></select></label>
+</div>
+<figure>
+<svg id="map" role="img" aria-label="Neue Punkte auf der Materialkarte und drucktragende Knoten auf einer Flanke"></svg>
+<figcaption id="caption"></figcaption>
+</figure>
+<p id="values"></p>
+<p id="delta"></p>
+<small>Die Stufe bezeichnet den Abstand auf dem durchgehend abgetasteten Rand. Im örtlichen Netz variieren die Abstände. Alle Rechnungen gelten für denselben Zeitpunkt und 1 m Tiefe.</small>
+</main>
+<!-- bundle -->
+</html>

@@ -1,7 +1,7 @@
 // Die Spitzen beider Dreiecke referenzieren dieselben Knoten. Die
 // ungerichtete Kante wird nur einmal geteilt, auch bei umgekehrtem Umlauf.
-const key = (i, j) => (i < j ? i + ":" + j : j + ":" + i);
-const edges = (face) => face.map((a, i) => key(a, face[(i + 1) % 3]));
+export const edgeKey = (i, j) => (i < j ? i + ":" + j : j + ":" + i);
+const edges = (face) => face.map((a, i) => edgeKey(a, face[(i + 1) % 3]));
 
 // Heuristik für eine Verfeinerungsstufe. Die Frobeniusnorm berücksichtigt
 // beide Scheranteile und ist unabhängig von der Wahl der Koordinatenachsen.
@@ -50,19 +50,25 @@ export function refine({ nodes, faces }, marked) {
       if (trio.filter((k) => split.has(k)).length === 2) for (const edge of trio) split.add(edge);
   } while (previous !== split.size);
 
+  return refineEdges({ nodes, faces }, split);
+}
+
+export function refineEdges({ nodes, faces }, split) {
   const points = nodes.slice(),
     children = [],
     midpoints = new Map();
   function half(i, j) {
-    const edge = key(i, j);
+    const edge = edgeKey(i, j);
     if (!midpoints.has(edge)) {
       midpoints.set(edge, points.length);
       points.push(nodes[i].map((v, d) => (v + nodes[j][d]) / 2));
     }
     return midpoints.get(edge);
   }
-  for (const [i, face] of faces.entries()) {
-    const k = sides[i].findIndex((edge) => split.has(edge));
+  for (const face of faces) {
+    const marked = edges(face).map((edge) => split.has(edge));
+    const count = marked.filter(Boolean).length;
+    const k = count === 2 ? (marked.indexOf(false) + 1) % 3 : marked.indexOf(true);
     if (k < 0) {
       children.push(face);
       continue;
@@ -71,8 +77,16 @@ export function refine({ nodes, faces }, marked) {
       b = face[(k + 1) % 3],
       c = face[(k + 2) % 3],
       ab = half(a, b);
-    if (!split.has(key(b, c))) {
+    if (count === 1) {
       children.push([a, ab, c], [ab, b, c]);
+    } else if (count === 2) {
+      // Bei vorgegebener dritter Kante (z.B. Kontaktfuge) bleibt
+      // ein Viereck. Seine kürzere Diagonale vermeidet lange Fächer.
+      const bc = half(b, c);
+      const distance = (i, j) => Math.hypot(points[i][0] - points[j][0], points[i][1] - points[j][1]);
+      children.push([ab, b, bc]);
+      if (distance(a, bc) < distance(c, ab)) children.push([a, ab, bc], [a, bc, c]);
+      else children.push([a, ab, c], [ab, bc, c]);
     } else {
       const bc = half(b, c),
         ca = half(c, a);

@@ -14,7 +14,7 @@ Wir beginnen mit der [ebenen Kontaktprobe](vorsprung.md) und dem abgestuften Net
 4. Beide Seiten erhalten dieselben neuen Randkoordinaten. Hinter den Enden der geteilten Strecke setzen wir im Abstand einer halben ursprünglichen Kantenlänge weitere Stützpunkte, sofern dort Platz ist. Alle bisherigen Materialkoordinaten bleiben erhalten. Die Punkte kommen örtlich hinzu. Die [Triangulierung](../../src/gradedMesh.js) und die [Gleichgewichtsrechnung](../../src/bilateral.js) laufen für das ganze Versuchsgebiet erneut.
 5. Wir prüfen wieder die **gesamte Fuge**. Mit der neuen Lastverteilung kann eine andere Stelle die Toleranz überschreiten. Erfüllen alle Abschnitte die Vorgabe, endet die Rechnung erfolgreich. Sind alle verbleibenden Überschreitungen am kleinsten erlaubten Abstand angelangt, meldet der Versuch das verfehlte Ziel und den Restfehler.
 
-Die voreingestellte Toleranz von 1 mm und der Mindestabstand von 62,5 m sind Versuchsparameter. Die Untergrenze begrenzt die Größe der dichten Gleichungssysteme. Bei 500 m Startabstand kann ein einzelner Abschnitt dreimal halbiert werden. Weitere Runden an anderen Stellen sind möglich.
+Die voreingestellte Toleranz von 1 mm und der Mindestabstand von 62,5 m sind Versuchsparameter. Die Untergrenze begrenzt die Größe der Gleichungssysteme. Bei 500 m Startabstand kann ein einzelner Abschnitt dreimal halbiert werden. Weitere Runden an anderen Stellen sind möglich.
 
 ## Messung am mittigen Vorsprung
 

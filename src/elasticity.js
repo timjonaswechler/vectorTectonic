@@ -1,5 +1,4 @@
 // Kleine ebene Versuche, SI-Einheiten. Je Knoten folgen x und y aufeinander.
-const matrix = (n) => Array.from({ length: n }, () => new Float64Array(n));
 
 // Lineares Dreieck mit konstanter Dehnung, ebener Spannungszustand.
 // Jede Spalte von B enthält [εxx, εyy, 2εxy] für einen Freiheitsgrad.
@@ -18,30 +17,34 @@ function assemble(K, nodes, { corners, young, poisson: nu, thickness }) {
   }
   const scale = (((thickness * twiceArea) / 2) * young) / (1 - nu * nu);
   for (const [i, x, y, s] of columns)
-    for (const [j, u, v, t] of columns)
-      K[i][j] += scale * (x * (u + nu * v) + y * (v + nu * u) + (s * t * (1 - nu)) / 2);
+    for (const [j, u, v, t] of columns) {
+      const term = scale * (x * (u + nu * v) + y * (v + nu * u) + (s * t * (1 - nu)) / 2);
+      K[i].set(j, (K[i].get(j) ?? 0) + term);
+    }
   return columns;
 }
 
-// Nach dem Festlegen der Starrkörperbewegungen ist die freie Matrix positiv
-// definit. Gauß-Elimination ohne Pivotwechsel für diese kleinen, dichten Systeme.
-function solve(K, rhs) {
+// Die freie Matrix ist nach dem Festlegen der Starrkörperbewegungen
+// positiv definit. Ohne Pivotwechsel bleibt die Bandbreite bei der
+// Elimination erhalten. Spalte j steht in Zeile i bei w + j − i.
+function solve(K, rhs, w) {
   for (let i = 0; i < K.length; i++) {
-    if (!(K[i][i] > 0)) throw Error("Keine eindeutige elastische Lösung");
-    // Symmetrie des verbleibenden Systems. Außerhalb der letzten
-    // belegten Spalte ändert dieser Eliminationsschritt keine Einträge.
-    let last = K.length - 1;
-    while (last > i && !K[i][last] && !K[last][i]) last--;
+    const row = K[i];
+    if (!(row[w] > 0)) throw Error("Keine eindeutige elastische Lösung");
+    let last = Math.min(K.length - 1, i + w);
+    while (last > i && !row[w + last - i] && !K[last][w + i - last]) last--;
     for (let j = i + 1; j <= last; j++) {
-      if (!K[j][i]) continue;
-      const scale = K[j][i] / K[i][i];
-      for (let k = i + 1; k <= last; k++) K[j][k] -= scale * K[i][k];
+      const other = K[j];
+      if (!other[w + i - j]) continue;
+      const scale = other[w + i - j] / row[w];
+      for (let k = i + 1; k <= last; k++) other[w + k - j] -= scale * row[w + k - i];
       rhs[j] -= scale * rhs[i];
     }
   }
   for (let i = K.length - 1; i >= 0; i--) {
-    for (let j = i + 1; j < K.length; j++) rhs[i] -= K[i][j] * rhs[j];
-    rhs[i] /= K[i][i];
+    const last = Math.min(K.length - 1, i + w);
+    for (let j = i + 1; j <= last; j++) rhs[i] -= K[i][w + j - i] * rhs[j];
+    rhs[i] /= K[i][w];
   }
   return rhs;
 }
@@ -61,7 +64,7 @@ export function equilibrium(
   loads = new Map(),
   offset = new Map(),
 ) {
-  const K = matrix(2 * nodes.length);
+  const K = Array.from({ length: 2 * nodes.length }, () => new Map());
   const elements = triangles.map((triangle) => assemble(K, nodes, triangle));
   // Benachbarte Zeilen des Netzes gemeinsam eliminieren. Neue Knoten
   // werden in Verfeinerungsreihenfolge angehängt, liegen aber oft weit
@@ -79,22 +82,30 @@ export function equilibrium(
 
     return free.get(id);
   });
-  const reduced = matrix(free.size);
+  // Nur benachbarte Knoten koppeln. Erst nach dem Zusammenfassen der
+  // Kontaktpaare steht fest, wie weit sie in der freien Matrix auseinanderliegen.
+  // Aufsteigende Spalten bewahren die Summationsfolge der dichten Rechnung.
+  const columns = K.map((row) => [...row.keys()].sort((a, b) => a - b));
+  let w = 0;
+  for (const [i, cols] of columns.entries())
+    if (indices[i] >= 0)
+      for (const j of cols) if (indices[j] >= 0) w = Math.max(w, Math.abs(indices[i] - indices[j]));
+  const reduced = Array.from({ length: free.size }, () => new Float64Array(2 * w + 1));
   const rhs = new Float64Array(free.size);
   for (const [i, row] of K.entries()) {
     const r = indices[i];
     if (r < 0) continue;
     rhs[r] += loads.get(i) ?? 0;
-    for (const [j, value] of offset) rhs[r] -= row[j] * value;
-    for (let j = 0; j < row.length; j++) {
+    for (const [j, value] of offset) rhs[r] -= (row.get(j) ?? 0) * value;
+    for (const j of columns[i]) {
       const col = indices[j];
-      if (col < 0) rhs[r] -= row[j] * prescribed.get(j);
-      else reduced[r][col] += row[j];
+      if (col < 0) rhs[r] -= row.get(j) * prescribed.get(j);
+      else reduced[r][w + col - r] += row.get(j);
     }
   }
-  const solution = solve(reduced, rhs);
+  const solution = solve(reduced, rhs, w);
   const u = indices.map((r, i) => (r < 0 ? prescribed.get(i) : solution[r] + (offset.get(i) ?? 0)));
-  const forces = K.map((row) => row.reduce((sum, k, j) => sum + k * u[j], 0));
+  const forces = K.map((row, i) => columns[i].reduce((sum, j) => sum + row.get(j) * u[j], 0));
   const strains = elements.map((columns) => {
     let xx = 0,
       yy = 0,

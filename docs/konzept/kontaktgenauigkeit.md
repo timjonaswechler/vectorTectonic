@@ -44,4 +44,4 @@ Vor der Messung haben wir für diesen Versuch 1 % Kraftunterschied und 125 m Bre
 
 **Was gesichert ist** · Bei gerader Fuge ergeben sich die analytischen 7,5 MPa über 8 km Breite und damit 60 GN. Nach Entlastung bleiben beide Größen null. Am Vorsprung kennen wir die exakte Lösung nicht. Die Streuung zeigt die Empfindlichkeit gegenüber dem Netz. Sie ist keine Fehlerschranke für den tatsächlichen Kontakt.
 
-**Nächste Prüfung** · Vor einer Nutzung als Auslöser geologischer Ereignisse sollten wir die Übergänge und die Verformung im Inneren gezielt nachverfeinern und beide Messgrößen erneut prüfen. Eine Aussage über seitliches Gleiten oder über Kontaktkräfte auf der Kugel liefert diese ebene Probe noch nicht.
+**Folgeversuch** · [E2.10](lastuebergaenge.md) prüft die gezielte Verfeinerung der Lastübergänge und des Inneren bei unveränderten Vergleichsgrenzen. Eine Aussage über seitliches Gleiten oder über Kontaktkräfte auf der Kugel liefert diese ebene Probe noch nicht.

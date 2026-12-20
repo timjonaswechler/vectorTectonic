@@ -47,7 +47,7 @@ function balance(intervals, violations) {
 
 // Toleranz in m bei unverändertem Vorschub ab Erstkontakt. Jeder Durchgang
 // löst erneut das vollständige elastische Gleichgewicht beider Seiten.
-// Mit der dichten Steifigkeitsmatrix beschränken wir diese Probe auf
+// Für den Vergleich beschränken wir diese Probe auf
 // drei Halbierungen ab 500 m bzw. die gleiche Untergrenze von 62,5 m.
 export function adaptiveContact({ tolerance = 0.001, spacing = 500, ...options } = {}) {
   if (!Number.isFinite(tolerance) || tolerance <= 0) throw Error("Ungültige Toleranz");

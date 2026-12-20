@@ -18,7 +18,7 @@ npm test
 npm run build
 ```
 
-Der Build erzeugt elf eigenständige HTML-Dateien sowie zwei Materialproben und ein Kontaktmodell als JSON. Öffne für die Kugelkarte `dist/vektorflaechen.html` direkt im Browser. Auf dem Mac geht das mit `open dist/vektorflaechen.html`.
+Der Build erzeugt zwölf eigenständige HTML-Dateien sowie zwei Materialproben und ein Kontaktmodell als JSON. Öffne für die Kugelkarte `dist/vektorflaechen.html` direkt im Browser. Auf dem Mac geht das mit `open dist/vektorflaechen.html`.
 
 1. Tippe in der Ausgangslage auf P. Die Ortsabfrage zeigt Kruste K mit Herkunft k1 auf A.
 2. Teile XY bei M und wähle **180. Längengrad**. Beide Umläufe enthalten M in entgegengesetzter Richtung. Der angeklickte Ort liegt jetzt auf B, während P bei K auf A bleibt.
@@ -128,6 +128,16 @@ Die [Vergröberung](src/coarsen.js) schützt die Außenkontur und alle Marken. D
 3. Wähle unten **Ganzer Rand**. Erst jetzt erhöht sich die Nummer der Rechnung. Vergleiche die Kontaktbreite und wähle anschließend **Entlasten**.
 
 [Welche Daten bleiben erhalten?](docs/konzept/datenlayer.md) · [Datenlayer](src/layers.js) · [Gegenproben](test/layers.test.js)
+
+## E2.10 Lastübergänge und Verformung im Inneren
+
+Öffne nach dem Build `dist/lastuebergaenge.html`. Auf dem Mac geht das mit `open dist/lastuebergaenge.html`. Der Build berechnet auch die zusätzlichen Gleichgewichtslagen und kann deshalb etwas länger dauern.
+
+1. Wähle **Vorsprung · 3 m**. Vergleiche **Nur Übergänge** und **Beides**. Links siehst du die neuen Punkte im Ausgangsnetz. Rechts kannst du ablesen, bis wohin die Fuge Druck trägt.
+2. Wähle **Vorsprung · 1,5 m**, **Örtlich**, **125 m** und **Nur Inneres**. Die Kontaktzone wird breiter und die Überlappung überschreitet das Profilziel von 1 mm. Wechsle auf **Beides** und prüfe die Überlappung erneut.
+3. Bei **Vorsprung · 0,1 m** bleibt der Breitenunterschied mit beiden Verfeinerungen unter 125 m. Die Kraft streut weiterhin um mehr als 1 %. Vergleiche die drei Ausgangsnetze.
+
+[Verfahren und Messwerte](docs/konzept/lastuebergaenge.md) · [Berechnung](src/contactRefinement.js) · [Gegenproben](test/contactRefinement.test.js)
 
 ## Konzept und offene Fragen
 

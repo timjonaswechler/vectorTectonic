@@ -1,5 +1,6 @@
 import { contactModel } from "./src/layers.js";
-import { contactStudy, limits } from "./src/contactStudy.js";
+import { refinementStudy } from "./src/contactRefinement.js";
+import { contactSamples, summarizeContact, limits } from "./src/contactStudy.js";
 import { bilateral } from "./src/bilateral.js";
 import { compact } from "./src/coarsen.js";
 import { materialState } from "./src/material.js";
@@ -52,11 +53,15 @@ for (const side of ["A", "B"]) {
   await writeFile("dist/kruste-" + side + ".json", json);
 }
 
-// E2.9 braucht viele vollständige Gleichgewichtslösungen. Die Ansicht
-// erhält bei jedem Build frisch berechnete Messwerte und bleibt offline.
-const studies = [{}, { approach: 1.5 }, { approach: 0.1 }, { center: null }, { approach: 0 }].map(
-  contactStudy,
+// E2.9 und E2.10 nutzen dieselben Ausgangslösungen. Beide Ansichten
+// erhalten bei jedem Build frisch berechnete Messwerte und bleiben offline.
+const samples = [{}, { approach: 1.5 }, { approach: 0.1 }, { center: null }, { approach: 0 }].map(
+  contactSamples,
 );
+const studies = samples.map(summarizeContact);
 await bundle("studyView", "kontaktgenauigkeit", [], {
   CONTACT_STUDY: JSON.stringify({ studies, limits }),
+});
+await bundle("refinementView", "lastuebergaenge", [], {
+  REFINEMENT_STUDY: JSON.stringify({ studies: samples.map(refinementStudy), limits }),
 });
