@@ -79,10 +79,10 @@ export function compareForces(rows, previous) {
   return { spread, change, pass: spread <= limits.force && change !== null && change <= limits.force };
 }
 
-// Dieselbe Gleichgewichtslage auf beiden Startnetzen. Nach zwei
-// bestandenen Runden anhalten, spätestens nach sechs Halbierungen.
-// Eine offene Fuge lässt sich schon ohne zusätzliche Punkte feststellen.
-export function freeEdgeStudy(slide, center = 2000) {
+// E2.15 und E2.16 verwenden dieselben Gleichgewichtslagen. Der Abbruch
+// nach stabiler Gesamtkraft gilt nur für die Kraftstudie.
+const maxRounds = 6;
+export function* freeEdgeRounds(slide, center = 2000) {
   const drive = { slide, center, approach: 3 };
   const materials = { A: createMaterial("A", center), B: createMaterial("B", center) };
   const base = solveContact(initialMesh(), { approach: 0 });
@@ -90,19 +90,14 @@ export function freeEdgeStudy(slide, center = 2000) {
     const mesh = gradedContact(base, spacing);
     return { A: mesh, B: mesh, materials, spacing };
   });
-  const history = [];
-  function result(status) {
-    return { slide, center, history, status };
-  }
-  for (let round = 0; round <= 6; round++) {
+  let previous;
+  for (let round = 0; round <= maxRounds; round++) {
     const samples = runs.map((run) => measure(run, drive));
-    const previous = history.at(-1);
     const rows = samples.map((s) => s.row);
-    const check = compareForces(rows, previous?.rows);
-    history.push({ rows, ...check });
-    if (rows.every((r) => !r.contacts.length)) return result("unloaded");
-    if (check.pass && previous?.pass) return result("stable");
-    if (round === 6) break;
+    yield { rows, ...compareForces(rows, previous) };
+    previous = rows;
+    if (rows.every((r) => !r.contacts.length)) return;
+    if (round === maxRounds) break;
     let changed = false;
     for (const [i, run] of runs.entries()) {
       for (const side of ["A", "B"]) {
@@ -111,7 +106,21 @@ export function freeEdgeStudy(slide, center = 2000) {
         run[side] = mesh;
       }
     }
-    if (!changed) return result("noLoadedEnd");
+    if (!changed) return;
   }
-  return result("limit");
+}
+
+export function freeEdgeStudy(slide, center = 2000) {
+  return { slide, center, ...forceResult(freeEdgeRounds(slide, center)) };
+}
+
+export function forceResult(rounds) {
+  const history = [];
+  for (const step of rounds) {
+    history.push(step);
+    if (step.rows.every((r) => !r.contacts.length))
+      return { history, status: "unloaded" };
+    if (step.pass && history.at(-2)?.pass) return { history, status: "stable" };
+  }
+  return { history, status: history.length === maxRounds + 1 ? "limit" : "noLoadedEnd" };
 }

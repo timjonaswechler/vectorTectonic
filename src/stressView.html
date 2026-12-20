@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E2.16 · Messflächen am freien Rand</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7f8;color:#152f40;font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:920px;margin:auto;padding:20px}
+h1{font-size:clamp(22px,4vw,30px);letter-spacing:-.04em;margin:4px 0}
+p{margin:5px 0 12px}
+header{color:#006e68;font-weight:700;letter-spacing:.08em;font-size:12px}
+nav{display:flex;align-items:end;gap:14px;flex-wrap:wrap;margin:16px 0}
+label{display:grid;gap:3px;font-size:13px;font-weight:600;flex:1}
+select,button{cursor:pointer;background:white;font:inherit;color:inherit;border:1px solid #b9c9d1;border-radius:6px;padding:6px}
+button{min-width:32px}
+button[aria-pressed=true]{color:white;background:#06736b;border-color:#06736b}
+button:hover,select:hover{border-color:#06736b}
+figure{margin:0;border-radius:14px;background:#0d2636;color:#f1fafc;padding:18px}
+.panels{display:grid;grid-template-columns:1fr 1.75fr;gap:24px;align-items:center}
+svg{display:block;width:100%;fill:#d7e7ef;font:13px system-ui}
+#map{border-radius:4px}
+#chart{margin:10px 0}
+figcaption,.note,summary{font-size:13px}
+figcaption{color:#c0d3de;margin-top:12px}
+.key{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px;font-size:14px;font-weight:600}
+.mean{color:#58e6ce}.peak{color:#ffac73}
+#rounds{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px}
+#report{padding:10px 14px;border-left:4px solid #088575;background:#e1f3ee;margin-top:14px}
+#report.warn{background:#ffefd6;border-color:#d77e24}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:6px;text-align:right;border-bottom:1px solid #d5e0e5}
+th:first-child{text-align:left}
+.active{background:#deebef;font-weight:700}
+.note{margin-top:10px;color:#476271}
+@media(max-width:620px){
+main{padding:12px}nav{gap:9px}figure{padding:12px}.panels{grid-template-columns:1fr;gap:16px}
+#map{width: min(100%,235px);margin:auto}table{font-size:12px}td,th{padding:5px 2px}
+.key{font-size:13px}#rounds{gap:4px}button{min-width:29px}body{font-size:14px}
+}
+</style>
+<main>
+<header>VEKTORTEKTONIK · E2.16</header>
+<h1>Wie viel Druck trägt dieselbe Ecke?</h1>
+<p>Wähle Runde 0 und dann Runde 6. Das Netz wird feiner, der weiße Rahmen bleibt am selben Materialstück. Alle Runden zeigen denselben Zeitpunkt.</p>
+<nav aria-label="Versuchsparameter">
+<label>Versatz von B<select id="slide"></select></label>
+<label>Quadratseite<select id="length"></select></label>
+<div id="rounds" role="group" aria-label="Verfeinerungsrunde"></div>
+</nav>
+<figure>
+<div class="panels">
+<svg id="map" viewBox="0 0 625 625" role="img" aria-label="Ecke von Platte B mit Messquadrat"></svg>
+<div>
+<div class="key"><span class="peak" id="peak"></span><span class="mean" id="mean"></span></div>
+<svg id="chart" viewBox="0 0 410 190" role="img" aria-label="Verlauf von Spitze und Flächenmittel in Megapascal"></svg>
+<div class="key"><span id="caption"></span><span>Startnetz 125 m</span></div>
+</div>
+</div>
+<figcaption>Platte B · 625 m breiter Ausschnitt am freien Ende. Die Fuge verläuft links. Je wärmer die Farbe, desto höher die Druckspannung. Die Spitze gehört zum am stärksten gedrückten Dreieck im Rahmen. Das Mittel berücksichtigt alle Flächenanteile im Rahmen.</figcaption>
+</figure>
+<p id="report" aria-live="polite"></p>
+<table>
+<thead><tr><th>Runde</th><th>Start 250 m<br>MPa</th><th>Start 125 m<br>MPa</th><th>Netz­unterschied</th><th>Änderung zur<br>Vorrunde</th></tr></thead>
+<tbody id="results"></tbody>
+</table>
+<p class="note">Die Tabelle vergleicht die Flächenmittel beider Startnetze. Für zwei aufeinanderfolgende Runden müssen der Netzunterschied und die größere Änderung zur Vorrunde jeweils höchstens 1 % betragen. Das prüft die Rechnung mit Testwerten. Eine geologische Grenze ist damit nicht festgelegt.</p>
+</main>
+<!-- bundle -->
+</html>

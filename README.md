@@ -18,7 +18,7 @@ npm test
 npm run build
 ```
 
-Der Build erzeugt achtzehn eigenständige HTML-Dateien sowie zwei Materialproben und ein Kontaktmodell als JSON. Zum Einstieg in die Kontaktversuche öffne den [visuellen Prüfstand](#visueller-prüfstand) mit `open dist/pruefstand.html`. Öffne für die Kugelkarte `dist/vektorflaechen.html` direkt im Browser. Auf dem Mac geht das mit `open dist/vektorflaechen.html`.
+Der Build erzeugt neunzehn eigenständige HTML-Dateien sowie zwei Materialproben und ein Kontaktmodell als JSON. Zum Einstieg in die Kontaktversuche öffne den [visuellen Prüfstand](#visueller-prüfstand) mit `open dist/pruefstand.html`. Öffne für die Kugelkarte `dist/vektorflaechen.html` direkt im Browser. Auf dem Mac geht das mit `open dist/vektorflaechen.html`.
 
 1. Tippe in der Ausgangslage auf P. Die Ortsabfrage zeigt Kruste K mit Herkunft k1 auf A.
 2. Teile XY bei M und wähle **180. Längengrad**. Beide Umläufe enthalten M in entgegengesetzter Richtung. Der angeklickte Ort liegt jetzt auf B, während P bei K auf A bleibt.
@@ -198,6 +198,16 @@ Die [Vergröberung](src/coarsen.js) schützt die Außenkontur und alle Marken. D
 3. Wähle **−5,5 km** als Gegenprobe. Die beiden Ränder bleiben 62,5 mm auseinander. Die Verfeinerung bleibt aus.
 
 [Messwerte und Grenzen](docs/konzept/freier-rand.md) · [Berechnung](src/freeEdge.js) · [Gegenproben](test/freeEdge.test.js)
+
+## E2.16 Druckspannung auf festen Messflächen
+
+Öffne nach dem Build `dist/messflaechen.html` mit `open dist/messflaechen.html`.
+
+1. Lass **−5 km** und **250 m** eingestellt. Wechsle von Runde 0 zu Runde 6. Der weiße Rahmen bleibt gleich groß. Die orange Kurve zeigt die Spitze im Rahmen, die türkise das Flächenmittel.
+2. Wechsle zu **500 m**. Trotz kleiner Änderungen zur Vorrunde verfehlt das Mittel den Vergleich zwischen den Netzen. Bei **−3,5 km** erfüllen alle drei Messflächen das Prüfziel.
+3. Bei **−5,5 km** bleibt die Fuge offen. Beide Netze liefern null Druckspannung.
+
+[Messwerte und Grenzen](docs/konzept/messflaechen.md) · [Berechnung](src/stressWindows.js) · [Gegenproben](test/stressWindows.test.js)
 
 ## Konzept und offene Fragen
 

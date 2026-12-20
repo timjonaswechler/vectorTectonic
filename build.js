@@ -1,4 +1,6 @@
-import { freeEdgeStudy, materialMeshes } from "./src/freeEdge.js";
+import { freeEdgeRounds, forceResult, materialMeshes } from "./src/freeEdge.js";
+import { stressStudy, stressLimit } from "./src/stressWindows.js";
+import { size } from "./src/specimen.js";
 import { slidingStudy } from "./src/slidingStudy.js";
 import { migrationStudy } from "./src/migration.js";
 import { checkEnds, relativeWidth } from "./src/contactEnds.js";
@@ -51,12 +53,29 @@ await bundle("gradedView", "dreiecksnetz", meshLicenses);
 await bundle("adaptiveView", "nachverfeinerung", meshLicenses);
 await bundle("layerView", "datenlayer", meshLicenses);
 
+// Ein Satz Lösungen für beide Prüfungen. E2.15 zeigt nur die Runden
+// bis zum Kraftkriterium, E2.16 wertet auch die folgenden Runden aus.
+const edges = [],
+  windows = [];
+for (const slide of [-5000, -3500, -5500]) {
+  const rounds = [...freeEdgeRounds(slide)];
+  const { status, history } = forceResult(rounds);
+  edges.push({ slide, status, history });
+  const maps = rounds.map(({ rows }) => {
+    const { mesh, stress } = rows[1].B;
+    return mesh.faces.flatMap((face, i) => {
+      const points = face.map((j) => [mesh.nodes[j][0], size / 2 - mesh.nodes[j][1]]);
+      if (points.every(([d]) => d >= 625) || points.every(([, y]) => y >= 625)) return [];
+      return [{ points, stress: stress[i] }];
+    });
+  });
+  windows.push({ slide, maps, unloaded: status === "unloaded", series: stressStudy(rounds) });
+}
 await bundle("freeEdgeView", "freier-rand", [], {
-  FREE_EDGE: JSON.stringify({
-    studies: [-5000, -3500, -5500].map((slide) => freeEdgeStudy(slide)),
-    materialMeshes,
-    limit: limits.force,
-  }),
+  FREE_EDGE: JSON.stringify({ studies: edges, materialMeshes, limit: limits.force }),
+});
+await bundle("stressView", "messflaechen", [], {
+  STRESS_STUDY: JSON.stringify({ studies: windows, limit: stressLimit }),
 });
 
 await bundle("migrationView", "druckwanderung", [], {
