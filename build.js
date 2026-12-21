@@ -1,3 +1,4 @@
+import { recontactStudy } from "./src/recontact.js";
 import { freeEdgeRounds, forceResult, materialMeshes } from "./src/freeEdge.js";
 import { stressStudy, stressLimit } from "./src/stressWindows.js";
 import { size } from "./src/specimen.js";
@@ -39,17 +40,35 @@ async function bundle(entry, file, extraLicenses = [], define = {}) {
     ),
   );
 }
+const meshLicenses = ["delaunator", "@kninnug/constrainautor", "robust-predicates"];
+// Der Rechenkern läuft auch beim direkten Öffnen der Datei offline.
+const orbitWorker = await build({
+  entryPoints: ["src/orbitWorker.js"],
+  bundle: true,
+  minify: true,
+  format: "iife",
+  write: false,
+  target: "es2022",
+});
+await bundle("orbitCycleView", "kugelkollision", meshLicenses, {
+  ORBIT_WORKER: JSON.stringify(orbitWorker.outputFiles[0].text),
+});
 await bundle("view", "vektorflaechen");
 await bundle("contactView", "erstkontakt");
 await bundle("compressionView", "elastizitaet");
 await bundle("loadCycleView", "entlastung");
 await bundle("localCycleView", "stauchung");
+await bundle("recontactView", "wiederkontakt", [], {
+  RECONTACT: JSON.stringify({
+    studies: [1000, 500].map((h) => recontactStudy(h)),
+    limit: limits.force,
+  }),
+});
 await bundle("localLoadView", "kraftuebertragung");
 await bundle("bilateralView", "vorsprung");
 await bundle("materialView", "materialbilanz");
 await bundle("checkpointView", "netzwechsel");
 
-const meshLicenses = ["delaunator", "@kninnug/constrainautor", "robust-predicates"];
 await bundle("benchView", "pruefstand", meshLicenses);
 await bundle("gradedView", "dreiecksnetz", meshLicenses);
 await bundle("adaptiveView", "nachverfeinerung", meshLicenses);

@@ -9,7 +9,7 @@ export const minSpacing = 62.5; // m, Untergrenze der ebenen Versuchsnetze
 // wir die Randkante und setzen hinter beiden Enden im halben
 // Kantenabstand Stützpunkte, um spitze Dreiecksfächer zu vermeiden.
 // 80 % des neuen Abstands sind die gewählte Sperrzone um vorhandene Punkte.
-function splitRim(mesh, intervals) {
+export function splitRim(mesh, intervals, symmetric = true) {
   const nodes = mesh.nodes.slice();
   for (const { a, b } of intervals) {
     const y = (a.y + b.y) / 2,
@@ -23,7 +23,9 @@ function splitRim(mesh, intervals) {
   const axis = nodes
     .flatMap(([, y], i) => (y === 0 ? [i] : []))
     .sort((a, b) => nodes[a][0] - nodes[b][0]);
-  const edges = axis.slice(1).map((id, i) => [axis[i], id]);
+  // Bei außermittigem Kontakt gibt es keine Spiegelachse. Eine
+  // Verbindung einzelner Randpunkte würde das ganze Gebiet durchqueren.
+  const edges = symmetric ? axis.slice(1).map((id, i) => [axis[i], id]) : [];
   return { nodes, faces: triangulate(nodes, edges) };
 }
 
@@ -45,6 +47,17 @@ function balance(intervals, violations) {
   return intervals.filter((i) => split.has(i));
 }
 
+export function checkProfile(sample, tolerance = 0.001) {
+  const intervals = gapIntervals(sample);
+  const violations = intervals.filter((i) => i.gap < -tolerance);
+  const overlap = Math.max(0, ...intervals.map((i) => -i.gap));
+  const split = balance(
+    intervals,
+    violations.filter((i) => i.b.y - i.a.y > minSpacing),
+  );
+  return { intervals, violations, overlap, split };
+}
+
 // Toleranz in m bei unverändertem Vorschub ab Erstkontakt. Jeder Durchgang
 // löst erneut das vollständige elastische Gleichgewicht beider Seiten.
 // Für den Vergleich beschränken wir diese Probe auf
@@ -56,13 +69,7 @@ export function adaptiveContact({ tolerance = 0.001, spacing = 500, ...options }
   const steps = [];
   for (;;) {
     const sample = solveContact(mesh, options);
-    const intervals = gapIntervals(sample);
-    const violations = intervals.filter((i) => i.gap < -tolerance);
-    const overlap = Math.max(0, ...intervals.map((i) => -i.gap));
-    const split = balance(
-      intervals,
-      violations.filter((i) => i.b.y - i.a.y > minSpacing),
-    );
+    const { intervals, violations, overlap, split } = checkProfile(sample, tolerance);
     steps.push({ sample, intervals, violations, overlap, split });
     if (!violations.length) return { steps, status: "reached" };
     if (!split.length) return { steps, status: "limit" };

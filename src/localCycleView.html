@@ -15,7 +15,7 @@ select,button{cursor:pointer;background:white;font:inherit;color:#163040;border:
 button:hover,select:hover{border-color:#037467}
 button.primary{background:#087467;color:white;border-color:#087467}
 .buttons,.controls{font-size:14px;margin:12px 0}
-.controls label{display:grid;font-size:13px;font-weight:600;gap:3px;flex:1}
+.controls label{display:grid;font-size:13px;font-weight:600;gap:3px;flex:1 1 200px}
 .drive{margin:14px 0;font-weight:600}
 input{accent-color:#087467;cursor:pointer;flex:1;min-width:80px}
 output{min-width:64px;text-align:right}
@@ -52,6 +52,7 @@ main{padding:12px}figure{padding:12px 8px}body{font-size:14px}
 <div class="controls">
 <label>Ausgangsform<select id="shape"><option>Mittiger Vorsprung</option><option>Vorsprung oben</option><option>Vorsprung unten</option><option>Gerade Fuge</option></select></label>
 <label>Material<select id="law"><option>Mit bleibender Stauchung</option><option>Rein elastisch</option></select></label>
+<label>Rechennetz<select id="resolution"><option>500 m überall</option><option>Nur Fuge feiner</option><option>1 km Streifen</option><option>2 km Streifen</option></select></label>
 <label>Karteninhalt<select id="field"><option>Bleibende Stauchung</option><option>Aktuelle Spannung</option></select></label>
 </div>
 <figure>
@@ -81,9 +82,9 @@ main{padding:12px}figure{padding:12px 8px}body{font-size:14px}
 <p id="message" aria-live="polite"></p>
 <small>Die Karte zeigt feste Materialadressen. Wähle eine Zelle für ihre Werte. Das Profil zeigt dieselben Ränder von oben nach unten, quer zur Fuge stark vergrößert. Die Kräfte gelten je Meter Tiefe.</small>
 <details><summary>Was bleibt beim Umschalten erhalten?</summary>
-<p>Die Karte und die Zellenauswahl ändern die Rechnung nicht. Der Schieberegler übernimmt beim Loslassen einen neuen Lastschritt. Zurückfahren erhält die bisherige Stauchung. „Neue Probe“ startet unbelastet. Änderungen an Material oder Ausgangsform beginnen einen neuen Versuch bei 3 m.</p>
-<p>Pro Seite sind 64 Zellen in der Materialkarte je 1 km breit und lang. Acht Dreiecke pro Zelle berechnen die Verformung. Die Farbe zeigt wahlweise die bleibende Stauchung in Millimetern je Kilometer oder die mittlere Normalspannung in Vorschubrichtung. Druck zählt positiv, Zug negativ. Auch bei offener Fuge können innere Spannungen bleiben.</p>
-<p>Die Ansicht verwendet 500 m Knotenabstand und frei gewählte Testwerte. Das Fließen ist auf die Vorschubrichtung beschränkt. Beim erneuten Vorschub auf 1 m nach 3 m Last unterscheiden sich die Kontaktkräfte am mittigen Vorsprung auf dem 500-m- und 250-m-Netz um rund 3,5 %.</p>
+<p>Die Karte und die Zellenauswahl ändern die Rechnung nicht. Der Schieberegler übernimmt beim Loslassen einen neuen Lastschritt. Zurückfahren erhält die bisherige Stauchung. „Neue Probe“ startet unbelastet. Änderungen an Rechennetz, Material oder Ausgangsform beginnen einen neuen Versuch bei 3 m.</p>
+<p>Pro Seite sind 64 Zellen in der Materialkarte je 1 km breit und lang. Im Ausgangsnetz liegen acht Dreiecke in einer Zelle. Die örtliche Verfeinerung unterteilt nur die Dreiecke. Die Farbe zeigt wahlweise die bleibende Stauchung in Millimetern je Kilometer oder die mittlere Normalspannung in Vorschubrichtung. Druck zählt positiv, Zug negativ. Auch bei offener Fuge können innere Spannungen bleiben.</p>
+<p>Wir verwenden 500 m Knotenabstand, im verfeinerten Bereich 250 m, und frei gewählte Testwerte. Das Fließen ist auf die Vorschubrichtung beschränkt. Beim erneuten Vorschub auf 1 m nach 3 m Last unterscheiden sich die Kontaktkräfte am mittigen Vorsprung auf dem 500-m- und 250-m-Netz um rund 3,5 %.</p>
 </details>
 </main>
 <!-- bundle -->

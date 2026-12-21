@@ -14,7 +14,7 @@ export function triangle(corners) {
 }
 
 // Schnitt in der festen Materialkarte (Abstand vom Rand, Position entlang
-// des Rands). Die drei linken Halbebenen des Zieldreiecks begrenzen die Zelle.
+// des Rands). Die linken Halbebenen des konvexen Zielpolygons begrenzen die Zelle.
 export function intersection(source, target) {
   if (
     source.right <= target.left ||
@@ -24,9 +24,9 @@ export function intersection(source, target) {
   )
     return [];
   let points = source.corners;
-  for (let k = 0; k < 3 && points.length >= 3; k++) {
+  for (let k = 0; k < target.corners.length && points.length >= 3; k++) {
     const a = target.corners[k],
-      b = target.corners[(k + 1) % 3];
+      b = target.corners[(k + 1) % target.corners.length];
     const inside = [];
     for (const [i, p] of points.entries()) {
       const q = points.at(i - 1),

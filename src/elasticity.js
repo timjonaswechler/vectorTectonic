@@ -3,19 +3,25 @@
 // Lineares Dreieck mit konstanter Dehnung, ebener Spannungszustand.
 // Jede Spalte von B enthält [εxx, εyy, 2εxy] für einen Freiheitsgrad.
 // K = Dicke · Fläche · Bᵀ D B. Jeder Knoten gehört allen angrenzenden Dreiecken.
-function assemble(K, nodes, { corners, young, poisson: nu, thickness }) {
+function assemble(K, nodes, { corners, young, poisson: nu, thickness, metric }) {
   const [a, b, c] = corners.map((i) => nodes[i]);
   const twiceArea = (b[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (b[1] - a[1]);
   if (!(twiceArea > 0)) throw Error("Dreieck muss gegen den Uhrzeigersinn umlaufen");
+  // E2.20 · Lokale Länge x=R·λ, Breite y=R·φ. Das Kugelmaß
+  // ds²=cos²(φ) dx²+dy² wird im Schwerpunkt des Dreiecks ausgewertet.
+  // Eine Verschiebung in y verändert auch die Breite eines Parallelkreises.
+  const cos = metric?.cos ?? 1;
   const columns = [];
   for (const [i, node] of corners.entries()) {
     const p = nodes[corners[(i + 1) % 3]],
       q = nodes[corners[(i + 2) % 3]];
     const x = (p[1] - q[1]) / twiceArea,
       y = (q[0] - p[0]) / twiceArea;
-    columns.push([2 * node, x, 0, y], [2 * node + 1, 0, y, x]);
+    // u und v sind Änderungen der Kartenkoordinaten in m. Am
+    // Schwerpunkt trägt jeder Eckwert 1/3 zum Mittelwert von v bei.
+    columns.push([2 * node, x, 0, y * cos], [2 * node + 1, metric?.gradient ?? 0, y, x / cos]);
   }
-  const scale = (((thickness * twiceArea) / 2) * young) / (1 - nu * nu);
+  const scale = (((thickness * twiceArea) / 2) * young * cos) / (1 - nu * nu);
   for (const [i, x, y, s] of columns)
     for (const [j, u, v, t] of columns) {
       const term = scale * (x * (u + nu * v) + y * (v + nu * u) + (s * t * (1 - nu)) / 2);

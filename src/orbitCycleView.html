@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E2.20–23 · Kollision auf der Kugel</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#142f40;background:#f2f6f7;font:14px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1180px;padding:24px;margin:auto}
+h1,h2,p{margin:0}
+h1{font-size:clamp(23px,3vw,31px);letter-spacing:-.04em}
+h2{font-size:16px}
+header,.row,.switches,.status,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,.status,footer{justify-content:space-between}
+header{margin-bottom:14px}
+small,.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:#006c67}
+button,select,.file{font:inherit;cursor:pointer;background:white;color:inherit;border:1px solid #b6c8cf;border-radius:7px;padding:7px 11px;min-height:37px}
+button:hover,select:hover,.file:hover{border-color:#008b82}
+button:disabled,select:disabled,.disabled{cursor:default;opacity:.5}
+.file:focus-within{outline:2px solid #008b82}
+.file input{position:absolute;width:1px;height:1px;opacity:0}
+#run{color:white;background:#06736b;border-color:#06736b;min-width:94px;font-weight:650}
+.controls,.bottom>section{padding:14px 16px;background:white;border-radius:14px;border:1px solid #d5e0e5}
+.controls{margin-bottom:14px;justify-content:space-between}
+#feedback{font-size:13px;color:#586d79}
+figure{background:#0d2434;border-radius:16px;overflow:hidden;color:#eaf4f6;margin:0}
+.status{background:#122f42;padding:14px 19px}
+.status div{display:grid;gap:1px}
+.status span,.hint,.legend{color:#b4cbd7;font-size:12px}
+.status strong{font-size:clamp(15px,2vw,20px)}
+#phase{color:#67e9cc}
+.visual{display:grid;grid-template-columns:27% 73%}
+.visual>section{min-width:0;padding:16px}
+.visual>section+section{border-left:1px solid #284353}
+.switches{justify-content:space-between}
+svg{display:block;width:100%;user-select:none;touch-action:none;cursor:grab}
+svg:active{cursor:grabbing}
+#globe{max-height:250px}
+#patch{margin:5px auto;max-height:380px}
+figure button,figure select{min-height:31px;background:#1a3b50;color:white;border:1px solid #416174;font-size:13px;padding:4px 8px}
+figure button:hover,figure select:hover{border-color:#7ad9c9}
+input[type=checkbox]{accent-color:#58d4c2;vertical-align:middle}
+.legend{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#ramp{width:90px;height:8px;display:inline-block;border-radius:3px}
+#where{margin:4px 0 12px;color:#ffdd8d}
+#inspect{min-height:22px;margin-top:8px;font-size:13px;color:#d9ecf7}
+.bottom{display:grid;grid-template-columns:1.55fr 1fr;gap:14px;margin:14px 0}
+p,footer{color:#48616e}
+.bottom p{margin:5px 0 10px}
+ol{list-style:none;padding:0;margin:4px 0 0;max-height:126px;overflow:auto}
+li{padding:4px 0;border-bottom:1px solid #edf2f4}
+li span{display:inline-block;min-width:93px;color:#53717e}
+footer{font-size:13px}
+@media(max-width:850px){
+ main{padding:12px}.visual,.bottom{grid-template-columns:1fr}
+ .visual>section+section{border:0;border-bottom:1px solid #284353;grid-row:1}
+ .visual>section{padding:12px}#globe{max-height:165px;width:42%;float:left;margin-right:8px}
+ #location h2{margin-bottom:5px}.status{display:grid;grid-template-columns:repeat(3,1fr);padding:12px}
+ .controls{padding:10px}button,select,.file{font-size:13px;padding:6px 8px}
+}
+</style>
+<main>
+<header>
+<div><div class="eyebrow">vectorTectonic &nbsp; / &nbsp; E2.20 – E2.23</div><h1>Kollision auf der Kugel</h1></div>
+<div class="row"><button id="save">Lauf speichern</button><label class="file">Laden<input id="load" type="file" accept=".json,application/json"></label></div>
+</header>
+<section class="controls row">
+<div class="row">
+<select id="velocity" aria-label="Relativtempo">
+<option value="30">Annähern · 30 mm/Jahr</option><option value="10">Annähern · 10 mm/Jahr</option>
+<option value="0">Lastweg halten · 0 mm/Jahr</option>
+<option value="-10">Entlasten · 10 mm/Jahr</option><option value="-30">Entlasten · 30 mm/Jahr</option>
+</select>
+<select id="years" aria-label="Schrittlänge"><option value="5">5 Jahre</option><option value="25" selected>25 Jahre</option><option value="50">50 Jahre</option></select>
+<button id="run">Start</button><button id="step">Ein Schritt</button>
+</div>
+<span id="feedback" role="status">Probe wird vorbereitet …</span>
+</section>
+<figure>
+<div class="status">
+<div><span>Zeit</span><strong id="year">–</strong></div>
+<div><span>Zustand</span><strong id="phase">–</strong></div>
+<div><span>Vorschub</span><strong id="approach">–</strong></div>
+<div><span>Kleinster Spalt</span><strong id="gap">–</strong></div>
+<div><span>Kontaktkraft</span><strong id="force">–</strong></div>
+<div><span>Bleibend gestaucht</span><strong id="cells">–</strong></div>
+</div>
+<div class="visual">
+<section id="location">
+<h2>Lage der Probe</h2>
+<span id="law" class="hint"></span>
+<svg id="globe" viewBox="0 0 260 260" role="img" aria-label="Drehbare Kugel mit Lage der beiden Flächen"></svg>
+<div id="where"></div>
+<div class="row"><button id="turn">Beide um 30° drehen</button><button id="focus">Zentrieren</button></div>
+<p class="hint" style="margin-top:9px">Ziehen dreht nur die Ansicht. Eine gemeinsame Drehung bewegt beide Flächen auf der Kugel.</p>
+</section>
+<section>
+<div class="switches"><h2>Kontaktzone</h2><div class="row">
+<select id="field" aria-label="Datenlayer"><option value="pressure">Druckspannung</option><option value="memory">Bleibende Stauchung</option></select>
+<select id="mesh" aria-label="Netz"><option value="solver">Delaunay-Netz</option><option value="material">Materialzellen</option><option value="both">Beide Netze</option><option value="none">Ohne Netz</option></select>
+<label><input id="exaggerate" type="checkbox" checked> Längswege ×200</label>
+</div></div>
+<svg id="patch" viewBox="0 0 860 440" role="img" aria-label="Beide verformten Kugelflächen. Ziehen zum Neigen, Zelle zur Messung auswählen."></svg>
+<div class="legend"><span id="min"></span><i id="ramp"></i><span id="max"></span><span style="color:#ffda76">━ Tragender Rand</span><span id="count"></span></div>
+<div class="legend" style="margin-top:5px"><span id="revision"></span><span id="profile"></span></div>
+<div id="inspect">Zelle anklicken, um Spannung und Stauchung abzulesen. Ziehen neigt die Ansicht.</div>
+</section>
+</div>
+</figure>
+<div class="bottom">
+<section>
+<h2>Was bleibt nach der Trennung?</h2>
+<p id="guide"></p>
+<div class="row"><button data-target="3">Auf 3 m belasten</button><button data-target="0">Zurück auf 0 m</button><button data-target="1">Auf 1 m fahren</button></div>
+</section>
+<section><h2>Ereignisse</h2><ol id="events"></ol></section>
+</div>
+<footer><div class="row">
+<strong>Neue Probe</strong>
+<select id="pose" aria-label="Anfangslage"><option value="equator">Äquator</option><option value="date">180. Längengrad</option><option value="pole">Nordpol</option></select>
+<select id="center" aria-label="Vorsprung"><option value="0">Spitze mittig</option><option value="2000">Spitze oben</option><option value="-2000">Spitze unten</option></select>
+<select id="material" aria-label="Material"><option value="plastic">Mit bleibender Stauchung</option><option value="elastic">Rein elastisch</option></select>
+<button id="reset">Neu starten</button></div>
+<span>Modellversuch · je 8 × 8 km · 1 m Dicke</span></footer>
+</main>
+<!-- bundle -->
+</html>

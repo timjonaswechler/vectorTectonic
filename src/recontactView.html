@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E2.19 · Wiederkontakt</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#163040;background:#f4f7f8;font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:950px;margin:auto;padding:20px}
+header{color:#006e68;font-weight:700;font-size:13px}
+h1{font-size:clamp(23px,4vw,31px);letter-spacing:-.04em;margin:4px 0}
+h2{font-size:19px;margin:18px 0 5px}
+p{margin:4px 0 12px}
+select,button{cursor:pointer;background:white;font:inherit;color:#163040;border:1px solid #b2c5cf;border-radius:7px;padding:7px 10px}
+button:hover,select:hover{border-color:#037467}
+button[aria-pressed=true]{background:#087467;color:white;border-color:#087467}
+.controls,nav,.legend{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px}
+.controls{justify-content:space-between;margin:16px 0 10px}
+nav{margin-bottom:12px}
+figure{margin:0;border-radius:14px;background:#0d2636;color:#f1fafc;padding:16px}
+.grid{display:grid;grid-template-columns:1.55fr 1fr;gap:22px;align-items:center}
+svg{display:block;width:100%;fill:white;font:18px system-ui}
+.legend{color:#c5dbe5;font-size:12px;justify-content:center}
+.scale{width:88px;height:9px;background:linear-gradient(90deg,#294b60,#5bb4ae,#edc260,#e05136)}
+#bars{display:grid;gap:8px;font-size:13px}
+.track{height:8px;background:#284455;position:relative;margin-top:3px}
+.track i{display:block;height:100%;background:#ffb66b}
+.track i.good{background:#75dac8}
+.track em{position:absolute;height:14px;top:-3px;border-left:1px solid white}
+.bar strong{float:right}
+.bar{color:#c7dce4}
+.bar.current{color:white;font-weight:700}
+#result{border-left:4px solid #087467;background:#dfefeb;margin:12px 0;padding:10px 12px}
+#result.warn{background:#ffefd6;border-color:#d77e24}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{text-align:right;border-bottom:1px solid #d5e0e5;padding:6px 0}
+th:first-child{text-align:left}
+small{display:block;color:#435e70;margin:8px 0}
+#metrics{display:flex;gap:8px;text-align:center;margin-bottom:12px;color:#c5dbe5;font-size:13px}
+#metrics div{flex:1}
+#metrics b{display:block;font-size:20px;color:white}
+@media(max-width:680px){
+main{padding:12px}.grid{grid-template-columns:1fr;gap:16px}figure{padding:12px}body{font-size:14px}
+button{padding:6px}table{font-size:12px}td,th{padding:6px 2px}
+#metrics{font-size:12px}#metrics b{font-size:16px}
+}
+</style>
+<main>
+<header>vectorTectonic · E2.19</header>
+<h1>Wie weit muss das feine Netz ins Innere reichen?</h1>
+<p>Wir schieben die Platten um 3 m zusammen, fahren zurück auf 0 m und schieben erneut um 1 m vor. Vergleiche die Kraft beim zweiten Kontakt mit dem durchgehend feinen Netz.</p>
+<div class="controls">
+<label>Seitenlänge der Materialzellen <select id="cells"><option>1 000 m</option><option>500 m</option></select></label>
+<label><input id="wire" type="checkbox" checked> Dreiecke zeigen</label>
+</div>
+<nav id="choices" aria-label="Rechennetz für beide Belastungen"></nav>
+<figure>
+<div id="metrics"><div>Dreiecke je Seite<b id="count"></b></div><div>Spalt bei 0 m<b id="gap"></b></div><div>Kraft bei 1 m<b id="force"></b></div></div>
+<div class="grid">
+<section>
+<svg id="map" viewBox="0 0 660 352" role="img" aria-label="Bleibende Stauchung beider Platten und Verfeinerung nahe der Fuge"></svg>
+<div class="legend">0 <span class="scale"></span> ≥ 250 mm/km bleibende Stauchung</div>
+</section>
+<section>
+<b>Abweichung der Kontaktkraft</b>
+<p style="color:#c5dbe5;font-size:13px">Die weiße Linie markiert 1 %.</p>
+<div id="bars"></div>
+</section>
+</div>
+</figure>
+<p id="result" aria-live="polite"></p>
+<small>Der Abstand der Rechenknoten sinkt im gewählten Bereich von 500 m auf 250 m. Die Farbfelder liegen auf festen Materialadressen. Der Zwischenraum auf der Karte trennt die Seiten. Alle Kräfte gelten je Meter Tiefe.</small>
+<h2>Wann entsteht der Unterschied?</h2>
+<p>Jede Zeile verwendet dieselbe Vorgeschichte. In jeder Spalte bleibt das Rechennetz für Entlastung und erneuten Kontakt gleich.</p>
+<table><thead><tr><th>Erster Druck</th><th>Wiederkontakt<br>500 m</th><th>Wiederkontakt<br>250 m</th></tr></thead><tbody id="matrix"></tbody></table>
+<p id="effects"></p>
+<small id="model"></small>
+<a href="stauchung.html">Andere Lastfolgen in E2.18 ausprobieren</a>
+</main>
+<!-- bundle -->
+</html>

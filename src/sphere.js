@@ -62,7 +62,10 @@ export function locate(ring, point) {
   for (const [i, a] of ring.entries()) {
     const b = ring[(i + 1) % ring.length];
     if (onArc(p, a, b, greatArc(a, b).axis)) return "boundary";
-    fan += 2 * Math.atan2(-p.dot(cross(a, b)), 1 + a.dot(b) - p.dot(a) - p.dot(b));
+    // (a−p)·(b−p) vermeidet die Auslöschung von vier Termen nahe 1
+    // bei kleinen Flächen und Abfragen wenige Zentimeter neben dem Rand.
+    const u = a.clone().sub(p), v = b.clone().sub(p);
+    fan += 2 * Math.atan2(-p.dot(cross(u, v)), u.dot(v));
   }
   return fan < 0 ? "inside" : "outside";
 }

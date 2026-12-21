@@ -1,4 +1,5 @@
-import { freshLocal, localStep } from "./localCycle.js";
+import { freshLocal, localStepOn } from "./localCycle.js";
+import { meshes } from "./recontact.js";
 import { loadThreshold } from "./bilateral.js";
 const el = (id) => document.getElementById(id);
 const fmt = (v, d = 3) => v.toLocaleString("de-DE", { maximumFractionDigits: d });
@@ -85,9 +86,10 @@ function drawProfile() {
 }
 function move(d) {
   const first = !state;
-  state = localStep(state?.memory ?? original, d);
+  const mesh = meshes[el("resolution").selectedIndex];
+  state = localStepOn(mesh, state?.memory ?? original, d);
   if (first) reference.set(d, state.force);
-  if (!reference.has(d)) reference.set(d, localStep(original, d).force);
+  if (!reference.has(d)) reference.set(d, localStepOn(mesh, original, d).force);
   const virgin = reference.get(d);
   el("drive").value = d;
   el("target").value = el("driveNow").textContent = metres(d);
@@ -133,5 +135,5 @@ el("map").onclick = (e) => {
   drawMap();
 };
 el("field").onchange = el("showMesh").onchange = drawMap;
-el("shape").onchange = el("law").onchange = () => reset(3);
+el("resolution").onchange = el("shape").onchange = el("law").onchange = () => reset(3);
 reset(3);

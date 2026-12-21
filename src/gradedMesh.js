@@ -49,7 +49,7 @@ function sampleEdge(a, b, spacing) {
 
 // Geschlossene, einfache Konturen innerhalb eines Rechtecks. Jede Kontur
 // wird nur einmal abgetastet. Beide angrenzenden Flächen nutzen dieselben IDs.
-export function gradedMesh(box, contours, target) {
+export function gradedMesh(box, contours, target, boundaryPoints) {
   function spacing(x, y) {
     const value = target(x, y);
     if (!(value > 0 && Number.isFinite(value))) throw Error("Ungültiger Punktabstand");
@@ -77,7 +77,7 @@ export function gradedMesh(box, contours, target) {
     return ids;
   }
   const rings = contours.map(ring);
-  const boundary = ring([
+  const boundary = ring(boundaryPoints ?? [
     [left, bottom],
     [right, bottom],
     [right, top],

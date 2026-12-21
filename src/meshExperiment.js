@@ -37,9 +37,9 @@ export function islands(growth = 0.32) {
 }
 
 // Lokale Dehnungssprünge der groben Lastrechnung auf beiden Seiten.
-// Bei 0,1 Promille halbiert sich die Zielgröße von 1000 m. Die Skala
+// Bei 0,1 Promille halbiert sich die Ausgangsweite. Die Skala
 // ist eine Versuchsannahme, kein geologischer Schwellenwert.
-export function strainSources({ mesh, A, B }, min) {
+export function strainSources({ mesh, A, B }, min, max = 1000) {
   const adjacent = new Map(),
     sources = [];
   for (const [i, face] of mesh.faces.entries())
@@ -58,7 +58,7 @@ export function strainSources({ mesh, A, B }, min) {
         sources.push({
           a: mesh.nodes[a],
           b: mesh.nodes[b],
-          h: Math.max(min, 1000 / (1 + delta / 1e-4)),
+          h: Math.max(min, max / (1 + delta / 1e-4)),
         });
     }
   return sources;
@@ -73,7 +73,11 @@ export function gradedContact(coarse, spacing = 250) {
     { a: [0, -size / 2], b: [0, size / 2], h: spacing },
     ...strainSources(coarse, spacing),
   ];
-  const { nodes, faces } = gradedMesh([0, 0, size, size / 2], [], sizing(sources, 1000, 0.32));
+  return mirroredMesh(sizing(sources, 1000, 0.32));
+}
+
+export function mirroredMesh(target) {
+  const { nodes, faces } = gradedMesh([0, 0, size, size / 2], [], target);
   const reflected = [];
   const halfCount = nodes.length;
   for (let i = 0; i < halfCount; i++) {

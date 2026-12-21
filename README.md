@@ -18,7 +18,7 @@ npm test
 npm run build
 ```
 
-Der Build erzeugt einundzwanzig eigenständige HTML-Dateien sowie zwei Materialproben und ein Kontaktmodell als JSON. Zum Einstieg in die Kontaktversuche öffne den [visuellen Prüfstand](#visueller-prüfstand) mit `open dist/pruefstand.html`. Öffne für die Kugelkarte `dist/vektorflaechen.html` direkt im Browser. Auf dem Mac geht das mit `open dist/vektorflaechen.html`.
+Der Build erzeugt dreiundzwanzig eigenständige HTML-Dateien sowie zwei Materialproben und ein Kontaktmodell als JSON. Für den vollständigen Lastzyklus öffne die [Kollision auf der Kugel](#e220-bis-e223-kollision-auf-der-kugel) mit `open dist/kugelkollision.html`. Zum Einstieg in die Kontaktversuche öffne den [visuellen Prüfstand](#visueller-prüfstand) mit `open dist/pruefstand.html`. Öffne für die Kugelkarte `dist/vektorflaechen.html` direkt im Browser. Auf dem Mac geht das mit `open dist/vektorflaechen.html`.
 
 1. Tippe in der Ausgangslage auf P. Die Ortsabfrage zeigt Kruste K mit Herkunft k1 auf A.
 2. Teile XY bei M und wähle **180. Längengrad**. Beide Umläufe enthalten M in entgegengesetzter Richtung. Der angeklickte Ort liegt jetzt auf B, während P bei K auf A bleibt.
@@ -226,9 +226,32 @@ Die [Vergröberung](src/coarsen.js) schützt die Außenkontur und alle Marken. D
 
 1. Beim Start mit 3 m Vorschub zeigt die Karte, wo sich beide Seiten bleibend verkürzen. Klicke auf eine Randzelle und eine weiter im Inneren. **Rechennetz zeigen** blendet die Dreiecke ein.
 2. Wähle **Zurück auf 0 m**, dann **Auf 0,5 m**. Der mittige Vorsprung erreicht die Gegenseite noch nicht. **Auf 1 m** zeigt, wie viel Kraft die vorbelastete Probe im Vergleich mit frischem Material trägt.
-3. Schalte zwischen bleibender Stauchung und aktueller Spannung um. Die Materialgeschichte bleibt erhalten. Ein Wechsel der Ausgangsform oder des Materials beginnt einen neuen Versuch.
+3. Schalte zwischen bleibender Stauchung und aktueller Spannung um. Die Materialgeschichte bleibt erhalten. Ein Wechsel der Ausgangsform, des Materials oder des Rechennetzes beginnt einen neuen Versuch.
 
 [Modell und Grenzen](docs/konzept/stauchung.md) · [Berechnung](src/localCycle.js) · [Gegenproben](test/localCycle.test.js)
+
+## E2.19 Wiederkontakt
+
+Öffne nach dem Build `dist/wiederkontakt.html` mit `open dist/wiederkontakt.html`.
+
+1. Vergleiche **Nur Fuge feiner** mit **1 km Streifen**. Beide Netze haben gleich viele Punkte an der Fuge. Der Streifen unterteilt zusätzlich die Dreiecke im Inneren.
+2. Schalte die Seitenlänge der Materialzellen von **1 000 m** auf **500 m** um. Die Tabelle zeigt, wie das Netz während der ersten Belastung und das Netz beim erneuten Kontakt die Kraft beeinflussen.
+3. Probiere in [E2.18](#e218-örtliche-stauchung) unter **Rechennetz** eigene Lastfolgen aus. Für den direkten Vergleich wähle nach den anfänglichen 3 m zuerst **Zurück auf 0 m** und dann **Auf 1 m**.
+
+[Messwerte und Grenzen](docs/konzept/wiederkontakt.md) · [Berechnung](src/recontact.js) · [Gegenproben](test/recontact.test.js)
+
+## E2.20 bis E2.23 Kollision auf der Kugel
+
+Öffne nach dem Build `dist/kugelkollision.html` mit `open dist/kugelkollision.html`.
+
+1. Wähle **Beide Netze** und **Auf 3 m belasten**. Die dunklen Dreiecke werden am belasteten Rand kleiner und können die hellen Materialgrenzen kreuzen. Klicke eine Zelle nahe der gelben Linie an.
+2. Schalte auf **Bleibende Stauchung** und **Materialzellen**. Wähle **Zurück auf 0 m**. Der Kontakt öffnet sich. Die ausgewählte Zelle behält ihre Geschichte.
+3. Drehe beide Flächen gemeinsam, speichere den Lauf und fahre **Auf 1 m**. Lade den gespeicherten Stand, um einen anderen Antrieb auszuprobieren.
+4. Wähle unten **Rein elastisch** und **Neu starten**. Vergleiche bei derselben Lastfolge den Spalt nach der Entlastung.
+
+Mit **Start** und **Ein Schritt** steuerst du die Bewegung selbst. Du kannst jederzeit die Richtung wechseln. Die Option **Längswege ×200** verändert nur die Darstellung.
+
+[Modell, Messwerte und Grenzen](docs/konzept/kugelkollision.md) · [Berechnung](src/orbitCycle.js) · [Gegenproben](test/orbitCycle.test.js)
 
 ## Konzept und offene Fragen
 

@@ -83,7 +83,7 @@ function contactSystem(nodes, triangles, fixed, rim, approach, adjust) {
   throw Error("Kontaktmenge nicht konvergiert");
 }
 
-function solve(mesh, marks, { approach, center, youngA, youngB }, adjust) {
+function solve(mesh, marks, { approach, center, youngA, youngB }, adjust, radius) {
   const { nodes: reference, faces } = mesh;
   const nodes = [],
     triangles = [],
@@ -106,7 +106,12 @@ function solve(mesh, marks, { approach, center, youngA, youngB }, adjust) {
     for (const face of faces) {
       const corners = face.map((i) => start + i);
       if (side < 0) corners.reverse();
-      triangles.push({ corners, young: side < 0 ? youngA : youngB, poisson: nu, thickness: 1 });
+      const triangle = { corners, young: side < 0 ? youngA : youngB, poisson: nu, thickness: 1 };
+      if (radius) {
+        const latitude = corners.reduce((sum, i) => sum + nodes[i][1], 0) / (3 * radius);
+        triangle.metric = { cos: Math.cos(latitude), gradient: -Math.tan(latitude) / (3 * radius) };
+      }
+      triangles.push(triangle);
     }
   }
   rim.sort((a, b) => a.y - b.y);
@@ -192,8 +197,8 @@ function parameters({ center = 0, approach = 3, youngA = 30e9, youngB = 60e9 } =
 
 // Freie Netze müssen keine Knoten an den Messstationen von E2.3 haben.
 // Dort folgen wir den Materialmarken mit der Interpolation aus E2.4.
-export function solveContact(mesh, options, adjust) {
-  return solve(mesh, [], parameters(options), adjust);
+export function solveContact(mesh, options, adjust, radius) {
+  return solve(mesh, [], parameters(options), adjust, radius);
 }
 
 export function bilateral(options) {
