@@ -1,0 +1,150 @@
+# Inspecting model C before the first step
+
+**TECH-03 design study** · Create the entire starting state S0 in the independent Rust library, validate it, then let the globe and a headless caller inspect the same dated records. [E-008](DECISIONS.md#e-008) settles ownership. [Model C](weltenbau/vertiefung/synthese/Antrieb.md) and [the start check](weltenbau/vertiefung/synthese/Roadmap.md#a--ausgangswelt-erzeugen-und-auf-der-kugel-abfragen) require a connected landmass on one carrier, an outer ocean, existing subduction and regional heat. Everything below about sampling, numbers, records and operations is a proposal. No generator or replay has run.
+
+I recommend constructing a small family of admissible starts on a closed set of abstract faces. This gives a reader a way to derive an answer from a seed, including a point on a submerged continental margin. Keep the [TECH-01 profile](ARCHITECTURE.md#one-point-two-histories) as an independent test of the query.
+
+## Choice of starting distribution
+
+Compare the same requirements at the same declared water level, with the same geometry checks, marker policy and save contents.
+
+| Criterion | Construct compatible regions first | Sample independent fields, then reject | Select a complete authored world |
+| --- | --- | --- | --- |
+| One continent and ocean | Reserve an interior, a submerged margin and an exterior. Verify the resulting contours. | Test every draw for disconnected highs, flooded cores and isolated lows. | Check each entry when authored and again on load. |
+| Variation and bias | Explicit choices expose correlations. Repeated shapes and preferred axes are conspicuous. | Irregular shapes are possible. Acceptance changes the distribution and may favor broad connections. | Diversity is limited to the catalog. An author can inadvertently encode a desired outcome. |
+| Replay and diagnosis | Each choice has a permanent address. One pass, then a result or a specific error. | Pin the sampler, draw order, tie rules and attempt limit. Report exhaustion and rejected candidates. | Pin entry order and contents. Easy to replay, harder to isolate one input. |
+| Matched controls and cost | Vary a single factor and retain the other records. One global validation. | Rejection can change unrelated factors. Save a valid draw before controls. Potentially many validations. | Paired variants need manual upkeep. No sampling beyond selection. |
+
+The first option makes errors easiest to localize for [VAL-01](https://github.com/users/timjonaswechler/projects/3/views/8?pane=issue&itemId=359796935). Reconsider it if results track template axes, if repeated layouts dominate, or if broader distributions become the question. Compare valid fractions, spatial coverage, sensitivity to rotation, cost of creation and one remote read before generalizing. None of these alternatives supplies evidence for the frequency of a geological arrangement.
+
+## From seed to S0
+
+The only player input is a seed. A fixed rule profile supplies the schema, geometry recipe, units, numerical policy and admissible choices. For this bounded study use an unsigned 16-bit integer, including zero, with two little-endian bytes for interchange [I1](#technical-evidence). Reject out-of-range input. Number bits `b0` through `b15` from least significant to most significant. This allows all 65,536 inputs to be enumerated. It deliberately exposes neighboring seeds with similar worlds. A larger generator could use a named sampler with fixed per-choice addresses and test vectors. A default random stream alone offers insufficient replay guarantees [I2](#technical-evidence).
+
+Use the [proposed TECH-01 frame](ARCHITECTURE.md#shared-conventions-under-consideration). A direction is a planet-fixed unit vector with +Z north, +X at zero latitude and longitude and +Y east there. Angles are in radians. Give this family a radius of 6,000,000 m. Read the radius from each history so that the separate TECH-02 strip retains its own scale. At t0 elapsed time is exactly 0 model years, revision 0. No rate conversion is needed. Distances below are surface arcs in m unless labeled otherwise. Areas use m². Elevations increase outward from the reference sphere.
+
+### 1. Obtain the abstract faces
+
+Geometry supplies stable vertices, directed edges with two opposite uses, oriented face interiors, cyclic incidence, local coordinates and a way to locate a direction. The generator assigns properties by these IDs. Drawing and calculation subdivisions must map back to them. It must be possible to query an edge before loading either side.
+
+A concrete input to that contract makes the following choices reproducible. It places no requirement on the internal mesh or spatial index.
+
+- Take a cube with coordinates from −6 to 6 on each axis. Divide each side into 12 by 12 unit squares. Identify coincident vertices and edges across sides, then project rays from the center to the unit sphere. A straight side segment projects to a short great-circle arc. Each ray meets the cube surface once, with shared incidence at ties. See [I3](#technical-evidence) for the projection precedent.
+- Label vertices by integer triples before rotation. Direct each edge from the lexicographically smaller endpoint to the larger. Label faces by signed side and the two lower cell coordinates in remaining X, Y, Z order. On +X, `F(i,j)` spans Y from i to i+1 and Z from j to j+1. Orient loops with the interior on the left. Retain the sign of each edge use.
+- Rotate the entire construction by `b0 + 2 b1` positive quarter turns about +Y. One turn maps `(x,y,z)` to `(z,y,−x)`. This tests equatorial, polar and seam placements. All labels below use the original chart. Convert any chart point to a world direction by rotating and normalizing it.
+
+Use the original labels as typed keys within a history. Key edges by ordered endpoints and the two cores, zones, slabs and anomalies by type and west/east role in the original chart. Enumerate keys lexicographically within each type, using numeric coordinate order. Start cyclic lists at their least directed use and retain cyclic orientation. A control branch keeps the original keys. Qualify new records by branch. Neither creation order in memory nor a renderer handle can break a tie.
+
+### 2. Assign carriers and material
+
+Give the −Y and +Y sides to oceanic carriers W and E respectively. Give all four other sides to P. Mark +X faces with `−5 ≤ i ≤ 4` and `−4 ≤ j ≤ 3` as continental. All remaining faces carry oceanic crust, including the apron on P. Thus an edge between carriers can have oceanic crust on both sides.
+
+Give each original face a typed material portion keyed by that face, with a separate carrier reference and an empty cover sequence. Record an initial inventory, no recorded predecessor, share one and no surface exit. Core membership groups existing portions without adding area.
+
+| Starting attribute | Assignment | Reason and limit |
+| --- | --- | --- |
+| Two old stable cores | West column i = −3 and east column i = 2, both in rows −1 and 0. Extend each through row 1 if b4 or b5 respectively is set. | Leaves four intervening columns and parallel comparisons. Stability is a material class. No permanent rigidity or exact age follows. |
+| Other continental material | Use ordinary continental material elsewhere. If b6 is set, mark only `F(−1+b7,0)` as potentially weaker. Otherwise b7 has no effect. | A local contrast can be absent. It supplies neither a load nor a connected failure path. |
+| Inherited state | Assume zero stored stress in Pa for this reference family. Prior strain, quantitative strength and formation dates are unknown because prehistory was omitted. | Measure changes relative to S0. Zero change at the reference date says nothing about earlier deformation. |
+
+The same rules can produce identical worlds for different seeds. Keep the first differing choice and its basis in the creation report. Never select a start by running it forward.
+
+### 3. Set ground and water, then derive the shore
+
+Assign one solid height h to each shared vertex. Apply the first matching row. Chart coordinates here denote **vertices**, including rectangle endpoints.
+
+| Support | h in m |
+| --- | ---: |
+| On +X, −3 ≤ Y ≤ 3 and −2 ≤ Z ≤ 2, plus the two shoulders at `(Y,Z) = (−2+4 b2,3)` and `(−2+4 b3,−3)` | 240 + 120 b14 |
+| Remaining +X vertices with −5 ≤ Y ≤ 5 and −4 ≤ Z ≤ 4 | −120 |
+| Everywhere else | −3800 − 400 b15 |
+
+These are synthetic highland, shelf and deep floor contrasts. They exercise inundation without requiring an age-depth relation. Use a single continuous height field. Divide each chart square from its low-low to high-high corner for interpolation only. Interpolate linearly in the planar triangle after intersecting the direction ray with the cube. Both sides use the same height along a shared edge. Preserve the reference field through refinement. The diagonal has no material significance.
+
+Set the initial level w to 0 m on the same datum. Clip each triangle at w. Flood the strictly lower pieces from the center of the opposite (−X) side through shared intervals of positive length. Water depth is `w − h` there. The solid surface under this water is the seafloor, including drowned continental crust. Dry ground above w and the connected sea meet at the coast. At equality report contact and inspect the adjacent sectors. A point contact alone opens no passage. An isolated low has unknown local water supply and cannot be called sea [L2b](weltenbau/vertiefung/synthese/Landschaft.md#l2b).
+
+This family requires one connected positive-area dry component and one connected exterior water component, with no unresolved basins. The high vertices form a connected rectangle with two attached shoulders. All low vertices have paths around it to the exterior. Each strict high or low triangle piece reaches a vertex of its sign. Every triangle touching a high vertex lies within the continental footprint. Consequently the shore lies inside that footprint and all emergent land is on P. Verify the clipped pieces even when this construction predicts success. A fixed level is a starting assumption. It gives no water budget for later dates.
+
+### 4. Attach existing zones and heat
+
+On each +X edge chain at Y = −6 and Y = 6 take three successive unit segments in increasing Z, beginning at `−2+b8` and `−2+b9` respectively. Record two existing active zones. Each names its ordered signed edges, oceanic lower portions, upper portions on P and a distinct inherited sinking slab ID attached to that lower plate along the chain. Slabs are separate deep inventory outside the surface ledger. Remaining carrier contacts have no assigned process.
+
+Facing increasing Z, left is the outward unit normal crossed with the forward tangent. At Y = −6, W is left and P is right. At Y = 6, E is right and P is left. Record polarity as the upper side [I4](#technical-evidence) and the cross-front direction from lower to upper. Reversing traversal swaps left and right while preserving the physical parties and direction. Attachment is an assumption. Slab depth, mass, dip, age, traction, front velocity and intake remain undetermined. An active label alone consumes no area [T3b](weltenbau/vertiefung/synthese/Tektonik.md#t3b).
+
+Give one regional temperature excess to each of `F(−3+2 b10,−1+b11)` and `F(1+b12,−1+b13)`. Use +20 K above a common reference there and 0 K excess elsewhere. Save each footprint, anomaly ID, difference, reference and date. Read the value on each incident side at a discontinuity. This coarse contrast lets warmth coincide with a core or intervening material independently of the weakness flag. Absolute temperature, depth profile, duration, transport and mechanical effects remain open. No preassigned uplift accompanies it.
+
+### 5. Register the observations
+
+Before any change, select all faces in columns −3 through 2 and rows −1 and 0. In each, register three material points at local chart offsets `(1/2,1/4)`, `(3/4,1/4)` and `(1/2,3/4)`. Store each marker ID by portion and point ordinal, its material coordinates, reference direction and height. Save the ordered triangles, their orientation, pairwise arc distances and links to corresponding points in adjacent groups. Use increasing chart columns for the across comparison and rows for the along comparison. Both reach the same core columns. Retain all groups even if some subsequently stay quiet.
+
+Freeze the first point in F(0,0) as fixed direction q₀ and track its material marker m₀ separately. The groups support the later [spatial comparison](weltenbau/vertiefung/synthese/Roadmap.md#verteilung). They confer no special properties on the observed material. The [four controls](weltenbau/vertiefung/synthese/Antrieb.md#kombination) would branch from this same inventory with the same markers. TECH-04 and TECH-05 still have to justify loads, resistance, thermal effects and response. Unknown inputs cannot silently become zero.
+
+## When the library can return S0
+
+Validate a private candidate before returning S0. Run the same checks on a candidate S0 reload before replacing a live session. Apply these start conditions only at t0. A later change may legitimately split the land.
+
+1. **Coverage.** Check witnesses, oriented loops, edge twins, complete vertex fans and exactly one portion and carrier per open piece, including the ocean. The cube input has 864 faces, 1,728 edges and 866 vertices before calculation cuts. Check local coverage as well as total area against `4πR²`. A missing wedge plus an equal overlap fails twice.
+2. **Inventory.** Check typed references, positive areas, connected carrier regions, two distinct continental cores with intervening material, a continuous dry connection on P, the exterior sea, field coverage, polarity, slab links and two distinct positive regional anomalies. Reject a zone with reversed parties, a detached initial slab, a missing height or an assumption passed off as a measured age.
+3. **Observations.** Verify every marker against its original interior and carrier. Require nondegenerate triangles, consistent units, a complete record of assumptions and an empty simulated event history. Only initial state and reference observations are admissible. Reject prescribed velocities, future dates, rupture paths, planned transfers and delayed random choices in any layer.
+4. **Uncertainty.** For these inputs compare integer labels and chart fractions exactly. Retain the defining directions and incidence for exact boundary probes. Require equal identity, order, knowledge, time and classification across repeats. Before numerical trials bound the combined construction, transfer and query errors in m, m² and elevation m. For a gap of width d and a per-side position bound e require `2e < d`. For a wet/dry sign require the height difference to exceed the combined height and level error, or an exact sign. Unresolved contact is reported with candidates and bounds. If validity depends on it, withhold S0.
+
+On failure return the stage, profile, invariant, date, participating IDs or chart region, expected and observed evidence and uncertainty. Keep a reproducible input in the diagnostic report. No retries, silently filled gaps, fallback continent or seed change. For example, deleting the W slab link fails at its three edges even if all land tests pass. A missing formation date is allowed with a reason. A rule requiring that date later must expose the missing input or use an explicitly justified assumption.
+
+**Save before opening a view.** Persist history and branch identity, revision and clock, rule and schema identifiers, numerical settings, frame, radius, datum, signed topology, material and cover records, lineage, ID allocation state, initial fields with support and interpolation, zones, slab links, anomaly references, sea source and level, markers, observation directions, provenance and empty event list. Save the actual geometry and field values, including those outside visible regions. Keep seed and selection diagnostics in a separate creation report. On `resume`, check compatibility, rebuild indexes and derived water connectivity, then revalidate from the records alone. No generator, seed, camera, entity ID or random draw is needed. A different ruleset needs a compatible reading contract or an explicit refusal.
+
+## Two ways to inspect a point
+
+### A generated case worked by hand
+
+Seed 0 leaves the chart unrotated. Both cores occupy the two central rows. There is no weakness flag. The anomalies are on F(−3,−1) and F(1,−1). Both fronts span Z from −2 to 1. The solid levels are +240, −120 and −3800 m.
+
+- At t0, q₀ is the unit direction of `(6,1/2,1/4)`, equivalently `(24,2,1)`. The ray hits the open interior of F(0,0). Its portion is ordinary intervening continental material on P, with no cover and 0 K excess. West, east, south and north neighbors are F(−1,0), F(1,0), F(0,−1) and F(0,1), all on P. All four corners are at +240 m, so h = +240 m. The point is dry at w = 0 m. Following m₀ yields that same direction and portion. Its origin is initial inventory, formation date unknown, last event absent because no step has occurred.
+- At `(6,4.5,0.5)` the floor is −120 m on continental F(4,0), depth 120 m. At `(6,5.5,0.5)` the oceanic F(5,0) on **the same P** has h = (−120 − 3800)/2 = −1960 m and depth 1960 m. Both points lie on interpolation diagonals and each has one geological occupant. At Y = 6 the eastern front has F(5,0) on P to the left and the +Y face with lower coordinates (5,0) on E to the right. Both report −3800 m and oceanic crust. The slab belongs to E. At elapsed time T [undated starting seafloor](weltenbau/vertiefung/synthese/Grundlagen.md#aussenozean) still present is at least T years old.
+- **Water-only counterexample.** Along Z = 0.5 from Y = 3 to 4, h drops linearly from +240 to −120 m. The shore crosses at Y = 3 + 2/3. In a read-only comparison at w = +120 m it crosses at 3 + 1/3. At Y = 3.5 the +60 m ground goes from dry to 60 m under connected water. Keep the solid field, portion, neighbors, P, crust transition at Y = 5 and plate boundary at Y = 6 fixed. A separate low behind a higher sill must remain outside the sea. No change to the original S0 or its event history is allowed.
+
+**Edge and vertex in the same start.** At `(6,1,−1/2)` request edge `(6,1,−1) → (6,1,0)` in both directions. Its stored left side is F(0,−1) at 0 K excess and its right side F(1,−1) at +20 K. At its upper vertex the cyclic sectors are F(0,−1), F(1,−1), F(1,0), F(0,0), up to a cyclic shift. Each returns its own continental portion on P, h = +240 m, w = 0 m, empty cover, inherited origin and no simulated event at t0. Only F(1,−1) is warm. It touches F(0,0) at a point and is absent from q₀'s edge neighbors. Compare the [TECH-02 probes](SPHERICAL_GEOMETRY.md#cross-check-on-the-generated-faces) before and after reload.
+
+### The shared TECH-01 profile
+
+Use the [closed TECH-02 strip](SPHERICAL_GEOMETRY.md#a-closed-example-with-a-local-cut) as a **separate synthetic history**. This isolates interface errors from generation. None of its distances, heights or later changes is a sampling rule. At t0 the intervals along the equator are 0–40,000, 40,000–60,000 and 60,000–100,000 m. Take longitude x/R from +X, R = 6,371,000 m. Choose q at x = 41,000 m and marker m in M at that direction before any later observation. Its along-profile fraction is 1/20. N is the surrounding face.
+
+Use one history, branch, physical date and committed revision per read. Geometry supplies the direction, classification, oriented uses, neighbors and support coordinates. The starting inventory supplies typed `portion(X)` for each `face(X)`, `plate(P)`, crust, cover, dated values, references and knowledge. For a fully specified t0 read assume continental portions, empty cover, +100 m on all four faces, w = 0 m, no local front or anomaly and inherited origins with unknown formation dates. These are local query fixtures. They do not constitute a valid model C globe.
+
+| Probe | Required geometry at that date | Joined answer from the library |
+| --- | --- | --- |
+| Interior q at t0 | M, with west L, east R, north and south N | M on P, dry at +100 m. Profile neighbors L and R, distinct edge neighbors L, R and N. `follow(m)` returns M at q. |
+| Equator x = 40,000 m at t0 | One `eLM`, south to north. L uses it forward on the left, M in reverse on the right. | Return L/P and M/P separately at +100 m, w = 0 m, from either region. L borders M and N, M borders L, R and N. Neither side owns the point alone. |
+| J at the north end of `eLM` at t0 | Vertex at longitude 40,000/R, latitude 10,000/R. Incident arcs L/M, M/N and N/L. Cyclic sectors L, M, N viewed from outside. | Return L/P, M/P, N/P with the same heights and separate origins. N borders L, M and R. No new portion at the vertex. |
+
+Use the same vertex and edge identities at their dated positions for the supplied t1 observation. The edge has reached q. The marker is at `41,000 + 20,500/20 = 42,025 m` in M. Its +130 m observation gives no height for q. Query each edge side's dated field or report missing data. At t2 the fixture places q in L and m at 43,050 m in M. Neither t1 nor t2 has a numerical duration here. Asking S0 alone for either must return unavailable with t0 as the only recorded date.
+
+Repeat the three reads before and after a seed-free reload of the fixture. The [calculation cut at t1](SPHERICAL_GEOMETRY.md#refine-and-coarsen-at-t1) must leave q on eLM, m inside M exactly once and J incident to L, M and N. Use the [strip error budget](SPHERICAL_GEOMETRY.md#error-budget-for-the-example) for this comparison alone. Under [W1b](weltenbau/vertiefung/synthese/Welt.md#w1b) use the successor at a resolved change. A calculation revision at one date creates no new effective event.
+
+### Globe and headless parity
+
+| First interaction | Equivalent library read and expected result |
+| --- | --- |
+| Enter the seed and open the paused globe at t0. | `create(seed)`, validate, `snapshot(S0)`. Read the entire inventory without a scene. |
+| Rotate, zoom, switch between material, carriers, ground, water, fronts and heat, then select the saved q₀. | `locate(history,t0,q₀)` at the displayed revision. Show IDs, side values, signs, datum, units, uncertainty, source and reason for no event. A cursor pick must first yield a planet-fixed direction with a pick error. |
+| Pin m₀ and compare the neighboring groups. | `follow(history,t0,m₀)` returns the reference position, material coordinates, carrier, neighboring portions, marker frame, unchanged reference geometry and matching height. Keep the fixed and tracked selections separate. |
+| Select an exact edge or junction with the other region unloaded. | Use the saved geometric witness for `locate`. Expand every incident sector. Distinguish shared arcs from vertex-only contacts and preserve repeated uses. |
+| Close the scene and reopen the same save. | `resume(snapshot,rules)`. Discard stale revision results and repeat both reads before rebuilding the view. |
+
+Repeat creation, reverse polar and equatorial visits, move the longitude cut, change zoom and add redundant reads. Compare the same direction in the same history before and after seed-free reload. Use seeds 1 and 2 as rotated counterparts of seed 0, rotating probes with the world. Seed 64 alone adds the weakness to F(−1,0). Check unchanged topology, elevation and empty event history. An extra read, a finer calculation or a visible seam must create no new geological party. Compare continuous quantities against declared bounds and keep the first discrepancy.
+
+## Limits of the interface
+
+The [TECH-02 contract](SPHERICAL_GEOMETRY.md#contract-with-the-starting-world) and the table above agree on the interior, edge and junction, including the extra neighbor N outside the line profile. A face key is a convenient original portion key only in this construction. Geometry may map several faces to one portion. Keep the IDs typed, preserve edge intervals and evaluate the saved height support even when a calculation cut crosses a marker.
+
+The study establishes a paper comparison. The strip's large exterior face tests orientation, while the cube tests many small faces. A general reader needs both. The initial chart aligns material samples, heat and relief supports. Edges between equal classes are inventory divisions with no implied physical weakness. A later mechanics study must test for artificial alignment of deformation with those divisions. Numerical bounds for a particular representation, field transfer across a new mesh and parity after an actual save remain to be demonstrated. [E-003 through E-007](DECISIONS.md#e-003) require later dated relief and an autonomous deformation case. This study makes no prediction of motion, failure, event time or number of continents.
+
+## Technical evidence
+
+Primary documentation reviewed on 2026-12-28. These observations concern representation and reproducibility. The seed allocation, distributions, dimensions and hand calculations above are study choices.
+
+| ID | Source and scope |
+| --- | --- |
+| I1 | Rust [u16::from_le_bytes](https://doc.rust-lang.org/std/primitive.u16.html#method.from_le_bytes) defines the byte order for a two-byte integer. This fixes decoding alone. |
+| I2 | [rand 0.10.0, StdRng](https://docs.rs/rand/0.10.0/rand/rngs/struct.StdRng.html) describes the default generator as nonportable. The bounded family needs no random stream. |
+| I3 | The S2 developer guide on [cells and coordinate systems](https://s2geometry.io/devguide/s2cell_hierarchy.html) describes projecting six cube sides and using geodesic edges. Its hierarchy and spacing differ from the uniform chart here. |
+| I4 | GPlates [Geological Information Model](https://www.gplates.org/docs/gpgim/), `gpml:SubductionPolarityEnumeration`, defines the overriding side relative to vertex order and allows unknown polarity. Requiring a known side and an attached slab is specific to these initial zones. |
