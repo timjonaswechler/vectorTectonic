@@ -1,0 +1,714 @@
+Abschnitt	Überschrift	Wörter_Näherung	Medien	Befund	Datei	Prüfstatus
+Q01-H000	Vorspann	520		TU-0101	Einordnung.md	inhaltlich ausgewertet
+Q01-H001	Advice on Using this Blog	518		TU-0101	Einordnung.md	inhaltlich ausgewertet
+Q02-H000	Vorspann	376	I001	TU-0201	Sterne.md	inhaltlich ausgewertet
+Q02-H001	The Past: Dawn of the Habitable Universe	795	I002	TU-0201	Sterne.md	inhaltlich ausgewertet
+Q02-H002	The First Stars	769	I003	TU-0201	Sterne.md	inhaltlich ausgewertet
+Q02-H003	The Green Cosmos	986	I004	TU-0201	Sterne.md	inhaltlich ausgewertet
+Q02-H004	Sources of Cosmic Radiation	881	I005,I006,I007,I008	TU-0202	Sterne.md	inhaltlich ausgewertet
+Q02-H005	The Present: Habitability of the Modern Universe	1184	I009,I010,I011,I012,I013	TU-0202	Sterne.md	inhaltlich ausgewertet
+Q02-H006	∅	0		TU-0202	Sterne.md	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst
+Q02-H007	∅	0		TU-0202	Sterne.md	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst
+Q02-H008	The Future: Decline and Fall of the Habitable Universe	176		TU-0203	Sterne.md	inhaltlich ausgewertet
+Q02-H009	Stelliferous Era (now - 10 14 years)	769	I014	TU-0203	Sterne.md	inhaltlich ausgewertet
+Q02-H010	Degenerate Era (10 14 - 10 30 years)	510	I015	TU-0203	Sterne.md	inhaltlich ausgewertet
+Q02-H011	Black Hole Era (10 30 - 10 100 years) and Beyond	298		TU-0203	Sterne.md	inhaltlich ausgewertet
+Q02-H012	So Anyway	140		TU-0203	Sterne.md	inhaltlich ausgewertet
+Q02-H013	In Summary	200		TU-0203	Sterne.md	inhaltlich ausgewertet
+Q02-H014	Notes	206		TU-0203	Sterne.md	inhaltlich ausgewertet
+Q02-H015	Buy me a cup of tea (on Patreon)	2				ohne Sachinhalt · Unterstützungslink und Weiterleitung zu Teil II
+Q02-H016	∅	0				leere Überschrift ohne Folgeinhalt
+Q02-H017	∅	1037				Literaturnachweise und ggf. Navigation · keine eigene Modellbeschreibung, Fachliteratur separat
+Q02-H018	∅	0				leere Überschrift ohne Folgeinhalt
+Q02-H019	∅	5				ohne Sachinhalt · Link zur Fassung vor August 2021
+Q03-H000	Vorspann	184	I001	TU-0301	Sterne.md	inhaltlich ausgewertet
+Q03-H001	Star Types	1260	I002,I003,I004,I005,I006,I007	TU-0301	Sterne.md	inhaltlich ausgewertet
+Q03-H002	0.08-0.25 Solar Masses; Late M	883	I008,I009	TU-0301	Sterne.md	inhaltlich ausgewertet
+Q03-H003	Tidal-Locked Planets	137		TU-0302	Sterne.md	inhaltlich ausgewertet
+Q03-H004	Source For the Earth, tidal forces from the sun aren’t too import […] (Text im Überschriftentag)	632	I010,I011,I012,I013,I014	TU-0302	Sterne.md	inhaltlich ausgewertet
+Q03-H005	Blue Dwarfs	394	I015,I016	TU-0303	Sterne.md	inhaltlich ausgewertet
+Q03-H006	White Dwarfs	523	I017	TU-0303	Sterne.md	inhaltlich ausgewertet
+Q03-H007	0.25-0.8 Solar Masses; Early M to K	129	I018	TU-0303	Sterne.md	inhaltlich ausgewertet
+Q03-H008	Red Giants	448	I019	TU-0303	Sterne.md	inhaltlich ausgewertet
+Q03-H009	0.8-8 Solar Masses; G to Late B	146	I020,I021	TU-0303	Sterne.md	inhaltlich ausgewertet
+Q03-H010	Horizontal Branch and Asymptotic Giant Branch Stars	358	I022,I023	TU-0303	Sterne.md	inhaltlich ausgewertet
+Q03-H011	8-30 Solar Masses; Early B to Late O	81		TU-0304	Sterne.md	inhaltlich ausgewertet
+Q03-H012	Neutron Stars	1130	I024,I025,I026,I027,I028	TU-0304	Sterne.md	inhaltlich ausgewertet
+Q03-H013	>30 Solar Masses; Early O	165	I029	TU-0304	Sterne.md	inhaltlich ausgewertet
+Q03-H014	Black Holes	1333	I030,I031,I032	TU-0304	Sterne.md	inhaltlich ausgewertet
+Q03-H015	0.013-0.08 Solar Masses; Y to Very Late M	692	I033,I034,I035	TU-0304	Sterne.md	inhaltlich ausgewertet
+Q03-H016	Multiple-Star Systems	713	I036,I037,I038,I039	TU-0305	Sterne.md	inhaltlich ausgewertet
+Q03-H017	S-Type	784	I040,I041	TU-0305	Sterne.md	inhaltlich ausgewertet
+Q03-H018	P-Type	494	I042,I043	TU-0305	Sterne.md	inhaltlich ausgewertet
+Q03-H019	T-Type	334	I044	TU-0305	Sterne.md	inhaltlich ausgewertet
+Q03-H020	Trinary	291	I045	TU-0305	Sterne.md	inhaltlich ausgewertet
+Q03-H021	Calculating Stellar Properties	234		TU-0306	Sterne.md	inhaltlich ausgewertet
+Q03-H022	Simple Approximations	280	I046,I047,I048,I049	TU-0306	Sterne.md	inhaltlich ausgewertet
+Q03-H023	Complex Approximations	152	I050,I051,I052	TU-0306	Sterne.md	inhaltlich ausgewertet
+Q03-H024	Evolutionary Models	676	I053,I054,I055,I056,I057,I058,I059,I060,I061	TU-0306	Sterne.md	inhaltlich ausgewertet
+Q03-H025	Empirical Data	331	I062,I063,I064,I065	TU-0306	Sterne.md	inhaltlich ausgewertet
+Q03-H026	Binary System Orbits	617	I066,I067,I068	TU-0306	Sterne.md	inhaltlich ausgewertet
+Q03-H027	Back Home	766	I069,I070	TU-0307	Sterne.md	inhaltlich ausgewertet
+Q03-H028	In Summary	252		TU-0307	Sterne.md	inhaltlich ausgewertet
+Q03-H029	Notes	361		TU-0307	Sterne.md	inhaltlich ausgewertet
+Q03-H030	Buy me a cup of tea (on Patreon)	1814				Literaturnachweise und ggf. Navigation · keine eigene Modellbeschreibung, Fachliteratur separat
+Q04-H000	Vorspann	95		TU-0401	Bahnen.md	inhaltlich ausgewertet
+Q04-H001	Concept	1856	I001,I002,I003,I004,I005,I006,I007,I008,I009,I010,I011,I012,I013	TU-0401	Bahnen.md	inhaltlich ausgewertet
+Q04-H002	Orbital Elements	1611	I014,I015,I016,I017,I018,I019,I020	TU-0402	Bahnen.md	inhaltlich ausgewertet
+Q04-H003	n-Body Motion	1596	I021,I022,I023,I024	TU-0403	Bahnen.md	inhaltlich ausgewertet
+Q04-H004	Buy me a cup of tea (on Patreon)	0				ohne Sachinhalt · nur Unterstützungslink
+Q04-H005	Part IVa	97				Literaturnachweise und ggf. Navigation · keine eigene Modellbeschreibung, Fachliteratur separat
+Q05-H000	Vorspann	290	I001	TU-0501	Bahnen.md	inhaltlich ausgewertet
+Q05-H001	∅	0		TU-0501	Bahnen.md	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst
+Q05-H002	Formation of a Planetary System	1090	I002,I003,I004,I005,I006,I007	TU-0501	Bahnen.md	inhaltlich ausgewertet
+Q05-H003	Gas Giant Formation	939	I008,I009,I010	TU-0501	Bahnen.md	inhaltlich ausgewertet
+Q05-H004	Terrestrial Planet Formation	449	I011	TU-0502	Bahnen.md	inhaltlich ausgewertet
+Q05-H005	Post-Formation Instability	806	I012,E001,I013	TU-0502	Bahnen.md	inhaltlich ausgewertet
+Q05-H006	Patterns of System Architecture	1573	I014,I015,I016	TU-0502	Bahnen.md	inhaltlich ausgewertet
+Q05-H007	∅	0		TU-0502	Bahnen.md	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst
+Q05-H008	Placing Orbits	2640	I017,I018,I019,I020,I021,I022,I023	TU-0503	Bahnen.md	inhaltlich ausgewertet
+Q05-H009	Co-orbital Planets	60	I024	TU-0504	Bahnen.md	inhaltlich ausgewertet
+Q05-H010	Binary Planets	924	I025,I026	TU-0504	Bahnen.md	inhaltlich ausgewertet
+Q05-H011	Trojans	566	I027,I028,I029	TU-0504	Bahnen.md	inhaltlich ausgewertet
+Q05-H012	Tadpole Orbits	535	I030,I031	TU-0504	Bahnen.md	inhaltlich ausgewertet
+Q05-H013	Horseshoe Orbits	931	E002,I032,I033,I034	TU-0505	Bahnen.md	inhaltlich ausgewertet
+Q05-H014	Eccentric Resonance	490	I035,I036,I037	TU-0505	Bahnen.md	inhaltlich ausgewertet
+Q05-H015	Inclined Resonance	261	I038	TU-0505	Bahnen.md	inhaltlich ausgewertet
+Q05-H016	Rotation	787	I039,E003,I040,I041	TU-0506	Bahnen.md	inhaltlich ausgewertet
+Q05-H017	Tides	911	I042,I043,I044,I045,I046	TU-0506	Bahnen.md	inhaltlich ausgewertet
+Q05-H018	Tidal Locking	1809	I047,I048,E004,I049,I050	TU-0507	Bahnen.md	inhaltlich ausgewertet
+Q05-H019	∅	0		TU-0507	Bahnen.md	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst
+Q05-H020	Moons	147		TU-0508	Bahnen.md	inhaltlich ausgewertet
+Q05-H021	In Situ Formation	0		TU-0508	Bahnen.md	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst
+Q05-H022	∅	0		TU-0508	Bahnen.md	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst
+Q05-H023	∅	810	I051,I052	TU-0508	Bahnen.md	inhaltlich ausgewertet
+Q05-H024	Capture	0		TU-0508	Bahnen.md	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst
+Q05-H025	∅	555		TU-0508	Bahnen.md	inhaltlich ausgewertet
+Q05-H026	Impact	383	I053,I054,I055	TU-0509	Bahnen.md	inhaltlich ausgewertet
+Q05-H027	Pull-Down Capture	112		TU-0509	Bahnen.md	inhaltlich ausgewertet
+Q05-H028	Fission	160		TU-0509	Bahnen.md	inhaltlich ausgewertet
+Q05-H029	Limits and Stability	1745	I056,I057,I058,I059,I060,I061,I062	TU-0510	Bahnen.md	inhaltlich ausgewertet
+Q05-H030	Rings	1009	I063,I064,I065,I066,I067,I068	TU-0511	Bahnen.md	inhaltlich ausgewertet
+Q05-H031	∅	0		TU-0511	Bahnen.md	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst
+Q05-H032	Engineering the Architecture	2909	I069,I070,I071,I072,I073,I074,I075,I076,I077,I078,I079	TU-0512 TU-0513 TU-0514	Bahnen.md	inhaltlich ausgewertet
+Q05-H033	∅	0		TU-0512 TU-0514	Bahnen.md	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst
+Q05-H034	Keeping Time	345		TU-0514	Bahnen.md	inhaltlich ausgewertet
+Q05-H035	In Summary	417		TU-0514	Bahnen.md	inhaltlich ausgewertet
+Q05-H036	Notes	249		TU-0514	Bahnen.md	inhaltlich ausgewertet
+Q05-H037	Buy me a cup of tea (on Patreon)	0				ohne Sachinhalt · nur Unterstützungslink
+Q05-H038	Part IVb	3972				Literaturnachweise und ggf. Navigation · keine eigene Modellbeschreibung, Fachliteratur separat
+Q06-H000	Vorspann	194	I001	TU-0601	Oberfläche.md	inhaltlich ausgewertet
+Q06-H001	Physical Characteristics	0		TU-0601	Oberfläche.md	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst
+Q06-H002	Size	658	I002,I003,I004	TU-0601	Oberfläche.md	inhaltlich ausgewertet
+Q06-H003	Solid Planets	327	I005,I006,I007	TU-0601	Oberfläche.md	inhaltlich ausgewertet
+Q06-H004	Waterworlds	556	I008,I009,I010	TU-0601	Oberfläche.md	inhaltlich ausgewertet
+Q06-H005	Gas Giants	387		TU-0601	Oberfläche.md	inhaltlich ausgewertet
+Q06-H006	Other Size Parameters	973	I011,I012,I013,I014,I015,I016,I017	TU-0602	Oberfläche.md	inhaltlich ausgewertet
+Q06-H007	Temperature	928	I018	TU-0602	Oberfläche.md	inhaltlich ausgewertet
+Q06-H008	Surfaces	223		TU-0602	Oberfläche.md	inhaltlich ausgewertet
+Q06-H009	Solid Surfaces	0		TU-0602	Oberfläche.md	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst
+Q06-H010	Rock	1123	I019,I020,I021,I022	TU-0603	Oberfläche.md	inhaltlich ausgewertet
+Q06-H011	Metal	643	I023,I024	TU-0603	Oberfläche.md	inhaltlich ausgewertet
+Q06-H012	Regolith	387	I025	TU-0603	Oberfläche.md	inhaltlich ausgewertet
+Q06-H013	Ice	860	I026,I027,I028	TU-0604	Oberfläche.md	inhaltlich ausgewertet
+Q06-H014	Carbon	580	I029	TU-0604	Oberfläche.md	inhaltlich ausgewertet
+Q06-H015	Sulfur	277	I030	TU-0604	Oberfläche.md	inhaltlich ausgewertet
+Q06-H016	Glass	73		TU-0604	Oberfläche.md	inhaltlich ausgewertet
+Q06-H017	Vegetation	304		TU-0604	Oberfläche.md	inhaltlich ausgewertet
+Q06-H018	Strange Matter	451	I031,I032	TU-0605	Oberfläche.md	inhaltlich ausgewertet
+Q06-H019	∅	0		TU-0605	Oberfläche.md	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst
+Q06-H020	Atmospheres	0		TU-0605	Oberfläche.md	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst
+Q06-H021	∅	0		TU-0605	Oberfläche.md	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst
+Q06-H022	∅	2722	I033,I034,I035,I036	TU-0606	Oberfläche.md	inhaltlich ausgewertet
+Q06-H023	Hydrogen	963	I037,I038,I039,I040,I041,I042	TU-0607	Oberfläche.md	inhaltlich ausgewertet
+Q06-H024	Helium	258	I043	TU-0607	Oberfläche.md	inhaltlich ausgewertet
+Q06-H025	Nitrogen	354	I044	TU-0607	Oberfläche.md	inhaltlich ausgewertet
+Q06-H026	Oxygen	990	I045	TU-0608	Oberfläche.md	inhaltlich ausgewertet
+Q06-H027	Carbon Dioxide	600	I046	TU-0608	Oberfläche.md	inhaltlich ausgewertet
+Q06-H028	Carbon Monoxide	418		TU-0608	Oberfläche.md	inhaltlich ausgewertet
+Q06-H029	Nitrous Oxide	179		TU-0608	Oberfläche.md	inhaltlich ausgewertet
+Q06-H030	Water	726	I047	TU-0609	Oberfläche.md	inhaltlich ausgewertet
+Q06-H031	Hydrocarbons	625	I048	TU-0609	Oberfläche.md	inhaltlich ausgewertet
+Q06-H032	Halogens	170		TU-0609	Oberfläche.md	inhaltlich ausgewertet
+Q06-H033	Sulfur	288		TU-0609	Oberfläche.md	inhaltlich ausgewertet
+Q06-H034	Rock	644	I049,I050,I051,I052	TU-0609	Oberfläche.md	inhaltlich ausgewertet
+Q06-H035	Others	332		TU-0609	Oberfläche.md	inhaltlich ausgewertet
+Q06-H036	∅	0		TU-0610	Oberfläche.md	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst
+Q06-H037	Oceans	0		TU-0610	Oberfläche.md	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst
+Q06-H038	∅	987	I053,I054	TU-0610	Oberfläche.md	inhaltlich ausgewertet
+Q06-H039	Water	878	I055,I056	TU-0610	Oberfläche.md	inhaltlich ausgewertet
+Q06-H040	Hydrocarbons	299		TU-0611	Oberfläche.md	inhaltlich ausgewertet
+Q06-H041	Sulfur	464		TU-0611	Oberfläche.md	inhaltlich ausgewertet
+Q06-H042	Ammonia	239		TU-0611	Oberfläche.md	inhaltlich ausgewertet
+Q06-H043	Carbon Dioxide	324		TU-0611	Oberfläche.md	inhaltlich ausgewertet
+Q06-H044	Nitrogen	64		TU-0611	Oberfläche.md	inhaltlich ausgewertet
+Q06-H045	Hydrogen	125		TU-0611	Oberfläche.md	inhaltlich ausgewertet
+Q06-H046	Hydrogen Cyanide	0		TU-0612	Oberfläche.md	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst
+Q06-H047	Another material that's fairly common in the cosmos but often ten […] (Text im Überschriftentag)	0		TU-0612	Oberfläche.md	inhaltlich ausgewertet · Fließtext im Überschriftentag
+Q06-H048	Alcohol	189		TU-0612	Oberfläche.md	inhaltlich ausgewertet
+Q06-H049	Formamide	192		TU-0612	Oberfläche.md	inhaltlich ausgewertet
+Q06-H050	Halogens	280		TU-0612	Oberfläche.md	inhaltlich ausgewertet
+Q06-H051	Lava	924	I057,I058	TU-0612	Oberfläche.md	inhaltlich ausgewertet
+Q06-H052	Others	737		TU-0612	Oberfläche.md	inhaltlich ausgewertet
+Q06-H053	Alien Skies	2302	I059,I060,I061,I062,I063,I064,I065,I066,I067,I068,I069	TU-0613	Oberfläche.md	inhaltlich ausgewertet
+Q06-H054	Calling in the Magratheans	1882	I070,I071,I072	TU-0614	Oberfläche.md	inhaltlich ausgewertet
+Q06-H055	In Summary	234		TU-0614	Oberfläche.md	inhaltlich ausgewertet
+Q06-H056	Notes	449		TU-0614	Oberfläche.md	inhaltlich ausgewertet
+Q06-H057	Buy me a cup of tea (on Patreon)	0				ohne Sachinhalt · nur Unterstützungslink
+Q06-H058	Part IVc	4065				Literaturnachweise und ggf. Navigation · keine eigene Modellbeschreibung, Fachliteratur separat
+Q07-H000	Vorspann	430		TU-0701	Bewohnbarkeit.md	inhaltlich ausgewertet
+Q07-H001	The Habitable Zone	2833	I001,I002,I003,I004,I005,I006,I007,I008,I009	TU-0701	Bewohnbarkeit.md	inhaltlich ausgewertet
+Q07-H002	Extending the Habitable Zone	1701	I010,I011,I012,I013,I014	TU-0702	Bewohnbarkeit.md	inhaltlich ausgewertet
+Q07-H003	Contracting the Habitable Zone	1749	I015,I016,I017	TU-0703	Bewohnbarkeit.md	inhaltlich ausgewertet
+Q07-H004	Seasons and Irregular Orbits	1738	I018,I019	TU-0704	Bewohnbarkeit.md	inhaltlich ausgewertet
+Q07-H005	Calculating the Habitable Zone	1450	I020,I021,I022,I023,I024	TU-0705	Bewohnbarkeit.md	inhaltlich ausgewertet
+Q07-H006	Constructing a Habitable Planet	51		TU-0706	Bewohnbarkeit.md	inhaltlich ausgewertet
+Q07-H007	Size	1929	I025,I026	TU-0706	Bewohnbarkeit.md	inhaltlich ausgewertet
+Q07-H008	Composition	1627		TU-0706	Bewohnbarkeit.md	inhaltlich ausgewertet
+Q07-H009	Other Habitability Factors	54		TU-0707	Bewohnbarkeit.md	inhaltlich ausgewertet
+Q07-H010	Large Moons	266		TU-0707	Bewohnbarkeit.md	inhaltlich ausgewertet
+Q07-H011	Neighboring Gas Giants	726		TU-0707	Bewohnbarkeit.md	inhaltlich ausgewertet
+Q07-H012	Atmospheric Composition	143		TU-0707	Bewohnbarkeit.md	inhaltlich ausgewertet
+Q07-H013	Day Length	236		TU-0707	Bewohnbarkeit.md	inhaltlich ausgewertet
+Q07-H014	Luck	101		TU-0707	Bewohnbarkeit.md	inhaltlich ausgewertet
+Q07-H015	Habitable Moons	1084	I027	TU-0708	Bewohnbarkeit.md	inhaltlich ausgewertet
+Q07-H016	Superhabitability	368		TU-0708	Bewohnbarkeit.md	inhaltlich ausgewertet
+Q07-H017	Our Little World	1122	I028	TU-0709	Bewohnbarkeit.md	inhaltlich ausgewertet
+Q07-H018	In Summary	347		TU-0709	Bewohnbarkeit.md	inhaltlich ausgewertet
+Q07-H019	Notes	452		TU-0709	Bewohnbarkeit.md	inhaltlich ausgewertet
+Q07-H020	Buy me a cup of tea (on Patreon)	0				ohne Sachinhalt · nur Unterstützungslink
+Q07-H021	Part Va	0				ohne Sachinhalt · Verweis auf nächsten Teil
+Q07-H022	Appendix: A Simple Heat Model	5313	I029,I030,I031,I032	TU-0710	Bewohnbarkeit.md	inhaltlich ausgewertet
+Q10-H000	Vorspann	369	I001	TU-1001	Klima.md	inhaltlich ausgewertet
+Q10-H001	Mechanisms of Climate	1696	I002,I003,I004,I005,I006,I007,I008,I009	TU-1001	Klima.md	inhaltlich ausgewertet
+Q10-H002	Forcings and Climate States	980	I010,I011	TU-1001	Klima.md	inhaltlich ausgewertet
+Q10-H003	Astronomical Forcings	144		TU-1002	Klima.md	inhaltlich ausgewertet
+Q10-H004	Star Type	615	I012	TU-1002	Klima.md	inhaltlich ausgewertet
+Q10-H005	Insolation	504	I013,I014	TU-1002	Klima.md	inhaltlich ausgewertet
+Q10-H006	Orbital Period (Year Length)	204	I015	TU-1002	Klima.md	inhaltlich ausgewertet
+Q10-H007	Rotational Period (Day Length)	1098	I016,I017,I018,I019,I020,I021,I022	TU-1002	Klima.md	inhaltlich ausgewertet
+Q10-H008	Obliquity	1358	I023,I024,I025,I026,I027,I028	TU-1002	Klima.md	inhaltlich ausgewertet
+Q10-H009	Eccentricity	387	I029	TU-1002	Klima.md	inhaltlich ausgewertet
+Q10-H010	Planet size	217	I030	TU-1002	Klima.md	inhaltlich ausgewertet
+Q10-H011	Geological Forcings	28		TU-1003	Klima.md	inhaltlich ausgewertet
+Q10-H012	Volcanic Outgassing	1136	I031,I032,I033	TU-1003	Klima.md	inhaltlich ausgewertet
+Q10-H013	Land/Water Ratio	495	I034	TU-1003	Klima.md	inhaltlich ausgewertet
+Q10-H014	Continental Drift	377	I035	TU-1003	Klima.md	inhaltlich ausgewertet
+Q10-H015	Ocean Salinity	269		TU-1003	Klima.md	inhaltlich ausgewertet
+Q10-H016	Atmospheric Forcings	50		TU-1003	Klima.md	inhaltlich ausgewertet
+Q10-H017	Pressure	323	I036,I037	TU-1003	Klima.md	inhaltlich ausgewertet
+Q10-H018	Oxygen	58	I038	TU-1003	Klima.md	inhaltlich ausgewertet
+Q10-H019	Biological Forcings	46		TU-1003	Klima.md	inhaltlich ausgewertet
+Q10-H020	Plant-Like Vegetation	467	I039	TU-1003	Klima.md	inhaltlich ausgewertet
+Q10-H021	Fossil Fuel Use	187		TU-1003	Klima.md	inhaltlich ausgewertet
+Q10-H022	Sea Level	157	I040	TU-1004	Klima.md	inhaltlich ausgewertet
+Q10-H023	Tectonics	207	I041	TU-1004	Klima.md	inhaltlich ausgewertet
+Q10-H024	Climate State	149	I042	TU-1004	Klima.md	inhaltlich ausgewertet
+Q10-H025	Lakes and Groundwater	61		TU-1004	Klima.md	inhaltlich ausgewertet
+Q10-H026	Milankovitch Cycles	103		TU-1004	Klima.md	inhaltlich ausgewertet
+Q10-H027	Thermal Expansion	62		TU-1004	Klima.md	inhaltlich ausgewertet
+Q10-H028	Mantle Cooling	231	I043	TU-1004	Klima.md	inhaltlich ausgewertet
+Q10-H029	An Evolving Planet	1378	I044,I045,I046,I047,I048,I049,I050,I051,I052	TU-1005	Klima.md	inhaltlich ausgewertet
+Q10-H030	In Summary	477		TU-1006	Klima.md	inhaltlich ausgewertet
+Q10-H031	Notes	335		TU-1006	Klima.md	inhaltlich ausgewertet
+Q10-H032	Buy me a cup of tea (on Patreon)	0				ohne Sachinhalt · nur Unterstützungslink
+Q10-H033	Part VIb	0				ohne Sachinhalt · Verweis auf nächsten Teil
+Q11-H000	Vorspann	429	I001	TU-1101	Klima.md	inhaltlich ausgewertet
+Q11-H001	Climate Zone Classification	894	I002,I003,I004	TU-1101	Klima.md	inhaltlich ausgewertet
+Q11-H002	Step 1: Basic Sketch	96		TU-1101	Klima.md	inhaltlich ausgewertet
+Q11-H003	Prevailing Winds	148	I005	TU-1101	Klima.md	inhaltlich ausgewertet
+Q11-H004	Ice Caps	209	I006	TU-1101	Klima.md	inhaltlich ausgewertet
+Q11-H005	Deserts	569	I007,I008	TU-1101	Klima.md	inhaltlich ausgewertet
+Q11-H006	Dense Forest	316	I009	TU-1101	Klima.md	inhaltlich ausgewertet
+Q11-H007	Step 2: Simulating Temperature	121		TU-1102	Klima.md	inhaltlich ausgewertet
+Q11-H008	Planet Parameters	296	I010,I011	TU-1102	Klima.md	inhaltlich ausgewertet
+Q11-H009	Terrain	692	I012,I013,I014,I015,I016,I017,I018,I019	TU-1102	Klima.md	inhaltlich ausgewertet
+Q11-H010	Simulating Climate	530	I020,I021	TU-1102	Klima.md	inhaltlich ausgewertet
+Q11-H011	Exporting Maps	435	I022,I023,I024	TU-1102	Klima.md	inhaltlich ausgewertet
+Q11-H012	Step 3: Ocean Currents and Mountains	162	I025,I026	TU-1103	Klima.md	inhaltlich ausgewertet
+Q11-H013	Drawing Currents	905	I027,I028,I029,I030,I031,I032,I033,I034,I035,I036,I037,I038	TU-1103	Klima.md	inhaltlich ausgewertet
+Q11-H014	Currents and Temperature	362	I039,I040,I041	TU-1103	Klima.md	inhaltlich ausgewertet
+Q11-H015	Mountains	103	I042,I043,I044	TU-1103	Klima.md	inhaltlich ausgewertet
+Q11-H016	Step 4: Climate Bands	546	I045,I046,I047,I048,I049,I050,I051,I052,I053,I054,I055,I056	TU-1104	Klima.md	inhaltlich ausgewertet
+Q11-H017	Step 5: Winds	179	I057	TU-1104	Klima.md	inhaltlich ausgewertet
+Q11-H018	Global Circulation	489	I058,I059,I060,I061,I062,I063,I064,I065	TU-1104	Klima.md	inhaltlich ausgewertet
+Q11-H019	Prevailing Winds	636	I066,I067,I068,I069,I070,I071,I072,I073	TU-1104	Klima.md	inhaltlich ausgewertet
+Q11-H020	Upwelling	342	I074,I075	TU-1104	Klima.md	inhaltlich ausgewertet
+Q11-H021	Step 6: Precipitation	150	I076	TU-1105	Klima.md	inhaltlich ausgewertet
+Q11-H022	Warm Currents	343	I077,I078,I079,I080	TU-1105	Klima.md	inhaltlich ausgewertet
+Q11-H023	ITCZ	232	I081,I082,I083,I084,I085,I086	TU-1105	Klima.md	inhaltlich ausgewertet
+Q11-H024	Fronts	281	I087,I088,I089,I090,I091,I092,I093,I094	TU-1105	Klima.md	inhaltlich ausgewertet
+Q11-H025	Orographic Rains	114	I095,I096,I097,I098,I099,I100	TU-1105	Klima.md	inhaltlich ausgewertet
+Q11-H026	Lee Cyclogenesis	162	I101,I102,I103,I104,I105,I106	TU-1105	Klima.md	inhaltlich ausgewertet
+Q11-H027	Polar Front	379	I107,I108,I109,I110,I111,I112	TU-1105	Klima.md	inhaltlich ausgewertet
+Q11-H028	Step 7: Climate Zones	856	I113,I114,I115,I116,I117,I118,I119,I120,I121	TU-1106	Klima.md	inhaltlich ausgewertet
+Q11-H029	Optional Extensions	545	I122	TU-1106	Klima.md	inhaltlich ausgewertet
+Q11-H030	Impacts of Climate	83		TU-1106	Klima.md	inhaltlich ausgewertet
+Q11-H031	A: Tropical Climates	8	I123	TU-1107	Klima.md	inhaltlich ausgewertet
+Q11-H032	Tropical Rainforest ( Af )	516	I124,I125	TU-1107	Klima.md	inhaltlich ausgewertet
+Q11-H033	Tropical Monsoon ( Am )	192	I126,I127	TU-1107	Klima.md	inhaltlich ausgewertet
+Q11-H034	Tropical Savanna ( Aw / As )	477	I128	TU-1107	Klima.md	inhaltlich ausgewertet
+Q11-H035	B: Arid Climates	47	I129	TU-1107	Klima.md	inhaltlich ausgewertet
+Q11-H036	Hot Desert ( Bwh )	554	I130,I131	TU-1107	Klima.md	inhaltlich ausgewertet
+Q11-H037	Cold desert ( Bwk )	185	I132,I133	TU-1107	Klima.md	inhaltlich ausgewertet
+Q11-H038	Hot steppe ( Bsh )	268	I134,I135	TU-1107	Klima.md	inhaltlich ausgewertet
+Q11-H039	Cold steppe ( Bsk )	196	I136	TU-1107	Klima.md	inhaltlich ausgewertet
+Q11-H040	C: Temperate Climates	27	I137	TU-1107	Klima.md	inhaltlich ausgewertet
+Q11-H041	Mediterranean ( Csa / Csb / Csc )	558	I138,I139	TU-1107	Klima.md	inhaltlich ausgewertet
+Q11-H042	Humid Subtropical ( Cfa / Cwa )	329	I140,I141	TU-1107	Klima.md	inhaltlich ausgewertet
+Q11-H043	Oceanic ( Cfb / Cfc / Cwb / Cwc )	417	I142	TU-1107	Klima.md	inhaltlich ausgewertet
+Q11-H044	D: Continental Climates	10	I143	TU-1107	Klima.md	inhaltlich ausgewertet
+Q11-H045	Humid Continental ( Dsa / Dsb / Dwa / Dwb / Dfa / Dfb )	400	I144,I145	TU-1107	Klima.md	inhaltlich ausgewertet
+Q11-H046	Subarctic ( Dsc / Dsd / Dwc / Dwd / Dfc / Dfd )	234	I146	TU-1107	Klima.md	inhaltlich ausgewertet
+Q11-H047	E: Polar and Alpine Climates	5	I147	TU-1107	Klima.md	inhaltlich ausgewertet
+Q11-H048	Tundra ( ET )	241	I148,I149	TU-1107	Klima.md	inhaltlich ausgewertet
+Q11-H049	Ice Cap ( EF )	134	I150	TU-1107	Klima.md	inhaltlich ausgewertet
+Q11-H050	Biomes and Biogeographic Regions	347	I151,I152,I153	TU-1108	Klima.md	inhaltlich ausgewertet
+Q11-H051	In Summary	343		TU-1108	Klima.md	inhaltlich ausgewertet
+Q11-H052	Notes	275		TU-1108	Klima.md	inhaltlich ausgewertet
+Q11-H053	Buy me a cup of tea (on Patreon)	0				ohne Sachinhalt · nur Unterstützungslink
+Q11-H054	Part VIc	0				ohne Sachinhalt · Verweis auf nächsten Teil
+Q11-H055	∅	0				leere Überschrift ohne Folgeinhalt
+Q13-H000	Vorspann	387	I001	TU-1301	Sonderwelten.md	inhaltlich ausgewertet
+Q13-H001	Climate State	75		TU-1301	Sonderwelten.md	inhaltlich ausgewertet
+Q13-H002	Hotter	855	I002,I003,I004,I005,I006,I007	TU-1301	Sonderwelten.md	inhaltlich ausgewertet
+Q13-H003	Colder	341	I008,I009,I010,I011,I012	TU-1301	Sonderwelten.md	inhaltlich ausgewertet
+Q13-H004	Rotation Rate	80		TU-1302	Sonderwelten.md	inhaltlich ausgewertet
+Q13-H005	Longer Day	285	I013,I014,I015,I016	TU-1302	Sonderwelten.md	inhaltlich ausgewertet
+Q13-H006	Shorter Day	247	I017,I018,I019,I020	TU-1302	Sonderwelten.md	inhaltlich ausgewertet
+Q13-H007	Seasonal Forcings	151		TU-1303	Sonderwelten.md	inhaltlich ausgewertet
+Q13-H008	No Obliquity or Eccentricity	520	I021,I022,I023	TU-1303	Sonderwelten.md	inhaltlich ausgewertet
+Q13-H009	High Eccentricity	394	I024,I025,I026,I027,I028	TU-1303	Sonderwelten.md	inhaltlich ausgewertet
+Q13-H010	High Obliquity	847	I029,I030,I031,I032,I033,I034,I035,I036,I037,I038,I039,I040,I041	TU-1304	Sonderwelten.md	inhaltlich ausgewertet
+Q13-H011	Less Water	476	I042,I043,I044,I045,I046,I047,I048	TU-1304	Sonderwelten.md	inhaltlich ausgewertet
+Q13-H012	In Summary	335		TU-1304	Sonderwelten.md	inhaltlich ausgewertet
+Q13-H013	Notes	77		TU-1304	Sonderwelten.md	inhaltlich ausgewertet
+Q13-H014	Buy me a cup of tea (on Patreon)	0				ohne Sachinhalt · nur Unterstützungslink
+Q13-H015	Part VId	0				ohne Sachinhalt · Verweis auf nächsten Teil
+Q14-H000	Vorspann	655	I001	TU-1401	Sonderwelten.md	inhaltlich ausgewertet
+Q14-H001	Mechanisms of Tidal-Locked Climates	392	I002,I003	TU-1401	Sonderwelten.md	inhaltlich ausgewertet
+Q14-H002	Rotation	263	I004	TU-1401	Sonderwelten.md	inhaltlich ausgewertet
+Q14-H003	Slow Rotators (rotation period >20 Earth days)	167	I005	TU-1401	Sonderwelten.md	inhaltlich ausgewertet
+Q14-H004	Intermediate Rotators (5-20 days)	104	I006	TU-1401	Sonderwelten.md	inhaltlich ausgewertet
+Q14-H005	Fast Rotators (<5 days)	230	I007	TU-1401	Sonderwelten.md	inhaltlich ausgewertet
+Q14-H006	Ocean Currents	408	I008,I009,I010	TU-1401	Sonderwelten.md	inhaltlich ausgewertet
+Q14-H007	Other Forcings	105		TU-1402	Sonderwelten.md	inhaltlich ausgewertet
+Q14-H008	Obliquity	590	I011,I012,I013	TU-1402	Sonderwelten.md	inhaltlich ausgewertet
+Q14-H009	Eccentricity	647	I014,I015	TU-1402	Sonderwelten.md	inhaltlich ausgewertet
+Q14-H010	Continental Drift	1030	I016	TU-1403	Sonderwelten.md	inhaltlich ausgewertet
+Q14-H011	Climate State and Stability	1299	I017,I018,I019	TU-1404	Sonderwelten.md	inhaltlich ausgewertet
+Q14-H012	Surface Conditions	28		TU-1404	Sonderwelten.md	inhaltlich ausgewertet
+Q14-H013	Winds	153		TU-1404	Sonderwelten.md	inhaltlich ausgewertet
+Q14-H014	Clouds	343	I020,I021	TU-1404	Sonderwelten.md	inhaltlich ausgewertet
+Q14-H015	Light and Shadow	278	I022	TU-1404	Sonderwelten.md	inhaltlich ausgewertet
+Q14-H016	Example Worlds	387	I023	TU-1405	Sonderwelten.md	inhaltlich ausgewertet
+Q14-H017	Slow Rotator (>20 Days)	1192	I024,I025,I026,I027,I028,I029,I030,I031,I032,I033,I034,I035,I036,I037,I038	TU-1405	Sonderwelten.md	inhaltlich ausgewertet
+Q14-H018	Intermediate Rotator (5-20 Days)	421	I039,I040,I041,I042,I043,I044,I045,I046,I047	TU-1405	Sonderwelten.md	inhaltlich ausgewertet
+Q14-H019	Fast Rotator (<5 Days)	699	I048,I049,I050,I051,I052,I053,I054,I055,I056,I057	TU-1405	Sonderwelten.md	inhaltlich ausgewertet
+Q14-H020	Desert Worlds	382	I058	TU-1405	Sonderwelten.md	inhaltlich ausgewertet
+Q14-H021	Other Synchronous Rotators	468	I059	TU-1406	Sonderwelten.md	inhaltlich ausgewertet
+Q14-H022	2:1 Resonance	488	I060	TU-1406	Sonderwelten.md	inhaltlich ausgewertet
+Q14-H023	3:2 Resonance	691	I061,I062,I063	TU-1406	Sonderwelten.md	inhaltlich ausgewertet
+Q14-H024	Asynchronous Slow Rotators	805	I064,I065	TU-1406	Sonderwelten.md	inhaltlich ausgewertet
+Q14-H025	In Summary	545		TU-1406	Sonderwelten.md	inhaltlich ausgewertet
+Q14-H026	Notes	220	I066	TU-1406	Sonderwelten.md	inhaltlich ausgewertet
+Q14-H027	Buy me a cup of tea (on Patreon)	0				ohne Sachinhalt · nur Unterstützungslink
+Q14-H028	Part VIIa	0				ohne Sachinhalt · Verweis auf nächsten Teil
+Q16-H000	Vorspann	250	I001	TU-1601	Modellpraxis.md	inhaltlich ausgewertet
+Q16-H001	The ExoPlaSim Model	1095	I002,I003	TU-1601	Modellpraxis.md	inhaltlich ausgewertet
+Q16-H002	Installation	206		TU-1602	Modellpraxis.md	inhaltlich ausgewertet
+Q16-H003	Installing Linux on a Partition	844	I004	TU-1602	Modellpraxis.md	inhaltlich ausgewertet
+Q16-H004	Installing Linux on a Virtual Machine	205		TU-1602	Modellpraxis.md	inhaltlich ausgewertet
+Q16-H005	Installing ExoPlaSim and Dependencies	0		TU-1602	Modellpraxis.md	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst
+Q16-H006	∅	1937	I005,I006	TU-1602	Modellpraxis.md	inhaltlich ausgewertet
+Q16-H007	Installing on Ubuntu via WSL2	615		TU-1602	Modellpraxis.md	inhaltlich ausgewertet
+Q16-H008	Configuring ExoPlaSim	1377		TU-1603	Modellpraxis.md	inhaltlich ausgewertet
+Q16-H009	Model Setup	550		TU-1603	Modellpraxis.md	inhaltlich ausgewertet
+Q16-H010	Star and Orbit	290		TU-1604	Modellpraxis.md	inhaltlich ausgewertet
+Q16-H011	Rotation	257		TU-1604	Modellpraxis.md	inhaltlich ausgewertet
+Q16-H012	Tidal-Locked Planets	397		TU-1604	Modellpraxis.md	inhaltlich ausgewertet
+Q16-H013	Planet	178		TU-1604	Modellpraxis.md	inhaltlich ausgewertet
+Q16-H014	Atmosphere	538		TU-1604	Modellpraxis.md	inhaltlich ausgewertet
+Q16-H015	Surface	1150		TU-1604	Modellpraxis.md	inhaltlich ausgewertet
+Q16-H016	Regarding Timekeeping	1539		TU-1605	Modellpraxis.md	inhaltlich ausgewertet
+Q16-H017	Importing Topography	1146	I007,I008,I009,I010,I011,I012,I013,I014,I015,I016	TU-1606	Modellpraxis.md	inhaltlich ausgewertet
+Q16-H018	Interpreting the Output	1418	I017,I018,I019,I020,I021,I022	TU-1606	Modellpraxis.md	inhaltlich ausgewertet
+Q16-H019	The Koppen Zone Script	4405	I023,I024,I025,I026,I027,I028,I029,I030,I031,I032,I033,I034,I035,I036,I037,I038,I039,I040,I041,I042,I043,I044,I045,I046,I047,I048,I049,I050,I051,I052,I053,I054,I055,I056,I057,I058,I059,I060	TU-1607 TU-1608	Modellpraxis.md	inhaltlich ausgewertet
+Q16-H020	Dialing in the Climate	1052	I061,I062,I063	TU-1609	Modellpraxis.md	inhaltlich ausgewertet
+Q16-H021	Advanced Use of ExoPlaSim	69		TU-1609	Modellpraxis.md	inhaltlich ausgewertet
+Q16-H022	Further Posprocessor Configuration	152		TU-1609	Modellpraxis.md	inhaltlich ausgewertet
+Q16-H023	Constructing Atmospheric Profiles	135		TU-1609	Modellpraxis.md	inhaltlich ausgewertet
+Q16-H024	Carbon-Silicate Cycling	216		TU-1609	Modellpraxis.md	inhaltlich ausgewertet
+Q16-H025	Storm Climatology	151		TU-1609	Modellpraxis.md	inhaltlich ausgewertet
+Q16-H026	Detailed Stellar Spectrum	93		TU-1609	Modellpraxis.md	inhaltlich ausgewertet
+Q16-H027	Other Climate Models	70		TU-1610	Modellpraxis.md	inhaltlich ausgewertet
+Q16-H028	VPlanet	125		TU-1610	Modellpraxis.md	inhaltlich ausgewertet
+Q16-H029	ROCKE-3D	101		TU-1610	Modellpraxis.md	inhaltlich ausgewertet
+Q16-H030	Isca	48		TU-1610	Modellpraxis.md	inhaltlich ausgewertet
+Q16-H031	Oasis	30		TU-1610	Modellpraxis.md	inhaltlich ausgewertet
+Q16-H032	Script Templates	215		TU-1610	Modellpraxis.md	inhaltlich ausgewertet
+Q16-H033	Buy me a cup of tea (on Patreon)	0				ohne Sachinhalt · nur Unterstützungslink
+Q18-H000	Vorspann	843	I001,I002	TU-1801	Versuchsreihen.md	inhaltlich ausgewertet
+Q18-H001	Baseline (15 ° C)	425	I003,I004,I005,I006,I007,I008,I009,I010,I011	TU-1801	Versuchsreihen.md	inhaltlich ausgewertet
+Q18-H002	Hot Worlds	0		TU-1802	Versuchsreihen.md	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst
+Q18-H003	20 ° C	189	I012,I013,I014,I015	TU-1802	Versuchsreihen.md	inhaltlich ausgewertet
+Q18-H004	25 ° C	103	I016,I017,I018,I019,I020	TU-1802	Versuchsreihen.md	inhaltlich ausgewertet
+Q18-H005	30 ° C	124	I021,I022,I023,I024,I025	TU-1802	Versuchsreihen.md	inhaltlich ausgewertet
+Q18-H006	40 ° C	156	I026,I027,I028,I029	TU-1802	Versuchsreihen.md	inhaltlich ausgewertet
+Q18-H007	50 ° C	74	I030,I031,I032	TU-1802	Versuchsreihen.md	inhaltlich ausgewertet
+Q18-H008	60 ° C	169	I033,I034,I035,I036,I037	TU-1802	Versuchsreihen.md	inhaltlich ausgewertet
+Q18-H009	Cold Worlds	0		TU-1803	Versuchsreihen.md	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst
+Q18-H010	10 ° C	175	I038,I039,I040,I041,I042,I043	TU-1803	Versuchsreihen.md	inhaltlich ausgewertet
+Q18-H011	5 ° C	127	I044,I045,I046,I047	TU-1803	Versuchsreihen.md	inhaltlich ausgewertet
+Q18-H012	0 ° C	128	I048,I049,I050	TU-1803	Versuchsreihen.md	inhaltlich ausgewertet
+Q18-H013	-10 ° C	105	I051,I052,I053	TU-1803	Versuchsreihen.md	inhaltlich ausgewertet
+Q18-H014	-18 ° C	196	I054,I055,I056,I057,I058,I059	TU-1803	Versuchsreihen.md	inhaltlich ausgewertet
+Q18-H015	-60 ° C	328	I060,I061,I062,I063	TU-1803	Versuchsreihen.md	inhaltlich ausgewertet
+Q18-H016	Buy me a cup of tea (on Patreon)	0				ohne Sachinhalt · nur Unterstützungslink
+Q18-H017	Next Exploration: Obliquity	0				ohne Sachinhalt · Verweis auf nächste Versuchsreihe
+Q19-H000	Vorspann	7310	I001	TU-1901 TU-1902 TU-1903	Modellpraxis.md	inhaltlich ausgewertet
+Q20-H000	Vorspann	575	I001,I002,I003,I004,I005,I006	TU-2001	Versuchsreihen.md	inhaltlich ausgewertet
+Q20-H001	Lower Tilt	0		TU-2001	Versuchsreihen.md	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst
+Q20-H002	15 °	128	I007,I008,I009,I010,I011	TU-2001	Versuchsreihen.md	inhaltlich ausgewertet
+Q20-H003	5 °	116	I012,I013,I014	TU-2001	Versuchsreihen.md	inhaltlich ausgewertet
+Q20-H004	0 °	352	I015,I016,I017,I018,I019,I020,I021	TU-2001	Versuchsreihen.md	inhaltlich ausgewertet
+Q20-H005	Higher Tilt	0		TU-2002	Versuchsreihen.md	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst
+Q20-H006	30 °	143	I022,I023,I024,I025,I026	TU-2002	Versuchsreihen.md	inhaltlich ausgewertet
+Q20-H007	35 °	215	I027,I028,I029,I030	TU-2002	Versuchsreihen.md	inhaltlich ausgewertet
+Q20-H008	40 °	195	I031,I032,I033,I034	TU-2002	Versuchsreihen.md	inhaltlich ausgewertet
+Q20-H009	45 °	541	I035,I036,I037,I038,I039,I040,I041,I042	TU-2002	Versuchsreihen.md	inhaltlich ausgewertet
+Q20-H010	60 °	232	I043,I044,I045,I046,I047	TU-2002	Versuchsreihen.md	inhaltlich ausgewertet
+Q20-H011	75 °	217	I048,I049,I050	TU-2002	Versuchsreihen.md	inhaltlich ausgewertet
+Q20-H012	90 °	66		TU-2003	Versuchsreihen.md	inhaltlich ausgewertet
+Q20-H013	15 °C	441	I051,I052,I053,I054,I055,I056,I057	TU-2003	Versuchsreihen.md	inhaltlich ausgewertet
+Q20-H014	-5 °C	333	I058,I059,I060,I061,I062,I063,I064	TU-2003	Versuchsreihen.md	inhaltlich ausgewertet
+Q20-H015	-28 °C	315	I065,I066,I067,I068	TU-2003	Versuchsreihen.md	inhaltlich ausgewertet
+Q20-H016	Buy me a cup of tea (on Patreon)	0				ohne Sachinhalt · nur Unterstützungslink
+Q20-H017	Next Exploration: Day Length	0				ohne Sachinhalt · Verweis auf nächste Versuchsreihe
+Q21-H000	Vorspann	402	I001	TU-2101	Sterne.md	inhaltlich ausgewertet
+Q21-H001	Using Starpasta	1092		TU-2101	Sterne.md	inhaltlich ausgewertet
+Q21-H002	Stellar Evolution	1578	I002,I003,I004	TU-2102	Sterne.md	inhaltlich ausgewertet
+Q21-H003	Buy me a cup of tea (on Patreon)	0				ohne Sachinhalt · nur Unterstützungslink
+Q23-H000	Vorspann	1776	I001,I002	TU-2301	Einordnung.md	inhaltlich ausgewertet
+Q23-H001	Buy me a cup of tea (on Patreon)	0				ohne Sachinhalt · nur Unterstützungslink
+Q24-H000	Vorspann	1994	I001,I002,I003,I004,I005,I006,I007,I008,I009	TU-2401	Versuchsreihen.md	inhaltlich ausgewertet
+Q24-H001	Shorter Days	17		TU-2401	Versuchsreihen.md	inhaltlich ausgewertet
+Q24-H002	1/2 (12 hours)	329	I010,I011,I012,I013,I014,I015	TU-2401	Versuchsreihen.md	inhaltlich ausgewertet
+Q24-H003	1/4 (6 hours)	338	I016,I017,I018,I019,I020,I021,I022,I023	TU-2401	Versuchsreihen.md	inhaltlich ausgewertet
+Q24-H004	1/8 (3 hours)	656	I024,I025,I026,I027,I028,I029,I030,I031,I032,I033	TU-2401	Versuchsreihen.md	inhaltlich ausgewertet
+Q24-H005	Longer Days	17		TU-2402	Versuchsreihen.md	inhaltlich ausgewertet
+Q24-H006	2 (48 hours)	259	I034,I035,I036,I037,I038,I039,I040	TU-2402	Versuchsreihen.md	inhaltlich ausgewertet
+Q24-H007	5 (120 hours)	449	I041,I042,I043,I044,I045,I046	TU-2402	Versuchsreihen.md	inhaltlich ausgewertet
+Q24-H008	10 (240 hours)	226	I047,I048,I049,I050,I051,I052,I053,I054	TU-2402	Versuchsreihen.md	inhaltlich ausgewertet
+Q24-H009	30 (720 hours)	1068	I055,I056,I057,I058,I059,I060,I061,I062,I063,I064,I065,I066,I067,I068,I069	TU-2402	Versuchsreihen.md	inhaltlich ausgewertet
+Q24-H010	Notes	187	I070,I071	TU-2402	Versuchsreihen.md	inhaltlich ausgewertet
+Q24-H011	Buy me a cup of tea (on Patreon)	0				ohne Sachinhalt · nur Unterstützungslink
+Q24-H012	Next Exploration: Eccentricity	0				ohne Sachinhalt · Verweis auf nächste Versuchsreihe
+Q25-H000	Vorspann	1430	I001,I002,I003,I004,I005	TU-2501	Sonderwelten.md	inhaltlich ausgewertet
+Q25-H001	Buy me a cup of tea (on Patreon)	0				ohne Sachinhalt · nur Unterstützungslink
+Q26-H000	Vorspann	605	I001	TU-2601	Vergleiche.md	inhaltlich ausgewertet
+Q26-H001	530 Ma (Fortunian, early Cambrian)	126	I002	TU-2602	Vergleiche.md	inhaltlich ausgewertet
+Q26-H002	440 Ma (Aeronian, early Silurian)	162	I003	TU-2602	Vergleiche.md	inhaltlich ausgewertet
+Q26-H003	390 Ma (Eifelian, mid Devonian)	186	I004	TU-2602	Vergleiche.md	inhaltlich ausgewertet
+Q26-H004	310 Ma (Moscovian, late Carboniferous)	150	I005	TU-2602	Vergleiche.md	inhaltlich ausgewertet
+Q26-H005	250 Ma (Olenekian, early Triassic)	209	I006	TU-2603	Vergleiche.md	inhaltlich ausgewertet
+Q26-H006	170 Ma (Bajocian, mid Jurassic)	106	I007	TU-2603	Vergleiche.md	inhaltlich ausgewertet
+Q26-H007	80 Ma (Campanian, late Cretaceous)	170	I008	TU-2603	Vergleiche.md	inhaltlich ausgewertet
+Q26-H008	40 Ma (Bartonian, Eocene, mid Paleogene)	251	I009	TU-2603	Vergleiche.md	inhaltlich ausgewertet
+Q26-H009	Recent (Meghalayan, Holocene, late Quaternary)	82	I010,E001	TU-2603	Vergleiche.md	inhaltlich ausgewertet
+Q26-H010	Buy me a cup of tea (on Patreon)	0				ohne Sachinhalt · nur Unterstützungslink
+Q27-H000	Vorspann	1098	I001,I002,I003,I004,I005	TU-2701	Vergleiche.md	inhaltlich ausgewertet
+Q27-H001	Buy me a cup of tea (on Patreon)	0				ohne Sachinhalt · nur Unterstützungslink
+Q28-H000	Vorspann	835	I001,I002,I003	TU-2801	Versuchsreihen.md	inhaltlich ausgewertet
+Q28-H001	0.1	321	I004,I005,I006,I007,I008	TU-2801	Versuchsreihen.md	inhaltlich ausgewertet
+Q28-H002	0.2	404	I009,I010,I011,I012,I013	TU-2801	Versuchsreihen.md	inhaltlich ausgewertet
+Q28-H003	0.3	277	I014,I015,I016,I017	TU-2801	Versuchsreihen.md	inhaltlich ausgewertet
+Q28-H004	0.4	1096	I018,I019,I020,I021,I022,I023,I024,I025,I026,I027,I028	TU-2802	Versuchsreihen.md	inhaltlich ausgewertet
+Q28-H005	0.5	240	I029,I030,I031,I032,I033	TU-2802	Versuchsreihen.md	inhaltlich ausgewertet
+Q28-H006	0.6	458	I034,I035,I036,I037,I038,I039	TU-2802	Versuchsreihen.md	inhaltlich ausgewertet
+Q28-H007	Buy me a cup of tea (on Patreon)	6				ohne Sachinhalt · Verweis auf nächste Versuchsreihe
+Q29-H000	Vorspann	3498	I001,I002,I003,I004	TU-2901 TU-2902	Einordnung.md	inhaltlich ausgewertet
+Q30-H000	Vorspann	2136	I001,I002,I003,I004,I005,I006,I007,I008	TU-3001	Sonderwelten.md	inhaltlich ausgewertet
+Q30-H001	Tidal-Locked Moons	663	I009	TU-3001	Sonderwelten.md	inhaltlich ausgewertet
+Q30-H002	Polar Orientation	666	I010	TU-3001	Sonderwelten.md	inhaltlich ausgewertet
+Q30-H003	Tidal-Locking Limits	707	I011,I012,I013,I014,I015	TU-3002	Sonderwelten.md	inhaltlich ausgewertet
+Q30-H004	Maybe Planets Won't Tidal-Lock	826	I016,I017	TU-3002	Sonderwelten.md	inhaltlich ausgewertet
+Q30-H005	Buy me a cup of tea (on Patreon)	912		TU-3002	Sonderwelten.md	inhaltlich ausgewertet
+Q31-H000	Vorspann	2507	I001,I002,I003,I004,I005,I006,I007,I008,I009,I010,I011,I012,I013,I014,I015,I016,I017,I018,I019	TU-3101 TU-3102	Sonderwelten.md	inhaltlich ausgewertet
+Q31-H001	Buy me a cup of tea (on Patreon)	0				ohne Sachinhalt · nur Unterstützungslink
+Q32-H000	Vorspann	979	I001,I002	TU-3201	Vergleiche.md	inhaltlich ausgewertet
+Q32-H001	“The Climates of Earth’s Next Supercontinent: Effects of Tectonics, Rotation Rate, and Insolation”	0		TU-3202	Vergleiche.md	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst
+Q32-H002	Way et al. 2021	971	I003,I004,I005,I006,I007,I008,I009,I010,I011,I012,I013,I014,I015,I016,I017	TU-3202	Vergleiche.md	inhaltlich ausgewertet
+Q32-H003	Buy me a cup of tea (on Patreon)	0				ohne Sachinhalt · nur Unterstützungslink
+Q32-H004	∅	0				leere Überschrift ohne Folgeinhalt
+Q33-H000	Vorspann	486	I001	TU-3301	Vergleiche.md	inhaltlich ausgewertet
+Q33-H001	"3D Simulations of the Early Martian Hydrological Cycle Mediated by a H2-CO2 Greenhouse"	0		TU-3301	Vergleiche.md	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst
+Q33-H002	Guzewich et al. 2021	860	I002,I003,I004,I005,I006,I007	TU-3301	Vergleiche.md	inhaltlich ausgewertet
+Q33-H003	“Circumpolar Ocean Stability on Mars 3 Gy ago”	0		TU-3302	Vergleiche.md	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst
+Q33-H004	Schmidt et al. 2022	636	I008,I009,I010,I011,I012,I013,I014,I015,I016,I017,I018,I019,I020	TU-3302	Vergleiche.md	inhaltlich ausgewertet
+Q33-H005	Buy me a cup of tea (on Patreon)	0				ohne Sachinhalt · nur Unterstützungslink
+Q34-H000	Vorspann	443		TU-3401	Bioklima.md	inhaltlich ausgewertet
+Q34-H001	Biomes and Climate Classification	1400	I001	TU-3401	Bioklima.md	inhaltlich ausgewertet
+Q34-H002	Köppen-Geiger Climate Zones	2246	I002,I003	TU-3401	Bioklima.md	inhaltlich ausgewertet
+Q34-H003	Köppen-Trewartha Climate Zones	697	I004,I005	TU-3402	Bioklima.md	inhaltlich ausgewertet
+Q34-H004	FAO Global Ecological Zones	233	I006	TU-3402	Bioklima.md	inhaltlich ausgewertet
+Q34-H005	Paleoclimate Modified Köppen	227	I007	TU-3402	Bioklima.md	inhaltlich ausgewertet
+Q34-H006	Algorithmic Köppen-like Climate Zones	243	I008	TU-3402	Bioklima.md	inhaltlich ausgewertet
+Q34-H007	Thornthwaite	904	I009,I010,I011,I012	TU-3403	Bioklima.md	inhaltlich ausgewertet
+Q34-H008	Holdridge Life Zones	848	I013,I014,I015,I016	TU-3403	Bioklima.md	inhaltlich ausgewertet
+Q34-H009	Whittaker Biomes	0		TU-3404	Bioklima.md	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst
+Q34-H010	∅	508	I017,I018,I019	TU-3404	Bioklima.md	inhaltlich ausgewertet
+Q34-H011	Two-Parameter Köppen-Alike	233	I020,I021,I022	TU-3404	Bioklima.md	inhaltlich ausgewertet
+Q34-H012	IPCC Climate Zones	224	I023,I024	TU-3404	Bioklima.md	inhaltlich ausgewertet
+Q34-H013	World Climate Domains	0		TU-3404	Bioklima.md	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst
+Q34-H014	∅	200	I025,I026	TU-3404	Bioklima.md	inhaltlich ausgewertet
+Q34-H015	Worldwide Bioclimactic Classification System	268	I027	TU-3404	Bioklima.md	inhaltlich ausgewertet
+Q34-H016	Woodward Vegetation Types	0		TU-3405	Bioklima.md	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst
+Q34-H017	∅	0		TU-3405	Bioklima.md	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst
+Q34-H018	∅	315	I028,I029	TU-3405	Bioklima.md	inhaltlich ausgewertet
+Q34-H019	∅	0		TU-3405	Bioklima.md	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst
+Q34-H020	Prentice et al. BIOME1 Model	1247	I030,I031	TU-3405	Bioklima.md	inhaltlich ausgewertet
+Q34-H021	Next Steps	64		TU-3405	Bioklima.md	inhaltlich ausgewertet
+Q34-H022	Buy me a cup of tea (on Patreon)	0				ohne Sachinhalt · nur Unterstützungslink
+Q35-H000	Vorspann	1033	I001,I002,I003,I004,I005	TU-3501	Karten.md	inhaltlich ausgewertet
+Q35-H001	Buy me a cup of tea (on Patreon)	0				ohne Sachinhalt · nur Unterstützungslink
+Q36-H000	Vorspann	178	I001	TU-3601	Bioklima.md	inhaltlich ausgewertet
+Q36-H001	koppenpasta 2.0	1825	I002,I003	TU-3601	Bioklima.md	inhaltlich ausgewertet
+Q36-H002	Goals and Reference Data	1311	I004,I005,I006	TU-3601	Bioklima.md	inhaltlich ausgewertet
+Q36-H003	Constructing the Pasta Bioclimate System	170		TU-3601	Bioklima.md	inhaltlich ausgewertet
+Q36-H004	Tropical and Cold Forests	2287	I007,I008,I009,I010	TU-3602	Bioklima.md	inhaltlich ausgewertet
+Q36-H005	Arid and Semiarid Climates	1419	I011,I012,I013,I014	TU-3602	Bioklima.md	inhaltlich ausgewertet
+Q36-H006	Mediterranean and Pluvial Climates	1186	I015,I016	TU-3602	Bioklima.md	inhaltlich ausgewertet
+Q36-H007	Quasitropical and Dark Climates	323	I017	TU-3602	Bioklima.md	inhaltlich ausgewertet
+Q36-H008	Hot Climates	1361	I018,I019,I020	TU-3602	Bioklima.md	inhaltlich ausgewertet
+Q36-H009	Extraseasonal Climates	357	I021	TU-3602	Bioklima.md	inhaltlich ausgewertet
+Q36-H010	Oceans	683	I022,I023	TU-3602	Bioklima.md	inhaltlich ausgewertet
+Q36-H011	Climate Parameters	543		TU-3603	Bioklima.md	inhaltlich ausgewertet
+Q36-H012	Minimum Temperature (MinT)	539		TU-3603	Bioklima.md	inhaltlich ausgewertet
+Q36-H013	Maximum Temperature (MaxT)	386		TU-3603	Bioklima.md	inhaltlich ausgewertet
+Q36-H014	Growing Season (GDD, GDDz, GDDl)	2115	I024,I025,I026,I027,I028	TU-3604	Bioklima.md	inhaltlich ausgewertet
+Q36-H015	Growth Interruption (GInt)	561	I029	TU-3604	Bioklima.md	inhaltlich ausgewertet
+Q36-H016	Aridity (Ar, GAr)	1194		TU-3605	Bioklima.md	inhaltlich ausgewertet
+Q36-H017	Growth Supply (GrS)	502		TU-3605	Bioklima.md	inhaltlich ausgewertet
+Q36-H018	Evaporation Ratio (Evr)	192		TU-3605	Bioklima.md	inhaltlich ausgewertet
+Q36-H019	Ice Cover (MinIce)	684		TU-3605	Bioklima.md	inhaltlich ausgewertet
+Q36-H020	The Pasta Bioclimate System	3408	I030,I031,I032	TU-3606	Bioklima.md	inhaltlich ausgewertet
+Q36-H021	Unproxied Koppen-Geiger	485	I033	TU-3607	Bioklima.md	inhaltlich ausgewertet
+Q36-H022	Buy me a cup of tea (on Patreon)	0				ohne Sachinhalt · nur Unterstützungslink
+Q37-H000	Vorspann	2640	I001,I002,I003,I004,I005,I006,I007,I008	TU-3701	Vergleiche.md	inhaltlich ausgewertet
+Q37-H001	Buy me a cup of tea (on Patreon)	0				ohne Sachinhalt · nur Unterstützungslink
+Q37-H002	∅	0				leere Überschrift ohne Folgeinhalt
+Q38-H000	Vorspann	137	I001	TU-3801	Bioklima.md	inhaltlich ausgewertet
+Q38-H001	koppenpasta Tweaks	788	I002,I003,I004	TU-3801	Bioklima.md	inhaltlich ausgewertet
+Q38-H002	The Pasta Bioclimate System on Earth	76		TU-3801	Bioklima.md	inhaltlich ausgewertet
+Q38-H003	North America	607	I005	TU-3802	Bioklima.md	inhaltlich ausgewertet
+Q38-H004	Europe	635	I006	TU-3802	Bioklima.md	inhaltlich ausgewertet
+Q38-H005	South America	440	I007	TU-3802	Bioklima.md	inhaltlich ausgewertet
+Q38-H006	Africa	431	I008	TU-3803	Bioklima.md	inhaltlich ausgewertet
+Q38-H007	Asia	732	I009	TU-3803	Bioklima.md	inhaltlich ausgewertet
+Q38-H008	Australia	241	I010	TU-3803	Bioklima.md	inhaltlich ausgewertet
+Q38-H009	Modelled Earth	778	I011,I012	TU-3803	Bioklima.md	inhaltlich ausgewertet
+Q38-H010	Climate Re-Explorations	34		TU-3804	Bioklima.md	inhaltlich ausgewertet
+Q38-H011	Temperature	17		TU-3804	Bioklima.md	inhaltlich ausgewertet
+Q38-H012	Hotter climates	540	I013,I014,I015,I016	TU-3804	Bioklima.md	inhaltlich ausgewertet
+Q38-H013	Colder climates	317	I017,I018,I019	TU-3804	Bioklima.md	inhaltlich ausgewertet
+Q38-H014	Obliquity	10		TU-3804	Bioklima.md	inhaltlich ausgewertet
+Q38-H015	Lower Tilt	389	I020,I021	TU-3804	Bioklima.md	inhaltlich ausgewertet
+Q38-H016	Higher Tilt	836	I022,I023,I024,I025,I026,I027	TU-3804	Bioklima.md	inhaltlich ausgewertet
+Q38-H017	Day Length	13		TU-3805	Bioklima.md	inhaltlich ausgewertet
+Q38-H018	Shorter Days	285	I028,I029,I030	TU-3805	Bioklima.md	inhaltlich ausgewertet
+Q38-H019	Longer Days	648	I031,I032,I033,I034	TU-3805	Bioklima.md	inhaltlich ausgewertet
+Q38-H020	Eccentricity	492	I035,I036,I037,I038	TU-3805	Bioklima.md	inhaltlich ausgewertet
+Q38-H021	Tidal-Locked Earth	410	I039,I040	TU-3806	Bioklima.md	inhaltlich ausgewertet
+Q38-H022	Teacup Ae	516	I041	TU-3806	Bioklima.md	inhaltlich ausgewertet
+Q38-H023	Buy me a cup of tea (on Patreon; and join the Discord!)	0				ohne Sachinhalt · nur Unterstützungslink
+Q39-H000	Vorspann	1289	I001,I002,I003,I004,I005	TU-3901	Versuchsreihen.md	inhaltlich ausgewertet
+Q39-H001	23.5° Obliquity	94		TU-3901	Versuchsreihen.md	inhaltlich ausgewertet
+Q39-H002	0.1 Eccentricity	322	I006,I007,I008,I009	TU-3901	Versuchsreihen.md	inhaltlich ausgewertet
+Q39-H003	0.3 Eccentricity	737	I010,I011,I012,I013,I014,I015	TU-3901	Versuchsreihen.md	inhaltlich ausgewertet
+Q39-H004	0.5 Eccentricity	388	I016,I017,I018,I019,I020	TU-3901	Versuchsreihen.md	inhaltlich ausgewertet
+Q39-H005	45° Obliquity	81		TU-3902	Versuchsreihen.md	inhaltlich ausgewertet
+Q39-H006	0.1 Eccentricity	206	I021,I022,I023,I024	TU-3902	Versuchsreihen.md	inhaltlich ausgewertet
+Q39-H007	0.3 Eccentricity	310	I025,I026,I027,I028,I029,I030	TU-3902	Versuchsreihen.md	inhaltlich ausgewertet
+Q39-H008	0.5 Eccentricity	564	I031,I032,I033,I034,I035	TU-3902	Versuchsreihen.md	inhaltlich ausgewertet
+Q39-H009	90° Obliquity	67		TU-3903	Versuchsreihen.md	inhaltlich ausgewertet
+Q39-H010	0.1 Eccentricity	192	I036,I037,I038,I039	TU-3903	Versuchsreihen.md	inhaltlich ausgewertet
+Q39-H011	0.3 Eccentricity	396	I040,I041,I042,I043,I044,I045	TU-3903	Versuchsreihen.md	inhaltlich ausgewertet
+Q39-H012	0.5 Eccentricity	509	I046,I047,I048,I049,I050,I051,I052	TU-3903	Versuchsreihen.md	inhaltlich ausgewertet
+Q39-H013	Buy me a cup of tea (on Patreon—and join the Discord!)	3				ohne Sachinhalt · Verweis auf nächste Versuchsreihe
+Q40-H000	Vorspann	106	E001	TU-4001	Einordnung.md	inhaltlich ausgewertet
+Q41-H000	Vorspann	2582	I001,I002,I003,I004,I005,I006,I007,I008,I009,I010,I011,I012,I013,I014,I015,I016	TU-4101 TU-4102 TU-4103	Vergleiche.md	inhaltlich ausgewertet
+Q41-H001	Buy me a cup of tea (on Patreon—and join the Discord!)	115	I017			geprüft · Festivalprogramm und Plakat ohne Klimabefund
+Q42-H000	Vorspann	1126	I001	TU-4201	Sonderwelten.md	inhaltlich ausgewertet
+Q42-H001	Eclipses	1286	I002,I003,I004,I005,I006,I007	TU-4201	Sonderwelten.md	inhaltlich ausgewertet
+Q42-H002	Reflected Light	2586	I008,I009,I010,I011	TU-4202	Sonderwelten.md	inhaltlich ausgewertet
+Q42-H003	Julia	1514	I012,I013,I014,I015,I016	TU-4203	Sonderwelten.md	inhaltlich ausgewertet
+Q42-H004	Velos	1144	I017,I018,I019	TU-4204	Sonderwelten.md	inhaltlich ausgewertet
+Q42-H005	Lesur	784	I020,I021	TU-4204	Sonderwelten.md	inhaltlich ausgewertet
+Q42-H006	Geminar	1425	I022,I023,I024,I025,I026,I027	TU-4205	Sonderwelten.md	inhaltlich ausgewertet
+Q42-H007	Buy me a cup of tea (on Patreon—and join the Discord!)	0				ohne Sachinhalt · nur Unterstützungslink
+Q43-H000	Vorspann	907	I001,I002	TU-4301	Versuchsreihen.md	inhaltlich ausgewertet
+Q43-H001	Higher Pressure	0		TU-4301	Versuchsreihen.md	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst
+Q43-H002	2 bar	270	I003,I004,I005,I006	TU-4301	Versuchsreihen.md	inhaltlich ausgewertet
+Q43-H003	4 bar	394	I007,I008,I009,I010	TU-4301	Versuchsreihen.md	inhaltlich ausgewertet
+Q43-H004	10 bar	294	I011,I012,I013,I014	TU-4301	Versuchsreihen.md	inhaltlich ausgewertet
+Q43-H005	Lower Pressure	0		TU-4302	Versuchsreihen.md	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst
+Q43-H006	0.5 bar	272	I015,I016,I017,I018	TU-4302	Versuchsreihen.md	inhaltlich ausgewertet
+Q43-H007	0.25 bar	303	I019,I020,I021,I022,I023	TU-4302	Versuchsreihen.md	inhaltlich ausgewertet
+Q43-H008	0.1 bar	920	I024,I025,I026,I027,I028,I029,I030	TU-4302	Versuchsreihen.md	inhaltlich ausgewertet
+Q43-H009	Buy me a cup of tea (on Patreon—and join the Discord!)	0				ohne Sachinhalt · nur Unterstützungslink
+Q43-H010	Next Exploration: Planet Size	0				ohne Sachinhalt · Verweis auf nächste Versuchsreihe
+Q44-H000	Vorspann	854	I001,I002,I003	TU-4401	Vergleiche.md	inhaltlich ausgewertet
+Q44-H001	Cool Mars	1124	I004,I005,I006,I007,I008	TU-4402	Vergleiche.md	inhaltlich ausgewertet
+Q44-H002	Temperate Mars	1113	I009,I010,I011,I012,I013	TU-4402	Vergleiche.md	inhaltlich ausgewertet
+Q44-H003	Hot Mars	445	I014,I015,I016,I017,I018	TU-4402	Vergleiche.md	inhaltlich ausgewertet
+Q44-H004	Buy me a cup of tea (on Patreon—and join the Discord!)	0				ohne Sachinhalt · nur Unterstützungslink
+Q45-H000	Vorspann	366	I001	TU-4501	Karten.md	inhaltlich ausgewertet
+Q45-H001	Image Editors and Types	424		TU-4501	Karten.md	inhaltlich ausgewertet
+Q45-H002	Graphics Type	734		TU-4501	Karten.md	inhaltlich ausgewertet
+Q45-H003	Color Mode and Image Compression	649	I002	TU-4501	Karten.md	inhaltlich ausgewertet
+Q45-H004	Antialiasing and Interpolation	537	I003,I004,I005	TU-4501	Karten.md	inhaltlich ausgewertet
+Q45-H005	Map Projection	2524	I006,I007,I008,I009,I010,I011,I012	TU-4502	Karten.md	inhaltlich ausgewertet
+Q45-H006	Aspect	933	I013,I014,I015,I016,I017	TU-4502	Karten.md	inhaltlich ausgewertet
+Q45-H007	Projection Software	1064		TU-4502	Karten.md	inhaltlich ausgewertet
+Q45-H008	Cylindrical	242	I018	TU-4503	Karten.md	inhaltlich ausgewertet
+Q45-H009	Equirectangular	276	I019,I020	TU-4503	Karten.md	inhaltlich ausgewertet
+Q45-H010	Cylindrical Equal-Area	292	I021,I022	TU-4503	Karten.md	inhaltlich ausgewertet
+Q45-H011	Mercator	356	I023	TU-4503	Karten.md	inhaltlich ausgewertet
+Q45-H012	Miller	127	I024	TU-4503	Karten.md	inhaltlich ausgewertet
+Q45-H013	Gall Stereographic	67	I025	TU-4503	Karten.md	inhaltlich ausgewertet
+Q45-H014	Pseudocylindrical	322	I026,I027	TU-4504	Karten.md	inhaltlich ausgewertet
+Q45-H015	Sinusoidal	207	I028	TU-4504	Karten.md	inhaltlich ausgewertet
+Q45-H016	Mollweide	165	I029	TU-4504	Karten.md	inhaltlich ausgewertet
+Q45-H017	Eckert IV	193	I030,I031	TU-4504	Karten.md	inhaltlich ausgewertet
+Q45-H018	Equal Earth	59	I032	TU-4504	Karten.md	inhaltlich ausgewertet
+Q45-H019	Tobler Hyperelliptical	114	I033	TU-4504	Karten.md	inhaltlich ausgewertet
+Q45-H020	Robinson	165	I034	TU-4504	Karten.md	inhaltlich ausgewertet
+Q45-H021	Kavrayskiy VII	88	I035	TU-4504	Karten.md	inhaltlich ausgewertet
+Q45-H022	Natural Earth	78	I036,I037	TU-4504	Karten.md	inhaltlich ausgewertet
+Q45-H023	Ortelius Oval	300	I038	TU-4504	Karten.md	inhaltlich ausgewertet
+Q45-H024	Apian	193	I039,I040	TU-4504	Karten.md	inhaltlich ausgewertet
+Q45-H025	Composite and Interrupted Projections	1198	I041,I042,I043,I044,I045,I046,I047,I048	TU-4505	Karten.md	inhaltlich ausgewertet
+Q45-H026	Goode Homolosine	220	I049,I050	TU-4505	Karten.md	inhaltlich ausgewertet
+Q45-H027	HEALPix	287	I051	TU-4505	Karten.md	inhaltlich ausgewertet
+Q45-H028	Azimuthal	568	I052,I053,I054	TU-4506	Karten.md	inhaltlich ausgewertet
+Q45-H029	Azimuthal Equidistant	261	I055	TU-4506	Karten.md	inhaltlich ausgewertet
+Q45-H030	Lambert Azimuthal Equal-Area	202	I056	TU-4506	Karten.md	inhaltlich ausgewertet
+Q45-H031	Stereographic	216	I057,I058	TU-4506	Karten.md	inhaltlich ausgewertet
+Q45-H032	Vertical Perspective (Orthographic)	308	I059,I060,I061	TU-4506	Karten.md	inhaltlich ausgewertet
+Q45-H033	Gnomonic	245	I062,I063	TU-4506	Karten.md	inhaltlich ausgewertet
+Q45-H034	Pseudoazimuthal	257	I064,I065	TU-4507	Karten.md	inhaltlich ausgewertet
+Q45-H035	Hammer	264	I066	TU-4507	Karten.md	inhaltlich ausgewertet
+Q45-H036	Aitoff	150	I067,I068	TU-4507	Karten.md	inhaltlich ausgewertet
+Q45-H037	Winkel Tripel	204	I069,I070	TU-4507	Karten.md	inhaltlich ausgewertet
+Q45-H038	Wagner	374	I071,I072,I073	TU-4507	Karten.md	inhaltlich ausgewertet
+Q45-H039	Strebe 1995	204	I074	TU-4507	Karten.md	inhaltlich ausgewertet
+Q45-H040	Conic	655	I075,I076,I077	TU-4508	Karten.md	inhaltlich ausgewertet
+Q45-H041	Equidistant Conic	138	I078	TU-4508	Karten.md	inhaltlich ausgewertet
+Q45-H042	Albers Conic	147	I079	TU-4508	Karten.md	inhaltlich ausgewertet
+Q45-H043	Lambert Conformal Conic	130	I080	TU-4508	Karten.md	inhaltlich ausgewertet
+Q45-H044	Pseudoconic/Polyconic	293	I081	TU-4508	Karten.md	inhaltlich ausgewertet
+Q45-H045	Bonne (Werner Cordiform)	272	I082,I083	TU-4508	Karten.md	inhaltlich ausgewertet
+Q45-H046	Bottomley	87	I084	TU-4508	Karten.md	inhaltlich ausgewertet
+Q45-H047	Nicolosi Globular	254	I085,I086	TU-4508	Karten.md	inhaltlich ausgewertet
+Q45-H048	Other Polyconics	333	I087	TU-4508	Karten.md	inhaltlich ausgewertet
+Q45-H049	Latitudinally Equal-Differential Polyconic (Hao)	165	I088	TU-4508	Karten.md	inhaltlich ausgewertet
+Q45-H050	Polyhedral	1120	I089,I090,I091,I092	TU-4509	Karten.md	inhaltlich ausgewertet
+Q45-H051	Tetrahedral	609	I093,I094,I095,I096	TU-4509	Karten.md	inhaltlich ausgewertet
+Q45-H052	Cubic	175	I097,I098	TU-4509	Karten.md	inhaltlich ausgewertet
+Q45-H053	Octahedral (Butterfly)	639	I099,I100,I101	TU-4509	Karten.md	inhaltlich ausgewertet
+Q45-H054	Icosahedral (Dymaxion)	465	I102,I103,I104,I105	TU-4509	Karten.md	inhaltlich ausgewertet
+Q45-H055	Other	26	I106	TU-4510	Karten.md	inhaltlich ausgewertet
+Q45-H056	Peirce Quincuncial	398	I107,I108,I109	TU-4510	Karten.md	inhaltlich ausgewertet
+Q45-H057	Loximuthal	219	I110	TU-4510	Karten.md	inhaltlich ausgewertet
+Q45-H058	Two-Point Equidistant	204	I111	TU-4510	Karten.md	inhaltlich ausgewertet
+Q45-H059	Chamberlin Trimetric	206	I112	TU-4510	Karten.md	inhaltlich ausgewertet
+Q45-H060	Mesh-Based/Elastic	592	I113,I114,I115,I116	TU-4510	Karten.md	inhaltlich ausgewertet
+Q45-H061	Displaying Terrain	125		TU-4511	Karten.md	inhaltlich ausgewertet
+Q45-H062	Elevation Coloring	1462	I117,I118,I119,I120,I121,I122,I123,I124,I125	TU-4511	Karten.md	inhaltlich ausgewertet
+Q45-H063	Contour Lines	449	I126,I127,I128,I129,I130,I131	TU-4511	Karten.md	inhaltlich ausgewertet
+Q45-H064	Hill Shading	1182	I132,I133,I134,I135,I136,I137,I138,I139	TU-4511	Karten.md	inhaltlich ausgewertet
+Q45-H065	3D Modelling	241	I140,I141	TU-4511	Karten.md	inhaltlich ausgewertet
+Q45-H066	Other Mapmaking Software	231		TU-4512	Karten.md	inhaltlich ausgewertet
+Q45-H067	In Summary	726		TU-4512	Karten.md	inhaltlich ausgewertet
+Q45-H068	Notes	569		TU-4512	Karten.md	inhaltlich ausgewertet
+Q45-H069	Buy me a cup of tea (on Patreon—and join the Discord!)	0				ohne Sachinhalt · nur Unterstützungslink
+Q46-H000	Vorspann	923	I001,I002	TU-4601	Versuchsreihen.md	inhaltlich ausgewertet
+Q46-H001	Smaller Planets	0		TU-4601	Versuchsreihen.md	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst
+Q46-H002	∅	0		TU-4601	Versuchsreihen.md	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst
+Q46-H003	0.5 Earth Mass	0		TU-4601	Versuchsreihen.md	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst
+Q46-H004	∅	222	I003,I004,I005	TU-4601	Versuchsreihen.md	inhaltlich ausgewertet
+Q46-H005	0.25 Earth Mass	0		TU-4601	Versuchsreihen.md	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst
+Q46-H006	∅	194	I006,I007,I008,I009	TU-4601	Versuchsreihen.md	inhaltlich ausgewertet
+Q46-H007	0.1 Earth Mass	362	I010,I011,I012,I013	TU-4601	Versuchsreihen.md	inhaltlich ausgewertet
+Q46-H008	Larger Planets	0		TU-4602	Versuchsreihen.md	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst
+Q46-H009	2 Earth Mass	243	I014,I015,I016,I017	TU-4602	Versuchsreihen.md	inhaltlich ausgewertet
+Q46-H010	4 Earth Mass	0		TU-4602	Versuchsreihen.md	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst
+Q46-H011	∅	303	I018,I019,I020,I021	TU-4602	Versuchsreihen.md	inhaltlich ausgewertet
+Q46-H012	10 Earth Mass	432	I022,I023,I024,I025,I026,I027	TU-4602	Versuchsreihen.md	inhaltlich ausgewertet
+Q46-H013	Buy me a cup of tea (on Patreon—and join the Discord!)	0				ohne Sachinhalt · nur Unterstützungslink
+Q47-H000	Vorspann	1891	I001,I002	TU-4701	Vergleiche.md	inhaltlich ausgewertet
+Q47-H001	"Was Venus the first habitable world of our solar system?"	0		TU-4702	Vergleiche.md	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst
+Q47-H002	Way et al. 2016	1746	I003,I004,I005,I006,I007,I008	TU-4702	Vergleiche.md	inhaltlich ausgewertet
+Q47-H003	"Venusian Habitable Climate Scenarios: Modeling Venus Through Time and Applications to Slowly Rotating Venus-Like Exoplanets"	0		TU-4703	Vergleiche.md	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst
+Q47-H004	Way and Del Genio 2020	1620	I009,I010,I011,I012,I013,I014,I015,I016,I017	TU-4703	Vergleiche.md	inhaltlich ausgewertet
+Q47-H005	"Early Habitability and Crustal Decarbonation of a Stagnant-Lid Venus"	0		TU-4704	Vergleiche.md	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst
+Q47-H006	Höning et al. 2021	553	I018,I019	TU-4704	Vergleiche.md	inhaltlich ausgewertet
+Q47-H007	Buy me a cup of tea (on Patreon—and join the Discord!)	0				ohne Sachinhalt · nur Unterstützungslink
+Q48-H000	Vorspann	1435	I001,I002,I003,I004,I005,I006,I007,I008	TU-4801	Vergleiche.md	inhaltlich ausgewertet
+Q48-H001	Buy me a cup of tea (on Patreon—and join the Discord!)	0				ohne Sachinhalt · nur Unterstützungslink
+Q49-H000	Vorspann	0		TU-4901	Einordnung.md	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst
+Q49-H001	Welcome/Advice on Using this Blog	0		TU-4901	Einordnung.md	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst
+Q49-H002	An Apple Pie From Scratch	459		TU-4901	Einordnung.md	inhaltlich ausgewertet
+Q49-H003	∅	0		TU-4901	Einordnung.md	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst
+Q49-H004	∅	0		TU-4901	Einordnung.md	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst
+Q49-H005	Climate Explorations	0		TU-4901	Einordnung.md	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst
+Q49-H006	∅	43		TU-4901	Einordnung.md	inhaltlich ausgewertet
+Q49-H007	Public Climate Data Explorations	35		TU-4901	Einordnung.md	inhaltlich ausgewertet
+Q49-H008	Alternatives to the Köppen-Geiger Climate Classification System	49		TU-4901	Einordnung.md	inhaltlich ausgewertet
+Q49-H009	Hurried Thoughts	51		TU-4901	Einordnung.md	inhaltlich ausgewertet
+Q49-H010	Tools and Resources	38		TU-4901	Einordnung.md	inhaltlich ausgewertet
+Q49-H011	Infographics	31		TU-4901	Einordnung.md	inhaltlich ausgewertet
+Q49-H012	Miscellanea	19		TU-4901	Einordnung.md	inhaltlich ausgewertet
+Q49-H013	Alterations to Existing Posts	22		TU-4901	Einordnung.md	inhaltlich ausgewertet
+Q50-H000	Vorspann	22		TU-5001	Einordnung.md	inhaltlich ausgewertet
+Q50-H001	Sizes and surface gravities for planets with earthlike compositions	130	I001	TU-5001	Einordnung.md	inhaltlich ausgewertet
+Q50-H002	Appearance of Stars from the Perspective of Orbiting Planets	137	I002	TU-5001	Einordnung.md	inhaltlich ausgewertet
+Q51-H000	Vorspann	123		TU-5101	Einordnung.md	inhaltlich ausgewertet
+Q51-H001	29 Mar. 2026	558		TU-5101	Einordnung.md	inhaltlich ausgewertet
+Q51-H002	13 Mar. 2025	18		TU-5101	Einordnung.md	inhaltlich ausgewertet
+Q51-H003	17 Feb. 2025	40		TU-5101	Einordnung.md	inhaltlich ausgewertet
+Q51-H004	30 July 2024	138		TU-5101	Einordnung.md	inhaltlich ausgewertet
+Q51-H005	22 May 2024	234		TU-5101	Einordnung.md	inhaltlich ausgewertet
+Q51-H006	8 May 2024	29		TU-5101	Einordnung.md	inhaltlich ausgewertet
+Q51-H007	6 February 2024	18		TU-5101	Einordnung.md	inhaltlich ausgewertet
+Q51-H008	8 June 2023	16		TU-5102	Einordnung.md	inhaltlich ausgewertet
+Q51-H009	10 May 2023	368		TU-5102	Einordnung.md	inhaltlich ausgewertet
+Q51-H010	10 April 2023	17		TU-5102	Einordnung.md	inhaltlich ausgewertet
+Q51-H011	16 November 2022	55		TU-5102	Einordnung.md	inhaltlich ausgewertet
+Q51-H012	30 October 2022	39		TU-5102	Einordnung.md	inhaltlich ausgewertet
+Q51-H013	23 October 2022	28		TU-5102	Einordnung.md	inhaltlich ausgewertet
+Q51-H014	21 April 2022	18		TU-5102	Einordnung.md	inhaltlich ausgewertet
+Q51-H015	30 March 2022	314		TU-5102	Einordnung.md	inhaltlich ausgewertet
+Q51-H016	5 March 2022	17		TU-5102	Einordnung.md	inhaltlich ausgewertet
+Q51-H017	28 February 2022	12		TU-5102	Einordnung.md	inhaltlich ausgewertet
+Q51-H018	26 February 2022	67		TU-5103	Einordnung.md	inhaltlich ausgewertet
+Q51-H019	18 December 2021	76		TU-5103	Einordnung.md	inhaltlich ausgewertet
+Q51-H020	8 September 2021	135		TU-5103	Einordnung.md	inhaltlich ausgewertet
+Q51-H021	21 August 2021	104		TU-5103	Einordnung.md	inhaltlich ausgewertet
+Q51-H022	23 July 2021	15		TU-5103	Einordnung.md	inhaltlich ausgewertet
+Q51-H023	19 July 2021	18		TU-5103	Einordnung.md	inhaltlich ausgewertet
+Q51-H024	25 May 2021	24		TU-5103	Einordnung.md	inhaltlich ausgewertet
+Q51-H025	24 Dec. 2020	4		TU-5103	Einordnung.md	inhaltlich ausgewertet
+Q52-H000	Vorspann	21		TU-5201	Einordnung.md	inhaltlich ausgewertet
+Q52-H001	Worldbuilding Pasta Originals	0		TU-5201	Einordnung.md	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst
+Q52-H002	∅	229		TU-5201	Einordnung.md	inhaltlich ausgewertet
+Q52-H003	Astronomy	232		TU-5201	Einordnung.md	inhaltlich ausgewertet
+Q52-H004	Planets	176		TU-5201	Einordnung.md	inhaltlich ausgewertet
+Q52-H005	Geology	70		TU-5201	Einordnung.md	inhaltlich ausgewertet
+Q52-H006	Climate	139		TU-5201	Einordnung.md	inhaltlich ausgewertet
+Q52-H007	Mapmaking	115		TU-5201	Einordnung.md	inhaltlich ausgewertet
+Q53-H000	Vorspann	19		TU-5301	Einordnung.md	inhaltlich ausgewertet
+Q53-H001	Windows to Earths Now Past: a sorted paleoart reference list	14		TU-5301	Einordnung.md	inhaltlich ausgewertet
+Q53-H002	My Kerbal Space Program Adventures	19		TU-5301	Einordnung.md	inhaltlich ausgewertet
+Q53-H003	eXistenZ out of context	9		TU-5301	Einordnung.md	inhaltlich ausgewertet

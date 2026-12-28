@@ -1,0 +1,102 @@
+ID	Überschrift	Zeichen inkl. Marken	Prüfpfad	Textprüfung	Medien	Fundstelle
+Q08-H000	Vorspann	1570	TP-08-000	inhaltlich ausgewertet	Q08-I001	Q08.md:5
+Q08-H001	Earth Today	13235	TP-08-001	inhaltlich ausgewertet	Q08-I002,Q08-I003,Q08-I004,Q08-I005,Q08-I006,Q08-I007,Q08-I008,Q08-I009,Q08-I010,Q08-I011	Q08.md:9
+Q08-H002	Patterns of Plate Motion	3593	TP-08-002	inhaltlich ausgewertet	Q08-E001,Q08-I012	Q08.md:21
+Q08-H003	Extroversion	8234	TP-08-003	inhaltlich ausgewertet	Q08-I013,Q08-I014,Q08-I015,Q08-I016,Q08-I017,Q08-I018,Q08-I019,Q08-I020,Q08-I021,Q08-I022,Q08-I023,Q08-I024,Q08-I025	Q08.md:25
+Q08-H004	Introversion	12	TP-08-004	Titel, Inhalt unter H005		Q08.md:35
+Q08-H005	(leer)	8966	TP-08-005	inhaltlich ausgewertet, Fortsetzung H004	Q08-I026,Q08-I027,Q08-I028,Q08-I029,Q08-I030,Q08-I031,Q08-I032,Q08-I033,Q08-I034,Q08-I035	Q08.md:39
+Q08-H006	Flat-Slab Subduction	2148	TP-08-006	inhaltlich ausgewertet	Q08-I036,Q08-I037	Q08.md:48
+Q08-H007	Slab Rollback	2665	TP-08-007	inhaltlich ausgewertet	Q08-I038,Q08-I039,Q08-I040,Q08-E002	Q08.md:52
+Q08-H008	Island Arc Accretion	1619	TP-08-008	inhaltlich ausgewertet	Q08-I041,Q08-I042,Q08-I043,Q08-E003	Q08.md:56
+Q08-H009	Subduction Jumping	997	TP-08-009	inhaltlich ausgewertet	Q08-I044,Q08-I045	Q08.md:60
+Q08-H010	Polarity Reversal	1528	TP-08-010	inhaltlich ausgewertet	Q08-I046,Q08-I047,Q08-I048	Q08.md:64
+Q08-H011	Rotation and Arc Formation	993	TP-08-011	inhaltlich ausgewertet	Q08-I049,Q08-I050	Q08.md:68
+Q08-H012	Subduction Invasion	1842	TP-08-012	inhaltlich ausgewertet	Q08-I051,Q08-I052,Q08-I053,Q08-E004	Q08.md:72
+Q08-H013	Triple-Junction Ocean Plate Formation	2567	TP-08-013	inhaltlich ausgewertet	Q08-I054,Q08-I055,Q08-I056,Q08-E005	Q08.md:76
+Q08-H014	Continental Megashear	1472	TP-08-014	inhaltlich ausgewertet	Q08-I057	Q08.md:80
+Q08-H015	Tethys-Type Oceans	2477	TP-08-015	inhaltlich ausgewertet	Q08-I058,Q08-I059,Q08-I060,Q08-I061	Q08.md:84
+Q08-H016	Complex Collisions	1370	TP-08-016	inhaltlich ausgewertet	Q08-I062,Q08-I063,Q08-E006	Q08.md:88
+Q08-H017	Other Considerations	4798	TP-08-017	inhaltlich ausgewertet		Q08.md:92
+Q08-H018	Simulating Plate Tectonics	784	TP-08-018	inhaltlich ausgewertet		Q08.md:102
+Q08-H019	The Delegation Approach	2990	TP-08-019	inhaltlich ausgewertet	Q08-I064	Q08.md:106
+Q08-H020	The Quick and Dirty Approach	4621	TP-08-020	inhaltlich ausgewertet	Q08-I065,Q08-I066,Q08-I067,Q08-I068,Q08-I069,Q08-I070,Q08-I071,Q08-I072	Q08.md:110
+Q08-H021	The Obsessively Detailed Approach	7979	TP-08-021	inhaltlich ausgewertet	Q08-I073	Q08.md:114
+Q08-H022	850 mya: Early Cuvieric	708	TP-08-022	inhaltlich ausgewertet	Q08-I074	Q08.md:128
+Q08-H023	800 mya: Mid Cuvieric	1387	TP-08-023	inhaltlich ausgewertet	Q08-I075,Q08-I076	Q08.md:129
+Q08-H024	750 mya: Late Cuvieric	1063	TP-08-024	inhaltlich ausgewertet	Q08-I077,Q08-I078	Q08.md:130
+Q08-H025	700 mya: Early Anningic	314	TP-08-025	inhaltlich ausgewertet	Q08-I079	Q08.md:131
+Q08-H026	650 mya: Late Anningic	1068	TP-08-026	inhaltlich ausgewertet	Q08-I080,Q08-I081,Q08-I082	Q08.md:132
+Q08-H027	600 mya: Early Owenian	704	TP-08-027	inhaltlich ausgewertet	Q08-I083,Q08-I084	Q08.md:133
+Q08-H028	550 mya: Mid Owenian	1442	TP-08-028	inhaltlich ausgewertet	Q08-I085,Q08-I086,Q08-I087	Q08.md:134
+Q08-H029	500 mya: Late Owenian	1252	TP-08-029	inhaltlich ausgewertet	Q08-I088,Q08-I089	Q08.md:135
+Q08-H030	450 mya: Early Huxleyic	904	TP-08-030	inhaltlich ausgewertet	Q08-I090,Q08-I091	Q08.md:136
+Q08-H031	400 mya: Mid Huxleyic	1287	TP-08-031	inhaltlich ausgewertet	Q08-I092,Q08-I093,Q08-I094	Q08.md:137
+Q08-H032	350 mya: Late Huxleyic	1235	TP-08-032	inhaltlich ausgewertet	Q08-I095,Q08-I096	Q08.md:138
+Q08-H033	300 mya: Early Marshian	857	TP-08-033	inhaltlich ausgewertet	Q08-I097,Q08-I098	Q08.md:139
+Q08-H034	250 mya: Late Marshian	532	TP-08-034	inhaltlich ausgewertet	Q08-I099,Q08-I100	Q08.md:140
+Q08-H035	200 mya: Early Copian	1219	TP-08-035	inhaltlich ausgewertet	Q08-I101,Q08-I102,Q08-I103	Q08.md:141
+Q08-H036	150 mya: Late Copian	1407	TP-08-036	inhaltlich ausgewertet	Q08-I104,Q08-I105,Q08-I106	Q08.md:142
+Q08-H037	100 mya: Early Andrewsian	1274	TP-08-037	inhaltlich ausgewertet	Q08-I107,Q08-I108	Q08.md:143
+Q08-H038	50 mya: Late Andrewsian	970	TP-08-038	inhaltlich ausgewertet	Q08-I109,Q08-I110,Q08-I111	Q08.md:144
+Q08-H039	0 mya: Ostromian	6847	TP-08-039	inhaltlich ausgewertet	Q08-I112,Q08-I113,Q08-I114,Q08-I115,Q08-I116,Q08-I117,Q08-I118,Q08-E007,Q08-E008	Q08.md:145
+Q08-H040	In Summary	2007	TP-08-040	inhaltlich ausgewertet		Q08.md:155
+Q08-H041	Notes	382	TP-08-041	Hinweis, externer Film außerhalb		Q08.md:159
+Q08-H042	Buy me a cup of tea (on Patreon)	32	TP-08-042	ausgenommen, Spendenlink		Q08.md:163
+Q08-H043	Part Vb	3274	TP-08-043	Nachspann, 19 Literaturangaben zugeordnet		Q08.md:167
+Q09-H000	Vorspann	1987	TP-09-000	inhaltlich ausgewertet	Q09-I001	Q09.md:5
+Q09-H001	Heat Transfer and Lid Type	6988	TP-09-001	inhaltlich ausgewertet	Q09-I002,Q09-I003,Q09-I004	Q09.md:9
+Q09-H002	Stagnant Lid	829	TP-09-002	inhaltlich ausgewertet	Q09-I005	Q09.md:15
+Q09-H003	Young Worlds	3910	TP-09-003	inhaltlich ausgewertet	Q09-I006	Q09.md:19
+Q09-H004	Heat Pipe Tectonics	4992	TP-09-004	inhaltlich ausgewertet	Q09-I007,Q09-I008,Q09-I009	Q09.md:25
+Q09-H005	Drip-and-Plume	6648	TP-09-005	inhaltlich ausgewertet	Q09-I010,Q09-I011,Q09-I012,Q09-I013,Q09-I014,Q09-I015,Q09-I016	Q09.md:33
+Q09-H006	Upwelling and Delamination	3561	TP-09-006	inhaltlich ausgewertet	Q09-I017,Q09-I018	Q09.md:42
+Q09-H007	Cold Stagnant Lid	2013	TP-09-007	inhaltlich ausgewertet	Q09-I019	Q09.md:48
+Q09-H008	Squishy Lid	6340	TP-09-008	inhaltlich ausgewertet	Q09-I020,Q09-I021,Q09-I022	Q09.md:52
+Q09-H009	Deformable/Plume Lid	3401	TP-09-009	inhaltlich ausgewertet	Q09-I023	Q09.md:60
+Q09-H010	Eggshell Tectonics	1533	TP-09-010	inhaltlich ausgewertet		Q09.md:64
+Q09-H011	Mobile Lid	8921	TP-09-011	inhaltlich ausgewertet	Q09-I024,Q09-I025,Q09-I026,Q09-I027	Q09.md:68
+Q09-H012	Episodic and Regional Mobile Lid	9324	TP-09-012	inhaltlich ausgewertet	Q09-I028,Q09-I029,Q09-I030,Q09-I031	Q09.md:78
+Q09-H013	Sluggish Lid	2585	TP-09-013	inhaltlich ausgewertet	Q09-I032,Q09-I033	Q09.md:88
+Q09-H014	Ridge-Only	1937	TP-09-014	inhaltlich ausgewertet	Q09-I034,Q09-I035	Q09.md:92
+Q09-H015	Lid and Plate	1612	TP-09-015	inhaltlich ausgewertet	Q09-I036	Q09.md:96
+Q09-H016	Distributed Deformation	6287	TP-09-016	inhaltlich ausgewertet	Q09-I037,Q09-I038,Q09-I039	Q09.md:100
+Q09-H017	Hemispheric Tectonics	6862	TP-09-017	inhaltlich ausgewertet	Q09-I040,Q09-I041,Q09-I042	Q09.md:108
+Q09-H018	Young, Old, and Different Plate Tectonics	8407	TP-09-018	inhaltlich ausgewertet	Q09-I043,Q09-I044,Q09-I045,Q09-I046	Q09.md:124
+Q09-H019	After Plate Tectonics	6474	TP-09-019	inhaltlich ausgewertet	Q09-I047	Q09.md:134
+Q09-H020	Tectonics and Life	11930	TP-09-020	inhaltlich ausgewertet	Q09-I048,Q09-I049,Q09-I050	Q09.md:144
+Q09-H021	Ice Tectonics	2912	TP-09-021	inhaltlich ausgewertet	Q09-I051,Q09-I052	Q09.md:157
+Q09-H022	In Summary	5913	TP-09-022	inhaltlich ausgewertet		Q09.md:163
+Q09-H023	Notes	602	TP-09-023	Anmerkungen, externer Vortrag außerhalb		Q09.md:180
+Q09-H024	Buy me a cup of tea (on Patreon)	32	TP-09-024	ausgenommen, Spendenlink		Q09.md:184
+Q09-H025	Part VIa	25130	TP-09-025	Nachspann, 134 Literaturangaben zugeordnet		Q09.md:188
+Q12-H000	Vorspann	1471	TP-12-000	inhaltlich ausgewertet	Q12-I001	Q12.md:5
+Q12-H001	Basics	88	TP-12-001	Abschnittswegweiser		Q12.md:9
+Q12-H002	Startup	1791	TP-12-002	inhaltlich ausgewertet	Q12-I002,Q12-I003	Q12.md:13
+Q12-H003	Timescale	1026	TP-12-003	inhaltlich ausgewertet	Q12-I004	Q12.md:17
+Q12-H004	Making your First Supercontinent	7763	TP-12-004	inhaltlich ausgewertet	Q12-I005,Q12-I006,Q12-I007,Q12-I008,Q12-I009,Q12-I010,Q12-I011,Q12-I012,Q12-I013,Q12-I014,Q12-I015,Q12-I016,Q12-I017	Q12.md:21
+Q12-H005	Saving the Project	638	TP-12-005	inhaltlich ausgewertet		Q12.md:31
+Q12-H006	Making and Moving Plates	180	TP-12-006	Abschnittswegweiser		Q12.md:35
+Q12-H007	Making a Rift	2942	TP-12-007	inhaltlich ausgewertet	Q12-I018,Q12-I019,Q12-I020,Q12-I021,Q12-I022,Q12-I023	Q12.md:39
+Q12-H008	Splitting a Feature	2867	TP-12-008	inhaltlich ausgewertet	Q12-I024,Q12-I025,Q12-I026,Q12-I027,Q12-I028,Q12-I029	Q12.md:45
+Q12-H009	Making a Rotation File	2934	TP-12-009	inhaltlich ausgewertet	Q12-I030,Q12-I031,Q12-I032	Q12.md:51
+Q12-H010	Moving the Plates	2823	TP-12-010	inhaltlich ausgewertet	Q12-I033,Q12-I034,Q12-I035,Q12-I036,Q12-I037,Q12-I038	Q12.md:55
+Q12-H011	Checking and Finalizing Plate Motion	3158	TP-12-011	inhaltlich ausgewertet	Q12-I039,Q12-I040,Q12-I041,Q12-I042	Q12.md:61
+Q12-H012	Making Flowlines	3057	TP-12-012	inhaltlich ausgewertet	Q12-I043,Q12-I044,Q12-I045,Q12-I046,Q12-I047	Q12.md:69
+Q12-H013	Adding Ocean Crust	2358	TP-12-013	inhaltlich ausgewertet	Q12-I048,Q12-I049,Q12-I050,Q12-I051	Q12.md:75
+Q12-H014	Adding Subduction Zones and Island Arcs	4243	TP-12-014	inhaltlich ausgewertet	Q12-I052,Q12-I053,Q12-I054,Q12-I055,Q12-I056,Q12-I057,Q12-I058	Q12.md:79
+Q12-H015	Complex Plate Interactions	195	TP-12-015	Abschnittswegweiser		Q12.md:87
+Q12-H016	Importing Rasters	2371	TP-12-016	inhaltlich ausgewertet	Q12-I059,Q12-I060,Q12-I061,Q12-I062	Q12.md:91
+Q12-H017	Splitting Comoving Plates	4927	TP-12-017	inhaltlich ausgewertet	Q12-I063,Q12-I064,Q12-I065,Q12-I066,Q12-I067,Q12-I068,Q12-I069,Q12-I070,Q12-I071,Q12-I072,Q12-I073	Q12.md:95
+Q12-H018	Making a New Plate	3260	TP-12-018	inhaltlich ausgewertet	Q12-I074,Q12-I075,Q12-I076,Q12-I077,Q12-I078,Q12-I079	Q12.md:104
+Q12-H019	Subducting Ocean Crust	4229	TP-12-019	inhaltlich ausgewertet	Q12-I080,Q12-I081,Q12-I082,Q12-I083,Q12-I084	Q12.md:112
+Q12-H020	Colliding Continents	7167	TP-12-020	inhaltlich ausgewertet	Q12-I085,Q12-I086,Q12-I087,Q12-I088,Q12-I089,Q12-I090,Q12-I091,Q12-I092	Q12.md:120
+Q12-H021	Splitting Plates After a Collision	1336	TP-12-021	inhaltlich ausgewertet	Q12-I093,Q12-I094	Q12.md:131
+Q12-H022	Marking Resulting Features	424	TP-12-022	inhaltlich ausgewertet		Q12.md:135
+Q12-H023	Adding Orogenies	6300	TP-12-023	inhaltlich ausgewertet	Q12-I095,Q12-I096,Q12-I097,Q12-I098,Q12-I099,Q12-I100,Q12-I101	Q12.md:139
+Q12-H024	Adding LIPs	2098	TP-12-024	inhaltlich ausgewertet	Q12-I102	Q12.md:148
+Q12-H025	Adding Hotspots	3095	TP-12-025	inhaltlich ausgewertet	Q12-I103,Q12-I104,Q12-I105	Q12.md:154
+Q12-H026	Adding Mid-Ocean Ridges and Plate Topologies	3092	TP-12-026	inhaltlich ausgewertet	Q12-I106,Q12-I107,Q12-I108,Q12-I109	Q12.md:160
+Q12-H027	Finishing and Exporting	360	TP-12-027	Abschnittswegweiser		Q12.md:168
+Q12-H028	Final Touches	1494	TP-12-028	inhaltlich ausgewertet	Q12-I110	Q12.md:172
+Q12-H029	Exporting Images	3495	TP-12-029	inhaltlich ausgewertet	Q12-I111,Q12-I112,Q12-I113,Q12-I114,Q12-I115	Q12.md:176
+Q12-H030	Buy me a cup of tea (on Patreon)	32	TP-12-030	ausgenommen, Spendenlink		Q12.md:182

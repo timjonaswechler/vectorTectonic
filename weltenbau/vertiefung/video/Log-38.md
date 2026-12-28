@@ -1,0 +1,16 @@
+# Log 38 · [Arid Climates](https://www.youtube.com/watch?v=e1EEKnliSK8)
+
+[Übersicht](README.md) · [Prüftiefe und Bildstellen](Bildstellen.md#log-38) · [V-039](../../video/04-klima.md#v-039) · Original vom 2024-06-10 · Vorschau etwa alle 9.8 s
+
+|ID|Zeit und Kapitel|Sprache und Entscheidung|Bildfolge|
+|---|---|---|---|
+|TV-38-01|[00:00–00:25](https://www.youtube.com/watch?v=e1EEKnliSK8&t=0s) · Intro|Trockene und halbtrockene Klimate nach den Tropen.|Tropenzonenkarte.|
+|TV-38-02|[00:25–00:58](https://www.youtube.com/watch?v=e1EEKnliSK8&t=25s) · Arid Climates Info|BW mit h heiß oder k kalt, rot und rosa.|Wüstenkarte und Dünen.|
+|TV-38-03|[00:58–06:07](https://www.youtube.com/watch?v=e1EEKnliSK8&t=58s) · Mapping Arid Climates|Ganzjährig trockene Restfläche. Ab Jahresmittel 18 °C heiß. Beispiel 18 und geschätzte 31 ergeben 24,5 °C. Zwei Monate als Ersatz, daher Grenzspielraum. Er prüft warme Ausnahmen im kalten Teil, korrigiert nach Anomalien und nimmt hohe Gipfel aus.|Überlagerung, Buchstaben auf Temperaturbändern, rot-rosa Teilung. [02:54](https://www.youtube.com/watch?v=e1EEKnliSK8&t=174s) drei handschriftliche Wertepaarungen von oben nach unten. 0 und 31 sind mit k markiert, 12 und 35 sowie 18 und 31 mit h. Die heißeste Einzeltemperatur entscheidet nicht allein.|
+|TV-38-04|[06:07–10:27](https://www.youtube.com/watch?v=e1EEKnliSK8&t=367s) · Semi Arid Climates Info|Für BS fehlen Mengen und Jahresanteile. Er legt Steppe innen an Übergänge zu anderen Klimaten, nicht zwischen warm und kalt innerhalb BW. Breiter bei großen Kontinenten, Kälte, Trockenheit, flacher Steigung. Schmal bei steilem Relief, warmfeuchten Welten. An Westküsten prograd oft fehlend, retrograd umgekehrt.|[08:29](https://www.youtube.com/watch?v=e1EEKnliSK8&t=509s) Einzelbild. Obere und seitliche Randbreite im Schema innerhalb der Tropen 150–250 und 200–400 km, außerhalb 200–600 und 350–700 km.|
+|TV-38-05|[10:27–14:18](https://www.youtube.com/watch?v=e1EEKnliSK8&t=627s) · Mapping Semi Arid Climates|Grobe Abstandslinie in GPlates, auf der Kugel in Blender korrigiert, dann kopiert. Heißer bzw. kalter Saum entsprechend der Wüste. Zwei je 200 km tiefe Säume können schmale Ausläufer vollständig aufzehren. Nebenbei ändert er Tundra.|Orange und gelbe Innensäume, teils ohne verbleibenden roten Kern. Erstellung der Hilfslinien nur berichtet.|
+|TV-38-06|[14:18–15:32](https://www.youtube.com/watch?v=e1EEKnliSK8&t=858s) · Tropical Climate Fix|Er verbindet die in Log 37 offen gelassenen Savannen über den Äquator. Trotz Regenschatten hält er die dortige Wüste bei dieser Landverteilung für unpassend.|Kartenwechsel über Schnitt. Blau unterbricht Rot.|
+|TV-38-07|[15:32–16:22](https://www.youtube.com/watch?v=e1EEKnliSK8&t=932s) · Outro|Ausblick auf gemäßigte Klimate.|Gesamtkarte und Abspann. [15:49](https://www.youtube.com/watch?v=e1EEKnliSK8&t=949s) zwischen Rot und den blauen Tropen ist der neue gelbe bzw. orange Saum sichtbar. Vergleich mit TV-39-01.|
+
+**TV-38-P · Eigene Ableitung und Gegenprobe**  
+Ein beidseitig feuchter Rand um einen 350 km schmalen trockenen Streifen bei je 200 km Übergang lässt keinen Wüstenkern übrig. Eine reine h/k-Grenze im trockenen Inneren sollte dagegen keine Steppe erzeugen. Das manuelle Verbinden der Savannen ist kein allgemeines Verbot äquatorialer Wüsten.

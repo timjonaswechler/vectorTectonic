@@ -1,0 +1,80 @@
+# Decision log
+
+This log records choices the project owner has confirmed. Open questions belong in [Decisions](https://github.com/users/timjonaswechler/projects/3/views/1). For day-to-day instructions, see the [working agreement](AGENTS.md).
+
+## E-001
+
+**Where project information lives** · Accepted 2026-12-27 · **Active**
+
+**Decision.** Keep tasks, priorities, progress, handoffs and open questions in the [private GitHub Project](https://github.com/users/timjonaswechler/projects/3). Keep the project goal, research, catalog, technical evidence and confirmed decisions in the project folder.
+
+**Reason.** Priorities change more often than the underlying research. One home for each kind of information lets a new contributor find the current state without reconciling several status reports or searching old conversations.
+
+**Effect.** A work item points to the relevant files and stable identifiers. The roadmap explains goals and dependencies. Reordering work changes the backlog. A discussion becomes a lasting decision only after explicit confirmation and recording here.
+
+## E-002
+
+**Handling new ideas and defects during an assignment** · Accepted 2026-12-27 · **Active**
+
+**Decision.** The agent classifies new information against the agreed outcome. Fix defects within the assignment and repeat the affected check. A review-only assignment ends with findings. Defer unrelated ideas, record missing prerequisites and continue independent work. Changes to the objective, underlying model or priorities require agreement with the owner.
+
+**Reason.** The owner should be free to suggest ideas without turning every suggestion into additional work. A stable completion check lets the agent finish the current task.
+
+**Effect.** A question about volcanism during a plate motion study can become a research item. If the study depends on the answer, identify the affected step and explain the options. Adding volcanism to the model requires an explicit change of scope.
+
+## E-003
+
+**The first observable change in the world** · Accepted 2026-12-28 · **Active**
+
+**Decision.** Treat the reproducible starting world and its location queries as an independently testable milestone. The first end-to-end outcome is autonomous, locally explainable deformation. Continental breakup is a later goal.
+
+**Reason.** A location query at the start can establish which material is present and which plate carries it. Following that material over time also tests whether the world can explain a change without the player prescribing it. Requiring a complete split would add questions about fracture propagation and the fate of separated material.
+
+**Effect.** The game must be able to explain why material between two stable continental cores deforms or stays stable. A quiet world is valid, but at least one seed must demonstrate actual deformation. Movement of an intact rigid plate alone cannot demonstrate it. See the [roadmap](weltenbau/vertiefung/synthese/Roadmap.md) for the proposed checks.
+
+## E-004
+
+**When relief develops** · Accepted 2026-12-28 · **Active**
+
+**Decision.** Relief evolves during the simulation alongside the geological processes that shape it.
+
+**Reason.** Two places with the same elevation today may have different histories of uplift and subsidence. The game needs to explain the terrain at the time of an event as well as its present shape.
+
+**Effect.** Compare terrain and material at the same world time. Keep changes in ground elevation distinct from changes in water level. This decision leaves open how relief affects subsequent deformation and when regional routes enter the plan. See the [roadmap](weltenbau/vertiefung/synthese/Roadmap.md).
+
+## E-005
+
+**Order of tectonic and terrain studies** · Accepted 2026-12-28 · **Active**
+
+**Decision.** Study each tectonic process together with its immediate effects on relief. Begin with the starting world and local deformation, then examine continental breakup, ocean formation and subduction, followed by accretion and collision. Test partial contact and its terrain history before regional routes. Erosion, sediment transport, full river systems and climate interactions come later.
+
+**Reason.** Comparing material and terrain through the same event lets us check the geological explanation early. Explaining a route also requires evidence about water supply and connectivity. Those inputs can be assessed separately.
+
+**Effect.** This order guides the [investigations](weltenbau/vertiefung/synthese/Roadmap.md#untersuchungsfolge). Each generated world follows its own history. Existing subduction zones remain part of the starting world. The first outcome in [E-003](#e-003) includes evolving relief as agreed in [E-004](#e-004). How terrain feeds back into deformation remains open.
+
+## E-006
+
+**Spatial distribution of deformation** · Accepted 2026-12-28 · **Active**
+
+**Decision.** The first outcome in [E-003](#e-003) must explain where material deforms between the stable cores, how strongly it deforms across the region and why neighboring areas can respond differently. Regional vector detail must reflect that history.
+
+**Reason.** The same increase in distance between the cores can result from extension across a broad region or from extension concentrated in a narrow band. The two histories imply different answers at a location.
+
+**Effect.** Compare the history of the same material across and along the affected zone, including surrounding areas that may remain stable. A uniform response is valid when the conditions explain it. See the [spatial comparison](weltenbau/vertiefung/synthese/Roadmap.md#verteilung).
+
+## E-007
+
+**Acceptance criteria for the first autonomous deformation** · Accepted 2026-12-28 · **Active**
+
+**Decision.** At least one seed must produce explainable deformation between stable continental cores. Compare the same material across and along the affected zone and query the terrain at matching dates. Repeating the run must reproduce the history. In a control without load or stored stress, a marked weakness alone must cause neither extension nor fracture.
+
+**Reason.** A change in the distance between cores can hide where deformation occurred. A repeat tests reproducibility. The unloaded control exposes a rule that treats a weakness as a source of force.
+
+**Effect.** Apply these [checks](weltenbau/vertiefung/synthese/Roadmap.md#abnahme-verformung) to the outcome in [E-003](#e-003), including [evolving relief](#e-004) and [regional detail](#e-006). A quiet seed is valid. Continental breakup and erosion remain later studies under [E-005](#e-005). The criteria define what to verify. Evidence requires a generator run.
+
+## Maintaining the log
+
+- Give each new decision the next unused `E-NNN` heading. Record its original acceptance date, **Active** status, decision, reason and practical effect. Keep routine execution details in the work item.
+- If a decision changes, preserve its original text, date and heading. Replace **Active** with **Superseded**. Record the change date and link forward using `Superseded by [E-NNN](#e-nnn)`. In the new entry, link back with `Replaces [E-MMM](#e-mmm)`. Use the actual identifiers for both links. Update current instructions and affected work items in the same change.
+- Follow the links from the old identifier to exactly one active decision. Check that the successor links back and the current instructions agree. Keep historical references readable.
+- Write a separate architecture decision record (ADR) only for a choice that is costly to reverse, surprising without context and made between meaningful alternatives. Link the rationale and trade-offs from this log. See [Matt Pocock’s ADR criteria](https://github.com/mattpocock/skills/blob/main/skills/engineering/domain-modeling/ADR-FORMAT.md).

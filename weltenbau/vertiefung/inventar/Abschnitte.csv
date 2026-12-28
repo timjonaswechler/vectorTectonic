@@ -1,0 +1,949 @@
+Schlüssel,Quelle,Bereich,Überschrift,Bilder,Einbettungen,Textzeichen
+Q01-H000,Q01,umwelt,Vorspann oder Text ohne Überschrift,0,0,2494
+Q01-H001,Q01,umwelt,Advice on Using this Blog,0,0,2469
+Q02-H000,Q02,umwelt,Vorspann oder Text ohne Überschrift,1,0,1767
+Q02-H001,Q02,umwelt,The Past: Dawn of the Habitable Universe,1,0,3827
+Q02-H002,Q02,umwelt,The First Stars,1,0,3567
+Q02-H003,Q02,umwelt,The Green Cosmos,1,0,4937
+Q02-H004,Q02,umwelt,Sources of Cosmic Radiation,4,0,4482
+Q02-H005,Q02,umwelt,The Present: Habitability of the Modern Universe,5,0,5932
+Q02-H006,Q02,umwelt,Leeres Überschriftenelement,0,0,0
+Q02-H007,Q02,umwelt,Leeres Überschriftenelement,0,0,0
+Q02-H008,Q02,umwelt,The Future: Decline and Fall of the Habitable Universe,0,0,925
+Q02-H009,Q02,umwelt,Stelliferous Era (now - 10 14 years),1,0,3899
+Q02-H010,Q02,umwelt,Degenerate Era (10 14 - 10 30 years),1,0,2532
+Q02-H011,Q02,umwelt,Black Hole Era (10 30 - 10 100 years) and Beyond,0,0,1534
+Q02-H012,Q02,umwelt,So Anyway,0,0,690
+Q02-H013,Q02,umwelt,In Summary,0,0,989
+Q02-H014,Q02,umwelt,Notes,0,0,976
+Q02-H015,Q02,umwelt,Buy me a cup of tea (on Patreon),0,0,31
+Q02-H016,Q02,umwelt,Leeres Überschriftenelement,0,0,0
+Q02-H017,Q02,umwelt,Leeres Überschriftenelement,0,0,5614
+Q02-H018,Q02,umwelt,Leeres Überschriftenelement,0,0,0
+Q02-H019,Q02,umwelt,Leeres Überschriftenelement,0,0,33
+Q03-H000,Q03,umwelt,Vorspann oder Text ohne Überschrift,1,0,910
+Q03-H001,Q03,umwelt,Star Types,6,0,5946
+Q03-H002,Q03,umwelt,0.08-0.25 Solar Masses; Late M,2,0,4365
+Q03-H003,Q03,umwelt,Tidal-Locked Planets,0,0,625
+Q03-H004,Q03,umwelt,"Source For the Earth, tidal forces from the sun aren’t too important. The moon’s influence is stronger, and has slowed Earth’s rotation—lengthening the day from 4 to 24 hours. But a planet orbiting in the HZ of an M-type star will experience much greater tidal forces from the star. It’s likely that shortly after formation most such planets will be tidal-locked to their star, causing them to enter synchronous rotation ; their day is exactly as long as their year, meaning that one side—the dayside —permanently faces the star and the other side—the nightside —is in eternal darkness. This eliminates most tidal friction, though axial tilt (obliquity) and change in orbital distance (eccentricity) can still cause some, and will tend to be dampened over time as well. Given enough time and no competing influences, tidal forces will lock a planet into a perfectly circular orbit with no obliquity, and both the substellar point —the point in the middle of the dayside directly facing the star—and the terminator —the line dividing the dayside and nightside—standing completely stationary on the surface.",5,0,4029
+Q03-H005,Q03,umwelt,Blue Dwarfs,2,0,1856
+Q03-H006,Q03,umwelt,White Dwarfs,1,0,2550
+Q03-H007,Q03,umwelt,0.25-0.8 Solar Masses; Early M to K,1,0,653
+Q03-H008,Q03,umwelt,Red Giants,1,0,2132
+Q03-H009,Q03,umwelt,0.8-8 Solar Masses; G to Late B,2,0,697
+Q03-H010,Q03,umwelt,Horizontal Branch and Asymptotic Giant Branch Stars,2,0,1820
+Q03-H011,Q03,umwelt,8-30 Solar Masses; Early B to Late O,0,0,406
+Q03-H012,Q03,umwelt,Neutron Stars,5,0,5696
+Q03-H013,Q03,umwelt,>30 Solar Masses; Early O,1,0,807
+Q03-H014,Q03,umwelt,Black Holes,3,0,6590
+Q03-H015,Q03,umwelt,0.013-0.08 Solar Masses; Y to Very Late M,3,0,3397
+Q03-H016,Q03,umwelt,Multiple-Star Systems,4,0,3443
+Q03-H017,Q03,umwelt,S-Type,2,0,3802
+Q03-H018,Q03,umwelt,P-Type,2,0,2434
+Q03-H019,Q03,umwelt,T-Type,1,0,1494
+Q03-H020,Q03,umwelt,Trinary,1,0,1364
+Q03-H021,Q03,umwelt,Calculating Stellar Properties,0,0,1125
+Q03-H022,Q03,umwelt,Simple Approximations,4,0,1429
+Q03-H023,Q03,umwelt,Complex Approximations,3,0,741
+Q03-H024,Q03,umwelt,Evolutionary Models,9,0,3082
+Q03-H025,Q03,umwelt,Empirical Data,4,0,1540
+Q03-H026,Q03,umwelt,Binary System Orbits,3,0,2788
+Q03-H027,Q03,umwelt,Back Home,2,0,3595
+Q03-H028,Q03,umwelt,In Summary,0,0,1320
+Q03-H029,Q03,umwelt,Notes,0,0,1770
+Q03-H030,Q03,umwelt,Buy me a cup of tea (on Patreon),0,0,10034
+Q04-H000,Q04,umwelt,Vorspann oder Text ohne Überschrift,0,0,438
+Q04-H001,Q04,umwelt,Concept,13,0,9038
+Q04-H002,Q04,umwelt,Orbital Elements,7,0,7567
+Q04-H003,Q04,umwelt,n-Body Motion,4,0,7498
+Q04-H004,Q04,umwelt,Buy me a cup of tea (on Patreon),0,0,25
+Q04-H005,Q04,umwelt,Part IVa,0,0,524
+Q05-H000,Q05,umwelt,Vorspann oder Text ohne Überschrift,1,0,1559
+Q05-H001,Q05,umwelt,Leeres Überschriftenelement,0,0,0
+Q05-H002,Q05,umwelt,Formation of a Planetary System,6,0,5237
+Q05-H003,Q05,umwelt,Gas Giant Formation,3,0,4508
+Q05-H004,Q05,umwelt,Terrestrial Planet Formation,1,0,2296
+Q05-H005,Q05,umwelt,Post-Formation Instability,2,1,4131
+Q05-H006,Q05,umwelt,Patterns of System Architecture,3,0,7813
+Q05-H007,Q05,umwelt,Leeres Überschriftenelement,0,0,0
+Q05-H008,Q05,umwelt,Placing Orbits,7,0,12730
+Q05-H009,Q05,umwelt,Co-orbital Planets,1,0,271
+Q05-H010,Q05,umwelt,Binary Planets,2,0,4585
+Q05-H011,Q05,umwelt,Trojans,3,0,2657
+Q05-H012,Q05,umwelt,Tadpole Orbits,2,0,2567
+Q05-H013,Q05,umwelt,Horseshoe Orbits,3,1,4389
+Q05-H014,Q05,umwelt,Eccentric Resonance,3,0,2500
+Q05-H015,Q05,umwelt,Inclined Resonance,1,0,1345
+Q05-H016,Q05,umwelt,Rotation,3,1,3698
+Q05-H017,Q05,umwelt,Tides,5,0,4271
+Q05-H018,Q05,umwelt,Tidal Locking,4,1,9016
+Q05-H019,Q05,umwelt,Leeres Überschriftenelement,0,0,0
+Q05-H020,Q05,umwelt,Moons,0,0,761
+Q05-H021,Q05,umwelt,In Situ Formation,0,0,15
+Q05-H022,Q05,umwelt,Leeres Überschriftenelement,0,0,0
+Q05-H023,Q05,umwelt,Leeres Überschriftenelement,2,0,3860
+Q05-H024,Q05,umwelt,Capture,0,0,7
+Q05-H025,Q05,umwelt,Leeres Überschriftenelement,0,0,2692
+Q05-H026,Q05,umwelt,Impact,3,0,1843
+Q05-H027,Q05,umwelt,Pull-Down Capture,0,0,531
+Q05-H028,Q05,umwelt,Fission,0,0,846
+Q05-H029,Q05,umwelt,Limits and Stability,7,0,8487
+Q05-H030,Q05,umwelt,Rings,6,0,5098
+Q05-H031,Q05,umwelt,Leeres Überschriftenelement,0,0,0
+Q05-H032,Q05,umwelt,Engineering the Architecture,11,0,13431
+Q05-H033,Q05,umwelt,Leeres Überschriftenelement,0,0,0
+Q05-H034,Q05,umwelt,Keeping Time,0,0,1481
+Q05-H035,Q05,umwelt,In Summary,0,0,2221
+Q05-H036,Q05,umwelt,Notes,0,0,1065
+Q05-H037,Q05,umwelt,Buy me a cup of tea (on Patreon),0,0,25
+Q05-H038,Q05,umwelt,Part IVb,0,0,22374
+Q06-H000,Q06,umwelt,Vorspann oder Text ohne Überschrift,1,0,1069
+Q06-H001,Q06,umwelt,Physical Characteristics,0,0,23
+Q06-H002,Q06,umwelt,Size,3,0,3247
+Q06-H003,Q06,umwelt,Solid Planets,3,0,1585
+Q06-H004,Q06,umwelt,Waterworlds,3,0,2668
+Q06-H005,Q06,umwelt,Gas Giants,0,0,1909
+Q06-H006,Q06,umwelt,Other Size Parameters,7,0,4600
+Q06-H007,Q06,umwelt,Temperature,1,0,4522
+Q06-H008,Q06,umwelt,Surfaces,0,0,1142
+Q06-H009,Q06,umwelt,Solid Surfaces,0,0,13
+Q06-H010,Q06,umwelt,Rock,4,0,5619
+Q06-H011,Q06,umwelt,Metal,2,0,3161
+Q06-H012,Q06,umwelt,Regolith,1,0,1850
+Q06-H013,Q06,umwelt,Ice,3,0,4044
+Q06-H014,Q06,umwelt,Carbon,1,0,2880
+Q06-H015,Q06,umwelt,Sulfur,1,0,1266
+Q06-H016,Q06,umwelt,Glass,0,0,381
+Q06-H017,Q06,umwelt,Vegetation,0,0,1587
+Q06-H018,Q06,umwelt,Strange Matter,2,0,2212
+Q06-H019,Q06,umwelt,Leeres Überschriftenelement,0,0,0
+Q06-H020,Q06,umwelt,Atmospheres,0,0,11
+Q06-H021,Q06,umwelt,Leeres Überschriftenelement,0,0,0
+Q06-H022,Q06,umwelt,Leeres Überschriftenelement,4,0,13634
+Q06-H023,Q06,umwelt,Hydrogen,6,0,4831
+Q06-H024,Q06,umwelt,Helium,1,0,1239
+Q06-H025,Q06,umwelt,Nitrogen,1,0,1794
+Q06-H026,Q06,umwelt,Oxygen,1,0,4753
+Q06-H027,Q06,umwelt,Carbon Dioxide,1,0,2839
+Q06-H028,Q06,umwelt,Carbon Monoxide,0,0,1882
+Q06-H029,Q06,umwelt,Nitrous Oxide,0,0,838
+Q06-H030,Q06,umwelt,Water,1,0,3503
+Q06-H031,Q06,umwelt,Hydrocarbons,1,0,2907
+Q06-H032,Q06,umwelt,Halogens,0,0,832
+Q06-H033,Q06,umwelt,Sulfur,0,0,1298
+Q06-H034,Q06,umwelt,Rock,4,0,3212
+Q06-H035,Q06,umwelt,Others,0,0,1593
+Q06-H036,Q06,umwelt,Leeres Überschriftenelement,0,0,0
+Q06-H037,Q06,umwelt,Oceans,0,0,6
+Q06-H038,Q06,umwelt,Leeres Überschriftenelement,2,0,4284
+Q06-H039,Q06,umwelt,Water,2,0,4184
+Q06-H040,Q06,umwelt,Hydrocarbons,0,0,1362
+Q06-H041,Q06,umwelt,Sulfur,0,0,2130
+Q06-H042,Q06,umwelt,Ammonia,0,0,1107
+Q06-H043,Q06,umwelt,Carbon Dioxide,0,0,1446
+Q06-H044,Q06,umwelt,Nitrogen,0,0,275
+Q06-H045,Q06,umwelt,Hydrogen,0,0,606
+Q06-H046,Q06,umwelt,Hydrogen Cyanide,0,0,15
+Q06-H047,Q06,umwelt,"Another material that's fairly common in the cosmos but often tends to break down once mixed into planets, though Titan has some in its lakes and clouds. It should be reasonably stable under strongly reducing conditions, and can be produced by UV light, lightning, or impacts, especially 109 at high C/O ratios. For such conditions to form large amounts of HCN but not larger amounts of water or hydrocarbons seems unlikely, but might be worth considering nonetheless; HCN is a tad heavier than water and methane, so could conceivably remain if they escaped to space.",0,0,473
+Q06-H048,Q06,umwelt,Alcohol,0,0,947
+Q06-H049,Q06,umwelt,Formamide,0,0,935
+Q06-H050,Q06,umwelt,Halogens,0,0,1386
+Q06-H051,Q06,umwelt,Lava,2,0,4416
+Q06-H052,Q06,umwelt,Others,0,0,3317
+Q06-H053,Q06,umwelt,Alien Skies,11,0,10904
+Q06-H054,Q06,umwelt,Calling in the Magratheans,3,0,8250
+Q06-H055,Q06,umwelt,In Summary,0,0,1363
+Q06-H056,Q06,umwelt,Notes,0,0,2329
+Q06-H057,Q06,umwelt,Buy me a cup of tea (on Patreon),0,0,25
+Q06-H058,Q06,umwelt,Part IVc,0,0,22883
+Q07-H000,Q07,umwelt,Vorspann oder Text ohne Überschrift,0,0,2154
+Q07-H001,Q07,umwelt,The Habitable Zone,9,0,13933
+Q07-H002,Q07,umwelt,Extending the Habitable Zone,5,0,8451
+Q07-H003,Q07,umwelt,Contracting the Habitable Zone,3,0,8284
+Q07-H004,Q07,umwelt,Seasons and Irregular Orbits,2,0,8960
+Q07-H005,Q07,umwelt,Calculating the Habitable Zone,5,0,7055
+Q07-H006,Q07,umwelt,Constructing a Habitable Planet,0,0,298
+Q07-H007,Q07,umwelt,Size,2,0,9476
+Q07-H008,Q07,umwelt,Composition,0,0,8085
+Q07-H009,Q07,umwelt,Other Habitability Factors,0,0,243
+Q07-H010,Q07,umwelt,Large Moons,0,0,1332
+Q07-H011,Q07,umwelt,Neighboring Gas Giants,0,0,3592
+Q07-H012,Q07,umwelt,Atmospheric Composition,0,0,738
+Q07-H013,Q07,umwelt,Day Length,0,0,1234
+Q07-H014,Q07,umwelt,Luck,0,0,552
+Q07-H015,Q07,umwelt,Habitable Moons,1,0,5268
+Q07-H016,Q07,umwelt,Superhabitability,0,0,1983
+Q07-H017,Q07,umwelt,Our Little World,1,0,5547
+Q07-H018,Q07,umwelt,In Summary,0,0,1943
+Q07-H019,Q07,umwelt,Notes,0,0,2218
+Q07-H020,Q07,umwelt,Buy me a cup of tea (on Patreon),0,0,25
+Q07-H021,Q07,umwelt,Part Va,0,0,6
+Q07-H022,Q07,umwelt,Appendix: A Simple Heat Model,4,0,27746
+Q08-H000,Q08,blog,Vorspann oder Text ohne Überschrift,1,0,1311
+Q08-H001,Q08,blog,Earth Today,10,0,10956
+Q08-H002,Q08,blog,Patterns of Plate Motion,1,1,2995
+Q08-H003,Q08,blog,Extroversion,13,0,6829
+Q08-H004,Q08,blog,Introversion,0,0,12
+Q08-H005,Q08,blog,Leeres Überschriftenelement,10,0,7482
+Q08-H006,Q08,blog,Flat-Slab Subduction,2,0,1787
+Q08-H007,Q08,blog,Slab Rollback,3,1,2192
+Q08-H008,Q08,blog,Island Arc Accretion,3,1,1326
+Q08-H009,Q08,blog,Subduction Jumping,2,0,828
+Q08-H010,Q08,blog,Polarity Reversal,3,0,1259
+Q08-H011,Q08,blog,Rotation and Arc Formation,2,0,822
+Q08-H012,Q08,blog,Subduction Invasion,3,1,1522
+Q08-H013,Q08,blog,Triple-Junction Ocean Plate Formation,3,1,2100
+Q08-H014,Q08,blog,Continental Megashear,1,0,1238
+Q08-H015,Q08,blog,Tethys-Type Oceans,4,0,2042
+Q08-H016,Q08,blog,Complex Collisions,2,1,1136
+Q08-H017,Q08,blog,Other Considerations,0,0,4000
+Q08-H018,Q08,blog,Simulating Plate Tectonics,0,0,649
+Q08-H019,Q08,blog,The Delegation Approach,1,0,2503
+Q08-H020,Q08,blog,The Quick and Dirty Approach,8,0,3828
+Q08-H021,Q08,blog,The Obsessively Detailed Approach,1,0,6643
+Q08-H022,Q08,blog,850 mya: Early Cuvieric,1,0,577
+Q08-H023,Q08,blog,800 mya: Mid Cuvieric,2,0,1153
+Q08-H024,Q08,blog,750 mya: Late Cuvieric,2,0,872
+Q08-H025,Q08,blog,700 mya: Early Anningic,1,0,258
+Q08-H026,Q08,blog,650 mya: Late Anningic,3,0,868
+Q08-H027,Q08,blog,600 mya: Early Owenian,2,0,580
+Q08-H028,Q08,blog,550 mya: Mid Owenian,3,0,1180
+Q08-H029,Q08,blog,500 mya: Late Owenian,2,0,1030
+Q08-H030,Q08,blog,450 mya: Early Huxleyic,2,0,742
+Q08-H031,Q08,blog,400 mya: Mid Huxleyic,3,0,1057
+Q08-H032,Q08,blog,350 mya: Late Huxleyic,2,0,1023
+Q08-H033,Q08,blog,300 mya: Early Marshian,2,0,702
+Q08-H034,Q08,blog,250 mya: Late Marshian,2,0,429
+Q08-H035,Q08,blog,200 mya: Early Copian,3,0,992
+Q08-H036,Q08,blog,150 mya: Late Copian,3,0,1155
+Q08-H037,Q08,blog,100 mya: Early Andrewsian,2,0,1049
+Q08-H038,Q08,blog,50 mya: Late Andrewsian,3,0,778
+Q08-H039,Q08,blog,0 mya: Ostromian,7,2,5621
+Q08-H040,Q08,blog,In Summary,0,0,1728
+Q08-H041,Q08,blog,Notes,0,0,319
+Q08-H042,Q08,blog,Buy me a cup of tea (on Patreon),0,0,25
+Q08-H043,Q08,blog,Part Vb,0,0,2782
+Q09-H000,Q09,blog,Vorspann oder Text ohne Überschrift,1,0,1648
+Q09-H001,Q09,blog,Heat Transfer and Lid Type,3,0,5789
+Q09-H002,Q09,blog,Stagnant Lid,1,0,689
+Q09-H003,Q09,blog,Young Worlds,1,0,3248
+Q09-H004,Q09,blog,Heat Pipe Tectonics,3,0,4111
+Q09-H005,Q09,blog,Drip-and-Plume,7,0,5514
+Q09-H006,Q09,blog,Upwelling and Delamination,2,0,2970
+Q09-H007,Q09,blog,Cold Stagnant Lid,1,0,1673
+Q09-H008,Q09,blog,Squishy Lid,3,0,5296
+Q09-H009,Q09,blog,Deformable/Plume Lid,1,0,2868
+Q09-H010,Q09,blog,Eggshell Tectonics,0,0,1283
+Q09-H011,Q09,blog,Mobile Lid,4,0,7409
+Q09-H012,Q09,blog,Episodic and Regional Mobile Lid,4,0,7808
+Q09-H013,Q09,blog,Sluggish Lid,2,0,2159
+Q09-H014,Q09,blog,Ridge-Only,2,0,1618
+Q09-H015,Q09,blog,Lid and Plate,1,0,1352
+Q09-H016,Q09,blog,Distributed Deformation,3,0,5257
+Q09-H017,Q09,blog,Hemispheric Tectonics,3,0,5746
+Q09-H018,Q09,blog,"Young, Old, and Different Plate Tectonics",4,0,7041
+Q09-H019,Q09,blog,After Plate Tectonics,1,0,5390
+Q09-H020,Q09,blog,Tectonics and Life,3,0,9980
+Q09-H021,Q09,blog,Ice Tectonics,2,0,2420
+Q09-H022,Q09,blog,In Summary,0,0,4956
+Q09-H023,Q09,blog,Notes,0,0,505
+Q09-H024,Q09,blog,Buy me a cup of tea (on Patreon),0,0,25
+Q09-H025,Q09,blog,Part VIa,0,0,21288
+Q10-H000,Q10,umwelt,Vorspann oder Text ohne Überschrift,1,0,2082
+Q10-H001,Q10,umwelt,Mechanisms of Climate,8,0,8228
+Q10-H002,Q10,umwelt,Forcings and Climate States,2,0,5161
+Q10-H003,Q10,umwelt,Astronomical Forcings,0,0,742
+Q10-H004,Q10,umwelt,Star Type,1,0,3038
+Q10-H005,Q10,umwelt,Insolation,2,0,2630
+Q10-H006,Q10,umwelt,Orbital Period (Year Length),1,0,1132
+Q10-H007,Q10,umwelt,Rotational Period (Day Length),7,0,5530
+Q10-H008,Q10,umwelt,Obliquity,6,0,6927
+Q10-H009,Q10,umwelt,Eccentricity,1,0,2162
+Q10-H010,Q10,umwelt,Planet size,1,0,1166
+Q10-H011,Q10,umwelt,Geological Forcings,0,0,183
+Q10-H012,Q10,umwelt,Volcanic Outgassing,3,0,5737
+Q10-H013,Q10,umwelt,Land/Water Ratio,1,0,2376
+Q10-H014,Q10,umwelt,Continental Drift,1,0,2015
+Q10-H015,Q10,umwelt,Ocean Salinity,0,0,1412
+Q10-H016,Q10,umwelt,Atmospheric Forcings,0,0,269
+Q10-H017,Q10,umwelt,Pressure,2,0,1686
+Q10-H018,Q10,umwelt,Oxygen,1,0,341
+Q10-H019,Q10,umwelt,Biological Forcings,0,0,240
+Q10-H020,Q10,umwelt,Plant-Like Vegetation,1,0,2436
+Q10-H021,Q10,umwelt,Fossil Fuel Use,0,0,881
+Q10-H022,Q10,umwelt,Sea Level,1,0,750
+Q10-H023,Q10,umwelt,Tectonics,1,0,1071
+Q10-H024,Q10,umwelt,Climate State,1,0,792
+Q10-H025,Q10,umwelt,Lakes and Groundwater,0,0,326
+Q10-H026,Q10,umwelt,Milankovitch Cycles,0,0,509
+Q10-H027,Q10,umwelt,Thermal Expansion,0,0,329
+Q10-H028,Q10,umwelt,Mantle Cooling,1,0,1110
+Q10-H029,Q10,umwelt,An Evolving Planet,9,0,7050
+Q10-H030,Q10,umwelt,In Summary,0,0,2847
+Q10-H031,Q10,umwelt,Notes,0,0,1629
+Q10-H032,Q10,umwelt,Buy me a cup of tea (on Patreon),0,0,25
+Q10-H033,Q10,umwelt,Part VIb,0,0,7
+Q11-H000,Q11,umwelt,Vorspann oder Text ohne Überschrift,1,0,2061
+Q11-H001,Q11,umwelt,Climate Zone Classification,3,0,4420
+Q11-H002,Q11,umwelt,Step 1: Basic Sketch,0,0,416
+Q11-H003,Q11,umwelt,Prevailing Winds,1,0,741
+Q11-H004,Q11,umwelt,Ice Caps,1,0,1032
+Q11-H005,Q11,umwelt,Deserts,2,0,2764
+Q11-H006,Q11,umwelt,Dense Forest,1,0,1570
+Q11-H007,Q11,umwelt,Step 2: Simulating Temperature,0,0,698
+Q11-H008,Q11,umwelt,Planet Parameters,2,0,1512
+Q11-H009,Q11,umwelt,Terrain,8,0,3263
+Q11-H010,Q11,umwelt,Simulating Climate,2,0,2633
+Q11-H011,Q11,umwelt,Exporting Maps,3,0,2112
+Q11-H012,Q11,umwelt,Step 3: Ocean Currents and Mountains,2,0,856
+Q11-H013,Q11,umwelt,Drawing Currents,12,0,4622
+Q11-H014,Q11,umwelt,Currents and Temperature,3,0,1839
+Q11-H015,Q11,umwelt,Mountains,3,0,538
+Q11-H016,Q11,umwelt,Step 4: Climate Bands,12,0,2412
+Q11-H017,Q11,umwelt,Step 5: Winds,1,0,1054
+Q11-H018,Q11,umwelt,Global Circulation,8,0,2462
+Q11-H019,Q11,umwelt,Prevailing Winds,8,0,3007
+Q11-H020,Q11,umwelt,Upwelling,2,0,1691
+Q11-H021,Q11,umwelt,Step 6: Precipitation,1,0,704
+Q11-H022,Q11,umwelt,Warm Currents,4,0,1651
+Q11-H023,Q11,umwelt,ITCZ,6,0,1051
+Q11-H024,Q11,umwelt,Fronts,8,0,1334
+Q11-H025,Q11,umwelt,Orographic Rains,6,0,546
+Q11-H026,Q11,umwelt,Lee Cyclogenesis,6,0,800
+Q11-H027,Q11,umwelt,Polar Front,6,0,1782
+Q11-H028,Q11,umwelt,Step 7: Climate Zones,9,0,3890
+Q11-H029,Q11,umwelt,Optional Extensions,1,0,2129
+Q11-H030,Q11,umwelt,Impacts of Climate,0,0,402
+Q11-H031,Q11,umwelt,A: Tropical Climates,1,0,66
+Q11-H032,Q11,umwelt,Tropical Rainforest ( Af ),2,0,2791
+Q11-H033,Q11,umwelt,Tropical Monsoon ( Am ),2,0,1045
+Q11-H034,Q11,umwelt,Tropical Savanna ( Aw / As ),1,0,2513
+Q11-H035,Q11,umwelt,B: Arid Climates,1,0,273
+Q11-H036,Q11,umwelt,Hot Desert ( Bwh ),2,0,2983
+Q11-H037,Q11,umwelt,Cold desert ( Bwk ),2,0,971
+Q11-H038,Q11,umwelt,Hot steppe ( Bsh ),2,0,1432
+Q11-H039,Q11,umwelt,Cold steppe ( Bsk ),1,0,1090
+Q11-H040,Q11,umwelt,C: Temperate Climates,1,0,152
+Q11-H041,Q11,umwelt,Mediterranean ( Csa / Csb / Csc ),2,0,2897
+Q11-H042,Q11,umwelt,Humid Subtropical ( Cfa / Cwa ),2,0,1743
+Q11-H043,Q11,umwelt,Oceanic ( Cfb / Cfc / Cwb / Cwc ),1,0,2247
+Q11-H044,Q11,umwelt,D: Continental Climates,1,0,64
+Q11-H045,Q11,umwelt,Humid Continental ( Dsa / Dsb / Dwa / Dwb / Dfa / Dfb ),2,0,2140
+Q11-H046,Q11,umwelt,Subarctic ( Dsc / Dsd / Dwc / Dwd / Dfc / Dfd ),1,0,1240
+Q11-H047,Q11,umwelt,E: Polar and Alpine Climates,1,0,43
+Q11-H048,Q11,umwelt,Tundra ( ET ),2,0,1222
+Q11-H049,Q11,umwelt,Ice Cap ( EF ),1,0,718
+Q11-H050,Q11,umwelt,Biomes and Biogeographic Regions,3,0,1861
+Q11-H051,Q11,umwelt,In Summary,0,0,1722
+Q11-H052,Q11,umwelt,Notes,0,0,1327
+Q11-H053,Q11,umwelt,Buy me a cup of tea (on Patreon),0,0,25
+Q11-H054,Q11,umwelt,Part VIc,0,0,7
+Q11-H055,Q11,umwelt,Leeres Überschriftenelement,0,0,0
+Q12-H000,Q12,blog,Vorspann oder Text ohne Überschrift,1,0,1234
+Q12-H001,Q12,blog,Basics,0,0,74
+Q12-H002,Q12,blog,Startup,2,0,1447
+Q12-H003,Q12,blog,Timescale,1,0,832
+Q12-H004,Q12,blog,Making your First Supercontinent,13,0,6261
+Q12-H005,Q12,blog,Saving the Project,0,0,518
+Q12-H006,Q12,blog,Making and Moving Plates,0,0,148
+Q12-H007,Q12,blog,Making a Rift,6,0,2366
+Q12-H008,Q12,blog,Splitting a Feature,6,0,2297
+Q12-H009,Q12,blog,Making a Rotation File,3,0,2369
+Q12-H010,Q12,blog,Moving the Plates,6,0,2258
+Q12-H011,Q12,blog,Checking and Finalizing Plate Motion,4,0,2564
+Q12-H012,Q12,blog,Making Flowlines,5,0,2481
+Q12-H013,Q12,blog,Adding Ocean Crust,4,0,1911
+Q12-H014,Q12,blog,Adding Subduction Zones and Island Arcs,7,0,3470
+Q12-H015,Q12,blog,Complex Plate Interactions,0,0,165
+Q12-H016,Q12,blog,Importing Rasters,4,0,1917
+Q12-H017,Q12,blog,Splitting Comoving Plates,11,0,3951
+Q12-H018,Q12,blog,Making a New Plate,6,0,2611
+Q12-H019,Q12,blog,Subducting Ocean Crust,5,0,3448
+Q12-H020,Q12,blog,Colliding Continents,8,0,5866
+Q12-H021,Q12,blog,Splitting Plates After a Collision,2,0,1088
+Q12-H022,Q12,blog,Marking Resulting Features,0,0,354
+Q12-H023,Q12,blog,Adding Orogenies,7,0,5214
+Q12-H024,Q12,blog,Adding LIPs,1,0,1729
+Q12-H025,Q12,blog,Adding Hotspots,3,0,2497
+Q12-H026,Q12,blog,Adding Mid-Ocean Ridges and Plate Topologies,4,0,2525
+Q12-H027,Q12,blog,Finishing and Exporting,0,0,299
+Q12-H028,Q12,blog,Final Touches,1,0,1240
+Q12-H029,Q12,blog,Exporting Images,5,0,2816
+Q12-H030,Q12,blog,Buy me a cup of tea (on Patreon),0,0,25
+Q13-H000,Q13,umwelt,Vorspann oder Text ohne Überschrift,1,0,1898
+Q13-H001,Q13,umwelt,Climate State,0,0,418
+Q13-H002,Q13,umwelt,Hotter,6,0,4319
+Q13-H003,Q13,umwelt,Colder,5,0,1740
+Q13-H004,Q13,umwelt,Rotation Rate,0,0,433
+Q13-H005,Q13,umwelt,Longer Day,4,0,1452
+Q13-H006,Q13,umwelt,Shorter Day,4,0,1254
+Q13-H007,Q13,umwelt,Seasonal Forcings,0,0,746
+Q13-H008,Q13,umwelt,No Obliquity or Eccentricity,3,0,2710
+Q13-H009,Q13,umwelt,High Eccentricity,5,0,1970
+Q13-H010,Q13,umwelt,High Obliquity,13,0,4350
+Q13-H011,Q13,umwelt,Less Water,7,0,2310
+Q13-H012,Q13,umwelt,In Summary,0,0,1775
+Q13-H013,Q13,umwelt,Notes,0,0,349
+Q13-H014,Q13,umwelt,Buy me a cup of tea (on Patreon),0,0,25
+Q13-H015,Q13,umwelt,Part VId,0,0,7
+Q14-H000,Q14,umwelt,Vorspann oder Text ohne Überschrift,1,0,3314
+Q14-H001,Q14,umwelt,Mechanisms of Tidal-Locked Climates,2,0,1960
+Q14-H002,Q14,umwelt,Rotation,1,0,1393
+Q14-H003,Q14,umwelt,Slow Rotators (rotation period >20 Earth days),1,0,974
+Q14-H004,Q14,umwelt,Intermediate Rotators (5-20 days),1,0,562
+Q14-H005,Q14,umwelt,Fast Rotators (<5 days),1,0,1279
+Q14-H006,Q14,umwelt,Ocean Currents,3,0,2122
+Q14-H007,Q14,umwelt,Other Forcings,0,0,570
+Q14-H008,Q14,umwelt,Obliquity,3,0,2879
+Q14-H009,Q14,umwelt,Eccentricity,2,0,3260
+Q14-H010,Q14,umwelt,Continental Drift,1,0,5089
+Q14-H011,Q14,umwelt,Climate State and Stability,3,0,6487
+Q14-H012,Q14,umwelt,Surface Conditions,0,0,152
+Q14-H013,Q14,umwelt,Winds,0,0,818
+Q14-H014,Q14,umwelt,Clouds,2,0,1653
+Q14-H015,Q14,umwelt,Light and Shadow,1,0,1297
+Q14-H016,Q14,umwelt,Example Worlds,1,0,1973
+Q14-H017,Q14,umwelt,Slow Rotator (>20 Days),15,0,5769
+Q14-H018,Q14,umwelt,Intermediate Rotator (5-20 Days),9,0,2045
+Q14-H019,Q14,umwelt,Fast Rotator (<5 Days),10,0,3454
+Q14-H020,Q14,umwelt,Desert Worlds,1,0,1942
+Q14-H021,Q14,umwelt,Other Synchronous Rotators,1,0,2340
+Q14-H022,Q14,umwelt,2:1 Resonance,1,0,2474
+Q14-H023,Q14,umwelt,3:2 Resonance,3,0,3581
+Q14-H024,Q14,umwelt,Asynchronous Slow Rotators,2,0,4042
+Q14-H025,Q14,umwelt,In Summary,0,0,2894
+Q14-H026,Q14,umwelt,Notes,1,0,980
+Q14-H027,Q14,umwelt,Buy me a cup of tea (on Patreon),0,0,25
+Q14-H028,Q14,umwelt,Part VIIa,0,0,8
+Q15-H000,Q15,relief,Vorspann oder Text ohne Überschrift,1,0,2630
+Q15-H001,Q15,relief,Tectonics,0,0,771
+Q15-H002,Q15,relief,Mountains,2,0,2115
+Q15-H003,Q15,relief,Andean-Type Range,3,0,3301
+Q15-H004,Q15,relief,Laramide-Type Range,2,0,1421
+Q15-H005,Q15,relief,Ural-Type Range,2,0,1555
+Q15-H006,Q15,relief,Himalayan-Type Range,3,0,1223
+Q15-H007,Q15,relief,Foothills,1,0,293
+Q15-H008,Q15,relief,Fold-And-Thrust Belt,2,0,1009
+Q15-H009,Q15,relief,Basin and Range,2,0,904
+Q15-H010,Q15,relief,Amorphous Mountains,1,0,1020
+Q15-H011,Q15,relief,Island Orogenies,1,0,245
+Q15-H012,Q15,relief,Trailing-Edge Island Arc,1,0,1112
+Q15-H013,Q15,relief,Ocean Island Arc,0,0,800
+Q15-H014,Q15,relief,Young Island Arc,1,0,950
+Q15-H015,Q15,relief,Intermediate Island Arc,1,0,592
+Q15-H016,Q15,relief,Mature Island Arc,1,0,819
+Q15-H017,Q15,relief,Other Tectonic Islands,0,0,119
+Q15-H018,Q15,relief,Microcontinents,1,0,1734
+Q15-H019,Q15,relief,Hotspot Islands,3,0,4985
+Q15-H020,Q15,relief,Ophiolite,0,0,463
+Q15-H021,Q15,relief,Other Tectonic Features,0,0,166
+Q15-H022,Q15,relief,Continental Rift,3,0,3321
+Q15-H023,Q15,relief,Fault,1,0,1534
+Q15-H024,Q15,relief,Fault-Block Terrain,0,0,755
+Q15-H025,Q15,relief,Uplift,1,0,2631
+Q15-H026,Q15,relief,Impact Crater,4,0,3762
+Q15-H027,Q15,relief,Volcanic Terrain,0,0,1905
+Q15-H028,Q15,relief,Volcanoes,1,0,1086
+Q15-H029,Q15,relief,Shield Volcano,2,0,1583
+Q15-H030,Q15,relief,Fissure Vent,2,0,2214
+Q15-H031,Q15,relief,Lava Dome,1,0,1468
+Q15-H032,Q15,relief,Stratovolcano,3,0,3915
+Q15-H033,Q15,relief,Cinder Cone,1,0,1305
+Q15-H034,Q15,relief,Supervolcano,1,0,1869
+Q15-H035,Q15,relief,Large Igneous Province (LIP),2,0,3309
+Q15-H036,Q15,relief,Other Volcanoes,2,0,2312
+Q15-H037,Q15,relief,Other Volcanic Features,0,0,281
+Q15-H038,Q15,relief,Lava Field,2,0,1349
+Q15-H039,Q15,relief,Volcanic Plug,1,0,1081
+Q15-H040,Q15,relief,Lava Tube,1,0,1089
+Q15-H041,Q15,relief,Hot Spring,1,0,915
+Q15-H042,Q15,relief,Regarding Gravity,1,0,5512
+Q15-H043,Q15,relief,In Summary,0,0,3106
+Q15-H044,Q15,relief,Notes,0,0,1605
+Q15-H045,Q15,relief,Buy me a cup of tea (on Patreon),0,0,25
+Q15-H046,Q15,relief,Part VIIb,0,0,8
+Q16-H000,Q16,umwelt,Vorspann oder Text ohne Überschrift,1,0,1353
+Q16-H001,Q16,umwelt,The ExoPlaSim Model,2,0,5382
+Q16-H002,Q16,umwelt,Installation,0,0,957
+Q16-H003,Q16,umwelt,Installing Linux on a Partition,1,0,3978
+Q16-H004,Q16,umwelt,Installing Linux on a Virtual Machine,0,0,1023
+Q16-H005,Q16,umwelt,Installing ExoPlaSim and Dependencies,0,0,34
+Q16-H006,Q16,umwelt,Leeres Überschriftenelement,2,0,9011
+Q16-H007,Q16,umwelt,Installing on Ubuntu via WSL2,0,0,3082
+Q16-H008,Q16,umwelt,Configuring ExoPlaSim,0,0,6834
+Q16-H009,Q16,umwelt,Model Setup,0,0,2666
+Q16-H010,Q16,umwelt,Star and Orbit,0,0,1403
+Q16-H011,Q16,umwelt,Rotation,0,0,1310
+Q16-H012,Q16,umwelt,Tidal-Locked Planets,0,0,2022
+Q16-H013,Q16,umwelt,Planet,0,0,901
+Q16-H014,Q16,umwelt,Atmosphere,0,0,2580
+Q16-H015,Q16,umwelt,Surface,0,0,5620
+Q16-H016,Q16,umwelt,Regarding Timekeeping,0,0,6896
+Q16-H017,Q16,umwelt,Importing Topography,10,0,5287
+Q16-H018,Q16,umwelt,Interpreting the Output,6,0,6242
+Q16-H019,Q16,umwelt,The Koppen Zone Script,38,0,20449
+Q16-H020,Q16,umwelt,Dialing in the Climate,3,0,5352
+Q16-H021,Q16,umwelt,Advanced Use of ExoPlaSim,0,0,359
+Q16-H022,Q16,umwelt,Further Posprocessor Configuration,0,0,755
+Q16-H023,Q16,umwelt,Constructing Atmospheric Profiles,0,0,757
+Q16-H024,Q16,umwelt,Carbon-Silicate Cycling,0,0,1055
+Q16-H025,Q16,umwelt,Storm Climatology,0,0,792
+Q16-H026,Q16,umwelt,Detailed Stellar Spectrum,0,0,489
+Q16-H027,Q16,umwelt,Other Climate Models,0,0,325
+Q16-H028,Q16,umwelt,VPlanet,0,0,573
+Q16-H029,Q16,umwelt,ROCKE-3D,0,0,547
+Q16-H030,Q16,umwelt,Isca,0,0,240
+Q16-H031,Q16,umwelt,Oasis,0,0,165
+Q16-H032,Q16,umwelt,Script Templates,0,0,1031
+Q16-H033,Q16,umwelt,Buy me a cup of tea (on Patreon),0,0,25
+Q17-H000,Q17,relief,Vorspann oder Text ohne Überschrift,1,0,1758
+Q17-H001,Q17,relief,Types of Erosion,1,0,2960
+Q17-H002,Q17,relief,Fluvial,5,0,12808
+Q17-H003,Q17,relief,Dendritic Drainage,6,0,1875
+Q17-H004,Q17,relief,V-Shaped Valley,1,0,2168
+Q17-H005,Q17,relief,Canyon,1,0,2418
+Q17-H006,Q17,relief,Badlands,1,0,1094
+Q17-H007,Q17,relief,Intermittent River,1,0,1936
+Q17-H008,Q17,relief,Waterfall,2,0,1337
+Q17-H009,Q17,relief,Braided River,1,0,3635
+Q17-H010,Q17,relief,Alluvial Fan,2,0,895
+Q17-H011,Q17,relief,Meandering River,2,1,2388
+Q17-H012,Q17,relief,River Island,1,0,1305
+Q17-H013,Q17,relief,Floodplain,2,0,1951
+Q17-H014,Q17,relief,Lake,1,0,3789
+Q17-H015,Q17,relief,Wetlands,2,0,1632
+Q17-H016,Q17,relief,Karst,2,0,2216
+Q17-H017,Q17,relief,Cave,1,0,2083
+Q17-H018,Q17,relief,Glacial,2,0,3167
+Q17-H019,Q17,relief,Mountain Glacier,4,0,1823
+Q17-H020,Q17,relief,Continental Glacier,3,0,2755
+Q17-H021,Q17,relief,Ice Shelf,1,0,1082
+Q17-H022,Q17,relief,U-Shaped Valley,6,0,2871
+Q17-H023,Q17,relief,Fjord,1,0,1543
+Q17-H024,Q17,relief,Moraine,2,0,1716
+Q17-H025,Q17,relief,Outwash Plain,9,0,3968
+Q17-H026,Q17,relief,Glacial Lake,2,0,2760
+Q17-H027,Q17,relief,Eolian,1,0,1264
+Q17-H028,Q17,relief,Endorheic Basin,3,0,5360
+Q17-H029,Q17,relief,Dry Lakebed,2,0,2268
+Q17-H030,Q17,relief,Dune,8,0,5684
+Q17-H031,Q17,relief,Ventifact,2,0,792
+Q17-H032,Q17,relief,Oasis,1,0,1874
+Q17-H033,Q17,relief,Coastal,13,0,10563
+Q17-H034,Q17,relief,Sea Cliff,5,0,2843
+Q17-H035,Q17,relief,Wave-Cut Platform,2,0,1270
+Q17-H036,Q17,relief,Beach,4,0,4755
+Q17-H037,Q17,relief,Barrier Island,2,0,1833
+Q17-H038,Q17,relief,Lagoon,2,0,1734
+Q17-H039,Q17,relief,Estuary,0,0,1101
+Q17-H040,Q17,relief,Ria,1,0,1361
+Q17-H041,Q17,relief,River Delta,7,0,6250
+Q17-H042,Q17,relief,Reef,2,0,3248
+Q17-H043,Q17,relief,Atoll,2,0,1467
+Q17-H044,Q17,relief,Submarine Terrain,2,0,622
+Q17-H045,Q17,relief,Continental Margin,1,0,2205
+Q17-H046,Q17,relief,Submarine Canyon,1,0,327
+Q17-H047,Q17,relief,Abyssal Fan,1,0,185
+Q17-H048,Q17,relief,Abyssal Plain,2,0,2061
+Q17-H049,Q17,relief,Mid-Ocean Ridge,2,0,2111
+Q17-H050,Q17,relief,Seamount,2,0,951
+Q17-H051,Q17,relief,Submarine Plateau,2,0,1383
+Q17-H052,Q17,relief,Ocean Trench,1,0,828
+Q17-H053,Q17,relief,In Summary,0,0,4300
+Q17-H054,Q17,relief,Notes,0,0,766
+Q17-H055,Q17,relief,Buy me a cup of tea (on Patreon),0,0,25
+Q17-H056,Q17,relief,Leeres Überschriftenelement,0,0,0
+Q17-H057,Q17,relief,Part VIIc,0,0,8
+Q18-H000,Q18,umwelt,Vorspann oder Text ohne Überschrift,2,0,3744
+Q18-H001,Q18,umwelt,Baseline (15 ° C),9,0,1974
+Q18-H002,Q18,umwelt,Hot Worlds,0,0,9
+Q18-H003,Q18,umwelt,20 ° C,4,0,901
+Q18-H004,Q18,umwelt,25 ° C,5,0,532
+Q18-H005,Q18,umwelt,30 ° C,5,0,578
+Q18-H006,Q18,umwelt,40 ° C,4,0,795
+Q18-H007,Q18,umwelt,50 ° C,3,0,333
+Q18-H008,Q18,umwelt,60 ° C,5,0,805
+Q18-H009,Q18,umwelt,Cold Worlds,0,0,10
+Q18-H010,Q18,umwelt,10 ° C,6,0,854
+Q18-H011,Q18,umwelt,5 ° C,4,0,638
+Q18-H012,Q18,umwelt,0 ° C,3,0,579
+Q18-H013,Q18,umwelt,-10 ° C,3,0,521
+Q18-H014,Q18,umwelt,-18 ° C,6,0,866
+Q18-H015,Q18,umwelt,-60 ° C,4,0,1571
+Q18-H016,Q18,umwelt,Buy me a cup of tea (on Patreon),0,0,25
+Q18-H017,Q18,umwelt,Next Exploration: Obliquity,0,0,25
+Q19-H000,Q19,umwelt,Vorspann oder Text ohne Überschrift,1,0,37375
+Q20-H000,Q20,umwelt,Vorspann oder Text ohne Überschrift,6,0,2746
+Q20-H001,Q20,umwelt,Lower Tilt,0,0,9
+Q20-H002,Q20,umwelt,15 °,5,0,651
+Q20-H003,Q20,umwelt,5 °,3,0,517
+Q20-H004,Q20,umwelt,0 °,7,0,1804
+Q20-H005,Q20,umwelt,Higher Tilt,0,0,10
+Q20-H006,Q20,umwelt,30 °,5,0,708
+Q20-H007,Q20,umwelt,35 °,4,0,1038
+Q20-H008,Q20,umwelt,40 °,4,0,953
+Q20-H009,Q20,umwelt,45 °,8,0,2728
+Q20-H010,Q20,umwelt,60 °,5,0,1137
+Q20-H011,Q20,umwelt,75 °,3,0,1063
+Q20-H012,Q20,umwelt,90 °,0,0,294
+Q20-H013,Q20,umwelt,15 °C,7,0,2220
+Q20-H014,Q20,umwelt,-5 °C,7,0,1608
+Q20-H015,Q20,umwelt,-28 °C,4,0,1523
+Q20-H016,Q20,umwelt,Buy me a cup of tea (on Patreon),0,0,25
+Q20-H017,Q20,umwelt,Next Exploration: Day Length,0,0,25
+Q21-H000,Q21,umwelt,Vorspann oder Text ohne Überschrift,1,0,2015
+Q21-H001,Q21,umwelt,Using Starpasta,0,0,5154
+Q21-H002,Q21,umwelt,Stellar Evolution,3,0,7868
+Q21-H003,Q21,umwelt,Buy me a cup of tea (on Patreon),0,0,25
+Q22-H000,Q22,relief,Vorspann oder Text ohne Überschrift,1,0,2251
+Q22-H001,Q22,relief,Step 1: Preparing Maps,6,0,1153
+Q22-H002,Q22,relief,Reprojecting Maps,7,0,6489
+Q22-H003,Q22,relief,Reassembling the world map,3,0,4041
+Q22-H004,Q22,relief,Step 2: Interpreting the Tectonic History,10,1,4289
+Q22-H005,Q22,relief,Step 3: Seeding Terrain,6,0,2919
+Q22-H006,Q22,relief,First Sketch,9,0,5335
+Q22-H007,Q22,relief,Smoothing and Noising,6,0,5433
+Q22-H008,Q22,relief,Step 4: Simulating Erosion,0,0,2618
+Q22-H009,Q22,relief,Option A: Wilbur,0,0,1331
+Q22-H010,Q22,relief,Wilbur Basics,10,0,7343
+Q22-H011,Q22,relief,Automated Wilbur,3,0,9790
+Q22-H012,Q22,relief,Wilbur Outputs,5,0,5103
+Q22-H013,Q22,relief,Wilbur Extras,0,0,797
+Q22-H014,Q22,relief,Speed,0,0,216
+Q22-H015,Q22,relief,Scale,2,0,750
+Q22-H016,Q22,relief,Endorheic Basins.,1,0,1717
+Q22-H017,Q22,relief,Lakes,1,0,1241
+Q22-H018,Q22,relief,Glacial,1,0,943
+Q22-H019,Q22,relief,Option B: gospl,0,0,727
+Q22-H020,Q22,relief,Installing gospl,0,0,439
+Q22-H021,Q22,relief,Windows,0,0,2466
+Q22-H022,Q22,relief,OpenSUSE,0,0,2565
+Q22-H023,Q22,relief,Preparing gospl Inputs,1,0,5061
+Q22-H024,Q22,relief,Using gospl,11,0,14471
+Q22-H025,Q22,relief,gospl Extras,3,0,4041
+Q22-H026,Q22,relief,Step 5: Postprocessing,0,0,963
+Q22-H027,Q22,relief,Notes,0,0,452
+Q22-H028,Q22,relief,Buy me a cup of tea (on Patreon),0,0,33
+Q23-H000,Q23,umwelt,Vorspann oder Text ohne Überschrift,2,0,9261
+Q23-H001,Q23,umwelt,Buy me a cup of tea (on Patreon),0,0,25
+Q24-H000,Q24,umwelt,Vorspann oder Text ohne Überschrift,9,0,9896
+Q24-H001,Q24,umwelt,Shorter Days,0,0,119
+Q24-H002,Q24,umwelt,1/2 (12 hours),6,0,1650
+Q24-H003,Q24,umwelt,1/4 (6 hours),8,0,1661
+Q24-H004,Q24,umwelt,1/8 (3 hours),10,0,3183
+Q24-H005,Q24,umwelt,Longer Days,0,0,116
+Q24-H006,Q24,umwelt,2 (48 hours),7,0,1325
+Q24-H007,Q24,umwelt,5 (120 hours),6,0,2255
+Q24-H008,Q24,umwelt,10 (240 hours),8,0,1117
+Q24-H009,Q24,umwelt,30 (720 hours),15,0,5323
+Q24-H010,Q24,umwelt,Notes,2,0,874
+Q24-H011,Q24,umwelt,Buy me a cup of tea (on Patreon),0,0,25
+Q24-H012,Q24,umwelt,Next Exploration: Eccentricity,0,0,28
+Q25-H000,Q25,umwelt,Vorspann oder Text ohne Überschrift,5,0,6692
+Q25-H001,Q25,umwelt,Buy me a cup of tea (on Patreon),0,0,25
+Q26-H000,Q26,umwelt,Vorspann oder Text ohne Überschrift,1,0,2887
+Q26-H001,Q26,umwelt,"530 Ma (Fortunian, early Cambrian)",1,0,664
+Q26-H002,Q26,umwelt,"440 Ma (Aeronian, early Silurian)",1,0,883
+Q26-H003,Q26,umwelt,"390 Ma (Eifelian, mid Devonian)",1,0,1007
+Q26-H004,Q26,umwelt,"310 Ma (Moscovian, late Carboniferous)",1,0,811
+Q26-H005,Q26,umwelt,"250 Ma (Olenekian, early Triassic)",1,0,1157
+Q26-H006,Q26,umwelt,"170 Ma (Bajocian, mid Jurassic)",1,0,587
+Q26-H007,Q26,umwelt,"80 Ma (Campanian, late Cretaceous)",1,0,984
+Q26-H008,Q26,umwelt,"40 Ma (Bartonian, Eocene, mid Paleogene)",1,0,1328
+Q26-H009,Q26,umwelt,"Recent (Meghalayan, Holocene, late Quaternary)",1,1,446
+Q26-H010,Q26,umwelt,Buy me a cup of tea (on Patreon),0,0,25
+Q27-H000,Q27,umwelt,Vorspann oder Text ohne Überschrift,5,0,5381
+Q27-H001,Q27,umwelt,Buy me a cup of tea (on Patreon),0,0,25
+Q28-H000,Q28,umwelt,Vorspann oder Text ohne Überschrift,3,0,4240
+Q28-H001,Q28,umwelt,0.1,5,0,1602
+Q28-H002,Q28,umwelt,0.2,5,0,2043
+Q28-H003,Q28,umwelt,0.3,4,0,1339
+Q28-H004,Q28,umwelt,0.4,11,0,5479
+Q28-H005,Q28,umwelt,0.5,5,0,1164
+Q28-H006,Q28,umwelt,0.6,6,0,2126
+Q28-H007,Q28,umwelt,Buy me a cup of tea (on Patreon),0,0,74
+Q29-H000,Q29,umwelt,Vorspann oder Text ohne Überschrift,4,0,17249
+Q30-H000,Q30,umwelt,Vorspann oder Text ohne Überschrift,8,0,10831
+Q30-H001,Q30,umwelt,Tidal-Locked Moons,1,0,3150
+Q30-H002,Q30,umwelt,Polar Orientation,1,0,3182
+Q30-H003,Q30,umwelt,Tidal-Locking Limits,5,0,3616
+Q30-H004,Q30,umwelt,Maybe Planets Won't Tidal-Lock,2,0,4256
+Q30-H005,Q30,umwelt,Buy me a cup of tea (on Patreon),0,0,5040
+Q31-H000,Q31,umwelt,Vorspann oder Text ohne Überschrift,19,0,11545
+Q31-H001,Q31,umwelt,Buy me a cup of tea (on Patreon),0,0,25
+Q32-H000,Q32,umwelt,Vorspann oder Text ohne Überschrift,2,0,4751
+Q32-H001,Q32,umwelt,"“The Climates of Earth’s Next Supercontinent: Effects of Tectonics, Rotation Rate, and Insolation”",0,0,86
+Q32-H002,Q32,umwelt,Way et al. 2021,15,0,4963
+Q32-H003,Q32,umwelt,Buy me a cup of tea (on Patreon),0,0,25
+Q32-H004,Q32,umwelt,Leeres Überschriftenelement,0,0,0
+Q33-H000,Q33,umwelt,Vorspann oder Text ohne Überschrift,1,0,2436
+Q33-H001,Q33,umwelt,"""3D Simulations of the Early Martian Hydrological Cycle Mediated by a H2-CO2 Greenhouse""",0,0,76
+Q33-H002,Q33,umwelt,Guzewich et al. 2021,6,0,4287
+Q33-H003,Q33,umwelt,“Circumpolar Ocean Stability on Mars 3 Gy ago”,0,0,39
+Q33-H004,Q33,umwelt,Schmidt et al. 2022,13,0,3013
+Q33-H005,Q33,umwelt,Buy me a cup of tea (on Patreon),0,0,25
+Q34-H000,Q34,umwelt,Vorspann oder Text ohne Überschrift,0,0,2415
+Q34-H001,Q34,umwelt,Biomes and Climate Classification,1,0,7359
+Q34-H002,Q34,umwelt,Köppen-Geiger Climate Zones,2,0,11366
+Q34-H003,Q34,umwelt,Köppen-Trewartha Climate Zones,2,0,3481
+Q34-H004,Q34,umwelt,FAO Global Ecological Zones,1,0,1247
+Q34-H005,Q34,umwelt,Paleoclimate Modified Köppen,1,0,1253
+Q34-H006,Q34,umwelt,Algorithmic Köppen-like Climate Zones,1,0,1291
+Q34-H007,Q34,umwelt,Thornthwaite,4,0,4704
+Q34-H008,Q34,umwelt,Holdridge Life Zones,4,0,4444
+Q34-H009,Q34,umwelt,Whittaker Biomes,0,0,15
+Q34-H010,Q34,umwelt,Leeres Überschriftenelement,3,0,2650
+Q34-H011,Q34,umwelt,Two-Parameter Köppen-Alike,3,0,1142
+Q34-H012,Q34,umwelt,IPCC Climate Zones,2,0,1138
+Q34-H013,Q34,umwelt,World Climate Domains,0,0,19
+Q34-H014,Q34,umwelt,Leeres Überschriftenelement,2,0,1025
+Q34-H015,Q34,umwelt,Worldwide Bioclimactic Classification System,1,0,1498
+Q34-H016,Q34,umwelt,Woodward Vegetation Types,0,0,23
+Q34-H017,Q34,umwelt,Leeres Überschriftenelement,0,0,0
+Q34-H018,Q34,umwelt,Leeres Überschriftenelement,2,0,1672
+Q34-H019,Q34,umwelt,Leeres Überschriftenelement,0,0,0
+Q34-H020,Q34,umwelt,Prentice et al. BIOME1 Model,2,0,6524
+Q34-H021,Q34,umwelt,Next Steps,0,0,299
+Q34-H022,Q34,umwelt,Buy me a cup of tea (on Patreon),0,0,25
+Q35-H000,Q35,umwelt,Vorspann oder Text ohne Überschrift,5,0,4730
+Q35-H001,Q35,umwelt,Buy me a cup of tea (on Patreon),0,0,25
+Q36-H000,Q36,umwelt,Vorspann oder Text ohne Überschrift,1,0,1033
+Q36-H001,Q36,umwelt,koppenpasta 2.0,2,0,9233
+Q36-H002,Q36,umwelt,Goals and Reference Data,3,0,6761
+Q36-H003,Q36,umwelt,Constructing the Pasta Bioclimate System,0,0,895
+Q36-H004,Q36,umwelt,Tropical and Cold Forests,4,0,12085
+Q36-H005,Q36,umwelt,Arid and Semiarid Climates,4,0,7427
+Q36-H006,Q36,umwelt,Mediterranean and Pluvial Climates,2,0,6247
+Q36-H007,Q36,umwelt,Quasitropical and Dark Climates,1,0,1752
+Q36-H008,Q36,umwelt,Hot Climates,3,0,7304
+Q36-H009,Q36,umwelt,Extraseasonal Climates,1,0,1960
+Q36-H010,Q36,umwelt,Oceans,2,0,3414
+Q36-H011,Q36,umwelt,Climate Parameters,0,0,2740
+Q36-H012,Q36,umwelt,Minimum Temperature (MinT),0,0,2685
+Q36-H013,Q36,umwelt,Maximum Temperature (MaxT),0,0,1895
+Q36-H014,Q36,umwelt,"Growing Season (GDD, GDDz, GDDl)",5,0,10625
+Q36-H015,Q36,umwelt,Growth Interruption (GInt),1,0,2953
+Q36-H016,Q36,umwelt,"Aridity (Ar, GAr)",0,0,5932
+Q36-H017,Q36,umwelt,Growth Supply (GrS),0,0,2667
+Q36-H018,Q36,umwelt,Evaporation Ratio (Evr),0,0,1072
+Q36-H019,Q36,umwelt,Ice Cover (MinIce),0,0,3356
+Q36-H020,Q36,umwelt,The Pasta Bioclimate System,3,0,19462
+Q36-H021,Q36,umwelt,Unproxied Koppen-Geiger,1,0,2247
+Q36-H022,Q36,umwelt,Buy me a cup of tea (on Patreon),0,0,25
+Q37-H000,Q37,umwelt,Vorspann oder Text ohne Überschrift,8,0,13168
+Q37-H001,Q37,umwelt,Buy me a cup of tea (on Patreon),0,0,25
+Q37-H002,Q37,umwelt,Leeres Überschriftenelement,0,0,0
+Q38-H000,Q38,umwelt,Vorspann oder Text ohne Überschrift,1,0,728
+Q38-H001,Q38,umwelt,koppenpasta Tweaks,3,0,3966
+Q38-H002,Q38,umwelt,The Pasta Bioclimate System on Earth,0,0,396
+Q38-H003,Q38,umwelt,North America,1,0,3174
+Q38-H004,Q38,umwelt,Europe,1,0,3352
+Q38-H005,Q38,umwelt,South America,1,0,2248
+Q38-H006,Q38,umwelt,Africa,1,0,2249
+Q38-H007,Q38,umwelt,Asia,1,0,3704
+Q38-H008,Q38,umwelt,Australia,1,0,1293
+Q38-H009,Q38,umwelt,Modelled Earth,2,0,3654
+Q38-H010,Q38,umwelt,Climate Re-Explorations,0,0,188
+Q38-H011,Q38,umwelt,Temperature,0,0,94
+Q38-H012,Q38,umwelt,Hotter climates,4,0,2745
+Q38-H013,Q38,umwelt,Colder climates,3,0,1652
+Q38-H014,Q38,umwelt,Obliquity,0,0,66
+Q38-H015,Q38,umwelt,Lower Tilt,2,0,1997
+Q38-H016,Q38,umwelt,Higher Tilt,6,0,4091
+Q38-H017,Q38,umwelt,Day Length,0,0,82
+Q38-H018,Q38,umwelt,Shorter Days,3,0,1498
+Q38-H019,Q38,umwelt,Longer Days,4,0,3524
+Q38-H020,Q38,umwelt,Eccentricity,4,0,2587
+Q38-H021,Q38,umwelt,Tidal-Locked Earth,2,0,1967
+Q38-H022,Q38,umwelt,Teacup Ae,1,0,2489
+Q38-H023,Q38,umwelt,Buy me a cup of tea (on Patreon; and join the Discord!),0,0,44
+Q39-H000,Q39,umwelt,Vorspann oder Text ohne Überschrift,5,0,6801
+Q39-H001,Q39,umwelt,23.5° Obliquity,0,0,520
+Q39-H002,Q39,umwelt,0.1 Eccentricity,4,0,1690
+Q39-H003,Q39,umwelt,0.3 Eccentricity,6,0,3910
+Q39-H004,Q39,umwelt,0.5 Eccentricity,5,0,2066
+Q39-H005,Q39,umwelt,45° Obliquity,0,0,462
+Q39-H006,Q39,umwelt,0.1 Eccentricity,4,0,1107
+Q39-H007,Q39,umwelt,0.3 Eccentricity,6,0,1649
+Q39-H008,Q39,umwelt,0.5 Eccentricity,5,0,2777
+Q39-H009,Q39,umwelt,90° Obliquity,0,0,343
+Q39-H010,Q39,umwelt,0.1 Eccentricity,4,0,972
+Q39-H011,Q39,umwelt,0.3 Eccentricity,6,0,2002
+Q39-H012,Q39,umwelt,0.5 Eccentricity,7,0,2560
+Q39-H013,Q39,umwelt,Buy me a cup of tea (on Patreon—and join the Discord!),0,0,68
+Q40-H000,Q40,umwelt,Vorspann oder Text ohne Überschrift,0,1,534
+Q41-H000,Q41,umwelt,Vorspann oder Text ohne Überschrift,16,0,12699
+Q41-H001,Q41,umwelt,Buy me a cup of tea (on Patreon—and join the Discord!),1,0,599
+Q42-H000,Q42,umwelt,Vorspann oder Text ohne Überschrift,1,0,5264
+Q42-H001,Q42,umwelt,Eclipses,6,0,5892
+Q42-H002,Q42,umwelt,Reflected Light,4,0,12337
+Q42-H003,Q42,umwelt,Julia,5,0,7280
+Q42-H004,Q42,umwelt,Velos,3,0,5419
+Q42-H005,Q42,umwelt,Lesur,2,0,3646
+Q42-H006,Q42,umwelt,Geminar,6,0,6797
+Q42-H007,Q42,umwelt,Buy me a cup of tea (on Patreon—and join the Discord!),0,0,44
+Q43-H000,Q43,umwelt,Vorspann oder Text ohne Überschrift,2,0,4607
+Q43-H001,Q43,umwelt,Higher Pressure,0,0,14
+Q43-H002,Q43,umwelt,2 bar,4,0,1326
+Q43-H003,Q43,umwelt,4 bar,4,0,2056
+Q43-H004,Q43,umwelt,10 bar,4,0,1484
+Q43-H005,Q43,umwelt,Lower Pressure,0,0,13
+Q43-H006,Q43,umwelt,0.5 bar,4,0,1423
+Q43-H007,Q43,umwelt,0.25 bar,5,0,1509
+Q43-H008,Q43,umwelt,0.1 bar,7,0,4557
+Q43-H009,Q43,umwelt,Buy me a cup of tea (on Patreon—and join the Discord!),0,0,44
+Q43-H010,Q43,umwelt,Next Exploration: Planet Size,0,0,26
+Q44-H000,Q44,umwelt,Vorspann oder Text ohne Überschrift,3,0,4075
+Q44-H001,Q44,umwelt,Cool Mars,5,0,5635
+Q44-H002,Q44,umwelt,Temperate Mars,5,0,5518
+Q44-H003,Q44,umwelt,Hot Mars,5,0,2203
+Q44-H004,Q44,umwelt,Buy me a cup of tea (on Patreon—and join the Discord!),0,0,44
+Q45-H000,Q45,umwelt,Vorspann oder Text ohne Überschrift,1,0,2062
+Q45-H001,Q45,umwelt,Image Editors and Types,0,0,2075
+Q45-H002,Q45,umwelt,Graphics Type,0,0,3650
+Q45-H003,Q45,umwelt,Color Mode and Image Compression,1,0,3196
+Q45-H004,Q45,umwelt,Antialiasing and Interpolation,3,0,2835
+Q45-H005,Q45,umwelt,Map Projection,7,0,12571
+Q45-H006,Q45,umwelt,Aspect,5,0,4603
+Q45-H007,Q45,umwelt,Projection Software,0,0,5085
+Q45-H008,Q45,umwelt,Cylindrical,1,0,1229
+Q45-H009,Q45,umwelt,Equirectangular,2,0,1507
+Q45-H010,Q45,umwelt,Cylindrical Equal-Area,2,0,1622
+Q45-H011,Q45,umwelt,Mercator,1,0,1830
+Q45-H012,Q45,umwelt,Miller,1,0,680
+Q45-H013,Q45,umwelt,Gall Stereographic,1,0,406
+Q45-H014,Q45,umwelt,Pseudocylindrical,2,0,1698
+Q45-H015,Q45,umwelt,Sinusoidal,1,0,1117
+Q45-H016,Q45,umwelt,Mollweide,1,0,856
+Q45-H017,Q45,umwelt,Eckert IV,2,0,944
+Q45-H018,Q45,umwelt,Equal Earth,1,0,352
+Q45-H019,Q45,umwelt,Tobler Hyperelliptical,1,0,615
+Q45-H020,Q45,umwelt,Robinson,1,0,900
+Q45-H021,Q45,umwelt,Kavrayskiy VII,1,0,510
+Q45-H022,Q45,umwelt,Natural Earth,2,0,452
+Q45-H023,Q45,umwelt,Ortelius Oval,1,0,1580
+Q45-H024,Q45,umwelt,Apian,2,0,1046
+Q45-H025,Q45,umwelt,Composite and Interrupted Projections,8,0,6208
+Q45-H026,Q45,umwelt,Goode Homolosine,2,0,1279
+Q45-H027,Q45,umwelt,HEALPix,1,0,1554
+Q45-H028,Q45,umwelt,Azimuthal,3,0,3075
+Q45-H029,Q45,umwelt,Azimuthal Equidistant,1,0,1385
+Q45-H030,Q45,umwelt,Lambert Azimuthal Equal-Area,1,0,1129
+Q45-H031,Q45,umwelt,Stereographic,2,0,1194
+Q45-H032,Q45,umwelt,Vertical Perspective (Orthographic),3,0,1607
+Q45-H033,Q45,umwelt,Gnomonic,2,0,1239
+Q45-H034,Q45,umwelt,Pseudoazimuthal,2,0,1378
+Q45-H035,Q45,umwelt,Hammer,1,0,1351
+Q45-H036,Q45,umwelt,Aitoff,2,0,895
+Q45-H037,Q45,umwelt,Winkel Tripel,2,0,1152
+Q45-H038,Q45,umwelt,Wagner,3,0,1970
+Q45-H039,Q45,umwelt,Strebe 1995,1,0,1031
+Q45-H040,Q45,umwelt,Conic,3,0,3290
+Q45-H041,Q45,umwelt,Equidistant Conic,1,0,788
+Q45-H042,Q45,umwelt,Albers Conic,1,0,903
+Q45-H043,Q45,umwelt,Lambert Conformal Conic,1,0,707
+Q45-H044,Q45,umwelt,Pseudoconic/Polyconic,1,0,1578
+Q45-H045,Q45,umwelt,Bonne (Werner Cordiform),2,0,1443
+Q45-H046,Q45,umwelt,Bottomley,1,0,450
+Q45-H047,Q45,umwelt,Nicolosi Globular,2,0,1340
+Q45-H048,Q45,umwelt,Other Polyconics,1,0,1855
+Q45-H049,Q45,umwelt,Latitudinally Equal-Differential Polyconic (Hao),1,0,899
+Q45-H050,Q45,umwelt,Polyhedral,4,0,5870
+Q45-H051,Q45,umwelt,Tetrahedral,4,0,3130
+Q45-H052,Q45,umwelt,Cubic,2,0,878
+Q45-H053,Q45,umwelt,Octahedral (Butterfly),3,0,3423
+Q45-H054,Q45,umwelt,Icosahedral (Dymaxion),4,0,2471
+Q45-H055,Q45,umwelt,Other,1,0,122
+Q45-H056,Q45,umwelt,Peirce Quincuncial,3,0,2221
+Q45-H057,Q45,umwelt,Loximuthal,1,0,1043
+Q45-H058,Q45,umwelt,Two-Point Equidistant,1,0,994
+Q45-H059,Q45,umwelt,Chamberlin Trimetric,1,0,1109
+Q45-H060,Q45,umwelt,Mesh-Based/Elastic,4,0,3080
+Q45-H061,Q45,umwelt,Displaying Terrain,0,0,587
+Q45-H062,Q45,umwelt,Elevation Coloring,9,0,6955
+Q45-H063,Q45,umwelt,Contour Lines,6,0,2153
+Q45-H064,Q45,umwelt,Hill Shading,8,0,5612
+Q45-H065,Q45,umwelt,3D Modelling,2,0,1092
+Q45-H066,Q45,umwelt,Other Mapmaking Software,0,0,1138
+Q45-H067,Q45,umwelt,In Summary,0,0,3930
+Q45-H068,Q45,umwelt,Notes,0,0,3082
+Q45-H069,Q45,umwelt,Buy me a cup of tea (on Patreon—and join the Discord!),0,0,44
+Q46-H000,Q46,umwelt,Vorspann oder Text ohne Überschrift,2,0,4754
+Q46-H001,Q46,umwelt,Smaller Planets,0,0,14
+Q46-H002,Q46,umwelt,Leeres Überschriftenelement,0,0,0
+Q46-H003,Q46,umwelt,0.5 Earth Mass,0,0,12
+Q46-H004,Q46,umwelt,Leeres Überschriftenelement,3,0,1133
+Q46-H005,Q46,umwelt,0.25 Earth Mass,0,0,13
+Q46-H006,Q46,umwelt,Leeres Überschriftenelement,4,0,915
+Q46-H007,Q46,umwelt,0.1 Earth Mass,4,0,1784
+Q46-H008,Q46,umwelt,Larger Planets,0,0,13
+Q46-H009,Q46,umwelt,2 Earth Mass,4,0,1266
+Q46-H010,Q46,umwelt,4 Earth Mass,0,0,10
+Q46-H011,Q46,umwelt,Leeres Überschriftenelement,4,0,1508
+Q46-H012,Q46,umwelt,10 Earth Mass,6,0,2167
+Q46-H013,Q46,umwelt,Buy me a cup of tea (on Patreon—and join the Discord!),0,0,44
+Q47-H000,Q47,umwelt,Vorspann oder Text ohne Überschrift,2,0,9311
+Q47-H001,Q47,umwelt,"""Was Venus the first habitable world of our solar system?""",0,0,49
+Q47-H002,Q47,umwelt,Way et al. 2016,6,0,8467
+Q47-H003,Q47,umwelt,"""Venusian Habitable Climate Scenarios: Modeling Venus Through Time and Applications to Slowly Rotating Venus-Like Exoplanets""",0,0,111
+Q47-H004,Q47,umwelt,Way and Del Genio 2020,9,0,7649
+Q47-H005,Q47,umwelt,"""Early Habitability and Crustal Decarbonation of a Stagnant-Lid Venus""",0,0,62
+Q47-H006,Q47,umwelt,Höning et al. 2021,2,0,2603
+Q47-H007,Q47,umwelt,Buy me a cup of tea (on Patreon—and join the Discord!),0,0,44
+Q48-H000,Q48,umwelt,Vorspann oder Text ohne Überschrift,8,0,7171
+Q48-H001,Q48,umwelt,Buy me a cup of tea (on Patreon—and join the Discord!),0,0,44
+Q49-H000,Q49,umwelt,Vorspann oder Text ohne Überschrift,0,0,0
+Q49-H001,Q49,umwelt,Welcome/Advice on Using this Blog,0,0,29
+Q49-H002,Q49,umwelt,An Apple Pie From Scratch,0,0,2400
+Q49-H003,Q49,umwelt,Leeres Überschriftenelement,0,0,0
+Q49-H004,Q49,umwelt,Leeres Überschriftenelement,0,0,0
+Q49-H005,Q49,umwelt,Climate Explorations,0,0,19
+Q49-H006,Q49,umwelt,Leeres Überschriftenelement,0,0,299
+Q49-H007,Q49,umwelt,Public Climate Data Explorations,0,0,255
+Q49-H008,Q49,umwelt,Alternatives to the Köppen-Geiger Climate Classification System,0,0,364
+Q49-H009,Q49,umwelt,Hurried Thoughts,0,0,311
+Q49-H010,Q49,umwelt,Tools and Resources,0,0,210
+Q49-H011,Q49,umwelt,Infographics,0,0,150
+Q49-H012,Q49,umwelt,Miscellanea,0,0,93
+Q49-H013,Q49,umwelt,Alterations to Existing Posts,0,0,135
+Q50-H000,Q50,umwelt,Vorspann oder Text ohne Überschrift,0,0,88
+Q50-H001,Q50,umwelt,Sizes and surface gravities for planets with earthlike compositions,1,0,733
+Q50-H002,Q50,umwelt,Appearance of Stars from the Perspective of Orbiting Planets,1,0,724
+Q51-H000,Q51,umwelt,Vorspann oder Text ohne Überschrift,0,0,511
+Q51-H001,Q51,umwelt,29 Mar. 2026,0,0,2969
+Q51-H002,Q51,umwelt,13 Mar. 2025,0,0,98
+Q51-H003,Q51,umwelt,17 Feb. 2025,0,0,199
+Q51-H004,Q51,umwelt,30 July 2024,0,0,737
+Q51-H005,Q51,umwelt,22 May 2024,0,0,1217
+Q51-H006,Q51,umwelt,8 May 2024,0,0,162
+Q51-H007,Q51,umwelt,6 February 2024,0,0,116
+Q51-H008,Q51,umwelt,8 June 2023,0,0,75
+Q51-H009,Q51,umwelt,10 May 2023,0,0,1956
+Q51-H010,Q51,umwelt,10 April 2023,0,0,81
+Q51-H011,Q51,umwelt,16 November 2022,0,0,305
+Q51-H012,Q51,umwelt,30 October 2022,0,0,229
+Q51-H013,Q51,umwelt,23 October 2022,0,0,157
+Q51-H014,Q51,umwelt,21 April 2022,0,0,95
+Q51-H015,Q51,umwelt,30 March 2022,0,0,1676
+Q51-H016,Q51,umwelt,5 March 2022,0,0,88
+Q51-H017,Q51,umwelt,28 February 2022,0,0,69
+Q51-H018,Q51,umwelt,26 February 2022,0,0,374
+Q51-H019,Q51,umwelt,18 December 2021,0,0,420
+Q51-H020,Q51,umwelt,8 September 2021,0,0,709
+Q51-H021,Q51,umwelt,21 August 2021,0,0,544
+Q51-H022,Q51,umwelt,23 July 2021,0,0,90
+Q51-H023,Q51,umwelt,19 July 2021,0,0,95
+Q51-H024,Q51,umwelt,25 May 2021,0,0,142
+Q51-H025,Q51,umwelt,24 Dec. 2020,0,0,36
+Q52-H000,Q52,umwelt,Vorspann oder Text ohne Überschrift,0,0,90
+Q52-H001,Q52,umwelt,Worldbuilding Pasta Originals,0,0,27
+Q52-H002,Q52,umwelt,Leeres Überschriftenelement,0,0,1109
+Q52-H003,Q52,umwelt,Astronomy,0,0,1120
+Q52-H004,Q52,umwelt,Planets,0,0,912
+Q52-H005,Q52,umwelt,Geology,0,0,351
+Q52-H006,Q52,umwelt,Climate,0,0,683
+Q52-H007,Q52,umwelt,Mapmaking,0,0,563
+Q53-H000,Q53,umwelt,Vorspann oder Text ohne Überschrift,0,0,82
+Q53-H001,Q53,umwelt,Windows to Earths Now Past: a sorted paleoart reference list,0,0,122
+Q53-H002,Q53,umwelt,My Kerbal Space Program Adventures,0,0,124
+Q53-H003,Q53,umwelt,eXistenZ out of context,0,0,56

@@ -1,0 +1,113 @@
+# Körper, Stoffkreisläufe und Oberfläche
+
+## TU-0601 · Q06 H000–H005
+
+**Quelle.** Am Boden zählen Horizont und Himmel ebenso wie Bahndaten. Der empirische Masse-Radius-Zusammenhang trennt bis rund 2,04 Erdmassen terrestrische Körper und danach bis 0,414 Jupitermassen Neptunartige ab. Noch mehr Masse kann durch Kompression den Radius sogar verkleinern. Die Oberflächendichten von H/He (etwa 3 zu 1), Wasser, Mg-Silikaten und Fe/Ni von etwa 0,0001 / 1 / 3,5 / 7,8 g/cm³ sind keine mittleren Planetendichten. Sulfide bilden eine weitere, kleinere Komponente. Erde unkomprimiert etwa 4,3 statt 5,5 g/cm³. Erst unter 0,01 Erdmassen wird der Effekt klein.
+
+**Autorenwahl.** Gestein/Metall-Fit im Bereich 0,01–100 Erdmassen, typisch 15–40 % Kern, Merkur etwa 70 %. Oxidiertes Eisen im Mantel kann einen separaten Kern erübrigen, bei wenigen Prozent Radiusänderung. Bei kalten wasserreichen Welten bis ungefähr gleichen Teilen Eis und Gestein, Metall über Interpolation zweier Fits. Nach Aufheizung entweicht Dampf oder bleibt als ausgedehnte Hülle. Dampftabellen runden Kernanteil am **trockenen Inneren** und Wasseranteil am **gesamten Körper** auf Zehnerprozente, Gleichgewichtstemperatur auf 100 K. Nur Koeffizienten mit Fehlerstatus 0 bis 20 Erdmassen. Für Riesen zählen Schrumpfung mit Alter bis 10 Ga, Einstrahlung und Anteil schwerer Elemente im gesamten Körper (Jupiter ca. 0,1, Saturn 0,2, Hülle beispielhaft 0,02). Modelllücke bei Neptunartigen.
+
+**Prüfung.** Gleich schwere Welten mit unterschiedlichem Wasseranteil vergleichen. Aus einem großen Radius folgt weder eine begehbare Oberfläche noch ein bestimmter Ozeananteil. Eine Verdopplung der Wasserfraktion muss den Bezug der Kernangabe unverändert lassen.
+
+## TU-0602 · Q06 H006–H009
+
+**Quelle.** In Erdverhältnissen sind Schwere m/r² und Fläche r². Ohne Brechung liegt der Horizont in Sichtentfernung √(h(2r+h)), bei 2 m auf Erde 5,05 km, Mond 2,64 km. Runde Form bei Gestein grob ab 0,00035 Erdmassen, nach Schmelze bis 0,00005 hinab, bei Eis früher. Rotation senkt die effektive Schwere am Äquator. Rechenbeispiel Erde bei 4 h über 750 km Ausbuchtung und etwa 0,8 gegenüber 1,03 g an den Polen, bei 2 h über 3000 km und 0,17 gegenüber 1,13 g. Zerfall bei 1 h 50 extrapoliert. Die Näherung am Pol nutzt den mittleren Radius, Zentrifugalterm in m/s², Periode in Stunden. Gezeitenverformung hat eine andere Ausrichtung.
+
+**Autorenansatz.** I018 gibt 278,6 K mal die vierte Wurzel aus L(1−A)/r², bei vierfacher Entfernung halbe Temperatur. Erde 255 statt 288 K. Der Hinweis zum Ersetzen einer Vier durch eine Zwei ist ohne gesonderten geometrischen Verdünnungsfaktor missverständlich. Den Wurzelexponenten nicht mit der bestrahlten Fläche verwechseln. CO₂/Wasser-Abschätzung mit festem Rückstrahlvermögen nur 150–350 K. Geothermie auf der Erde unter 0,04 %, auf Io etwa ein Fünftel. Am Erebus reicht Eis bis nahe an den Lavasee.
+
+**Prüfung.** Mars trägt gleichzeitig Wüste, Eis, Vulkane und Abflussformen. Ein globaler Mittelwert erlaubt keine einheitliche Materialklasse. Lokal aufgelöste Wärmequellen und Relikte älterer Zustände getrennt prüfen.
+
+## TU-0603 · Q06 H010–H012
+
+**Quelle.** Aufschmelzen und Differenzieren chondritischen Materials erzeugt dunklen, ausfließenden Basalt (ca. 3 g/cm³, Albedo 0,1). Wasser bei Subduktion begünstigt hellere, auftriebsstärkere felsische Kruste (2,5 und 0,3). Mögliche Alternativen mit Chlor oder Fluor und felsische Funde auf Mars bzw. vielleicht Venus relativieren den Rückschluss auf irdische Tektonik. Quarz bleibt bis zum Sandstein, gelöste Stoffe liefern andernorts Karbonate, Phosphate, Sulfate, Nitrate, in austrocknenden Becken Steinsalz und Gips (Albedo bis etwa 0,7). Si/Na-reiches leichteres Gestein könnte Subduktion hemmen, Mg-reiches ultramafisches fördern. Früher Feldspat der Mondhochländer dunkelt durch Weltraumverwitterung von 0,6 auf 0,2 nach. Al/Ca-reiche frühe Kondensate mit Granat/Korund, erhöhte Karbonatbildung, MgO- und Ti-Welten bleiben Szenarien.
+
+Metallreichtum kann aus Scheibensortierung, Mantelverlust bei Kollision, Gezeiten oder Verdampfung folgen. Schwefelhaltige Fe/Ni-Schmelze könnte durch etwa 30 km Kruste dringen. Reines Metall (rund 8 g/cm³) ist selten sichtbar. Oxide/Sulfide (0,1–0,2), Natriumablagerung nach Hüllenverlust, rostiger Mars oder vermuteter Pyrit auf Venus ergeben andere Farben. Einschlag, Wind oder Wasser erzeugen Lockermaterial. Auch organische Feststoffe und Methan auf Titan erlauben Dünen. Sehr feine trockene Körner können trotz etwa hundertfach geringerer Größe als Wüstensand beweglich bleiben. Bewuchs stabilisiert, Flüsse exportieren. Sand etwa 0,4, Mars 0,3, Mond 0,12.
+
+**Prüfung.** Dieselbe Ausgangskruste in einem offenen Einzugsgebiet und einer abflusslosen Senke verwittern lassen. Heller Salzrand und Quarzsand haben verschiedene Wege. Eine Albedokarte allein verrät weder Herkunft noch Mächtigkeit.
+
+## TU-0604 · Q06 H013–H017
+
+**Quelle.** Wassereisgrenze in der frühen Scheibe etwa 2,7 AE, heute etwa 5. Auch N₂, NH₃, CH₄ und CO können gefrieren. Staub, beschattete Krater und Nachtseite bewahren flüchtige Stoffe bei Einwärtswanderung. Eis kann unter Erdschwere laut Text ab etwa 50 m fließen. Ein Ozean darunter dämpft Relief, geringe Schwere erlaubt die 20-km-Stufe auf Miranda. Europa zeigt Aufreißen und eventuell Abtauchen, Triton durch Erwärmung unter durchscheinendem Eis N₂-Fontänen bis 8 km, Wasser/Ammoniak kann Flächen überfluten, Pluto erneuert Oberfläche. Neuschnee 0,8, wiedergefroren 0,6, verschmutzt 0,2, unter roten Sternen weniger reflektierend.
+
+Bei C/O über grob 0,8 statt solar 0,5 sind Karbide, Diamant und Graphit (0,04) sowie schnellere Kühlung denkbar. Spätes Wasser oxidiert obere Schichten, setzt H₂ und CH₄ frei. Graphit kann auch Silikate überdecken. Vulkanischer, wasserarmer Io trägt Schwefel und SO₂-Eis (0,63), bei Regen wären Sulfide/Sulfate zu erwarten. Abschreckung liefert Obsidian (0,1–0,2). Einförmige Sumpfwälder ignorieren Nährstofftransport, Relief, Wind und Störung. Waldbedeckung verändert selbst die Albedo (grob 0,15), UV-Farben sind Spekulation.
+
+**Prüfung.** Dicke als Fließkriterium von der modellierten Eisbedeckung in Q16 unterscheiden. Frisches und schmutziges Eis bei gleicher Fläche sowie kohlenstoffreiche Unterlage vor und nach Wasserlieferung vergleichen. Oberfläche als überlagerte, unterschiedlich alte Schichten lesen.
+
+## TU-0605 · Q06 H018–H021
+
+**Quelle und Grenze.** Hypothetische seltsame Materie mit über 400 Billionen g/cm³ oder entspannte Kristalle mit gewöhnlicher Kruste sind Grenzfälle. Ein nur etwa 100 km großer Körper kann trotz erdähnlicher Schwere Gase verlieren. Für gewöhnliche Landschaften fehlen Belege für dieses Material. Übertragbar bleibt die Trennung von Oberflächenschwere und Fluchtgeschwindigkeit. H019–021 leiten ohne eigenen Sachabsatz zur Atmosphäre über.
+
+## TU-0606 · Q06 H022
+
+**Quelle.** Primärgase aus Scheibe oder Schmelze, veränderliche Nachlieferung durch Vulkane (frühe Erde H₂/CH₄, später CO₂/SO₂, durchgehend Wasser), Kondensation, Katalyse, Photolyse, Stoffwechsel, Sättigung von Mineralen und Recycling durch Subduktion konkurrieren. Neue Kruste ist zugleich Senke. Starke Oxidations- und Reduktionsmittel koexistieren in Menge nur bei Nachlieferung bzw. Reaktionshemmung. Oft stellt sich rasch eine Bilanz ein, die bei langsamer geologischer Änderung kippt. Wenig kalte Fläche kann durch fortgesetzte Zufuhr Gas sammeln. Druckverlust schwächt Wärmetransport und Treibhauseffekt bis zum Kollaps. Ausfließen, Schmelzen am Rand oder spätere Erwärmung wirken dagegen. Eine atmosphärische Kältefalle hingegen schützt Wasser vor Spaltung und endgültigem H-Verlust.
+
+Thermische Geschwindigkeit √(3RT/M), M in g/mol bei R ≈ 8314,46 in passenden Gramm-Einheiten, T an der Exobase. Ausströmung kann schweres Gas mitreißen. Fluchtgeschwindigkeit mindestens zwei- bis dreifach gegen hydrodynamischen Abfluss, sechsmal als grobe Langzeitregel gegen Jeans-Verlust. Für N₂ ergeben sich 0,03 Erdmassen bei 300 K gegenüber 0,32 bei 1500 K und 0,07 in einem anderen Modell für 4,5 Ga. Kollisionen liefern oder entfernen Gase. Magnetfelder beeinflussen Teilchenbeschuss, kaum photonengetriebene Erwärmung. Induzierte Felder wie bei Venus und polare Konzentration bei schwachem Eigenfeld widersprechen einer einfachen Schutzregel.
+
+**Prüfung.** Titan und Venus haben trotz geringerer Masse höheren Bodendruck als die Erde. Bei gleicher Säulenmasse steigt Druck mit Schwere. I036 setzt für die Abnahme mit Höhe die Konstante 21500 bei g in Erdschweren, h in Metern und M in g/mol ein, ohne explizite Temperatur. Nicht auf alle Atmosphären übertragen. 100 km Konventionsgrenze, 500–1000 km irdische Exobase und Höhe der Wettervorgänge trennen. 1 bar = 100 kPa, nicht exakt eine Normalatmosphäre.
+
+## TU-0607 · Q06 H023–H025
+
+**Quelle.** H₂-Resthüllen oberhalb grob zwei Erdmassen sind häufig, doch heiße abgeschälte Kerne über zehn und kalte Gaszwerge unter einer Erdmasse bei unter 100 K sind Gegenfälle. Reduzierender Vulkanismus liefert H₂ nach. Druckverbreiterte Wechselwirkungen mit anderen Gasen können wärmen. Bei Jupiter gehen Wolken über etwa 50 km in tiefere überkritische Schichten und nach etwa 15000 km in metallischen Wasserstoff über, Kern ungelöst. Eisriesen enthalten eher andere überkritische Stoffe. He kann ausregnen, relativ angereichert zurückbleiben oder aus Zerfall nachgeliefert werden. Nach H/He-Verlust bestimmen C/O und Temperatur den Rest.
+
+**Autorenstaffel, überlappend.** Unter 100 K Methanwolken und Streublau (~0,3), 100–150 K Ammoniak mit Spurengasen und Bändern (~0,4), 150–350 K helle Wasserwolken (bis 0,8), 250–700 K eventuell orange Schwefeldünste (0,6), ab 600 K andere Metall- und Halogenverbindungen, über 900 K dunkle Alkalidünste (~0,03), heißer wieder Oxide und Silikate (~0,1–0,3), aufreißender Dunst und Eigenleuchten.
+
+**Prüfung.** Volumenanteil N₂ auf Erde/Titan/Venus 78/95/3,5 %, trotzdem auf Venus etwa dreifacher Erdvorrat. NH₃-Lieferung, Manteloxidation, langsames Recycling, Fixierung durch Blitz und Mikroben, Nährstoffe und Wasserschutz verbinden diese Größen. Auch eine Wüste unter dichtem N₂ kann blau aussehen.
+
+## TU-0608 · Q06 H026–H029
+
+**Quelle.** O₂-Produktion seit etwa 3 Ga, Anstieg um 2,4 Ga, dauerhaft hohe Werte erst seit etwa 600–800 Ma. Frische Kruste bindet Sauerstoff. Trockene früh erstarrte Körper (unter einem Drittel des Erdwassers) und über 50 km tiefe Ozeane mit gehemmter Krustenbildung können beide schwache Senken haben. Ohne N₂ könnte photolytischer O₂ selbst ab etwa 0,15 bar die Kältefalle bilden, Verlust dann etwa ein Viertel heutiger Erdozeane in 4 Ga. Feuchtes Treibhaus um 340 K, bei manchen roten Zwergen schon 280 K, UV der Jugend, CO₂-Spaltung mit CO-Rest und TiO₂-Katalyse sind mögliche abiotische Wege. Ozon, Atmung und Vegetationsbrände folgen. Unter etwa 16 % brennt die Versuchsvegetation schwer, über 22 % leicht. Seit ausgedehnten Wäldern vor 350 Ma werden 15–30 % genannt, kein fester Sollwert.
+
+CO₂ steuert kondensierendes Wasser mit. Wasser und verfügbare Minerale ermöglichen Karbonatbildung. Sonst drohen etwa 90 bar und 700 K wie Venus. Jenseits rund 1,36 AE bei Sonnenlicht begrenzen laut diesem Abschnitt reflektierende Wolken die starke Aufheizung. Oben kann CO₂ durch Abstrahlung kühlen und Flucht bremsen. CO wird mit Wasser und Licht oxidiert, kann bei schwachem UV, organischen Vorläufern, trockenem reduzierendem Vulkanismus oder nach Ausfrieren anderer Gase verbleiben. Als temporäres Beispiel nennt der Text 0,01 bar CO/Schwefel auf dem Mond. N₂O aus Stoffwechsel bei schwachem UV oder aus aktiver Photochemie in reduzierender Luft kann schon um 0,001 bar wärmen und Ozon schwächen.
+
+**Prüfung.** Bei gleicher O₂-Säule die Fälle Wald, trockener Restplanet und tiefer Ozean unterscheiden. Eine Gasangabe allein begründet weder Waldflächen noch identische UV-Last.
+
+## TU-0609 · Q06 H030–H035
+
+**Quelle.** Wasserdampf auf Erde im Mittel 0,25 %, lokal 0,001–5 %. Beim Erkalten regnet Dampf aus, über mehrere Millionen Jahre heiß droht Verlust. Ohne Fremdgas ist um 0,01 bar auch eine dünne sättigungsbestimmte Hülle möglich. NH₃ im gelieferten Eis spricht oft für N₂/H₂. Wolken oder eine wachsende Abstrahlfläche können die Erwärmung verzögern (Szenario 1–100 bar Dampf, 350–550 K). Über 647 K keine scharfe Wasseroberfläche, in der Tiefe eventuell ionische Phasen. Kleine Klimaänderungen könnten die globale Albedo von 0,25 bis 0,5 verschieben, Dampf bis 0,8, ab etwa 1500 K weniger Wolken.
+
+Methan stammt auch aus reduzierender Kruste, Impakten oder Oberflächenreaktionen. Einschlagsfolgen können Millionen Jahre anhalten. Längere Ketten fallen als Teer aus, H₂ begünstigt Abbau. Kleine CH₄-Mengen wärmen, CH₄/CO₂ über etwa 0,1 kann durch Dunst kühlen und lichtabhängige Quellen drosseln. Titan erreicht bodennah 5,7 % und orange Tholine. Halogene werden leicht mineralisch gebunden, hypothetische biologische Produktion könnte sich verschatten. SO₂/H₂S setzen sich ab, Wasser entfernt Säure durch Regen, auf Venus verdunstet er vorher. Über 800 K entfallen womöglich Senken. Dominante Schwefelgase sind ungesichert.
+
+Um 1000 K erste Schmelzen, bei C-Reichtum eventuell Graphitschnee. Über 1500 K Na/K, O und Halogene, Salzniederschlag, über 2000 K SiO, Mg, Fe, über 3000 K etwa 0,1 bar und schwerflüchtigere Oxide. Druckgefälle treibt Tag-Nacht-Transport, selektiver Verlust kann Mg anreichern. Edelgase gehen früh verloren, Ausnahme nachgeliefertes Ar aus K-Zerfall (~1 % der Erdatmosphäre). NH₃ und HCN bleiben meist Spuren.
+
+**Prüfung.** Wolkenbedeckung, Niederschlag aus der Wolke und am Boden ankommende Menge getrennt bilanzieren. Gleiche Entgasung über verschieden heißem Untergrund muss nicht dieselbe Oberflächenchemie ergeben.
+
+## TU-0610 · Q06 H036–H039
+
+**Quelle.** Ein Meer erzeugt ohne anfängliche Luft eigenen Dampfdruck und kann durch Flucht aufgebraucht werden. Tripel- und kritischer Punkt begrenzen den Bereich, garantieren keine Flüssigkeit im ganzen Rechteck dazwischen. Die Tabelle H038 trennt molare Masse, Grenzpunkte und Übergänge bei 1 atm, enthält Lücken und Näherungen. Wasser 273,2 K / 0,0061 bar bis 647,1 K / 220,6 bar, bei 1 atm Siedepunkt 373,2 K. Die Tiefe kann überkritisch sein, obwohl oben noch eine freie Oberfläche existiert.
+
+**Quellenkritik.** Für CO₂ nennt die Tabelle 0,517 bar, H043 hingegen 5,18 bar. Die Angabe zur Sublimation bei 1 atm spricht innerhalb des Artikels gegen den kleineren Wert. Schwefel 1314 K gegenüber 1318 in H041. Die Tabellenmassen H₂O₂ 24 und MgO 30 widersprechen schon dem Zusammenzählen der üblichen Massenzahlen (34 bzw. 40). Keine ungeprüfte Stoffdatenbank.
+
+**Quelle.** Ein Teil des Wassers ist in Schmelzen und Kristallen gebunden. Der Text kontrastiert trockene Körper (Erde laut Beitrag unter 0,05 Massenprozent) mit etwa zur Hälfte nassen Welten und möglichen tiefen Meeren unter H/He. Unter 0,2 % kann Mantelaustausch Überflutung begrenzen. Szenario vor 3 Ga doppeltes, in 3 Ga ein Viertel des heutigen Ozeanvolumens, sofern nicht vorher verdampft. Bei Erdmasse und gemäßigter Oberfläche ab grob 150 km Hochdruckeis mit möglicher zweiter Flüssigkeitsschicht darunter. Über 230 km mehr als 50 km Eis und nur zeitweise basale Schmelze. Bei unter halber Erdschwere, 400 K und etwa 10 bar eventuell über 1500 km Flüssigkeit. Mischsolen lokal bis 90 K. Wasser selbst blau und dunkel (0,06), Mikroben, gelöstes Eisen, Oxidation und Schwefel ermöglichen grüne, rote, türkise, weiße, schwarze oder rosa Regionen zu verschiedenen Zeiten.
+
+**Prüfung.** Gleiches Gesamtwasser über warmem und kaltem Mantel sowie bei anderer Beckengeometrie vergleichen. Aus den Volumenverhältnissen folgt keine proportionale Meeresspiegeländerung. Bei getrennten Becken die Überlaufschwelle und bei Hochdruckeis den tatsächlichen Gesteinskontakt prüfen.
+
+## TU-0611 · Q06 H040–H045
+
+**Quelle.** Titan besitzt Wolken, Regen, Flüsse und polare Seen. Geschätzter Seeinhalt etwa ¾ Ethan, 10 % Methan, 7 % Propan, weitere Beimengungen. Mehr Methan in der Luft als in den Seen, möglicher Untergrundspeicher. Gemischter Regen und Schnee können Filme bilden, Wellen und Verdunstung dämpfen. Erwärmung könnte Wasser/Ammoniak freilegen, auf wasserarmen Kohlenstoffwelten zähere organische Seen hinterlassen.
+
+Schwefelsäure kann sich trotz nominell passender Phase zersetzen. Unter etwa 550–600 K und bei gesättigten Gesteinssenken wären Seen denkbar. S₈ über 388 K, eventuell unter gefrorener Decke wie auf Io, gelb, bei 430–470 K rot, heißer schwarz. Alternativen SO₂, H₂S, bei hohem C/O spekulativ CS₂ oder OCS. NH₃ zerfällt unter UV. In Wassergemischen friert zunächst Wasser aus, Rest bis etwa 33 % NH₃ bei 176 K, dann erstarrt alles.
+
+CO₂ über 5,18 bar und unter 304 K kann bei schwacher Einstrahlung jenseits etwa 1,5 AE ausregnen. Wolkenkühlung bremst Verwitterung, Flüssigablagerung entzieht weiteres Gas, nahe der Grenze sind Wechsel denkbar. Unter 283 K könnten in Wasser Clathrate am Grund entstehen. N₂ flüssig oberhalb etwa 0,13 bar und 63 K bei ausreichender Kälte. Für H₂ liegt die kritische Temperatur schon bei 33 K, selbst Geothermie kann zu stark sein, alte freie Planeten als Grenzfall.
+
+**Prüfung.** Niederschlagsstoff und dominanter Seebestandteil dürfen auseinanderfallen. Im selben Becken erst leichtflüchtige Komponenten verlieren oder Wasser ausfrieren lassen. Der Rest muss eine andere Phasengrenze besitzen.
+
+## TU-0612 · Q06 H046–H052
+
+**Quelle, spekulative Varianten.** H047 steht selbst im Überschriftentag. HCN bei hohem C/O konkurriert mit häufigeren Flüssigkeiten. Alkohole werden verdünnt oder weiter oxidiert, ausfrierende Methanolgemische könnten bis 88 % bei 157 K erreichen. Formamid bleibt beim Austrocknen heißer Tümpel länger zurück (483 K Siedepunkt), wird bei Nässe wieder abgebaut. Halogenhaltige Meere erfordern vorherigen Wasserverlust, spätere Freisetzung und geringe Salzbindung. CO/N₂, O₂ und Edelgase brauchen extreme Kälte bzw. ausreichende Liefermengen. Metallcarbonyle, Peroxidgemische, Hydrazin, Stickstoffsäuren, Phosphorverbindungen und Silan scheitern als Normalannahmen jeweils an ungewöhnlicher Redoxlage, Reaktivität, konkurrierenden häufigeren Stoffen oder mineralischer Bindung. Phasenbereich allein erklärt keine Vorkommen.
+
+**Lava H051.** Trockene Schmelze erstarrt in Jahrtausenden, dichte Dampf-/CO₂-Hülle kann bis in zweistellige Millionenjahre isolieren. Innerhalb etwa 0,8 AE und mit mindestens zehn Erdwasservorräten eventuell Milliarden Jahre Nachlieferung. Kurzlebige Isotope zerfallen, starke Gezeiten ändern ihre eigene Ursache. Nach Schwefel folgen Salze bei 1000–1500 K, Silikate bei 1500–2000 K, Ca/Al-reicher Rest. Bei gebundener Rotation, dünner Gesteinsatmosphäre und träger Schmelze können 2500 K am Tag 50 K nachts gegenüberstehen. Breiter teilerstarrter Saum, Druckwind, konzentrische Metallniederschläge und nächtliches Eis sind gemeinsam denkbar. Über etwa 3500 K laut Quelle eventuell global geschmolzen.
+
+**Prüfung.** Auf einer Kugel mit heißem Fleck wäre dessen Rand eher eine lokale Phasengrenze als eine globale Höhenlinie. Ein Weg von Lava zu Wassereis muss trotz durchlaufener passender Temperaturen kein offenes Wasser schneiden, wenn der Druck fehlt.
+
+## TU-0613 · Q06 H053
+
+**Quelle.** Streuung entzieht direktem Licht Himmelsfarbe, Staub kann Ansichten färben. Für Ae wählt der Autor bei K5 und dichterer Luft blasseren Himmel mit orangefarbenem Horizont. Winkeldurchmesser 2 arcsin(r/D) zum Zentrum, kleine Winkel bis r/D etwa ¼ mit rund 1 % Abweichung. Grenzen des Auges grob 0,02° für Auflösung und Magnitude 6,5 für Sichtbarkeit am dunklen Himmel. Negative Magnituden sind heller. Sternhelligkeit mit Leuchtkraft, Entfernung in pc und visueller Korrektur. Reflexion mit zwei Entfernungen in AE, Phase und geometrischer Albedo (Erde 0,43 gegenüber Bond 0,3). Fernannahme versagt für Jupiter von Metis aus (~67°, etwa ein Sechstel Umlauf im Schatten). Ganymed 7,65°, Titan sieht Saturn mit Ringen 16,85°. TRAPPIST-1f sieht Stern 1,67° und e bis 0,48°. Beleuchtungsstärke in Lux hängt vom Spektrum ab, Einstrahlungen gleicher Seite lassen sich linear addieren. Genannt werden 1360 W/m² oben, direkt 1050, mit Streuung 1120 am klaren Boden. Mittag grob 100000 lx, Dämmerung 3, Vollmond 0,05–0,3. Näherung für gut bzw. knapp sichtbar 50 und 0,05 lx. Q42 verfeinert die Reflexion.
+
+**Gegenprobe.** Die behauptete Halbierung schon 30° vom Zenit folgt nicht aus der Projektionsfläche. cos 30° ≈ 0,866, erst cos 60° = 0,5. Zusätzliche Extinktion wäre zu belegen. I066 nennt im Bild r+a, im Text heißt a große Halbachse. Bei Äquatorbahn ist r+a der Zentrumsabstand, wenn a die Höhe ist. Am Äquator Grenzwert statt Division durch null, Nord und Süd spiegeln. Für eine partielle Bedeckung ist kein größerer Mond nötig.
+
+## TU-0614 · Q06 H054–H056
+
+**Autorenwelt, keine Messreihe.** Ab behält bei über 800 K am Tag eine kalte Kometeneiskappe und vermutlich gezeitengetriebenen Flutbasalt. Noch nähere Lavavariante wegen unklarer Abschattung und Rechenzeit verworfen. Ac mit e 0,15, 3:2 und 5° hat schattige Poltäler, Eisabfluss mit Schmelzrändern, über 400 K am Äquator und hellen Erosionsstaub aus feuchterer Zeit. Lava überdeckt alte Salzpfannen. Die Angabe „zweimal Jahr, 27,29 Tage“ zum Sonnentag ist gegen die Bahn in Q05 zu lesen. Ad mit 25 % Wasser, Hochdruckeis, 130-h-Tag, Wolken und Massenverlust beleuchtet den gebundenen Basaltmond zeitweise mit 177 lx, Finsternisse bis zwei Stunden. Ae mit 0,8 Erdmassen, 0,96 Erdradien, 25 % Kern, etwa 0,86 g und 2 bar trägt Kontinente, Eis und Vegetation. Kleiner Fangmond und größerer Regolithmond, letzterer 0,54° gegen Stern 0,78°, keine Totalität.
+
+Af zeigt Wasserwolken am Äquator, rote Polbänder, kleine Felsmonde einschließlich Metallrest und kalten Marsverwandten. Staub über 20 % Eis auf Ag verbirgt seltenen Kryovulkanismus. Ah umfasst kohäsive Eismonde, Schwefel-, Untereis- und Methanwelt sowie Trojaner. Ai erhält erst bei erneuter Betrachtung mit 10–20 K zusätzlicher Erwärmung N₂-Seen neben Methaneis, Kryolava und innerem Ozean. Aj als ferner blauer Riese mit Eismonden, III mit Ozean. Von Ae ist Aj mit 8,2 zu schwach, Af V kann bis 2° von Af stehen. Die Zusammenfassung verbindet Körperklasse, Strahlungsbilanz und Gasbilanz. H056 erläutert mitrotierende Bezugssysteme. Historische und ökonomische Scherze ändern keine Modellgröße.
+
+**Prüfung.** Gleiches Tal vor und nach Überflutung durch Lava vergleichen. Frühere Abflussfläche, Salzablagerung, neuer Fließweg und sichtbare Deckschicht brauchen unterscheidbare Entstehungszeiten. Die jährlich wechselnden Seen von Ai sind empfindlich gegenüber einer ausdrücklich nachträglich gesetzten Annahme.

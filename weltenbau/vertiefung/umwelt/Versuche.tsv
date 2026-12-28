@@ -1,0 +1,60 @@
+Fundstelle	Reihe	Stufe	Ausgang	CO2_angabe	Fluss_relativ	Radius_Erde	Schwere_Erde	Mittel_C	Bilder
+Q18-H001	Temperatur	Baseline (15 ° C)	Neustart	300 ppm				15.5	I003–I011
+Q18-H003	Temperatur	20 ° C	Baseline	550 ppm				19.8	I012–I015
+Q18-H004	Temperatur	25 ° C	20 ° C	1060 ppm				24.6	I016–I020
+Q18-H005	Temperatur	30 ° C	25 ° C	1980 ppm				29.6	I021–I025
+Q18-H006	Temperatur	40 ° C	30 ° C	0.022 bar				39.5	I026–I029
+Q18-H007	Temperatur	50 ° C	40 °	0.18 bar				49.6	I030–I032
+Q18-H008	Temperatur	60 ° C	50 ° C	0.65 bar				59.6	I033–I037
+Q18-H010	Temperatur	10 ° C	Baseline	195 ppm				10.3	I038–I043
+Q18-H011	Temperatur	5 ° C	10 ° C	130 ppm				5.3	I044–I047
+Q18-H012	Temperatur	0 ° C	5 ° C	81 ppm				0.3	I048–I050
+Q18-H013	Temperatur	-10 ° C	0 ° C	49 ppm				-10.2	I051–I053
+Q18-H014	Temperatur	-18 ° C	-10 ° C	40 ppm				-18.0	I054–I059
+Q18-H015	Temperatur	-60 ° C	-18 ° C	35 ppm				-59.6	I060–I063
+Q20-H002	Neigung	15 °	Baseline	450 ppm				14.2	I007–I011
+Q20-H003	Neigung	5 °	15 °	540 ppm				14.1	I012–I014
+Q20-H004	Neigung	0 °	5 °	540 ppm				14.1	I015–I021
+Q20-H006	Neigung	30 °	Baseline	173 ppm				15.6	I022–I026
+Q20-H007	Neigung	35 °	30 °	110 ppm				14.4	I027–I030
+Q20-H008	Neigung	40 °	35 °	80 ppm				16.1	I031–I034
+Q20-H009	Neigung	45 °	30 °	60 ppm				15.7	I035–I042
+Q20-H010	Neigung	60 °	75 °	38 ppm				14.9	I043–I047
+Q20-H011	Neigung	75 °	90 °, 15 °C	38 ppm				14.6	I048–I050
+Q20-H013	Neigung	90° / 15 °C	90 °, -5 °C	38 ppm				14.3	I051–I057
+Q20-H014	Neigung	90° / -5 °C	90 °, -28 °C	1000 ppm				-5.2	I058–I064
+Q20-H015	Neigung	90° / -28 °C	Neustart	300 ppm				-27.6	I065–I068
+Q24-H002	Tag	1/2 (12 hours)	Neustart	300 ppm				15.2	I010–I015
+Q24-H003	Tag	1/4 (6 hours)	Neustart	218 ppm				15.8	I016–I023
+Q24-H004	Tag	1/8 (3 hours)	Neustart	6400 ppm				15.5	I024–I033
+Q24-H006	Tag	2 (48 hours)	Baseline	338 ppm				14.3	I034–I040
+Q24-H007	Tag	5 (120 hours)	2x day	510 ppm				14.3	I041–I046
+Q24-H008	Tag	10 (240 hours)	5x day	791 ppm				14.4	I047–I054
+Q24-H009	Tag	30 (720 hours)	10x day	2609 ppm				14.2	I055–I069
+Q28-H001	Exzentrizität	0.1	0 obliquity, 0 eccentricity	540 ppm				15.5	I004–I008
+Q28-H002	Exzentrizität	0.2	0.1	243 ppm				15.1	I009–I013
+Q28-H003	Exzentrizität	0.3	0.2	60 ppm				15.7	I014–I017
+Q28-H004	Exzentrizität	0.4	0.3	10 ppm	0.986			15.8	I018–I028
+Q28-H005	Exzentrizität	0.5	0.4	10 ppm	0.918			15.8	I029–I033
+Q28-H006	Exzentrizität	0.6	0.5	10 ppm	0.832			14.1	I034–I039
+Q39-H002	Neigung / e	23.5° / 0.1	Symmetric Earth baseline		1.004			15.5	I006–I009
+Q39-H003	Neigung / e	23.5° / 0.3	23.5° obliquity, 0.1 eccentricity		0.96			14.4	I010–I015
+Q39-H004	Neigung / e	23.5° / 0.5	23.5° obliquity, 0.3 eccentricity		0.821			14.4	I016–I020
+Q39-H006	Neigung / e	45° / 0.1	23.5° obliquity, 0.1 eccentricity		0.998			15.3	I021–I024
+Q39-H007	Neigung / e	45° / 0.3	45° obliquity, 0.1 eccentricity		0.915			16.0	I025–I030
+Q39-H008	Neigung / e	45° / 0.5	45° obliquity, 0.3 eccentricity		0.82			15.7	I031–I035
+Q39-H010	Neigung / e	90° / 0.1	Neustart		0.998			-5.0	I036–I039
+Q39-H011	Neigung / e	90° / 0.3	90° obliquity, 0.1 eccentricity		0.926			-4.7	I040–I045
+Q39-H012	Neigung / e	90° / 0.5	90° obliquity, 0.3 eccentricity		0.799			-5.0	I046–I052
+Q43-H002	Druck	2 bar	Baseline		0.943			15.3	I003–I006
+Q43-H003	Druck	4 bar	2 bar		0.912			14.5	I007–I010
+Q43-H004	Druck	10 bar	4 bar		0.911			15.6	I011–I014
+Q43-H006	Druck	0.5 bar	Baseline		1.069			14.1	I015–I018
+Q43-H007	Druck	0.25 bar	0.5 bar		1.185			14.1	I019–I023
+Q43-H008	Druck	0.1 bar	0.25 bar		1.356			15.9	I024–I030
+Q46-H004	Erdmassen	0.5	Neustart		0.965	0.820	0.743	15.4	I003–I005
+Q46-H006	Erdmassen	0.25	Neustart		0.932	0.661	0.572	15.7	I006–I009
+Q46-H007	Erdmassen	0.1	Neustart		0.904	0.489	0.418	15.8	I010–I013
+Q46-H009	Erdmassen	2	Neustart		1.035	1.213	1.359	14.1	I014–I017
+Q46-H011	Erdmassen	4	Neustart		1.079	1.447	1.910	14.3	I018–I021
+Q46-H012	Erdmassen	10	Neustart		1.131	1.795	3.105	14.7	I022–I027

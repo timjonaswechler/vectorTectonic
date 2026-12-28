@@ -1,0 +1,949 @@
+ID	Überschrift	intern	Fach	Sonstige	Umfeld	Status	Direkt	Vergleich_ohne_Zitat
+TS-Q01-S000	Vorspann / ohne Überschrift	2	0	1	0	Typ oder Datenbezug offen (1)		
+TS-Q01-S001	Advice on Using this Blog	2	0	0	2	Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q02-S000	Vorspann / ohne Überschrift	12	0	0	2	Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q02-S001	The Past: Dawn of the Habitable Universe	1	3	0	1	ferner Kontext offen (3) / Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q02-S002	The First Stars	0	5	0	1	ferner Kontext offen (5) / Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q02-S003	The Green Cosmos	2	6	0	0	ferner Kontext offen (6)		
+TS-Q02-S004	Sources of Cosmic Radiation	3	10	1	3	ferner Kontext offen (10) / Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (3)		
+TS-Q02-S005	The Present: Habitability of the Modern Universe	4	15	1	1	ferner Kontext offen (15) / Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q02-S006	(leer)	0	0	0	0	keine externe href-Fundstelle		
+TS-Q02-S007	(leer)	0	0	0	0	keine externe href-Fundstelle		
+TS-Q02-S008	The Future: Decline and Fall of the Habitable Universe	0	0	0	0	keine externe href-Fundstelle		
+TS-Q02-S009	Stelliferous Era (now - 1014 years)	0	5	0	0	ferner Kontext offen (5)		
+TS-Q02-S010	Degenerate Era (1014 - 1030 years)	1	1	1	0	ferner Kontext offen (1) / Typ oder Datenbezug offen (1)		
+TS-Q02-S011	Black Hole Era (1030 - 10100 years) and Beyond	0	0	0	0	keine externe href-Fundstelle		
+TS-Q02-S012	So Anyway	0	0	0	0	keine externe href-Fundstelle		
+TS-Q02-S013	In Summary	0	0	0	0	keine externe href-Fundstelle		
+TS-Q02-S014	Notes	0	2	1	1	ferner Kontext offen (2) / Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q02-S015	Buy me a cup of tea (on Patreon)	1	0	0	1	Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q02-S016	(leer)	0	0	0	0	keine externe href-Fundstelle		
+TS-Q02-S017	(leer)	0	0	0	0	keine externe href-Fundstelle		
+TS-Q02-S018	(leer)	0	0	0	0	keine externe href-Fundstelle		
+TS-Q02-S019	(leer)	0	0	1	0	Typ oder Datenbezug offen (1) / Nummernregister separat in Literatur.tsv		
+TS-Q03-S000	Vorspann / ohne Überschrift	30	0	1	0	Typ oder Datenbezug offen (1)		
+TS-Q03-S001	Star Types	7	5	1	4	ferner Kontext offen (5) / Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (4)		
+TS-Q03-S002	0.08-0.25 Solar Masses; Late M	2	15	1	0	ferner Kontext offen (15) / Typ oder Datenbezug offen (1)		
+TS-Q03-S003	Tidal-Locked Planets	0	0	0	0	keine externe href-Fundstelle		
+TS-Q03-S004	Source For the Earth, tidal forces from the sun aren’t too important. The moon’s influence is stronger, and ha	3	7	2	3	ferner Kontext offen (7) / Typ oder Datenbezug offen (2) / Umfeld, Bild oder Sekundärverweis (3)		
+TS-Q03-S005	Blue Dwarfs	2	4	0	0	ferner Kontext offen (4)		
+TS-Q03-S006	White Dwarfs	2	3	1	0	ferner Kontext offen (3) / Typ oder Datenbezug offen (1)		
+TS-Q03-S007	0.25-0.8 Solar Masses; Early M to K	1	0	1	0	Typ oder Datenbezug offen (1)		
+TS-Q03-S008	Red Giants	1	2	1	0	ferner Kontext offen (2) / Typ oder Datenbezug offen (1)		
+TS-Q03-S009	0.8-8 Solar Masses; G to Late B	1	0	1	2	Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q03-S010	Horizontal Branch and Asymptotic Giant Branch Stars	2	1	2	0	ferner Kontext offen (1) / Typ oder Datenbezug offen (2)		
+TS-Q03-S011	8-30 Solar Masses; Early B to Late O	0	0	0	0	keine externe href-Fundstelle		
+TS-Q03-S012	Neutron Stars	3	3	4	3	ferner Kontext offen (3) / Typ oder Datenbezug offen (4) / Umfeld, Bild oder Sekundärverweis (3)		
+TS-Q03-S013	>30 Solar Masses; Early O	0	1	0	2	ferner Kontext offen (1) / Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q03-S014	Black Holes	5	8	2	2	ferner Kontext offen (8) / Typ oder Datenbezug offen (2) / Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q03-S015	0.013-0.08 Solar Masses; Y to Very Late M	3	6	3	0	ferner Kontext offen (6) / Typ oder Datenbezug offen (3)		
+TS-Q03-S016	Multiple-Star Systems	2	1	1	5	ferner Kontext offen (1) / Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (5)		
+TS-Q03-S017	S-Type	1	7	2	1	ferner Kontext offen (7) / Typ oder Datenbezug offen (2) / Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q03-S018	P-Type	2	5	2	0	ferner Kontext offen (5) / Typ oder Datenbezug offen (2)		
+TS-Q03-S019	T-Type	0	3	0	2	ferner Kontext offen (3) / Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q03-S020	Trinary	0	1	1	1	ferner Kontext offen (1) / Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q03-S021	Calculating Stellar Properties	1	0	0	1	Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q03-S022	Simple Approximations	4	0	0	1	Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q03-S023	Complex Approximations	3	1	0	0	ferner Kontext offen (1)		
+TS-Q03-S024	Evolutionary Models	10	4	0	0	ferner Kontext offen (4)		
+TS-Q03-S025	Empirical Data	5	1	1	0	ferner Kontext offen (1) / Typ oder Datenbezug offen (1)		
+TS-Q03-S026	Binary System Orbits	0	1	1	1	ferner Kontext offen (1) / Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q03-S027	Back Home	0	0	0	6	Umfeld, Bild oder Sekundärverweis (6)		
+TS-Q03-S028	In Summary	0	0	0	0	keine externe href-Fundstelle		
+TS-Q03-S029	Notes	0	1	0	2	ferner Kontext offen (1) / Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q03-S030	Buy me a cup of tea (on Patreon)	1	0	1	1	Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (1) / Nummernregister separat in Literatur.tsv		
+TS-Q04-S000	Vorspann / ohne Überschrift	4	0	0	0	keine externe href-Fundstelle		
+TS-Q04-S001	Concept	6	1	2	9	ferner Kontext offen (1) / Typ oder Datenbezug offen (2) / Umfeld, Bild oder Sekundärverweis (9)		
+TS-Q04-S002	Orbital Elements	3	0	3	3	Typ oder Datenbezug offen (3) / Umfeld, Bild oder Sekundärverweis (3)		
+TS-Q04-S003	n-Body Motion	1	4	0	9	ferner Kontext offen (4) / Umfeld, Bild oder Sekundärverweis (9)		
+TS-Q04-S004	Buy me a cup of tea (on Patreon)	0	0	0	1	Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q04-S005	Part IVa	1	0	1	0	Typ oder Datenbezug offen (1) / Nummernregister separat in Literatur.tsv		
+TS-Q05-S000	Vorspann / ohne Überschrift	31	2	1	1	ferner Kontext offen (2) / Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q05-S001	(leer)	0	0	0	0	keine externe href-Fundstelle		
+TS-Q05-S002	Formation of a Planetary System	4	11	4	3	ferner Kontext offen (11) / Typ oder Datenbezug offen (4) / Umfeld, Bild oder Sekundärverweis (3)		
+TS-Q05-S003	Gas Giant Formation	2	15	3	2	ferner Kontext offen (15) / Typ oder Datenbezug offen (3) / Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q05-S004	Terrestrial Planet Formation	1	5	1	0	ferner Kontext offen (5) / Typ oder Datenbezug offen (1)		
+TS-Q05-S005	Post-Formation Instability	1	9	1	2	ferner Kontext offen (9) / Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q05-S006	Patterns of System Architecture	3	22	0	11	ferner Kontext offen (22) / Umfeld, Bild oder Sekundärverweis (11)		
+TS-Q05-S007	(leer)	0	0	0	0	keine externe href-Fundstelle		
+TS-Q05-S008	Placing Orbits	9	18	0	7	ferner Kontext offen (18) / Umfeld, Bild oder Sekundärverweis (7)		
+TS-Q05-S009	Co-orbital Planets	1	1	0	0	ferner Kontext offen (1)		
+TS-Q05-S010	Binary Planets	1	1	0	3	ferner Kontext offen (1) / Umfeld, Bild oder Sekundärverweis (3)		
+TS-Q05-S011	Trojans	3	12	0	2	ferner Kontext offen (12) / Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q05-S012	Tadpole Orbits	2	3	0	2	ferner Kontext offen (3) / Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q05-S013	Horseshoe Orbits	3	4	0	0	ferner Kontext offen (4)		
+TS-Q05-S014	Eccentric Resonance	3	6	0	1	ferner Kontext offen (6) / Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q05-S015	Inclined Resonance	0	2	0	2	ferner Kontext offen (2) / Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q05-S016	Rotation	2	6	0	2	ferner Kontext offen (6) / Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q05-S017	Tides	3	1	1	5	ferner Kontext offen (1) / Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (5)		
+TS-Q05-S018	Tidal Locking	5	12	0	2	ferner Kontext offen (12) / Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q05-S019	(leer)	0	0	0	0	keine externe href-Fundstelle		
+TS-Q05-S020	Moons	0	0	0	0	keine externe href-Fundstelle		
+TS-Q05-S021	In Situ Formation	0	0	0	0	keine externe href-Fundstelle		
+TS-Q05-S022	(leer)	0	0	0	0	keine externe href-Fundstelle		
+TS-Q05-S023	(leer)	2	9	1	0	ferner Kontext offen (9) / Typ oder Datenbezug offen (1)		
+TS-Q05-S024	Capture	0	0	0	0	keine externe href-Fundstelle		
+TS-Q05-S025	(leer)	0	6	0	1	ferner Kontext offen (6) / Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q05-S026	Impact	3	11	1	0	ferner Kontext offen (11) / Typ oder Datenbezug offen (1)		
+TS-Q05-S027	Pull-Down Capture	0	2	0	0	ferner Kontext offen (2)		
+TS-Q05-S028	Fission	0	1	0	0	ferner Kontext offen (1)		
+TS-Q05-S029	Limits and Stability	7	26	0	3	ferner Kontext offen (26) / Umfeld, Bild oder Sekundärverweis (3)		
+TS-Q05-S030	Rings	5	11	4	2	ferner Kontext offen (11) / Typ oder Datenbezug offen (4) / Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q05-S031	(leer)	0	0	0	0	keine externe href-Fundstelle		
+TS-Q05-S032	Engineering the Architecture	11	2	3	2	ferner Kontext offen (2) / Typ oder Datenbezug offen (3) / Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q05-S033	(leer)	0	0	0	0	keine externe href-Fundstelle		
+TS-Q05-S034	Keeping Time	0	0	0	0	keine externe href-Fundstelle		
+TS-Q05-S035	In Summary	0	0	0	0	keine externe href-Fundstelle		
+TS-Q05-S036	Notes	0	2	0	0	ferner Kontext offen (2)		
+TS-Q05-S037	Buy me a cup of tea (on Patreon)	0	0	0	1	Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q05-S038	Part IVb	1	0	1	0	Typ oder Datenbezug offen (1) / Nummernregister separat in Literatur.tsv		
+TS-Q06-S000	Vorspann / ohne Überschrift	55	0	1	0	Typ oder Datenbezug offen (1)		
+TS-Q06-S001	Physical Characteristics	0	0	0	0	keine externe href-Fundstelle		
+TS-Q06-S002	Size	2	2	0	2	Nebenfrage offen (2) / Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q06-S003	Solid Planets	3	6	0	1	Nebenfrage offen (6) / Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q06-S004	Waterworlds	3	4	1	1	Nebenfrage offen (4) / Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q06-S005	Gas Giants	0	1	0	3	Nebenfrage offen (1) / Umfeld, Bild oder Sekundärverweis (3)		
+TS-Q06-S006	Other Size Parameters	8	2	1	0	Nebenfrage offen (2) / Typ oder Datenbezug offen (1)		
+TS-Q06-S007	Temperature	1	1	0	3	Nebenfrage offen (1) / Umfeld, Bild oder Sekundärverweis (3)		
+TS-Q06-S008	Surfaces	0	0	0	0	keine externe href-Fundstelle		
+TS-Q06-S009	Solid Surfaces	0	0	0	0	keine externe href-Fundstelle		
+TS-Q06-S010	Rock	0	6	0	8	Befunde zu Einzelstellen / Nebenfrage offen (4) / defektes href (1) / Umfeld, Bild oder Sekundärverweis (8)	TS-079	
+TS-Q06-S011	Metal	1	10	1	3	Nebenfrage offen (10) / Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (3)		
+TS-Q06-S012	Regolith	1	1	0	4	Nebenfrage offen (1) / Umfeld, Bild oder Sekundärverweis (4)		
+TS-Q06-S013	Ice	0	9	0	7	Nebenfrage offen (9) / Umfeld, Bild oder Sekundärverweis (7)		
+TS-Q06-S014	Carbon	0	9	0	2	Nebenfrage offen (9) / Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q06-S015	Sulfur	0	1	0	2	Nebenfrage offen (1) / Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q06-S016	Glass	0	1	0	0	Nebenfrage offen (1)		
+TS-Q06-S017	Vegetation	0	1	0	0	Nebenfrage offen (1)		
+TS-Q06-S018	Strange Matter	2	6	0	0	Nebenfrage offen (6)		
+TS-Q06-S019	(leer)	0	0	0	0	keine externe href-Fundstelle		
+TS-Q06-S020	Atmospheres	0	0	0	0	keine externe href-Fundstelle		
+TS-Q06-S021	(leer)	0	0	0	0	keine externe href-Fundstelle		
+TS-Q06-S022	(leer)	4	6	0	2	Nebenfrage offen (6) / Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q06-S023	Hydrogen	4	7	5	4	Nebenfrage offen (7) / Typ oder Datenbezug offen (5) / Umfeld, Bild oder Sekundärverweis (4)		
+TS-Q06-S024	Helium	1	4	1	0	Nebenfrage offen (4) / Typ oder Datenbezug offen (1)		
+TS-Q06-S025	Nitrogen	1	6	1	0	Nebenfrage offen (6) / Typ oder Datenbezug offen (1)		
+TS-Q06-S026	Oxygen	1	10	0	0	Nebenfrage offen (10)		
+TS-Q06-S027	Carbon Dioxide	0	3	0	2	Nebenfrage offen (3) / Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q06-S028	Carbon Monoxide	0	5	0	0	Nebenfrage offen (5)		
+TS-Q06-S029	Nitrous Oxide	0	2	0	0	Nebenfrage offen (2)		
+TS-Q06-S030	Water	1	8	2	0	Nebenfrage offen (8) / Typ oder Datenbezug offen (2)		
+TS-Q06-S031	Hydrocarbons	0	6	0	2	Nebenfrage offen (6) / Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q06-S032	Halogens	0	0	0	0	keine externe href-Fundstelle		
+TS-Q06-S033	Sulfur	0	4	0	0	Nebenfrage offen (4)		
+TS-Q06-S034	Rock	4	8	1	0	Nebenfrage offen (8) / Typ oder Datenbezug offen (1)		
+TS-Q06-S035	Others	0	2	0	0	Nebenfrage offen (2)		
+TS-Q06-S036	(leer)	0	0	0	0	keine externe href-Fundstelle		
+TS-Q06-S037	Oceans	0	0	0	0	keine externe href-Fundstelle		
+TS-Q06-S038	(leer)	2	1	0	2	Nebenfrage offen (1) / Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q06-S039	Water	2	12	0	0	Befunde zu Einzelstellen / Nebenfrage offen (10)	TS-052 TS-113	
+TS-Q06-S040	Hydrocarbons	0	4	0	0	Nebenfrage offen (4)		
+TS-Q06-S041	Sulfur	0	1	0	0	Nebenfrage offen (1)		
+TS-Q06-S042	Ammonia	0	2	0	0	Nebenfrage offen (2)		
+TS-Q06-S043	Carbon Dioxide	0	1	0	0	Nebenfrage offen (1)		
+TS-Q06-S044	Nitrogen	0	1	0	0	Nebenfrage offen (1)		
+TS-Q06-S045	Hydrogen	0	0	0	0	keine externe href-Fundstelle		
+TS-Q06-S046	Hydrogen Cyanide	0	0	0	0	keine externe href-Fundstelle		
+TS-Q06-S047	Another material that's fairly common in the cosmos but often tends to break down once mixed into planets, tho	0	1	0	0	Nebenfrage offen (1)		
+TS-Q06-S048	Alcohol	0	3	0	0	Nebenfrage offen (3)		
+TS-Q06-S049	Formamide	0	1	0	0	Nebenfrage offen (1)		
+TS-Q06-S050	Halogens	0	2	0	0	Nebenfrage offen (2)		
+TS-Q06-S051	Lava	2	8	0	0	Nebenfrage offen (8)		
+TS-Q06-S052	Others	0	5	0	0	Nebenfrage offen (5)		
+TS-Q06-S053	Alien Skies	11	2	3	1	Nebenfrage offen (2) / Typ oder Datenbezug offen (3) / Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q06-S054	Calling in the Magratheans	3	0	1	0	Typ oder Datenbezug offen (1)		
+TS-Q06-S055	In Summary	0	0	0	0	keine externe href-Fundstelle		
+TS-Q06-S056	Notes	0	0	0	0	keine externe href-Fundstelle		
+TS-Q06-S057	Buy me a cup of tea (on Patreon)	0	0	0	1	Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q06-S058	Part IVc	1	0	1	0	Typ oder Datenbezug offen (1) / Nummernregister separat in Literatur.tsv		
+TS-Q07-S000	Vorspann / ohne Überschrift	21	1	0	0	Nebenfrage offen (1)		
+TS-Q07-S001	The Habitable Zone	8	11	4	4	Befunde zu Einzelstellen / Nebenfrage offen (10) / Typ oder Datenbezug offen (4) / Umfeld, Bild oder Sekundärverweis (4)	TS-054	
+TS-Q07-S002	Extending the Habitable Zone	5	25	1	0	Nebenfrage offen (25) / Typ oder Datenbezug offen (1)		
+TS-Q07-S003	Contracting the Habitable Zone	3	18	0	0	Nebenfrage offen (18)		
+TS-Q07-S004	Seasons and Irregular Orbits	2	10	1	2	Nebenfrage offen (10) / Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q07-S005	Calculating the Habitable Zone	5	12	0	2	Nebenfrage offen (12) / Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q07-S006	Constructing a Habitable Planet	0	0	0	0	keine externe href-Fundstelle		
+TS-Q07-S007	Size	6	18	1	0	Befunde zu Einzelstellen / Nebenfrage offen (15) / Typ oder Datenbezug offen (1)	TS-117 TS-053	
+TS-Q07-S008	Composition	2	21	0	0	Befunde zu Einzelstellen / Nebenfrage offen (16)	TS-116 TS-081 TS-079 TS-054 TS-052	
+TS-Q07-S009	Other Habitability Factors	0	0	0	0	keine externe href-Fundstelle		
+TS-Q07-S010	Large Moons	0	4	0	0	Nebenfrage offen (4)		
+TS-Q07-S011	Neighboring Gas Giants	0	8	0	0	Nebenfrage offen (8)		
+TS-Q07-S012	Atmospheric Composition	0	1	0	0	Nebenfrage offen (1)		
+TS-Q07-S013	Day Length	0	2	0	0	Nebenfrage offen (2)		
+TS-Q07-S014	Luck	0	1	0	0	Nebenfrage offen (1)		
+TS-Q07-S015	Habitable Moons	3	6	0	0	Nebenfrage offen (6)		
+TS-Q07-S016	Superhabitability	1	3	0	0	Nebenfrage offen (3)		
+TS-Q07-S017	Our Little World	1	0	0	1	Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q07-S018	In Summary	0	0	0	0	keine externe href-Fundstelle		
+TS-Q07-S019	Notes	0	1	0	0	Nebenfrage offen (1)		
+TS-Q07-S020	Buy me a cup of tea (on Patreon)	0	0	0	1	Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q07-S021	Part Va	1	0	0	0	keine externe href-Fundstelle		
+TS-Q07-S022	Appendix: A Simple Heat Model	4	9	1	1	Befunde zu Einzelstellen / Nebenfrage offen (8) / Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (1) / Nummernregister separat in Literatur.tsv	TS-046	
+TS-Q08-S000	Vorspann / ohne Überschrift	24	0	0	1	Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q08-S001	Earth Today	7	2	0	12	Nebenfrage offen (2) / Umfeld, Bild oder Sekundärverweis (12)		
+TS-Q08-S002	Patterns of Plate Motion	2	3	0	0	Befunde zu Einzelstellen / Zugriff ohne belastbare Passage (1)	TS-006 TS-008	TS-004 TS-007 TS-009 TS-011 TS-021 TS-037
+TS-Q08-S003	Extroversion	12	1	2	2	Befunde zu Einzelstellen / Typ oder Datenbezug offen (2) / Umfeld, Bild oder Sekundärverweis (2)	TS-039	TS-007 TS-009 TS-010
+TS-Q08-S004	Introversion	0	0	0	0	keine externe href-Fundstelle / Fortsetzung S005		TS-002 TS-003 TS-014
+TS-Q08-S005	(leer)	10	4	0	1	Befunde zu Einzelstellen / Umfeld, Bild oder Sekundärverweis (1)	TS-002 TS-014 TS-042 TS-008	
+TS-Q08-S006	Flat-Slab Subduction	2	3	1	0	Befunde zu Einzelstellen / Typ oder Datenbezug offen (1)	TS-017 TS-016 TS-038	TS-005
+TS-Q08-S007	Slab Rollback	3	1	0	0	Befunde zu Einzelstellen	TS-037	TS-004 TS-005
+TS-Q08-S008	Island Arc Accretion	3	0	0	0	keine externe href-Fundstelle		TS-001 TS-014
+TS-Q08-S009	Subduction Jumping	2	0	0	0	keine externe href-Fundstelle		TS-003 TS-014
+TS-Q08-S010	Polarity Reversal	3	0	0	0	keine externe href-Fundstelle		TS-014
+TS-Q08-S011	Rotation and Arc Formation	2	0	0	0	keine externe href-Fundstelle		TS-004 TS-037
+TS-Q08-S012	Subduction Invasion	3	0	0	0	keine externe href-Fundstelle		TS-001 TS-014
+TS-Q08-S013	Triple-Junction Ocean Plate Formation	3	1	0	0	Befunde zu Einzelstellen	TS-001	TS-012
+TS-Q08-S014	Continental Megashear	1	3	0	0	Befunde zu Einzelstellen	TS-018	
+TS-Q08-S015	Tethys-Type Oceans	4	0	0	0	keine externe href-Fundstelle		TS-008 TS-009
+TS-Q08-S016	Complex Collisions	2	0	0	0	keine externe href-Fundstelle		TS-010 TS-014 TS-025 TS-041
+TS-Q08-S017	Other Considerations	0	5	0	0	Befunde zu Einzelstellen / Nebenfrage offen (1)	TS-007 TS-019 TS-020	TS-053
+TS-Q08-S018	Simulating Plate Tectonics	0	0	0	0	keine externe href-Fundstelle		
+TS-Q08-S019	The Delegation Approach	1	0	2	6	Typ oder Datenbezug offen (2) / Umfeld, Bild oder Sekundärverweis (6)		
+TS-Q08-S020	The Quick and Dirty Approach	9	0	0	0	keine externe href-Fundstelle		
+TS-Q08-S021	The Obsessively Detailed Approach	2	2	0	2	Befunde zu Einzelstellen / Nebenfrage offen (1) / Umfeld, Bild oder Sekundärverweis (2)	TS-021	TS-039
+TS-Q08-S022	850 mya: Early Cuvieric	1	0	0	0	keine externe href-Fundstelle / fiktiver Zeitschnitt		
+TS-Q08-S023	800 mya: Mid Cuvieric	2	0	0	0	keine externe href-Fundstelle / fiktiver Zeitschnitt		
+TS-Q08-S024	750 mya: Late Cuvieric	2	0	0	0	keine externe href-Fundstelle / fiktiver Zeitschnitt		
+TS-Q08-S025	700 mya: Early Anningic	1	0	0	0	keine externe href-Fundstelle / fiktiver Zeitschnitt		
+TS-Q08-S026	650 mya: Late Anningic	3	0	0	0	keine externe href-Fundstelle / fiktiver Zeitschnitt		
+TS-Q08-S027	600 mya: Early Owenian	2	0	0	0	keine externe href-Fundstelle / fiktiver Zeitschnitt		
+TS-Q08-S028	550 mya: Mid Owenian	3	0	0	0	keine externe href-Fundstelle / fiktiver Zeitschnitt		
+TS-Q08-S029	500 mya: Late Owenian	2	0	0	0	keine externe href-Fundstelle / fiktiver Zeitschnitt		
+TS-Q08-S030	450 mya: Early Huxleyic	2	0	0	0	keine externe href-Fundstelle / fiktiver Zeitschnitt		
+TS-Q08-S031	400 mya: Mid Huxleyic	3	0	0	0	keine externe href-Fundstelle / fiktiver Zeitschnitt		
+TS-Q08-S032	350 mya: Late Huxleyic	2	0	0	0	keine externe href-Fundstelle / fiktiver Zeitschnitt		
+TS-Q08-S033	300 mya: Early Marshian	2	0	0	0	keine externe href-Fundstelle / fiktiver Zeitschnitt		
+TS-Q08-S034	250 mya: Late Marshian	2	0	0	0	keine externe href-Fundstelle / fiktiver Zeitschnitt		
+TS-Q08-S035	200 mya: Early Copian	3	0	0	0	keine externe href-Fundstelle / fiktiver Zeitschnitt		
+TS-Q08-S036	150 mya: Late Copian	3	0	0	0	keine externe href-Fundstelle / fiktiver Zeitschnitt		
+TS-Q08-S037	100 mya: Early Andrewsian	2	0	0	0	keine externe href-Fundstelle / fiktiver Zeitschnitt		
+TS-Q08-S038	50 mya: Late Andrewsian	3	0	0	0	keine externe href-Fundstelle / fiktiver Zeitschnitt		
+TS-Q08-S039	0 mya: Ostromian	8	0	0	0	keine externe href-Fundstelle / fiktiver Zeitschnitt		
+TS-Q08-S040	In Summary	0	0	0	0	keine externe href-Fundstelle		
+TS-Q08-S041	Notes	0	0	0	1	Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q08-S042	Buy me a cup of tea (on Patreon)	0	0	0	1	Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q08-S043	Part Vb	1	0	1	0	Typ oder Datenbezug offen (1) / Nummernregister separat in Literatur.tsv		
+TS-Q09-S000	Vorspann / ohne Überschrift	25	1	1	0	Befunde zu Einzelstellen / Typ oder Datenbezug offen (1)	TS-059	
+TS-Q09-S001	Heat Transfer and Lid Type	3	2	0	1	Nebenfrage offen (1) / Umfeld, Bild oder Sekundärverweis (2)		TS-021 TS-058
+TS-Q09-S002	Stagnant Lid	1	1	0	0	Nebenfrage offen (1)		TS-051 TS-056
+TS-Q09-S003	Young Worlds	2	10	0	0	Befunde zu Einzelstellen / Nebenfrage offen (9)	TS-012	
+TS-Q09-S004	Heat Pipe Tectonics	3	10	0	0	Nebenfrage offen (10)		TS-046
+TS-Q09-S005	Drip-and-Plume	7	13	1	0	Befunde zu Einzelstellen / Kernfrage offen (2) / Nebenfrage offen (5) / Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (1)	TS-063 TS-064 TS-065	TS-015 TS-060
+TS-Q09-S006	Upwelling and Delamination	2	3	1	0	Nebenfrage offen (3) / Typ oder Datenbezug offen (1)		TS-026
+TS-Q09-S007	Cold Stagnant Lid	1	5	1	0	Nebenfrage offen (5) / Typ oder Datenbezug offen (1)		TS-050
+TS-Q09-S008	Squishy Lid	3	11	0	0	Befunde zu Einzelstellen	TS-023 TS-061 TS-066 TS-067 TS-072 TS-068 TS-069 TS-070 TS-071	
+TS-Q09-S009	Deformable/Plume Lid	1	2	0	0	Befunde zu Einzelstellen	TS-073 TS-074	TS-015 TS-023 TS-061
+TS-Q09-S010	Eggshell Tectonics	0	1	0	0	Befunde zu Einzelstellen	TS-075	TS-012
+TS-Q09-S011	Mobile Lid	4	24	1	0	Befunde zu Einzelstellen / Kernfrage offen (1) / Typ oder Datenbezug offen (1)	TS-099 TS-013 TS-076 TS-053 TS-077 TS-078 TS-079 TS-080 TS-081 TS-055 TS-082 TS-083 TS-084 TS-085 TS-003 TS-060 TS-086 TS-012 TS-087 TS-088 TS-068 TS-071 TS-011	
+TS-Q09-S012	Episodic and Regional Mobile Lid	4	15	0	0	Befunde zu Einzelstellen / Zugriff ohne belastbare Passage (1)	TS-089 TS-090 TS-015 TS-067 TS-091 TS-092 TS-093 TS-056 TS-013 TS-094 TS-095 TS-058 TS-026	
+TS-Q09-S013	Sluggish Lid	2	6	0	0	Befunde zu Einzelstellen	TS-096 TS-098 TS-097 TS-099 TS-100	TS-013 TS-058
+TS-Q09-S014	Ridge-Only	2	2	0	0	Befunde zu Einzelstellen / Kernfrage offen (1)	TS-022	
+TS-Q09-S015	Lid and Plate	1	2	0	0	Befunde zu Einzelstellen	TS-101	TS-004 TS-013 TS-022
+TS-Q09-S016	Distributed Deformation	3	10	0	0	Befunde zu Einzelstellen / Zugriff ohne belastbare Passage (1)	TS-099 TS-102 TS-103 TS-104 TS-004 TS-013 TS-075	
+TS-Q09-S017	Hemispheric Tectonics	3	9	0	0	Befunde zu Einzelstellen / Kernfrage offen (1)	TS-105 TS-109 TS-057 TS-106 TS-107 TS-108	
+TS-Q09-S018	Young, Old, and Different Plate Tectonics	4	16	1	0	Befunde zu Einzelstellen	TS-041 TS-110 TS-005 TS-101 TS-102 TS-111 TS-112 TS-009 TS-010 TS-113 TS-011 TS-114 TS-021 TS-115	
+TS-Q09-S019	After Plate Tectonics	2	10	0	0	Befunde zu Einzelstellen	TS-053 TS-058 TS-111 TS-021 TS-099 TS-013 TS-116 TS-100 TS-117 TS-118	
+TS-Q09-S020	Tectonics and Life	4	26	1	1	Befunde zu Einzelstellen / Nebenfrage offen (23) / Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (1)	TS-113 TS-118 TS-052	TS-048 TS-051 TS-054
+TS-Q09-S021	Ice Tectonics	2	11	0	0	Befunde zu Einzelstellen / Nebenfrage offen (9)	TS-040 TS-024	
+TS-Q09-S022	In Summary	0	0	0	0	keine externe href-Fundstelle		
+TS-Q09-S023	Notes	0	2	0	1	Befunde zu Einzelstellen / Umfeld, Bild oder Sekundärverweis (2)	TS-041	
+TS-Q09-S024	Buy me a cup of tea (on Patreon)	1	0	0	1	Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q09-S025	Part VIa	2	0	1	0	Typ oder Datenbezug offen (1) / Nummernregister separat in Literatur.tsv		
+TS-Q10-S000	Vorspann / ohne Überschrift	33	1	1	0	Nebenfrage offen (1) / Typ oder Datenbezug offen (1)		
+TS-Q10-S001	Mechanisms of Climate	6	1	2	7	Nebenfrage offen (1) / Typ oder Datenbezug offen (2) / Umfeld, Bild oder Sekundärverweis (7)		
+TS-Q10-S002	Forcings and Climate States	3	1	1	0	Nebenfrage offen (1) / Typ oder Datenbezug offen (1)		
+TS-Q10-S003	Astronomical Forcings	1	0	0	0	keine externe href-Fundstelle		
+TS-Q10-S004	Star Type	3	8	0	0	Nebenfrage offen (8)		
+TS-Q10-S005	Insolation	3	8	0	0	Nebenfrage offen (8)		
+TS-Q10-S006	Orbital Period (Year Length)	1	2	0	0	Nebenfrage offen (2)		
+TS-Q10-S007	Rotational Period (Day Length)	6	14	1	1	Nebenfrage offen (14) / Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q10-S008	Obliquity	6	19	1	2	Nebenfrage offen (19) / Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q10-S009	Eccentricity	1	6	0	0	Nebenfrage offen (6)		
+TS-Q10-S010	Planet size	1	3	0	0	Nebenfrage offen (3)		
+TS-Q10-S011	Geological Forcings	0	0	0	0	keine externe href-Fundstelle		
+TS-Q10-S012	Volcanic Outgassing	5	13	0	0	Nebenfrage offen (13)		
+TS-Q10-S013	Land/Water Ratio	3	5	0	0	Befunde zu Einzelstellen / Nebenfrage offen (3)	TS-054	
+TS-Q10-S014	Continental Drift	1	4	1	0	Nebenfrage offen (4) / Typ oder Datenbezug offen (1)		
+TS-Q10-S015	Ocean Salinity	0	3	1	0	Nebenfrage offen (3) / Typ oder Datenbezug offen (1)		
+TS-Q10-S016	Atmospheric Forcings	0	0	0	0	keine externe href-Fundstelle		
+TS-Q10-S017	Pressure	2	5	0	0	Nebenfrage offen (5)		
+TS-Q10-S018	Oxygen	1	3	0	0	Nebenfrage offen (3)		
+TS-Q10-S019	Biological Forcings	0	0	0	0	keine externe href-Fundstelle		
+TS-Q10-S020	Plant-Like Vegetation	1	5	0	0	Nebenfrage offen (5)		
+TS-Q10-S021	Fossil Fuel Use	0	1	0	0	Nebenfrage offen (1)		
+TS-Q10-S022	Sea Level	1	1	0	0	Nebenfrage offen (1)		
+TS-Q10-S023	Tectonics	1	2	0	0	Nebenfrage offen (2)		
+TS-Q10-S024	Climate State	1	1	1	0	Nebenfrage offen (1) / Typ oder Datenbezug offen (1)		
+TS-Q10-S025	Lakes and Groundwater	0	1	0	0	Nebenfrage offen (1)		
+TS-Q10-S026	Milankovitch Cycles	0	1	0	0	Nebenfrage offen (1)		
+TS-Q10-S027	Thermal Expansion	0	0	0	0	keine externe href-Fundstelle		
+TS-Q10-S028	Mantle Cooling	1	2	0	0	Befunde zu Einzelstellen	TS-113	
+TS-Q10-S029	An Evolving Planet	10	0	0	0	keine externe href-Fundstelle		
+TS-Q10-S030	In Summary	0	0	0	0	keine externe href-Fundstelle		
+TS-Q10-S031	Notes	0	2	0	0	Nebenfrage offen (2)		
+TS-Q10-S032	Buy me a cup of tea (on Patreon)	0	0	0	1	Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q10-S033	Part VIb	1	0	0	0	keine externe href-Fundstelle		
+TS-Q11-S000	Vorspann / ohne Überschrift	54	0	0	2	Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q11-S001	Climate Zone Classification	6	0	1	1	Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q11-S002	Step 1: Basic Sketch	0	0	0	0	keine externe href-Fundstelle		
+TS-Q11-S003	Prevailing Winds	1	0	0	0	keine externe href-Fundstelle		
+TS-Q11-S004	Ice Caps	1	0	0	0	keine externe href-Fundstelle		
+TS-Q11-S005	Deserts	1	0	1	2	Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q11-S006	Dense Forest	1	0	0	0	keine externe href-Fundstelle		
+TS-Q11-S007	Step 2: Simulating Temperature	0	0	1	0	Typ oder Datenbezug offen (1)		
+TS-Q11-S008	Planet Parameters	2	0	0	0	keine externe href-Fundstelle		
+TS-Q11-S009	Terrain	8	0	0	2	Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q11-S010	Simulating Climate	2	0	0	0	keine externe href-Fundstelle		
+TS-Q11-S011	Exporting Maps	3	0	0	0	keine externe href-Fundstelle		
+TS-Q11-S012	Step 3: Ocean Currents and Mountains	1	0	0	2	Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q11-S013	Drawing Currents	12	0	1	1	Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q11-S014	Currents and Temperature	3	0	0	0	keine externe href-Fundstelle		
+TS-Q11-S015	Mountains	3	0	0	0	keine externe href-Fundstelle		
+TS-Q11-S016	Step 4: Climate Bands	12	0	0	0	keine externe href-Fundstelle		
+TS-Q11-S017	Step 5: Winds	1	0	1	1	Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q11-S018	Global Circulation	6	1	0	2	Nebenfrage offen (1) / Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q11-S019	Prevailing Winds	8	0	0	0	keine externe href-Fundstelle		
+TS-Q11-S020	Upwelling	2	0	0	0	keine externe href-Fundstelle		
+TS-Q11-S021	Step 6: Precipitation	0	0	0	2	Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q11-S022	Warm Currents	4	0	0	0	keine externe href-Fundstelle		
+TS-Q11-S023	ITCZ	6	0	0	0	keine externe href-Fundstelle		
+TS-Q11-S024	Fronts	8	0	0	0	keine externe href-Fundstelle		
+TS-Q11-S025	Orographic Rains	6	0	0	0	keine externe href-Fundstelle		
+TS-Q11-S026	Lee Cyclogenesis	6	0	0	0	keine externe href-Fundstelle		
+TS-Q11-S027	Polar Front	6	0	0	0	keine externe href-Fundstelle		
+TS-Q11-S028	Step 7: Climate Zones	9	0	0	0	keine externe href-Fundstelle		
+TS-Q11-S029	Optional Extensions	1	0	0	0	keine externe href-Fundstelle		
+TS-Q11-S030	Impacts of Climate	0	0	0	0	keine externe href-Fundstelle		
+TS-Q11-S031	A: Tropical Climates	1	0	0	0	keine externe href-Fundstelle		
+TS-Q11-S032	Tropical Rainforest (Af)	1	1	0	2	Nebenfrage offen (1) / Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q11-S033	Tropical Monsoon (Am)	1	0	0	2	Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q11-S034	Tropical Savanna (Aw/As)	0	0	0	2	Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q11-S035	B: Arid Climates	1	0	0	0	keine externe href-Fundstelle		
+TS-Q11-S036	Hot Desert (Bwh)	1	0	0	2	Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q11-S037	Cold desert (Bwk)	1	0	0	2	Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q11-S038	Hot steppe (Bsh)	1	0	0	2	Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q11-S039	Cold steppe (Bsk)	0	0	0	2	Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q11-S040	C: Temperate Climates	1	0	0	0	keine externe href-Fundstelle		
+TS-Q11-S041	Mediterranean (Csa/Csb/Csc)	1	0	0	2	Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q11-S042	Humid Subtropical (Cfa/Cwa)	1	0	0	2	Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q11-S043	Oceanic (Cfb/Cfc/Cwb/Cwc)	0	0	0	2	Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q11-S044	D: Continental Climates	1	0	0	0	keine externe href-Fundstelle		
+TS-Q11-S045	Humid Continental (Dsa/Dsb/Dwa/Dwb/Dfa/Dfb)	1	0	0	2	Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q11-S046	Subarctic (Dsc/Dsd/Dwc/Dwd/Dfc/Dfd)	0	0	0	2	Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q11-S047	E: Polar and Alpine Climates	1	0	0	0	keine externe href-Fundstelle		
+TS-Q11-S048	Tundra (ET)	1	0	0	2	Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q11-S049	Ice Cap (EF)	0	0	0	2	Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q11-S050	Biomes and Biogeographic Regions	1	0	0	5	Umfeld, Bild oder Sekundärverweis (5)		
+TS-Q11-S051	In Summary	0	0	0	0	keine externe href-Fundstelle		
+TS-Q11-S052	Notes	1	0	5	1	Typ oder Datenbezug offen (5) / Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q11-S053	Buy me a cup of tea (on Patreon)	0	0	0	1	Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q11-S054	Part VIc	1	0	0	0	keine externe href-Fundstelle		
+TS-Q11-S055	(leer)	0	0	0	0	keine externe href-Fundstelle		
+TS-Q12-S000	Vorspann / ohne Überschrift	31	0	0	1	Umfeld, Bild oder Sekundärverweis (1) / Bedienung oder Autorenentscheidung		
+TS-Q12-S001	Basics	0	0	0	0	keine externe href-Fundstelle / Bedienung oder Autorenentscheidung		
+TS-Q12-S002	Startup	2	0	0	1	Umfeld, Bild oder Sekundärverweis (1) / Bedienung oder Autorenentscheidung		
+TS-Q12-S003	Timescale	1	0	0	0	keine externe href-Fundstelle / Bedienung oder Autorenentscheidung		TS-007 TS-058
+TS-Q12-S004	Making your First Supercontinent	13	0	0	0	keine externe href-Fundstelle / Bedienung oder Autorenentscheidung		TS-008 TS-009 TS-010
+TS-Q12-S005	Saving the Project	0	0	0	0	keine externe href-Fundstelle / Bedienung oder Autorenentscheidung		
+TS-Q12-S006	Making and Moving Plates	0	0	0	0	keine externe href-Fundstelle / Bedienung oder Autorenentscheidung		TS-004 TS-013
+TS-Q12-S007	Making a Rift	6	0	0	0	keine externe href-Fundstelle / Bedienung oder Autorenentscheidung		TS-007 TS-010 TS-011 TS-027
+TS-Q12-S008	Splitting a Feature	6	0	0	0	keine externe href-Fundstelle / Bedienung oder Autorenentscheidung		TS-012 TS-024
+TS-Q12-S009	Making a Rotation File	3	0	0	1	Umfeld, Bild oder Sekundärverweis (1) / Bedienung oder Autorenentscheidung		TS-024
+TS-Q12-S010	Moving the Plates	6	0	0	0	keine externe href-Fundstelle / Bedienung oder Autorenentscheidung		TS-007 TS-019 TS-024
+TS-Q12-S011	Checking and Finalizing Plate Motion	5	0	0	0	keine externe href-Fundstelle / Bedienung oder Autorenentscheidung		TS-018 TS-024
+TS-Q12-S012	Making Flowlines	5	0	0	0	keine externe href-Fundstelle / Bedienung oder Autorenentscheidung		TS-024
+TS-Q12-S013	Adding Ocean Crust	4	0	0	0	keine externe href-Fundstelle / Bedienung oder Autorenentscheidung		TS-001 TS-007 TS-008
+TS-Q12-S014	Adding Subduction Zones and Island Arcs	7	0	0	0	keine externe href-Fundstelle / Bedienung oder Autorenentscheidung		TS-002 TS-003 TS-014 TS-015
+TS-Q12-S015	Complex Plate Interactions	0	0	0	0	keine externe href-Fundstelle / Bedienung oder Autorenentscheidung		TS-004 TS-013
+TS-Q12-S016	Importing Rasters	4	0	0	0	keine externe href-Fundstelle / Bedienung oder Autorenentscheidung		
+TS-Q12-S017	Splitting Comoving Plates	11	0	0	0	keine externe href-Fundstelle / Bedienung oder Autorenentscheidung		TS-004 TS-013
+TS-Q12-S018	Making a New Plate	6	0	0	0	keine externe href-Fundstelle / Bedienung oder Autorenentscheidung		TS-001 TS-004 TS-012
+TS-Q12-S019	Subducting Ocean Crust	5	0	0	0	keine externe href-Fundstelle / Bedienung oder Autorenentscheidung		TS-001 TS-002 TS-003 TS-016 TS-038
+TS-Q12-S020	Colliding Continents	8	0	0	0	keine externe href-Fundstelle / Bedienung oder Autorenentscheidung		TS-010 TS-014 TS-025 TS-041
+TS-Q12-S021	Splitting Plates After a Collision	2	0	0	0	keine externe href-Fundstelle / Bedienung oder Autorenentscheidung		TS-007 TS-010
+TS-Q12-S022	Marking Resulting Features	1	0	0	0	keine externe href-Fundstelle / Bedienung oder Autorenentscheidung		TS-005 TS-017 TS-038
+TS-Q12-S023	Adding Orogenies	7	0	0	0	keine externe href-Fundstelle / Bedienung oder Autorenentscheidung		TS-025 TS-026 TS-031 TS-041
+TS-Q12-S024	Adding LIPs	1	0	0	0	keine externe href-Fundstelle / Bedienung oder Autorenentscheidung		TS-027 TS-043
+TS-Q12-S025	Adding Hotspots	3	0	0	0	keine externe href-Fundstelle / Bedienung oder Autorenentscheidung		TS-043
+TS-Q12-S026	Adding Mid-Ocean Ridges and Plate Topologies	4	0	0	0	keine externe href-Fundstelle / Bedienung oder Autorenentscheidung		TS-001 TS-004 TS-022 TS-024
+TS-Q12-S027	Finishing and Exporting	0	0	0	0	keine externe href-Fundstelle / Bedienung oder Autorenentscheidung		
+TS-Q12-S028	Final Touches	1	0	0	0	keine externe href-Fundstelle / Bedienung oder Autorenentscheidung		
+TS-Q12-S029	Exporting Images	5	0	0	0	keine externe href-Fundstelle / Bedienung oder Autorenentscheidung		
+TS-Q12-S030	Buy me a cup of tea (on Patreon)	0	0	0	1	Umfeld, Bild oder Sekundärverweis (1) / Bedienung oder Autorenentscheidung		
+TS-Q13-S000	Vorspann / ohne Überschrift	17	0	1	1	Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q13-S001	Climate State	0	0	0	0	keine externe href-Fundstelle		
+TS-Q13-S002	Hotter	7	4	0	0	Nebenfrage offen (4)		
+TS-Q13-S003	Colder	5	0	0	0	keine externe href-Fundstelle		
+TS-Q13-S004	Rotation Rate	0	0	0	0	keine externe href-Fundstelle		
+TS-Q13-S005	Longer Day	5	1	0	0	Nebenfrage offen (1)		
+TS-Q13-S006	Shorter Day	5	0	0	0	keine externe href-Fundstelle		
+TS-Q13-S007	Seasonal Forcings	0	0	0	0	keine externe href-Fundstelle		
+TS-Q13-S008	No Obliquity or Eccentricity	3	0	0	1	Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q13-S009	High Eccentricity	6	0	0	0	keine externe href-Fundstelle		
+TS-Q13-S010	High Obliquity	13	1	0	0	Nebenfrage offen (1)		
+TS-Q13-S011	Less Water	7	0	0	0	keine externe href-Fundstelle		
+TS-Q13-S012	In Summary	0	0	0	0	keine externe href-Fundstelle		
+TS-Q13-S013	Notes	0	0	0	0	keine externe href-Fundstelle		
+TS-Q13-S014	Buy me a cup of tea (on Patreon)	1	0	0	1	Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q13-S015	Part VId	1	0	0	0	keine externe href-Fundstelle		
+TS-Q14-S000	Vorspann / ohne Überschrift	30	0	1	0	Typ oder Datenbezug offen (1)		
+TS-Q14-S001	Mechanisms of Tidal-Locked Climates	2	1	0	0	Nebenfrage offen (1)		
+TS-Q14-S002	Rotation	0	1	0	2	Nebenfrage offen (1) / Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q14-S003	Slow Rotators (rotation period >20 Earth days)	1	1	0	0	Nebenfrage offen (1)		
+TS-Q14-S004	Intermediate Rotators (5-20 days)	1	1	0	0	Nebenfrage offen (1)		
+TS-Q14-S005	Fast Rotators (<5 days)	1	0	0	0	keine externe href-Fundstelle		
+TS-Q14-S006	Ocean Currents	3	4	1	0	Nebenfrage offen (4) / Typ oder Datenbezug offen (1)		
+TS-Q14-S007	Other Forcings	0	0	0	0	keine externe href-Fundstelle		
+TS-Q14-S008	Obliquity	3	4	0	0	Nebenfrage offen (4)		
+TS-Q14-S009	Eccentricity	2	2	0	1	Nebenfrage offen (2) / Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q14-S010	Continental Drift	1	4	0	0	Nebenfrage offen (4)		
+TS-Q14-S011	Climate State and Stability	4	12	0	0	Nebenfrage offen (12)		
+TS-Q14-S012	Surface Conditions	0	0	0	0	keine externe href-Fundstelle		
+TS-Q14-S013	Winds	0	1	0	0	Nebenfrage offen (1)		
+TS-Q14-S014	Clouds	2	5	0	0	Nebenfrage offen (5)		
+TS-Q14-S015	Light and Shadow	1	0	0	0	keine externe href-Fundstelle		
+TS-Q14-S016	Example Worlds	1	0	0	0	keine externe href-Fundstelle		
+TS-Q14-S017	Slow Rotator (>20 Days)	15	1	0	0	Nebenfrage offen (1)		
+TS-Q14-S018	Intermediate Rotator (5-20 Days)	9	0	0	0	keine externe href-Fundstelle		
+TS-Q14-S019	Fast Rotator (<5 Days)	10	0	0	0	keine externe href-Fundstelle		
+TS-Q14-S020	Desert Worlds	2	3	0	0	Nebenfrage offen (3)		
+TS-Q14-S021	Other Synchronous Rotators	1	2	0	0	Nebenfrage offen (2)		
+TS-Q14-S022	2:1 Resonance	1	2	0	0	Nebenfrage offen (2)		
+TS-Q14-S023	3:2 Resonance	3	5	0	0	Nebenfrage offen (5)		
+TS-Q14-S024	Asynchronous Slow Rotators	2	6	0	0	Nebenfrage offen (6)		
+TS-Q14-S025	In Summary	0	0	0	0	keine externe href-Fundstelle		
+TS-Q14-S026	Notes	2	1	0	0	Nebenfrage offen (1)		
+TS-Q14-S027	Buy me a cup of tea (on Patreon)	0	0	0	1	Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q14-S028	Part VIIa	1	0	0	0	keine externe href-Fundstelle		
+TS-Q15-S000	Vorspann / ohne Überschrift	45	0	0	2	Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q15-S001	Tectonics	1	0	0	0	keine externe href-Fundstelle		
+TS-Q15-S002	Mountains	1	0	1	2	Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (2)		TS-031 TS-041
+TS-Q15-S003	Andean-Type Range	2	0	2	2	Typ oder Datenbezug offen (2) / Umfeld, Bild oder Sekundärverweis (2)		TS-016 TS-037
+TS-Q15-S004	Laramide-Type Range	2	0	0	0	keine externe href-Fundstelle		TS-017 TS-038
+TS-Q15-S005	Ural-Type Range	2	0	0	0	keine externe href-Fundstelle		TS-010 TS-025
+TS-Q15-S006	Himalayan-Type Range	2	0	0	2	Umfeld, Bild oder Sekundärverweis (2)		TS-041
+TS-Q15-S007	Foothills	0	0	0	2	Umfeld, Bild oder Sekundärverweis (2)		TS-025
+TS-Q15-S008	Fold-And-Thrust Belt	2	0	1	0	Typ oder Datenbezug offen (1)		TS-025 TS-041
+TS-Q15-S009	Basin and Range	2	0	0	1	Umfeld, Bild oder Sekundärverweis (1)		TS-005 TS-037
+TS-Q15-S010	Amorphous Mountains	1	0	0	0	keine externe href-Fundstelle		
+TS-Q15-S011	Island Orogenies	1	0	1	0	Typ oder Datenbezug offen (1)		TS-001 TS-014
+TS-Q15-S012	Trailing-Edge Island Arc	1	0	0	0	keine externe href-Fundstelle		TS-037
+TS-Q15-S013	Ocean Island Arc	0	0	0	0	keine externe href-Fundstelle		TS-002 TS-014
+TS-Q15-S014	Young Island Arc	1	0	0	0	keine externe href-Fundstelle		TS-002
+TS-Q15-S015	Intermediate Island Arc	1	0	0	0	keine externe href-Fundstelle		TS-014
+TS-Q15-S016	Mature Island Arc	1	0	0	0	keine externe href-Fundstelle		TS-014
+TS-Q15-S017	Other Tectonic Islands	0	0	0	0	keine externe href-Fundstelle		
+TS-Q15-S018	Microcontinents	0	0	0	2	Umfeld, Bild oder Sekundärverweis (2)		TS-007 TS-010
+TS-Q15-S019	Hotspot Islands	3	1	0	1	Nebenfrage offen (1) / Umfeld, Bild oder Sekundärverweis (1)		TS-043
+TS-Q15-S020	Ophiolite	0	0	0	0	keine externe href-Fundstelle		TS-002 TS-014
+TS-Q15-S021	Other Tectonic Features	0	0	0	0	keine externe href-Fundstelle		
+TS-Q15-S022	Continental Rift	3	0	1	0	Typ oder Datenbezug offen (1)		TS-007 TS-010 TS-027
+TS-Q15-S023	Fault	1	0	0	0	keine externe href-Fundstelle		TS-003 TS-053
+TS-Q15-S024	Fault-Block Terrain	0	0	0	0	keine externe href-Fundstelle		TS-003 TS-007
+TS-Q15-S025	Uplift	1	4	0	0	Befunde zu Einzelstellen	TS-027 TS-043 TS-028 TS-045	
+TS-Q15-S026	Impact Crater	2	0	1	4	Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (4)		
+TS-Q15-S027	Volcanic Terrain	0	0	0	0	keine externe href-Fundstelle		
+TS-Q15-S028	Volcanoes	0	0	0	2	Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q15-S029	Shield Volcano	1	0	1	2	Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q15-S030	Fissure Vent	1	0	1	4	Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (4)		TS-027
+TS-Q15-S031	Lava Dome	0	0	0	2	Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q15-S032	Stratovolcano	2	0	2	2	Typ oder Datenbezug offen (2) / Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q15-S033	Cinder Cone	0	0	0	2	Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q15-S034	Supervolcano	0	0	0	2	Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q15-S035	Large Igneous Province (LIP)	0	0	0	4	Umfeld, Bild oder Sekundärverweis (4)		TS-027 TS-043
+TS-Q15-S036	Other Volcanoes	1	0	1	3	Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (3)		
+TS-Q15-S037	Other Volcanic Features	0	0	0	0	keine externe href-Fundstelle		
+TS-Q15-S038	Lava Field	0	0	1	3	Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (3)		
+TS-Q15-S039	Volcanic Plug	0	0	0	2	Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q15-S040	Lava Tube	0	0	0	2	Umfeld, Bild oder Sekundärverweis (2)		TS-030
+TS-Q15-S041	Hot Spring	0	0	0	2	Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q15-S042	Regarding Gravity	1	6	0	0	Befunde zu Einzelstellen / Umfeld, Bild oder Sekundärverweis (1)	TS-030 TS-031	
+TS-Q15-S043	In Summary	0	0	0	0	keine externe href-Fundstelle		
+TS-Q15-S044	Notes	0	1	0	0	Befunde zu Einzelstellen	TS-031	
+TS-Q15-S045	Buy me a cup of tea (on Patreon)	0	0	0	1	Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q15-S046	Part VIIb	1	0	0	0	keine externe href-Fundstelle		
+TS-Q16-S000	Vorspann / ohne Überschrift	17	0	0	0	keine externe href-Fundstelle		
+TS-Q16-S001	The ExoPlaSim Model	2	4	1	1	Nebenfrage offen (4) / Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q16-S002	Installation	0	0	0	1	Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q16-S003	Installing Linux on a Partition	1	0	1	4	Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (4)		
+TS-Q16-S004	Installing Linux on a Virtual Machine	0	0	1	0	Typ oder Datenbezug offen (1)		
+TS-Q16-S005	Installing ExoPlaSim and Dependencies	0	0	0	0	keine externe href-Fundstelle		
+TS-Q16-S006	(leer)	2	0	0	1	Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q16-S007	Installing on Ubuntu via WSL2	0	0	2	0	Typ oder Datenbezug offen (2)		
+TS-Q16-S008	Configuring ExoPlaSim	0	0	1	1	Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q16-S009	Model Setup	0	0	0	0	keine externe href-Fundstelle		
+TS-Q16-S010	Star and Orbit	0	0	0	2	Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q16-S011	Rotation	0	0	0	0	keine externe href-Fundstelle		
+TS-Q16-S012	Tidal-Locked Planets	0	0	0	1	Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q16-S013	Planet	0	0	0	0	keine externe href-Fundstelle		
+TS-Q16-S014	Atmosphere	0	0	0	0	keine externe href-Fundstelle		
+TS-Q16-S015	Surface	0	0	0	0	keine externe href-Fundstelle		
+TS-Q16-S016	Regarding Timekeeping	1	0	0	0	keine externe href-Fundstelle		
+TS-Q16-S017	Importing Topography	10	0	0	2	Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q16-S018	Interpreting the Output	6	0	4	2	Typ oder Datenbezug offen (4) / Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q16-S019	The Koppen Zone Script	40	0	0	5	Umfeld, Bild oder Sekundärverweis (5)		
+TS-Q16-S020	Dialing in the Climate	5	0	0	0	keine externe href-Fundstelle		
+TS-Q16-S021	Advanced Use of ExoPlaSim	0	0	0	0	keine externe href-Fundstelle		
+TS-Q16-S022	Further Posprocessor Configuration	0	0	2	0	Typ oder Datenbezug offen (2)		
+TS-Q16-S023	Constructing Atmospheric Profiles	0	0	0	3	Umfeld, Bild oder Sekundärverweis (3)		
+TS-Q16-S024	Carbon-Silicate Cycling	1	1	1	0	Nebenfrage offen (1) / Typ oder Datenbezug offen (1)		
+TS-Q16-S025	Storm Climatology	0	0	0	0	keine externe href-Fundstelle		
+TS-Q16-S026	Detailed Stellar Spectrum	0	0	2	0	Typ oder Datenbezug offen (2)		
+TS-Q16-S027	Other Climate Models	0	0	0	0	keine externe href-Fundstelle		
+TS-Q16-S028	VPlanet	0	0	0	1	Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q16-S029	ROCKE-3D	0	0	1	0	Typ oder Datenbezug offen (1)		
+TS-Q16-S030	Isca	0	0	0	1	Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q16-S031	Oasis	0	0	1	0	Typ oder Datenbezug offen (1)		
+TS-Q16-S032	Script Templates	0	0	0	0	keine externe href-Fundstelle		
+TS-Q16-S033	Buy me a cup of tea (on Patreon)	0	0	0	1	Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q17-S000	Vorspann / ohne Überschrift	55	0	0	2	Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q17-S001	Types of Erosion	1	0	0	1	Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q17-S002	Fluvial	3	0	3	5	Typ oder Datenbezug offen (3) / Umfeld, Bild oder Sekundärverweis (5)		TS-028 TS-031 TS-033
+TS-Q17-S003	Dendritic Drainage	4	0	1	4	Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (4)		TS-028
+TS-Q17-S004	V-Shaped Valley	0	1	0	3	Befunde zu Einzelstellen / Umfeld, Bild oder Sekundärverweis (3)	TS-032	
+TS-Q17-S005	Canyon	1	0	1	0	Typ oder Datenbezug offen (1)		TS-028
+TS-Q17-S006	Badlands	0	0	0	2	Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q17-S007	Intermittent River	0	0	0	2	Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q17-S008	Waterfall	1	0	0	3	Umfeld, Bild oder Sekundärverweis (3)		
+TS-Q17-S009	Braided River	0	0	0	2	Umfeld, Bild oder Sekundärverweis (2)		TS-033
+TS-Q17-S010	Alluvial Fan	2	0	1	1	Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q17-S011	Meandering River	0	1	0	4	Befunde zu Einzelstellen / Umfeld, Bild oder Sekundärverweis (4)	TS-033	
+TS-Q17-S012	River Island	0	0	0	2	Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q17-S013	Floodplain	1	0	1	2	Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (2)		TS-033
+TS-Q17-S014	Lake	0	0	0	3	Umfeld, Bild oder Sekundärverweis (3)		TS-050
+TS-Q17-S015	Wetlands	0	0	0	4	Umfeld, Bild oder Sekundärverweis (4)		
+TS-Q17-S016	Karst	0	0	0	4	Umfeld, Bild oder Sekundärverweis (4)		
+TS-Q17-S017	Cave	1	0	0	2	Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q17-S018	Glacial	1	1	0	2	Befunde zu Einzelstellen / Umfeld, Bild oder Sekundärverweis (2)	TS-034	
+TS-Q17-S019	Mountain Glacier	1	0	0	7	Umfeld, Bild oder Sekundärverweis (7)		TS-045 TS-050
+TS-Q17-S020	Continental Glacier	0	0	0	6	Umfeld, Bild oder Sekundärverweis (6)		TS-034 TS-045
+TS-Q17-S021	Ice Shelf	0	0	0	2	Umfeld, Bild oder Sekundärverweis (2)		TS-034
+TS-Q17-S022	U-Shaped Valley	1	0	0	11	Umfeld, Bild oder Sekundärverweis (11)		
+TS-Q17-S023	Fjord	0	0	0	2	Umfeld, Bild oder Sekundärverweis (2)		TS-034
+TS-Q17-S024	Moraine	0	0	0	4	Umfeld, Bild oder Sekundärverweis (4)		
+TS-Q17-S025	Outwash Plain	3	0	1	14	Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (14)		
+TS-Q17-S026	Glacial Lake	0	0	0	4	Umfeld, Bild oder Sekundärverweis (4)		
+TS-Q17-S027	Eolian	0	0	0	3	Umfeld, Bild oder Sekundärverweis (3)		
+TS-Q17-S028	Endorheic Basin	0	0	0	6	Umfeld, Bild oder Sekundärverweis (6)		TS-050
+TS-Q17-S029	Dry Lakebed	0	0	0	4	Umfeld, Bild oder Sekundärverweis (4)		TS-050
+TS-Q17-S030	Dune	2	3	1	11	Befunde zu Einzelstellen / Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (13)	TS-035	
+TS-Q17-S031	Ventifact	0	0	0	4	Umfeld, Bild oder Sekundärverweis (4)		
+TS-Q17-S032	Oasis	0	0	0	2	Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q17-S033	Coastal	10	0	2	8	Typ oder Datenbezug offen (2) / Umfeld, Bild oder Sekundärverweis (8)		
+TS-Q17-S034	Sea Cliff	0	0	0	10	Umfeld, Bild oder Sekundärverweis (10)		
+TS-Q17-S035	Wave-Cut Platform	0	0	0	4	Umfeld, Bild oder Sekundärverweis (4)		
+TS-Q17-S036	Beach	1	0	1	6	Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (6)		
+TS-Q17-S037	Barrier Island	1	0	1	2	Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q17-S038	Lagoon	0	0	1	3	Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (3)		
+TS-Q17-S039	Estuary	0	0	0	0	keine externe href-Fundstelle		TS-036
+TS-Q17-S040	Ria	0	0	0	2	Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q17-S041	River Delta	4	1	0	6	Befunde zu Einzelstellen / Umfeld, Bild oder Sekundärverweis (6)	TS-036	
+TS-Q17-S042	Reef	1	1	0	4	Befunde zu Einzelstellen / Umfeld, Bild oder Sekundärverweis (4)	TS-062	
+TS-Q17-S043	Atoll	0	0	0	4	Umfeld, Bild oder Sekundärverweis (4)		
+TS-Q17-S044	Submarine Terrain	1	0	1	2	Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q17-S045	Continental Margin	0	0	0	2	Umfeld, Bild oder Sekundärverweis (2)		TS-003
+TS-Q17-S046	Submarine Canyon	0	0	0	2	Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q17-S047	Abyssal Fan	1	0	0	1	Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q17-S048	Abyssal Plain	1	1	0	2	Befunde zu Einzelstellen / Umfeld, Bild oder Sekundärverweis (2)	TS-044	
+TS-Q17-S049	Mid-Ocean Ridge	1	0	0	4	Umfeld, Bild oder Sekundärverweis (4)		TS-022
+TS-Q17-S050	Seamount	1	2	0	2	Umfeld, Bild oder Sekundärverweis (4)		
+TS-Q17-S051	Submarine Plateau	0	0	0	4	Umfeld, Bild oder Sekundärverweis (4)		
+TS-Q17-S052	Ocean Trench	0	0	0	2	Umfeld, Bild oder Sekundärverweis (2)		TS-003 TS-014 TS-037
+TS-Q17-S053	In Summary	0	0	0	0	keine externe href-Fundstelle		
+TS-Q17-S054	Notes	0	0	1	2	Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q17-S055	Buy me a cup of tea (on Patreon)	0	0	0	1	Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q17-S056	(leer)	0	0	0	0	keine externe href-Fundstelle		
+TS-Q17-S057	Part VIIc	1	0	0	0	keine externe href-Fundstelle		
+TS-Q18-S000	Vorspann / ohne Überschrift	21	0	1	1	Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q18-S001	Baseline (15 °C)	8	1	1	1	Nebenfrage offen (1) / Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q18-S002	Hot Worlds	0	0	0	0	keine externe href-Fundstelle		
+TS-Q18-S003	20 °C	4	0	0	0	keine externe href-Fundstelle		
+TS-Q18-S004	25 °C	5	0	0	0	keine externe href-Fundstelle		
+TS-Q18-S005	30 °C	5	0	0	0	keine externe href-Fundstelle		
+TS-Q18-S006	40 °C	4	0	0	0	keine externe href-Fundstelle		
+TS-Q18-S007	50 °C	3	0	0	0	keine externe href-Fundstelle		
+TS-Q18-S008	60 °C	5	0	0	0	keine externe href-Fundstelle		
+TS-Q18-S009	Cold Worlds	0	0	0	0	keine externe href-Fundstelle		
+TS-Q18-S010	10 °C	5	0	0	2	Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q18-S011	5 °C	4	0	0	0	keine externe href-Fundstelle		
+TS-Q18-S012	0 °C	3	0	0	0	keine externe href-Fundstelle		
+TS-Q18-S013	-10 °C	3	0	0	0	keine externe href-Fundstelle		
+TS-Q18-S014	-18 °C	6	0	0	0	keine externe href-Fundstelle		
+TS-Q18-S015	-60 °C	4	0	0	0	keine externe href-Fundstelle		
+TS-Q18-S016	Buy me a cup of tea (on Patreon)	0	0	0	1	Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q18-S017	Next Exploration: Obliquity	1	0	0	0	keine externe href-Fundstelle		
+TS-Q19-S000	Vorspann / ohne Überschrift	3	0	1	2	Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q20-S000	Vorspann / ohne Überschrift	26	0	0	0	keine externe href-Fundstelle		
+TS-Q20-S001	Lower Tilt	0	0	0	0	keine externe href-Fundstelle		
+TS-Q20-S002	15°	5	0	0	0	keine externe href-Fundstelle		
+TS-Q20-S003	5°	3	0	0	0	keine externe href-Fundstelle		
+TS-Q20-S004	0°	7	0	0	0	keine externe href-Fundstelle		
+TS-Q20-S005	Higher Tilt	0	0	0	0	keine externe href-Fundstelle		
+TS-Q20-S006	30°	5	0	0	0	keine externe href-Fundstelle		
+TS-Q20-S007	35°	4	0	0	0	keine externe href-Fundstelle		
+TS-Q20-S008	40°	4	0	0	0	keine externe href-Fundstelle		
+TS-Q20-S009	45°	8	0	0	0	keine externe href-Fundstelle		
+TS-Q20-S010	60°	5	0	0	0	keine externe href-Fundstelle		
+TS-Q20-S011	75°	3	0	0	0	keine externe href-Fundstelle		
+TS-Q20-S012	90°	0	0	0	0	keine externe href-Fundstelle		
+TS-Q20-S013	15 °C	7	0	0	0	keine externe href-Fundstelle		
+TS-Q20-S014	-5 °C	7	0	0	0	keine externe href-Fundstelle		
+TS-Q20-S015	-28 °C	4	1	0	0	Nebenfrage offen (1)		
+TS-Q20-S016	Buy me a cup of tea (on Patreon)	0	0	0	1	Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q20-S017	Next Exploration: Day Length	1	0	0	0	keine externe href-Fundstelle		
+TS-Q21-S000	Vorspann / ohne Überschrift	1	1	0	0	Nebenfrage offen (1)		
+TS-Q21-S001	Using Starpasta	0	2	0	1	Nebenfrage offen (2) / Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q21-S002	Stellar Evolution	3	0	0	3	Umfeld, Bild oder Sekundärverweis (3)		
+TS-Q21-S003	Buy me a cup of tea (on Patreon)	0	0	0	1	Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q22-S000	Vorspann / ohne Überschrift	25	0	0	0	keine externe href-Fundstelle		
+TS-Q22-S001	Step 1: Preparing Maps	6	0	0	0	keine externe href-Fundstelle		
+TS-Q22-S002	Reprojecting Maps	7	0	1	2	Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q22-S003	Reassembling the world map	3	0	1	1	Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (1)		TS-034 TS-047
+TS-Q22-S004	Step 2: Interpreting the Tectonic History	10	2	0	3	Befunde zu Einzelstellen / Umfeld, Bild oder Sekundärverweis (3)	TS-025	TS-005 TS-026 TS-028 TS-041
+TS-Q22-S005	Step 3: Seeding Terrain	6	0	0	3	Umfeld, Bild oder Sekundärverweis (3)		TS-031 TS-047
+TS-Q22-S006	First Sketch	11	0	0	0	keine externe href-Fundstelle		TS-025 TS-047
+TS-Q22-S007	Smoothing and Noising	6	0	0	1	Umfeld, Bild oder Sekundärverweis (1)		TS-030 TS-047
+TS-Q22-S008	Step 4: Simulating Erosion	0	0	0	3	Umfeld, Bild oder Sekundärverweis (3)		TS-028 TS-031 TS-033
+TS-Q22-S009	Option A: Wilbur	0	0	1	3	Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (3)		
+TS-Q22-S010	Wilbur Basics	10	0	0	0	keine externe href-Fundstelle		
+TS-Q22-S011	Automated Wilbur	3	0	1	1	Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q22-S012	Wilbur Outputs	5	0	0	1	Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q22-S013	Wilbur Extras	0	0	0	0	keine externe href-Fundstelle		
+TS-Q22-S014	Speed	0	0	0	0	keine externe href-Fundstelle		
+TS-Q22-S015	Scale	2	0	0	0	keine externe href-Fundstelle		TS-030 TS-031 TS-047
+TS-Q22-S016	Endorheic Basins.	1	0	0	0	keine externe href-Fundstelle		TS-050
+TS-Q22-S017	Lakes	1	0	0	0	keine externe href-Fundstelle		TS-049 TS-050
+TS-Q22-S018	Glacial	1	0	0	0	keine externe href-Fundstelle		TS-034 TS-045
+TS-Q22-S019	Option B: gospl	0	0	0	1	Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q22-S020	Installing gospl	1	0	0	2	Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q22-S021	Windows	0	0	1	4	Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (4)		
+TS-Q22-S022	OpenSUSE	0	0	0	1	Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q22-S023	Preparing gospl Inputs	1	0	2	4	Typ oder Datenbezug offen (2) / Umfeld, Bild oder Sekundärverweis (4)		TS-029
+TS-Q22-S024	Using gospl	11	0	1	1	Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (1)		TS-028 TS-029
+TS-Q22-S025	gospl Extras	3	1	0	0	Befunde zu Einzelstellen	TS-029	
+TS-Q22-S026	Step 5: Postprocessing	0	0	0	1	Umfeld, Bild oder Sekundärverweis (1)		TS-036
+TS-Q22-S027	Notes	0	0	0	1	Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q22-S028	Buy me a cup of tea (on Patreon)	1	0	0	1	Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q23-S000	Vorspann / ohne Überschrift	2	0	1	1	Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q23-S001	Buy me a cup of tea (on Patreon)	0	0	0	1	Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q24-S000	Vorspann / ohne Überschrift	23	0	1	2	Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q24-S001	Shorter Days	0	0	0	0	keine externe href-Fundstelle		
+TS-Q24-S002	1/2 (12 hours)	6	0	0	0	keine externe href-Fundstelle		
+TS-Q24-S003	1/4 (6 hours)	9	0	0	0	keine externe href-Fundstelle		
+TS-Q24-S004	1/8 (3 hours)	10	0	0	0	keine externe href-Fundstelle		
+TS-Q24-S005	Longer Days	0	0	0	0	keine externe href-Fundstelle		
+TS-Q24-S006	2 (48 hours)	7	0	0	0	keine externe href-Fundstelle		
+TS-Q24-S007	5 (120 hours)	6	0	0	0	keine externe href-Fundstelle		
+TS-Q24-S008	10 (240 hours)	8	0	0	0	keine externe href-Fundstelle		
+TS-Q24-S009	30 (720 hours)	16	0	0	0	keine externe href-Fundstelle		
+TS-Q24-S010	Notes	2	1	1	0	Nebenfrage offen (1) / Typ oder Datenbezug offen (1)		
+TS-Q24-S011	Buy me a cup of tea (on Patreon)	0	0	0	1	Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q24-S012	Next Exploration: Eccentricity	1	0	0	0	keine externe href-Fundstelle		
+TS-Q25-S000	Vorspann / ohne Überschrift	8	1	0	1	Nebenfrage offen (1) / Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q25-S001	Buy me a cup of tea (on Patreon)	0	0	0	1	Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q26-S000	Vorspann / ohne Überschrift	1	3	1	0	Nebenfrage offen (3) / Typ oder Datenbezug offen (1)		
+TS-Q26-S001	530 Ma (Fortunian, early Cambrian)	1	0	0	0	keine externe href-Fundstelle		
+TS-Q26-S002	440 Ma (Aeronian, early Silurian)	1	0	0	0	keine externe href-Fundstelle		
+TS-Q26-S003	390 Ma (Eifelian, mid Devonian)	1	0	0	0	keine externe href-Fundstelle		
+TS-Q26-S004	310 Ma (Moscovian, late Carboniferous)	1	0	0	0	keine externe href-Fundstelle		
+TS-Q26-S005	250 Ma (Olenekian, early Triassic)	1	0	0	0	keine externe href-Fundstelle		
+TS-Q26-S006	170 Ma (Bajocian, mid Jurassic)	1	0	0	0	keine externe href-Fundstelle		
+TS-Q26-S007	80 Ma (Campanian, late Cretaceous)	1	0	0	0	keine externe href-Fundstelle		
+TS-Q26-S008	40 Ma (Bartonian, Eocene, mid Paleogene)	1	0	0	0	keine externe href-Fundstelle		
+TS-Q26-S009	Recent (Meghalayan, Holocene, late Quaternary)	1	0	0	0	keine externe href-Fundstelle		
+TS-Q26-S010	Buy me a cup of tea (on Patreon)	0	0	0	1	Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q27-S000	Vorspann / ohne Überschrift	7	0	0	0	keine externe href-Fundstelle		
+TS-Q27-S001	Buy me a cup of tea (on Patreon)	0	0	0	1	Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q28-S000	Vorspann / ohne Überschrift	12	1	1	2	Nebenfrage offen (1) / Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q28-S001	0.1	5	0	0	0	keine externe href-Fundstelle		
+TS-Q28-S002	0.2	5	0	0	0	keine externe href-Fundstelle		
+TS-Q28-S003	0.3	4	0	0	0	keine externe href-Fundstelle		
+TS-Q28-S004	0.4	11	0	0	0	keine externe href-Fundstelle		
+TS-Q28-S005	0.5	5	0	0	0	keine externe href-Fundstelle		
+TS-Q28-S006	0.6	6	0	0	0	keine externe href-Fundstelle		
+TS-Q28-S007	Buy me a cup of tea (on Patreon)	1	0	0	1	Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q29-S000	Vorspann / ohne Überschrift	4	5	1	1	Nebenfrage offen (5) / Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q30-S000	Vorspann / ohne Überschrift	12	26	2	4	ferner Kontext offen (26) / Typ oder Datenbezug offen (2) / Umfeld, Bild oder Sekundärverweis (4)		
+TS-Q30-S001	Tidal-Locked Moons	1	1	0	3	ferner Kontext offen (1) / Umfeld, Bild oder Sekundärverweis (3)		
+TS-Q30-S002	Polar Orientation	2	2	0	0	ferner Kontext offen (2)		
+TS-Q30-S003	Tidal-Locking Limits	5	4	0	0	ferner Kontext offen (4)		
+TS-Q30-S004	Maybe Planets Won't Tidal-Lock	2	11	0	0	ferner Kontext offen (11)		
+TS-Q30-S005	Buy me a cup of tea (on Patreon)	0	0	0	1	Umfeld, Bild oder Sekundärverweis (1) / Nummernregister separat in Literatur.tsv		
+TS-Q31-S000	Vorspann / ohne Überschrift	22	1	0	2	Nebenfrage offen (1) / Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q31-S001	Buy me a cup of tea (on Patreon)	0	0	0	1	Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q32-S000	Vorspann / ohne Überschrift	4	0	3	0	Typ oder Datenbezug offen (3)		
+TS-Q32-S001	“The Climates of Earth’s Next Supercontinent: Effects of Tectonics, Rotation Rate, and Insolation”	0	0	0	0	keine externe href-Fundstelle / Studienlink im Folgeabschnitt		TS-047
+TS-Q32-S002	Way et al. 2021	15	4	1	0	Befunde zu Einzelstellen / Typ oder Datenbezug offen (1)	TS-047 TS-008 TS-048	
+TS-Q32-S003	Buy me a cup of tea (on Patreon)	0	0	0	1	Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q32-S004	(leer)	0	0	0	0	keine externe href-Fundstelle		
+TS-Q33-S000	Vorspann / ohne Überschrift	2	6	0	0	Nebenfrage offen (6)		
+TS-Q33-S001	"""3D Simulations of the Early Martian Hydrological Cycle Mediated by a H2-CO2 Greenhouse"""	0	0	0	0	keine externe href-Fundstelle / Studienlink im Folgeabschnitt		TS-050
+TS-Q33-S002	Guzewich et al. 2021	6	3	1	0	Befunde zu Einzelstellen / Nebenfrage offen (2) / Typ oder Datenbezug offen (1)	TS-050	
+TS-Q33-S003	“Circumpolar Ocean Stability on Mars 3 Gy ago”	0	0	0	0	keine externe href-Fundstelle / Studienlink im Folgeabschnitt		TS-050
+TS-Q33-S004	Schmidt et al. 2022	13	6	0	0	Befunde zu Einzelstellen / Nebenfrage offen (5)	TS-050	
+TS-Q33-S005	Buy me a cup of tea (on Patreon)	0	0	0	1	Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q34-S000	Vorspann / ohne Überschrift	16	0	0	0	keine externe href-Fundstelle		
+TS-Q34-S001	Biomes and Climate Classification	0	0	2	2	Typ oder Datenbezug offen (2) / Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q34-S002	Köppen-Geiger Climate Zones	2	0	1	1	Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q34-S003	Köppen-Trewartha Climate Zones	2	3	0	0	Nebenfrage offen (3)		
+TS-Q34-S004	FAO Global Ecological Zones	1	0	1	0	Typ oder Datenbezug offen (1)		
+TS-Q34-S005	Paleoclimate Modified Köppen	2	2	0	0	Nebenfrage offen (2)		
+TS-Q34-S006	Algorithmic Köppen-like Climate Zones	1	2	0	1	Nebenfrage offen (2) / Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q34-S007	Thornthwaite	4	2	0	3	Nebenfrage offen (2) / Umfeld, Bild oder Sekundärverweis (3)		
+TS-Q34-S008	Holdridge Life Zones	4	3	0	1	Nebenfrage offen (3) / Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q34-S009	Whittaker Biomes	0	0	0	0	keine externe href-Fundstelle		
+TS-Q34-S010	(leer)	3	2	1	0	Nebenfrage offen (2) / Typ oder Datenbezug offen (1)		
+TS-Q34-S011	Two-Parameter Köppen-Alike	3	0	0	0	keine externe href-Fundstelle		
+TS-Q34-S012	IPCC Climate Zones	2	1	1	0	Nebenfrage offen (1) / Typ oder Datenbezug offen (1)		
+TS-Q34-S013	World Climate Domains	0	0	0	0	keine externe href-Fundstelle		
+TS-Q34-S014	(leer)	2	1	0	0	Nebenfrage offen (1)		
+TS-Q34-S015	Worldwide Bioclimactic Classification System	1	2	0	0	Nebenfrage offen (2)		
+TS-Q34-S016	Woodward Vegetation Types	0	0	0	0	keine externe href-Fundstelle		
+TS-Q34-S017	(leer)	0	0	0	0	keine externe href-Fundstelle		
+TS-Q34-S018	(leer)	2	2	0	0	Nebenfrage offen (2)		
+TS-Q34-S019	(leer)	0	0	0	0	keine externe href-Fundstelle		
+TS-Q34-S020	Prentice et al. BIOME1 Model	2	2	1	0	Nebenfrage offen (2) / Typ oder Datenbezug offen (1)		
+TS-Q34-S021	Next Steps	0	0	0	0	keine externe href-Fundstelle		
+TS-Q34-S022	Buy me a cup of tea (on Patreon)	0	0	0	1	Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q35-S000	Vorspann / ohne Überschrift	5	0	0	7	Umfeld, Bild oder Sekundärverweis (7)		
+TS-Q35-S001	Buy me a cup of tea (on Patreon)	0	0	0	1	Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q36-S000	Vorspann / ohne Überschrift	24	0	0	0	keine externe href-Fundstelle		
+TS-Q36-S001	koppenpasta 2.0	3	3	0	1	Nebenfrage offen (3) / Umfeld, Bild oder Sekundärverweis (1) / Textspur Prentice offen		
+TS-Q36-S002	Goals and Reference Data	3	7	2	0	Nebenfrage offen (7) / Typ oder Datenbezug offen (2) / Textspur Prentice offen		
+TS-Q36-S003	Constructing the Pasta Bioclimate System	0	0	0	0	keine externe href-Fundstelle		
+TS-Q36-S004	Tropical and Cold Forests	4	3	0	0	Nebenfrage offen (3)		
+TS-Q36-S005	Arid and Semiarid Climates	4	1	0	0	Nebenfrage offen (1) / Textspur Prentice offen		
+TS-Q36-S006	Mediterranean and Pluvial Climates	2	0	0	0	keine externe href-Fundstelle		
+TS-Q36-S007	Quasitropical and Dark Climates	1	0	0	0	keine externe href-Fundstelle		
+TS-Q36-S008	Hot Climates	4	5	0	0	Nebenfrage offen (5)		
+TS-Q36-S009	Extraseasonal Climates	1	0	0	0	keine externe href-Fundstelle		
+TS-Q36-S010	Oceans	2	1	0	0	Nebenfrage offen (1)		
+TS-Q36-S011	Climate Parameters	0	0	0	0	keine externe href-Fundstelle		
+TS-Q36-S012	Minimum Temperature (MinT)	0	0	0	0	keine externe href-Fundstelle / Textspur Prentice offen		
+TS-Q36-S013	Maximum Temperature (MaxT)	0	0	0	1	Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q36-S014	Growing Season (GDD, GDDz, GDDl)	5	5	0	0	Nebenfrage offen (5) / Textspur Prentice offen		
+TS-Q36-S015	Growth Interruption (GInt)	1	0	0	0	keine externe href-Fundstelle		
+TS-Q36-S016	Aridity (Ar, GAr)	0	2	0	0	Nebenfrage offen (2) / Textspur Prentice offen		
+TS-Q36-S017	Growth Supply (GrS)	0	0	0	0	keine externe href-Fundstelle		
+TS-Q36-S018	Evaporation Ratio (Evr)	0	0	0	0	keine externe href-Fundstelle		
+TS-Q36-S019	Ice Cover (MinIce)	0	0	0	0	keine externe href-Fundstelle		
+TS-Q36-S020	The Pasta Bioclimate System	4	0	1	0	Typ oder Datenbezug offen (1)		
+TS-Q36-S021	Unproxied Koppen-Geiger	1	0	0	1	Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q36-S022	Buy me a cup of tea (on Patreon)	0	0	0	1	Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q37-S000	Vorspann / ohne Überschrift	13	6	3	4	Nebenfrage offen (6) / Typ oder Datenbezug offen (3) / Umfeld, Bild oder Sekundärverweis (4)		
+TS-Q37-S001	Buy me a cup of tea (on Patreon)	0	0	0	1	Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q37-S002	(leer)	0	0	0	0	keine externe href-Fundstelle		
+TS-Q38-S000	Vorspann / ohne Überschrift	24	0	0	0	keine externe href-Fundstelle		
+TS-Q38-S001	koppenpasta Tweaks	3	0	0	1	Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q38-S002	The Pasta Bioclimate System on Earth	0	0	0	0	keine externe href-Fundstelle		
+TS-Q38-S003	North America	1	0	3	4	Typ oder Datenbezug offen (3) / Umfeld, Bild oder Sekundärverweis (4)		
+TS-Q38-S004	Europe	1	0	0	3	Umfeld, Bild oder Sekundärverweis (3)		
+TS-Q38-S005	South America	1	0	3	8	Typ oder Datenbezug offen (3) / Umfeld, Bild oder Sekundärverweis (8)		
+TS-Q38-S006	Africa	1	0	3	2	Typ oder Datenbezug offen (3) / Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q38-S007	Asia	1	0	4	3	Typ oder Datenbezug offen (4) / Umfeld, Bild oder Sekundärverweis (3)		
+TS-Q38-S008	Australia	1	0	2	0	Typ oder Datenbezug offen (2)		
+TS-Q38-S009	Modelled Earth	2	0	0	0	keine externe href-Fundstelle		
+TS-Q38-S010	Climate Re-Explorations	0	0	0	0	keine externe href-Fundstelle		
+TS-Q38-S011	Temperature	1	0	0	0	keine externe href-Fundstelle		
+TS-Q38-S012	Hotter climates	4	0	0	0	keine externe href-Fundstelle		
+TS-Q38-S013	Colder climates	3	0	0	0	keine externe href-Fundstelle		
+TS-Q38-S014	Obliquity	1	0	0	0	keine externe href-Fundstelle		
+TS-Q38-S015	Lower Tilt	2	0	0	0	keine externe href-Fundstelle		
+TS-Q38-S016	Higher Tilt	6	0	0	0	keine externe href-Fundstelle		
+TS-Q38-S017	Day Length	1	0	0	0	keine externe href-Fundstelle		
+TS-Q38-S018	Shorter Days	3	0	0	0	keine externe href-Fundstelle		
+TS-Q38-S019	Longer Days	4	0	0	0	keine externe href-Fundstelle		
+TS-Q38-S020	Eccentricity	5	0	0	0	keine externe href-Fundstelle		
+TS-Q38-S021	Tidal-Locked Earth	2	0	0	0	keine externe href-Fundstelle		
+TS-Q38-S022	Teacup Ae	2	0	1	2	Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q38-S023	Buy me a cup of tea (on Patreon; and join the Discord!)	0	0	0	1	Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q39-S000	Vorspann / ohne Überschrift	22	0	0	3	Umfeld, Bild oder Sekundärverweis (3)		
+TS-Q39-S001	23.5° Obliquity	0	1	0	0	Nebenfrage offen (1)		
+TS-Q39-S002	0.1 Eccentricity	4	0	0	0	keine externe href-Fundstelle		
+TS-Q39-S003	0.3 Eccentricity	6	0	0	0	keine externe href-Fundstelle		
+TS-Q39-S004	0.5 Eccentricity	5	0	0	0	keine externe href-Fundstelle		
+TS-Q39-S005	45° Obliquity	0	0	0	0	keine externe href-Fundstelle		
+TS-Q39-S006	0.1 Eccentricity	4	0	0	0	keine externe href-Fundstelle		
+TS-Q39-S007	0.3 Eccentricity	6	0	0	0	keine externe href-Fundstelle		
+TS-Q39-S008	0.5 Eccentricity	5	0	0	0	keine externe href-Fundstelle		
+TS-Q39-S009	90° Obliquity	1	0	0	0	keine externe href-Fundstelle		
+TS-Q39-S010	0.1 Eccentricity	4	0	0	0	keine externe href-Fundstelle		
+TS-Q39-S011	0.3 Eccentricity	6	0	0	0	keine externe href-Fundstelle		
+TS-Q39-S012	0.5 Eccentricity	7	0	0	0	keine externe href-Fundstelle		
+TS-Q39-S013	Buy me a cup of tea (on Patreon—and join the Discord!)	1	0	0	1	Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q40-S000	Vorspann / ohne Überschrift	0	0	1	0	Typ oder Datenbezug offen (1)		
+TS-Q41-S000	Vorspann / ohne Überschrift	20	9	1	0	Befunde zu Einzelstellen / Nebenfrage offen (4) / Typ oder Datenbezug offen (1)	TS-047 TS-050	
+TS-Q41-S001	Buy me a cup of tea (on Patreon—and join the Discord!)	1	0	1	5	Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (5)		
+TS-Q42-S000	Vorspann / ohne Überschrift	9	1	1	2	Nebenfrage offen (1) / Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q42-S001	Eclipses	6	0	0	2	Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q42-S002	Reflected Light	5	1	0	1	Nebenfrage offen (1) / Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q42-S003	Julia	5	0	0	1	Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q42-S004	Velos	4	0	0	1	Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q42-S005	Lesur	3	0	0	0	keine externe href-Fundstelle		
+TS-Q42-S006	Geminar	6	0	0	0	keine externe href-Fundstelle		
+TS-Q42-S007	Buy me a cup of tea (on Patreon—and join the Discord!)	0	0	0	1	Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q43-S000	Vorspann / ohne Überschrift	13	1	0	0	Nebenfrage offen (1)		
+TS-Q43-S001	Higher Pressure	0	0	0	0	keine externe href-Fundstelle		
+TS-Q43-S002	2 bar	4	0	0	1	Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q43-S003	4 bar	4	1	0	0	Nebenfrage offen (1)		
+TS-Q43-S004	10 bar	4	0	0	0	keine externe href-Fundstelle		
+TS-Q43-S005	Lower Pressure	0	0	0	0	keine externe href-Fundstelle		
+TS-Q43-S006	0.5 bar	4	0	0	0	keine externe href-Fundstelle		
+TS-Q43-S007	0.25 bar	5	0	0	0	keine externe href-Fundstelle		
+TS-Q43-S008	0.1 bar	7	2	0	0	Nebenfrage offen (2)		
+TS-Q43-S009	Buy me a cup of tea (on Patreon—and join the Discord!)	0	0	0	1	Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q43-S010	Next Exploration: Planet Size	1	0	0	0	keine externe href-Fundstelle		
+TS-Q44-S000	Vorspann / ohne Überschrift	7	0	1	0	Typ oder Datenbezug offen (1)		
+TS-Q44-S001	Cool Mars	7	0	1	0	Typ oder Datenbezug offen (1)		
+TS-Q44-S002	Temperate Mars	6	0	0	0	keine externe href-Fundstelle		
+TS-Q44-S003	Hot Mars	5	0	0	0	keine externe href-Fundstelle		
+TS-Q44-S004	Buy me a cup of tea (on Patreon—and join the Discord!)	0	0	0	1	Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q45-S000	Vorspann / ohne Überschrift	70	0	0	0	keine externe href-Fundstelle		
+TS-Q45-S001	Image Editors and Types	0	0	3	3	Typ oder Datenbezug offen (3) / Umfeld, Bild oder Sekundärverweis (3)		
+TS-Q45-S002	Graphics Type	0	0	1	0	Typ oder Datenbezug offen (1)		
+TS-Q45-S003	Color Mode and Image Compression	1	0	0	1	Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q45-S004	Antialiasing and Interpolation	3	0	0	0	keine externe href-Fundstelle		
+TS-Q45-S005	Map Projection	8	1	6	5	Nebenfrage offen (1) / Typ oder Datenbezug offen (6) / Umfeld, Bild oder Sekundärverweis (5)		
+TS-Q45-S006	Aspect	5	0	0	0	keine externe href-Fundstelle		
+TS-Q45-S007	Projection Software	0	0	10	7	Typ oder Datenbezug offen (10) / Umfeld, Bild oder Sekundärverweis (7)		
+TS-Q45-S008	Cylindrical	1	0	0	0	keine externe href-Fundstelle		
+TS-Q45-S009	Equirectangular	2	0	0	0	keine externe href-Fundstelle		
+TS-Q45-S010	Cylindrical Equal-Area	2	0	0	0	keine externe href-Fundstelle		
+TS-Q45-S011	Mercator	1	0	0	0	keine externe href-Fundstelle		
+TS-Q45-S012	Miller	1	0	0	0	keine externe href-Fundstelle		
+TS-Q45-S013	Gall Stereographic	1	0	0	0	keine externe href-Fundstelle		
+TS-Q45-S014	Pseudocylindrical	2	0	0	0	keine externe href-Fundstelle		
+TS-Q45-S015	Sinusoidal	1	0	0	0	keine externe href-Fundstelle		
+TS-Q45-S016	Mollweide	1	0	0	0	keine externe href-Fundstelle		
+TS-Q45-S017	Eckert IV	2	0	0	0	keine externe href-Fundstelle		
+TS-Q45-S018	Equal Earth	1	0	0	0	keine externe href-Fundstelle		
+TS-Q45-S019	Tobler Hyperelliptical	1	0	0	0	keine externe href-Fundstelle		
+TS-Q45-S020	Robinson	1	1	0	0	Nebenfrage offen (1)		
+TS-Q45-S021	Kavrayskiy VII	1	0	0	0	keine externe href-Fundstelle		
+TS-Q45-S022	Natural Earth	2	0	0	0	keine externe href-Fundstelle		
+TS-Q45-S023	Ortelius Oval	2	0	0	0	keine externe href-Fundstelle		
+TS-Q45-S024	Apian	2	0	0	0	keine externe href-Fundstelle		
+TS-Q45-S025	Composite and Interrupted Projections	7	0	3	2	Typ oder Datenbezug offen (3) / Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q45-S026	Goode Homolosine	2	0	0	0	keine externe href-Fundstelle		
+TS-Q45-S027	HEALPix	1	0	0	2	Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q45-S028	Azimuthal	3	0	0	0	keine externe href-Fundstelle		
+TS-Q45-S029	Azimuthal Equidistant	1	0	1	1	Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q45-S030	Lambert Azimuthal Equal-Area	1	0	0	0	keine externe href-Fundstelle		
+TS-Q45-S031	Stereographic	2	0	0	0	keine externe href-Fundstelle		
+TS-Q45-S032	Vertical Perspective (Orthographic)	3	0	0	0	keine externe href-Fundstelle		
+TS-Q45-S033	Gnomonic	2	0	0	0	keine externe href-Fundstelle		
+TS-Q45-S034	Pseudoazimuthal	2	0	0	0	keine externe href-Fundstelle		
+TS-Q45-S035	Hammer	1	0	0	0	keine externe href-Fundstelle		
+TS-Q45-S036	Aitoff	2	0	0	0	keine externe href-Fundstelle		
+TS-Q45-S037	Winkel Tripel	2	0	0	0	keine externe href-Fundstelle		
+TS-Q45-S038	Wagner	3	1	0	0	Nebenfrage offen (1)		
+TS-Q45-S039	Strebe 1995	1	0	0	0	keine externe href-Fundstelle		
+TS-Q45-S040	Conic	3	0	0	0	keine externe href-Fundstelle		
+TS-Q45-S041	Equidistant Conic	1	0	0	0	keine externe href-Fundstelle		
+TS-Q45-S042	Albers Conic	1	0	0	0	keine externe href-Fundstelle		
+TS-Q45-S043	Lambert Conformal Conic	1	0	0	0	keine externe href-Fundstelle		
+TS-Q45-S044	Pseudoconic/Polyconic	1	0	0	0	keine externe href-Fundstelle		
+TS-Q45-S045	Bonne (Werner Cordiform)	2	0	0	0	keine externe href-Fundstelle		
+TS-Q45-S046	Bottomley	1	0	0	0	keine externe href-Fundstelle		
+TS-Q45-S047	Nicolosi Globular	2	0	1	0	Typ oder Datenbezug offen (1)		
+TS-Q45-S048	Other Polyconics	1	0	0	0	keine externe href-Fundstelle		
+TS-Q45-S049	Latitudinally Equal-Differential Polyconic (Hao)	1	0	0	0	keine externe href-Fundstelle		
+TS-Q45-S050	Polyhedral	4	1	0	6	Nebenfrage offen (1) / Umfeld, Bild oder Sekundärverweis (6)		
+TS-Q45-S051	Tetrahedral	3	0	1	2	Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q45-S052	Cubic	2	0	0	0	keine externe href-Fundstelle		
+TS-Q45-S053	Octahedral (Butterfly)	2	0	1	2	Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q45-S054	Icosahedral (Dymaxion)	3	0	0	2	Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q45-S055	Other	1	0	0	0	keine externe href-Fundstelle		
+TS-Q45-S056	Peirce Quincuncial	3	0	1	0	Typ oder Datenbezug offen (1)		
+TS-Q45-S057	Loximuthal	1	0	0	0	keine externe href-Fundstelle		
+TS-Q45-S058	Two-Point Equidistant	1	0	0	0	keine externe href-Fundstelle		
+TS-Q45-S059	Chamberlin Trimetric	1	0	1	2	Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q45-S060	Mesh-Based/Elastic	4	0	2	0	Typ oder Datenbezug offen (2)		
+TS-Q45-S061	Displaying Terrain	1	0	0	1	Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q45-S062	Elevation Coloring	10	0	1	3	Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (3)		
+TS-Q45-S063	Contour Lines	7	0	0	0	keine externe href-Fundstelle		
+TS-Q45-S064	Hill Shading	8	0	7	2	Typ oder Datenbezug offen (7) / Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q45-S065	3D Modelling	2	0	0	0	keine externe href-Fundstelle		
+TS-Q45-S066	Other Mapmaking Software	0	0	4	4	Typ oder Datenbezug offen (4) / Umfeld, Bild oder Sekundärverweis (4)		
+TS-Q45-S067	In Summary	0	0	0	0	keine externe href-Fundstelle		
+TS-Q45-S068	Notes	0	0	0	0	keine externe href-Fundstelle		
+TS-Q45-S069	Buy me a cup of tea (on Patreon—and join the Discord!)	0	0	0	1	Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q46-S000	Vorspann / ohne Überschrift	15	2	0	0	Nebenfrage offen (2)		
+TS-Q46-S001	Smaller Planets	0	0	0	0	keine externe href-Fundstelle		
+TS-Q46-S002	(leer)	0	0	0	0	keine externe href-Fundstelle		
+TS-Q46-S003	0.5 Earth Mass	0	0	0	0	keine externe href-Fundstelle		
+TS-Q46-S004	(leer)	3	0	0	0	keine externe href-Fundstelle		
+TS-Q46-S005	0.25 Earth Mass	0	0	0	0	keine externe href-Fundstelle		
+TS-Q46-S006	(leer)	4	0	0	0	keine externe href-Fundstelle		
+TS-Q46-S007	0.1 Earth Mass	5	0	1	0	Typ oder Datenbezug offen (1)		
+TS-Q46-S008	Larger Planets	0	0	0	0	keine externe href-Fundstelle		
+TS-Q46-S009	2 Earth Mass	4	1	0	0	Nebenfrage offen (1)		
+TS-Q46-S010	4 Earth Mass	0	0	0	0	keine externe href-Fundstelle		
+TS-Q46-S011	(leer)	4	0	0	0	keine externe href-Fundstelle		
+TS-Q46-S012	10 Earth Mass	6	0	0	0	keine externe href-Fundstelle		
+TS-Q46-S013	Buy me a cup of tea (on Patreon—and join the Discord!)	0	0	0	1	Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q47-S000	Vorspann / ohne Überschrift	6	1	0	1	Nebenfrage offen (1) / Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q47-S001	"""Was Venus the first habitable world of our solar system?"""	0	0	0	0	keine externe href-Fundstelle / Studienlink im Folgeabschnitt		TS-049
+TS-Q47-S002	Way et al. 2016	7	1	1	1	Befunde zu Einzelstellen / Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (1)	TS-049	
+TS-Q47-S003	"""Venusian Habitable Climate Scenarios: Modeling Venus Through Time and Applications to Slowly Rotating Venus-L"	0	0	0	0	keine externe href-Fundstelle / Studienlink im Folgeabschnitt		TS-049
+TS-Q47-S004	Way and Del Genio 2020	10	1	1	0	Befunde zu Einzelstellen / Typ oder Datenbezug offen (1)	TS-049	
+TS-Q47-S005	"""Early Habitability and Crustal Decarbonation of a Stagnant-Lid Venus"""	0	0	0	0	keine externe href-Fundstelle / Studienlink im Folgeabschnitt		TS-051
+TS-Q47-S006	Höning et al. 2021	2	1	1	0	Befunde zu Einzelstellen / Typ oder Datenbezug offen (1)	TS-051	
+TS-Q47-S007	Buy me a cup of tea (on Patreon—and join the Discord!)	0	0	0	1	Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q48-S000	Vorspann / ohne Überschrift	12	4	3	1	Befunde zu Einzelstellen / Nebenfrage offen (2) / Typ oder Datenbezug offen (3) / Umfeld, Bild oder Sekundärverweis (1) / Textspur Prentice offen	TS-048	
+TS-Q48-S001	Buy me a cup of tea (on Patreon—and join the Discord!)	0	0	0	1	Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q49-S000	Vorspann / ohne Überschrift	0	0	0	0	keine externe href-Fundstelle		
+TS-Q49-S001	Welcome/Advice on Using this Blog	1	0	0	0	keine externe href-Fundstelle		
+TS-Q49-S002	An Apple Pie From Scratch	61	0	0	0	keine externe href-Fundstelle		
+TS-Q49-S003	(leer)	0	0	0	0	keine externe href-Fundstelle		
+TS-Q49-S004	(leer)	0	0	0	0	keine externe href-Fundstelle		
+TS-Q49-S005	Climate Explorations	0	0	0	0	keine externe href-Fundstelle		
+TS-Q49-S006	(leer)	13	0	0	0	keine externe href-Fundstelle		
+TS-Q49-S007	Public Climate Data Explorations	5	0	0	0	keine externe href-Fundstelle		
+TS-Q49-S008	Alternatives to the Köppen-Geiger Climate Classification System	3	0	0	0	keine externe href-Fundstelle		
+TS-Q49-S009	Hurried Thoughts	8	0	0	0	keine externe href-Fundstelle		
+TS-Q49-S010	Tools and Resources	1	0	0	0	keine externe href-Fundstelle		
+TS-Q49-S011	Infographics	1	0	0	0	keine externe href-Fundstelle		
+TS-Q49-S012	Miscellanea	1	0	0	0	keine externe href-Fundstelle		
+TS-Q49-S013	Alterations to Existing Posts	1	0	0	0	keine externe href-Fundstelle		
+TS-Q50-S000	Vorspann / ohne Überschrift	0	0	0	0	keine externe href-Fundstelle		
+TS-Q50-S001	Sizes and surface gravities for planets with earthlike compositions	3	1	0	0	Nebenfrage offen (1)		
+TS-Q50-S002	Appearance of Stars from the Perspective of Orbiting Planets	3	0	1	1	Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q51-S000	Vorspann / ohne Überschrift	0	0	0	0	keine externe href-Fundstelle		
+TS-Q51-S001	29 Mar. 2026	1	0	0	0	keine externe href-Fundstelle		
+TS-Q51-S002	13 Mar. 2025	1	0	0	0	keine externe href-Fundstelle		
+TS-Q51-S003	17 Feb. 2025	1	0	0	0	keine externe href-Fundstelle		
+TS-Q51-S004	30 July 2024	1	0	0	0	keine externe href-Fundstelle		
+TS-Q51-S005	22 May 2024	1	0	0	0	keine externe href-Fundstelle		
+TS-Q51-S006	8 May 2024	2	0	0	0	keine externe href-Fundstelle		
+TS-Q51-S007	6 February 2024	1	0	0	0	keine externe href-Fundstelle		
+TS-Q51-S008	8 June 2023	1	0	0	0	keine externe href-Fundstelle		
+TS-Q51-S009	10 May 2023	1	0	0	0	keine externe href-Fundstelle		
+TS-Q51-S010	10 April 2023	1	0	0	0	keine externe href-Fundstelle		
+TS-Q51-S011	16 November 2022	2	0	0	0	keine externe href-Fundstelle		
+TS-Q51-S012	30 October 2022	1	0	0	0	keine externe href-Fundstelle		
+TS-Q51-S013	23 October 2022	1	0	0	0	keine externe href-Fundstelle		
+TS-Q51-S014	21 April 2022	1	0	0	0	keine externe href-Fundstelle		
+TS-Q51-S015	30 March 2022	1	0	0	0	keine externe href-Fundstelle		
+TS-Q51-S016	5 March 2022	1	0	0	0	keine externe href-Fundstelle		
+TS-Q51-S017	28 February 2022	1	0	0	0	keine externe href-Fundstelle		
+TS-Q51-S018	26 February 2022	1	0	0	2	Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q51-S019	18 December 2021	1	0	0	0	keine externe href-Fundstelle		
+TS-Q51-S020	8 September 2021	1	0	0	0	keine externe href-Fundstelle		
+TS-Q51-S021	21 August 2021	1	0	0	0	keine externe href-Fundstelle		
+TS-Q51-S022	23 July 2021	1	0	0	0	keine externe href-Fundstelle		
+TS-Q51-S023	19 July 2021	1	0	0	1	Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q51-S024	25 May 2021	1	0	0	0	keine externe href-Fundstelle		
+TS-Q51-S025	24 Dec. 2020	0	0	0	0	keine externe href-Fundstelle		
+TS-Q52-S000	Vorspann / ohne Überschrift	0	0	0	0	keine externe href-Fundstelle		
+TS-Q52-S001	Worldbuilding Pasta Originals	0	0	0	0	keine externe href-Fundstelle		
+TS-Q52-S002	(leer)	1	0	0	5	Umfeld, Bild oder Sekundärverweis (5)		
+TS-Q52-S003	Astronomy	1	1	6	0	Nebenfrage offen (1) / Typ oder Datenbezug offen (6)		
+TS-Q52-S004	Planets	0	0	1	3	Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (3)		
+TS-Q52-S005	Geology	1	0	0	2	Umfeld, Bild oder Sekundärverweis (2)		
+TS-Q52-S006	Climate	2	1	1	4	Nebenfrage offen (1) / Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (4)		
+TS-Q52-S007	Mapmaking	0	0	1	3	Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (3)		
+TS-Q53-S000	Vorspann / ohne Überschrift	0	0	0	0	keine externe href-Fundstelle		
+TS-Q53-S001	Windows to Earths Now Past: a sorted paleoart reference list	0	0	0	1	Umfeld, Bild oder Sekundärverweis (1)		
+TS-Q53-S002	My Kerbal Space Program Adventures	0	0	2	0	Typ oder Datenbezug offen (2)		
+TS-Q53-S003	eXistenZ out of context	0	0	0	1	Umfeld, Bild oder Sekundärverweis (1)		

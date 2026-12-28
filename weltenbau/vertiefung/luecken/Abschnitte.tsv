@@ -1,0 +1,949 @@
+H	Prüfung	Begründung_Quelle	ID	Fundstelle	Zeichen	Sonderfall	Studienabschnitt	TS_direkt	Stand_Verweise
+Q01-H000	Gruppe	inhaltlich ausgewertet	TU-0101	umwelt/Einordnung.md:5	2494	Vorspann	TS-Q01-S000		Typ oder Datenbezug offen (1)
+Q01-H001	Gruppe	inhaltlich ausgewertet	TU-0101	umwelt/Einordnung.md:5	2469		TS-Q01-S001		Umfeld, Bild oder Sekundärverweis (2)
+Q02-H000	Gruppe	inhaltlich ausgewertet	TU-0201	umwelt/Sterne.md:19	1767	Vorspann	TS-Q02-S000		Umfeld, Bild oder Sekundärverweis (2)
+Q02-H001	Gruppe	inhaltlich ausgewertet	TU-0201	umwelt/Sterne.md:19	3827		TS-Q02-S001		ferner Kontext offen (3) / Umfeld, Bild oder Sekundärverweis (1)
+Q02-H002	Gruppe	inhaltlich ausgewertet	TU-0201	umwelt/Sterne.md:19	3567		TS-Q02-S002		ferner Kontext offen (5) / Umfeld, Bild oder Sekundärverweis (1)
+Q02-H003	Gruppe	inhaltlich ausgewertet	TU-0201	umwelt/Sterne.md:19	4937		TS-Q02-S003		ferner Kontext offen (6)
+Q02-H004	Gruppe	inhaltlich ausgewertet	TU-0202	umwelt/Sterne.md:27	4482		TS-Q02-S004		ferner Kontext offen (10) / Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (3)
+Q02-H005	Gruppe	inhaltlich ausgewertet	TU-0202	umwelt/Sterne.md:27	5932		TS-Q02-S005		ferner Kontext offen (15) / Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (1)
+Q02-H006	Ausnahme	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst	TU-0202	umwelt/Sterne.md:27	0	leerer Titel	TS-Q02-S006		keine externe href-Fundstelle
+Q02-H007	Ausnahme	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst	TU-0202	umwelt/Sterne.md:27	0	leerer Titel	TS-Q02-S007		keine externe href-Fundstelle
+Q02-H008	Gruppe	inhaltlich ausgewertet	TU-0203	umwelt/Sterne.md:35	925		TS-Q02-S008		keine externe href-Fundstelle
+Q02-H009	Gruppe	inhaltlich ausgewertet	TU-0203	umwelt/Sterne.md:35	3899		TS-Q02-S009		ferner Kontext offen (5)
+Q02-H010	Gruppe	inhaltlich ausgewertet	TU-0203	umwelt/Sterne.md:35	2532		TS-Q02-S010		ferner Kontext offen (1) / Typ oder Datenbezug offen (1)
+Q02-H011	Gruppe	inhaltlich ausgewertet	TU-0203	umwelt/Sterne.md:35	1534		TS-Q02-S011		keine externe href-Fundstelle
+Q02-H012	Gruppe	inhaltlich ausgewertet	TU-0203	umwelt/Sterne.md:35	690		TS-Q02-S012		keine externe href-Fundstelle
+Q02-H013	Gruppe	inhaltlich ausgewertet	TU-0203	umwelt/Sterne.md:35	989		TS-Q02-S013		keine externe href-Fundstelle
+Q02-H014	Gruppe	inhaltlich ausgewertet	TU-0203	umwelt/Sterne.md:35	976		TS-Q02-S014		ferner Kontext offen (2) / Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (1)
+Q02-H015	Ausnahme	ohne Sachinhalt · Unterstützungslink und Weiterleitung zu Teil II			31		TS-Q02-S015		Umfeld, Bild oder Sekundärverweis (1)
+Q02-H016	Ausnahme	leere Überschrift ohne Folgeinhalt			0	leerer Titel	TS-Q02-S016		keine externe href-Fundstelle
+Q02-H017	Ausnahme	Literaturnachweise und ggf. Navigation · keine eigene Modellbeschreibung, Fachliteratur separat			5614	leerer Titel	TS-Q02-S017		keine externe href-Fundstelle
+Q02-H018	Ausnahme	leere Überschrift ohne Folgeinhalt			0	leerer Titel	TS-Q02-S018		keine externe href-Fundstelle
+Q02-H019	Ausnahme	ohne Sachinhalt · Link zur Fassung vor August 2021			33	leerer Titel	TS-Q02-S019		Typ oder Datenbezug offen (1) / Nummernregister separat in Literatur.tsv
+Q03-H000	Gruppe	inhaltlich ausgewertet	TU-0301	umwelt/Sterne.md:41	910	Vorspann	TS-Q03-S000		Typ oder Datenbezug offen (1)
+Q03-H001	Gruppe	inhaltlich ausgewertet	TU-0301	umwelt/Sterne.md:41	5946		TS-Q03-S001		ferner Kontext offen (5) / Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (4)
+Q03-H002	Gruppe	inhaltlich ausgewertet	TU-0301	umwelt/Sterne.md:41	4365		TS-Q03-S002		ferner Kontext offen (15) / Typ oder Datenbezug offen (1)
+Q03-H003	Gruppe	inhaltlich ausgewertet	TU-0302	umwelt/Sterne.md:49	625		TS-Q03-S003		keine externe href-Fundstelle
+Q03-H004	Gruppe	inhaltlich ausgewertet	TU-0302	umwelt/Sterne.md:49	4029		TS-Q03-S004		ferner Kontext offen (7) / Typ oder Datenbezug offen (2) / Umfeld, Bild oder Sekundärverweis (3)
+Q03-H005	Gruppe	inhaltlich ausgewertet	TU-0303	umwelt/Sterne.md:57	1856		TS-Q03-S005		ferner Kontext offen (4)
+Q03-H006	Gruppe	inhaltlich ausgewertet	TU-0303	umwelt/Sterne.md:57	2550		TS-Q03-S006		ferner Kontext offen (3) / Typ oder Datenbezug offen (1)
+Q03-H007	Gruppe	inhaltlich ausgewertet	TU-0303	umwelt/Sterne.md:57	653		TS-Q03-S007		Typ oder Datenbezug offen (1)
+Q03-H008	Gruppe	inhaltlich ausgewertet	TU-0303	umwelt/Sterne.md:57	2132		TS-Q03-S008		ferner Kontext offen (2) / Typ oder Datenbezug offen (1)
+Q03-H009	Gruppe	inhaltlich ausgewertet	TU-0303	umwelt/Sterne.md:57	697		TS-Q03-S009		Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (2)
+Q03-H010	Gruppe	inhaltlich ausgewertet	TU-0303	umwelt/Sterne.md:57	1820		TS-Q03-S010		ferner Kontext offen (1) / Typ oder Datenbezug offen (2)
+Q03-H011	Gruppe	inhaltlich ausgewertet	TU-0304	umwelt/Sterne.md:65	406		TS-Q03-S011		keine externe href-Fundstelle
+Q03-H012	Gruppe	inhaltlich ausgewertet	TU-0304	umwelt/Sterne.md:65	5696		TS-Q03-S012		ferner Kontext offen (3) / Typ oder Datenbezug offen (4) / Umfeld, Bild oder Sekundärverweis (3)
+Q03-H013	Gruppe	inhaltlich ausgewertet	TU-0304	umwelt/Sterne.md:65	807		TS-Q03-S013		ferner Kontext offen (1) / Umfeld, Bild oder Sekundärverweis (2)
+Q03-H014	Gruppe	inhaltlich ausgewertet	TU-0304	umwelt/Sterne.md:65	6590		TS-Q03-S014		ferner Kontext offen (8) / Typ oder Datenbezug offen (2) / Umfeld, Bild oder Sekundärverweis (2)
+Q03-H015	Gruppe	inhaltlich ausgewertet	TU-0304	umwelt/Sterne.md:65	3397		TS-Q03-S015		ferner Kontext offen (6) / Typ oder Datenbezug offen (3)
+Q03-H016	Gruppe	inhaltlich ausgewertet	TU-0305	umwelt/Sterne.md:75	3443		TS-Q03-S016		ferner Kontext offen (1) / Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (5)
+Q03-H017	Gruppe	inhaltlich ausgewertet	TU-0305	umwelt/Sterne.md:75	3802		TS-Q03-S017		ferner Kontext offen (7) / Typ oder Datenbezug offen (2) / Umfeld, Bild oder Sekundärverweis (1)
+Q03-H018	Gruppe	inhaltlich ausgewertet	TU-0305	umwelt/Sterne.md:75	2434		TS-Q03-S018		ferner Kontext offen (5) / Typ oder Datenbezug offen (2)
+Q03-H019	Gruppe	inhaltlich ausgewertet	TU-0305	umwelt/Sterne.md:75	1494		TS-Q03-S019		ferner Kontext offen (3) / Umfeld, Bild oder Sekundärverweis (2)
+Q03-H020	Gruppe	inhaltlich ausgewertet	TU-0305	umwelt/Sterne.md:75	1364		TS-Q03-S020		ferner Kontext offen (1) / Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (1)
+Q03-H021	Gruppe	inhaltlich ausgewertet	TU-0306	umwelt/Sterne.md:86	1125		TS-Q03-S021		Umfeld, Bild oder Sekundärverweis (1)
+Q03-H022	Gruppe	inhaltlich ausgewertet	TU-0306	umwelt/Sterne.md:86	1429		TS-Q03-S022		Umfeld, Bild oder Sekundärverweis (1)
+Q03-H023	Gruppe	inhaltlich ausgewertet	TU-0306	umwelt/Sterne.md:86	741		TS-Q03-S023		ferner Kontext offen (1)
+Q03-H024	Gruppe	inhaltlich ausgewertet	TU-0306	umwelt/Sterne.md:86	3082		TS-Q03-S024		ferner Kontext offen (4)
+Q03-H025	Gruppe	inhaltlich ausgewertet	TU-0306	umwelt/Sterne.md:86	1540		TS-Q03-S025		ferner Kontext offen (1) / Typ oder Datenbezug offen (1)
+Q03-H026	Gruppe	inhaltlich ausgewertet	TU-0306	umwelt/Sterne.md:86	2788		TS-Q03-S026		ferner Kontext offen (1) / Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (1)
+Q03-H027	Gruppe	inhaltlich ausgewertet	TU-0307	umwelt/Sterne.md:96	3595		TS-Q03-S027		Umfeld, Bild oder Sekundärverweis (6)
+Q03-H028	Gruppe	inhaltlich ausgewertet	TU-0307	umwelt/Sterne.md:96	1320		TS-Q03-S028		keine externe href-Fundstelle
+Q03-H029	Gruppe	inhaltlich ausgewertet	TU-0307	umwelt/Sterne.md:96	1770		TS-Q03-S029		ferner Kontext offen (1) / Umfeld, Bild oder Sekundärverweis (2)
+Q03-H030	Ausnahme	Literaturnachweise und ggf. Navigation · keine eigene Modellbeschreibung, Fachliteratur separat			10034		TS-Q03-S030		Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (1) / Nummernregister separat in Literatur.tsv
+Q04-H000	Gruppe	inhaltlich ausgewertet	TU-0401	umwelt/Bahnen.md:3	438	Vorspann	TS-Q04-S000		keine externe href-Fundstelle
+Q04-H001	Gruppe	inhaltlich ausgewertet	TU-0401	umwelt/Bahnen.md:3	9038		TS-Q04-S001		ferner Kontext offen (1) / Typ oder Datenbezug offen (2) / Umfeld, Bild oder Sekundärverweis (9)
+Q04-H002	Befund	inhaltlich ausgewertet	TU-0402	umwelt/Bahnen.md:9	7567		TS-Q04-S002		Typ oder Datenbezug offen (3) / Umfeld, Bild oder Sekundärverweis (3)
+Q04-H003	Befund	inhaltlich ausgewertet	TU-0403	umwelt/Bahnen.md:17	7498		TS-Q04-S003		ferner Kontext offen (4) / Umfeld, Bild oder Sekundärverweis (9)
+Q04-H004	Ausnahme	ohne Sachinhalt · nur Unterstützungslink			25		TS-Q04-S004		Umfeld, Bild oder Sekundärverweis (1)
+Q04-H005	Ausnahme	Literaturnachweise und ggf. Navigation · keine eigene Modellbeschreibung, Fachliteratur separat			524		TS-Q04-S005		Typ oder Datenbezug offen (1) / Nummernregister separat in Literatur.tsv
+Q05-H000	Gruppe	inhaltlich ausgewertet	TU-0501	umwelt/Bahnen.md:23	1559	Vorspann	TS-Q05-S000		ferner Kontext offen (2) / Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (1)
+Q05-H001	Ausnahme	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst	TU-0501	umwelt/Bahnen.md:23	0	leerer Titel	TS-Q05-S001		keine externe href-Fundstelle
+Q05-H002	Gruppe	inhaltlich ausgewertet	TU-0501	umwelt/Bahnen.md:23	5237		TS-Q05-S002		ferner Kontext offen (11) / Typ oder Datenbezug offen (4) / Umfeld, Bild oder Sekundärverweis (3)
+Q05-H003	Gruppe	inhaltlich ausgewertet	TU-0501	umwelt/Bahnen.md:23	4508		TS-Q05-S003		ferner Kontext offen (15) / Typ oder Datenbezug offen (3) / Umfeld, Bild oder Sekundärverweis (2)
+Q05-H004	Gruppe	inhaltlich ausgewertet	TU-0502	umwelt/Bahnen.md:31	2296		TS-Q05-S004		ferner Kontext offen (5) / Typ oder Datenbezug offen (1)
+Q05-H005	Gruppe	inhaltlich ausgewertet	TU-0502	umwelt/Bahnen.md:31	4131		TS-Q05-S005		ferner Kontext offen (9) / Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (2)
+Q05-H006	Gruppe	inhaltlich ausgewertet	TU-0502	umwelt/Bahnen.md:31	7813		TS-Q05-S006		ferner Kontext offen (22) / Umfeld, Bild oder Sekundärverweis (11)
+Q05-H007	Ausnahme	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst	TU-0502	umwelt/Bahnen.md:31	0	leerer Titel	TS-Q05-S007		keine externe href-Fundstelle
+Q05-H008	Befund	inhaltlich ausgewertet	TU-0503	umwelt/Bahnen.md:41	12730		TS-Q05-S008		ferner Kontext offen (18) / Umfeld, Bild oder Sekundärverweis (7)
+Q05-H009	Gruppe	inhaltlich ausgewertet	TU-0504	umwelt/Bahnen.md:51	271		TS-Q05-S009		ferner Kontext offen (1)
+Q05-H010	Gruppe	inhaltlich ausgewertet	TU-0504	umwelt/Bahnen.md:51	4585		TS-Q05-S010		ferner Kontext offen (1) / Umfeld, Bild oder Sekundärverweis (3)
+Q05-H011	Gruppe	inhaltlich ausgewertet	TU-0504	umwelt/Bahnen.md:51	2657		TS-Q05-S011		ferner Kontext offen (12) / Umfeld, Bild oder Sekundärverweis (2)
+Q05-H012	Gruppe	inhaltlich ausgewertet	TU-0504	umwelt/Bahnen.md:51	2567		TS-Q05-S012		ferner Kontext offen (3) / Umfeld, Bild oder Sekundärverweis (2)
+Q05-H013	Gruppe	inhaltlich ausgewertet	TU-0505	umwelt/Bahnen.md:61	4389		TS-Q05-S013		ferner Kontext offen (4)
+Q05-H014	Gruppe	inhaltlich ausgewertet	TU-0505	umwelt/Bahnen.md:61	2500		TS-Q05-S014		ferner Kontext offen (6) / Umfeld, Bild oder Sekundärverweis (1)
+Q05-H015	Gruppe	inhaltlich ausgewertet	TU-0505	umwelt/Bahnen.md:61	1345		TS-Q05-S015		ferner Kontext offen (2) / Umfeld, Bild oder Sekundärverweis (2)
+Q05-H016	Gruppe	inhaltlich ausgewertet	TU-0506	umwelt/Bahnen.md:69	3698		TS-Q05-S016		ferner Kontext offen (6) / Umfeld, Bild oder Sekundärverweis (2)
+Q05-H017	Gruppe	inhaltlich ausgewertet	TU-0506	umwelt/Bahnen.md:69	4271		TS-Q05-S017		ferner Kontext offen (1) / Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (5)
+Q05-H018	Gruppe	inhaltlich ausgewertet	TU-0507	umwelt/Bahnen.md:79	9016		TS-Q05-S018		ferner Kontext offen (12) / Umfeld, Bild oder Sekundärverweis (2)
+Q05-H019	Ausnahme	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst	TU-0507	umwelt/Bahnen.md:79	0	leerer Titel	TS-Q05-S019		keine externe href-Fundstelle
+Q05-H020	Gruppe	inhaltlich ausgewertet	TU-0508	umwelt/Bahnen.md:87	761		TS-Q05-S020		keine externe href-Fundstelle
+Q05-H021	Ausnahme	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst	TU-0508	umwelt/Bahnen.md:87	15		TS-Q05-S021		keine externe href-Fundstelle
+Q05-H022	Ausnahme	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst	TU-0508	umwelt/Bahnen.md:87	0	leerer Titel	TS-Q05-S022		keine externe href-Fundstelle
+Q05-H023	Gruppe	inhaltlich ausgewertet	TU-0508	umwelt/Bahnen.md:87	3860	leerer Titel	TS-Q05-S023		ferner Kontext offen (9) / Typ oder Datenbezug offen (1)
+Q05-H024	Ausnahme	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst	TU-0508	umwelt/Bahnen.md:87	7		TS-Q05-S024		keine externe href-Fundstelle
+Q05-H025	Gruppe	inhaltlich ausgewertet	TU-0508	umwelt/Bahnen.md:87	2692	leerer Titel	TS-Q05-S025		ferner Kontext offen (6) / Umfeld, Bild oder Sekundärverweis (1)
+Q05-H026	Gruppe	inhaltlich ausgewertet	TU-0509	umwelt/Bahnen.md:95	1843		TS-Q05-S026		ferner Kontext offen (11) / Typ oder Datenbezug offen (1)
+Q05-H027	Gruppe	inhaltlich ausgewertet	TU-0509	umwelt/Bahnen.md:95	531		TS-Q05-S027		ferner Kontext offen (2)
+Q05-H028	Gruppe	inhaltlich ausgewertet	TU-0509	umwelt/Bahnen.md:95	846		TS-Q05-S028		ferner Kontext offen (1)
+Q05-H029	Befund	inhaltlich ausgewertet	TU-0510	umwelt/Bahnen.md:101	8487		TS-Q05-S029		ferner Kontext offen (26) / Umfeld, Bild oder Sekundärverweis (3)
+Q05-H030	Gruppe	inhaltlich ausgewertet	TU-0511	umwelt/Bahnen.md:111	5098		TS-Q05-S030		ferner Kontext offen (11) / Typ oder Datenbezug offen (4) / Umfeld, Bild oder Sekundärverweis (2)
+Q05-H031	Ausnahme	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst	TU-0511	umwelt/Bahnen.md:111	0	leerer Titel	TS-Q05-S031		keine externe href-Fundstelle
+Q05-H032	Befund	inhaltlich ausgewertet	TU-0512 TU-0513 TU-0514	umwelt/Bahnen.md:119, umwelt/Bahnen.md:127, umwelt/Bahnen.md:133	13431		TS-Q05-S032		ferner Kontext offen (2) / Typ oder Datenbezug offen (3) / Umfeld, Bild oder Sekundärverweis (2)
+Q05-H033	Ausnahme	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst	TU-0512 TU-0514	umwelt/Bahnen.md:119, umwelt/Bahnen.md:133	0	leerer Titel	TS-Q05-S033		keine externe href-Fundstelle
+Q05-H034	Gruppe	inhaltlich ausgewertet	TU-0514	umwelt/Bahnen.md:133	1481		TS-Q05-S034		keine externe href-Fundstelle
+Q05-H035	Gruppe	inhaltlich ausgewertet	TU-0514	umwelt/Bahnen.md:133	2221		TS-Q05-S035		keine externe href-Fundstelle
+Q05-H036	Gruppe	inhaltlich ausgewertet	TU-0514	umwelt/Bahnen.md:133	1065		TS-Q05-S036		ferner Kontext offen (2)
+Q05-H037	Ausnahme	ohne Sachinhalt · nur Unterstützungslink			25		TS-Q05-S037		Umfeld, Bild oder Sekundärverweis (1)
+Q05-H038	Ausnahme	Literaturnachweise und ggf. Navigation · keine eigene Modellbeschreibung, Fachliteratur separat			22374		TS-Q05-S038		Typ oder Datenbezug offen (1) / Nummernregister separat in Literatur.tsv
+Q06-H000	Gruppe	inhaltlich ausgewertet	TU-0601	umwelt/Oberfläche.md:3	1069	Vorspann	TS-Q06-S000		Typ oder Datenbezug offen (1)
+Q06-H001	Ausnahme	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst	TU-0601	umwelt/Oberfläche.md:3	23		TS-Q06-S001		keine externe href-Fundstelle
+Q06-H002	Gruppe	inhaltlich ausgewertet	TU-0601	umwelt/Oberfläche.md:3	3247		TS-Q06-S002		Nebenfrage offen (2) / Umfeld, Bild oder Sekundärverweis (2)
+Q06-H003	Gruppe	inhaltlich ausgewertet	TU-0601	umwelt/Oberfläche.md:3	1585		TS-Q06-S003		Nebenfrage offen (6) / Umfeld, Bild oder Sekundärverweis (1)
+Q06-H004	Gruppe	inhaltlich ausgewertet	TU-0601	umwelt/Oberfläche.md:3	2668		TS-Q06-S004		Nebenfrage offen (4) / Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (1)
+Q06-H005	Gruppe	inhaltlich ausgewertet	TU-0601	umwelt/Oberfläche.md:3	1909		TS-Q06-S005		Nebenfrage offen (1) / Umfeld, Bild oder Sekundärverweis (3)
+Q06-H006	Gruppe	inhaltlich ausgewertet	TU-0602	umwelt/Oberfläche.md:11	4600		TS-Q06-S006		Nebenfrage offen (2) / Typ oder Datenbezug offen (1)
+Q06-H007	Gruppe	inhaltlich ausgewertet	TU-0602	umwelt/Oberfläche.md:11	4522		TS-Q06-S007		Nebenfrage offen (1) / Umfeld, Bild oder Sekundärverweis (3)
+Q06-H008	Gruppe	inhaltlich ausgewertet	TU-0602	umwelt/Oberfläche.md:11	1142		TS-Q06-S008		keine externe href-Fundstelle
+Q06-H009	Ausnahme	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst	TU-0602	umwelt/Oberfläche.md:11	13		TS-Q06-S009		keine externe href-Fundstelle
+Q06-H010	Gruppe	inhaltlich ausgewertet	TU-0603	umwelt/Oberfläche.md:19	5619		TS-Q06-S010	TS-079	Befunde zu Einzelstellen / Nebenfrage offen (4) / defektes href (1) / Umfeld, Bild oder Sekundärverweis (8)
+Q06-H011	Gruppe	inhaltlich ausgewertet	TU-0603	umwelt/Oberfläche.md:19	3161		TS-Q06-S011		Nebenfrage offen (10) / Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (3)
+Q06-H012	Gruppe	inhaltlich ausgewertet	TU-0603	umwelt/Oberfläche.md:19	1850		TS-Q06-S012		Nebenfrage offen (1) / Umfeld, Bild oder Sekundärverweis (4)
+Q06-H013	Gruppe	inhaltlich ausgewertet	TU-0604	umwelt/Oberfläche.md:27	4044		TS-Q06-S013		Nebenfrage offen (9) / Umfeld, Bild oder Sekundärverweis (7)
+Q06-H014	Gruppe	inhaltlich ausgewertet	TU-0604	umwelt/Oberfläche.md:27	2880		TS-Q06-S014		Nebenfrage offen (9) / Umfeld, Bild oder Sekundärverweis (2)
+Q06-H015	Gruppe	inhaltlich ausgewertet	TU-0604	umwelt/Oberfläche.md:27	1266		TS-Q06-S015		Nebenfrage offen (1) / Umfeld, Bild oder Sekundärverweis (2)
+Q06-H016	Gruppe	inhaltlich ausgewertet	TU-0604	umwelt/Oberfläche.md:27	381		TS-Q06-S016		Nebenfrage offen (1)
+Q06-H017	Gruppe	inhaltlich ausgewertet	TU-0604	umwelt/Oberfläche.md:27	1587		TS-Q06-S017		Nebenfrage offen (1)
+Q06-H018	Gruppe	inhaltlich ausgewertet	TU-0605	umwelt/Oberfläche.md:35	2212		TS-Q06-S018		Nebenfrage offen (6)
+Q06-H019	Ausnahme	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst	TU-0605	umwelt/Oberfläche.md:35	0	leerer Titel	TS-Q06-S019		keine externe href-Fundstelle
+Q06-H020	Ausnahme	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst	TU-0605	umwelt/Oberfläche.md:35	11		TS-Q06-S020		keine externe href-Fundstelle
+Q06-H021	Ausnahme	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst	TU-0605	umwelt/Oberfläche.md:35	0	leerer Titel	TS-Q06-S021		keine externe href-Fundstelle
+Q06-H022	Befund	inhaltlich ausgewertet	TU-0606	umwelt/Oberfläche.md:39	13634	leerer Titel	TS-Q06-S022		Nebenfrage offen (6) / Umfeld, Bild oder Sekundärverweis (2)
+Q06-H023	Gruppe	inhaltlich ausgewertet	TU-0607	umwelt/Oberfläche.md:47	4831		TS-Q06-S023		Nebenfrage offen (7) / Typ oder Datenbezug offen (5) / Umfeld, Bild oder Sekundärverweis (4)
+Q06-H024	Gruppe	inhaltlich ausgewertet	TU-0607	umwelt/Oberfläche.md:47	1239		TS-Q06-S024		Nebenfrage offen (4) / Typ oder Datenbezug offen (1)
+Q06-H025	Gruppe	inhaltlich ausgewertet	TU-0607	umwelt/Oberfläche.md:47	1794		TS-Q06-S025		Nebenfrage offen (6) / Typ oder Datenbezug offen (1)
+Q06-H026	Gruppe	inhaltlich ausgewertet	TU-0608	umwelt/Oberfläche.md:55	4753		TS-Q06-S026		Nebenfrage offen (10)
+Q06-H027	Gruppe	inhaltlich ausgewertet	TU-0608	umwelt/Oberfläche.md:55	2839		TS-Q06-S027		Nebenfrage offen (3) / Umfeld, Bild oder Sekundärverweis (2)
+Q06-H028	Gruppe	inhaltlich ausgewertet	TU-0608	umwelt/Oberfläche.md:55	1882		TS-Q06-S028		Nebenfrage offen (5)
+Q06-H029	Gruppe	inhaltlich ausgewertet	TU-0608	umwelt/Oberfläche.md:55	838		TS-Q06-S029		Nebenfrage offen (2)
+Q06-H030	Gruppe	inhaltlich ausgewertet	TU-0609	umwelt/Oberfläche.md:63	3503		TS-Q06-S030		Nebenfrage offen (8) / Typ oder Datenbezug offen (2)
+Q06-H031	Gruppe	inhaltlich ausgewertet	TU-0609	umwelt/Oberfläche.md:63	2907		TS-Q06-S031		Nebenfrage offen (6) / Umfeld, Bild oder Sekundärverweis (2)
+Q06-H032	Gruppe	inhaltlich ausgewertet	TU-0609	umwelt/Oberfläche.md:63	832		TS-Q06-S032		keine externe href-Fundstelle
+Q06-H033	Gruppe	inhaltlich ausgewertet	TU-0609	umwelt/Oberfläche.md:63	1298		TS-Q06-S033		Nebenfrage offen (4)
+Q06-H034	Gruppe	inhaltlich ausgewertet	TU-0609	umwelt/Oberfläche.md:63	3212		TS-Q06-S034		Nebenfrage offen (8) / Typ oder Datenbezug offen (1)
+Q06-H035	Gruppe	inhaltlich ausgewertet	TU-0609	umwelt/Oberfläche.md:63	1593		TS-Q06-S035		Nebenfrage offen (2)
+Q06-H036	Ausnahme	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst	TU-0610	umwelt/Oberfläche.md:73	0	leerer Titel	TS-Q06-S036		keine externe href-Fundstelle
+Q06-H037	Ausnahme	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst	TU-0610	umwelt/Oberfläche.md:73	6		TS-Q06-S037		keine externe href-Fundstelle
+Q06-H038	Gruppe	inhaltlich ausgewertet	TU-0610	umwelt/Oberfläche.md:73	4284	leerer Titel	TS-Q06-S038		Nebenfrage offen (1) / Umfeld, Bild oder Sekundärverweis (2)
+Q06-H039	Gruppe	inhaltlich ausgewertet	TU-0610	umwelt/Oberfläche.md:73	4184		TS-Q06-S039	TS-052 TS-113	Befunde zu Einzelstellen / Nebenfrage offen (10)
+Q06-H040	Gruppe	inhaltlich ausgewertet	TU-0611	umwelt/Oberfläche.md:83	1362		TS-Q06-S040		Nebenfrage offen (4)
+Q06-H041	Gruppe	inhaltlich ausgewertet	TU-0611	umwelt/Oberfläche.md:83	2130		TS-Q06-S041		Nebenfrage offen (1)
+Q06-H042	Gruppe	inhaltlich ausgewertet	TU-0611	umwelt/Oberfläche.md:83	1107		TS-Q06-S042		Nebenfrage offen (2)
+Q06-H043	Gruppe	inhaltlich ausgewertet	TU-0611	umwelt/Oberfläche.md:83	1446		TS-Q06-S043		Nebenfrage offen (1)
+Q06-H044	Gruppe	inhaltlich ausgewertet	TU-0611	umwelt/Oberfläche.md:83	275		TS-Q06-S044		Nebenfrage offen (1)
+Q06-H045	Gruppe	inhaltlich ausgewertet	TU-0611	umwelt/Oberfläche.md:83	606		TS-Q06-S045		keine externe href-Fundstelle
+Q06-H046	Ausnahme	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst	TU-0612	umwelt/Oberfläche.md:93	15		TS-Q06-S046		keine externe href-Fundstelle
+Q06-H047	Gruppe	inhaltlich ausgewertet · Fließtext im Überschriftentag	TU-0612	umwelt/Oberfläche.md:93	473		TS-Q06-S047		Nebenfrage offen (1)
+Q06-H048	Gruppe	inhaltlich ausgewertet	TU-0612	umwelt/Oberfläche.md:93	947		TS-Q06-S048		Nebenfrage offen (3)
+Q06-H049	Gruppe	inhaltlich ausgewertet	TU-0612	umwelt/Oberfläche.md:93	935		TS-Q06-S049		Nebenfrage offen (1)
+Q06-H050	Gruppe	inhaltlich ausgewertet	TU-0612	umwelt/Oberfläche.md:93	1386		TS-Q06-S050		Nebenfrage offen (2)
+Q06-H051	Gruppe	inhaltlich ausgewertet	TU-0612	umwelt/Oberfläche.md:93	4416		TS-Q06-S051		Nebenfrage offen (8)
+Q06-H052	Gruppe	inhaltlich ausgewertet	TU-0612	umwelt/Oberfläche.md:93	3317		TS-Q06-S052		Nebenfrage offen (5)
+Q06-H053	Befund	inhaltlich ausgewertet	TU-0613	umwelt/Oberfläche.md:101	10904		TS-Q06-S053		Nebenfrage offen (2) / Typ oder Datenbezug offen (3) / Umfeld, Bild oder Sekundärverweis (1)
+Q06-H054	Gruppe	inhaltlich ausgewertet	TU-0614	umwelt/Oberfläche.md:107	8250		TS-Q06-S054		Typ oder Datenbezug offen (1)
+Q06-H055	Gruppe	inhaltlich ausgewertet	TU-0614	umwelt/Oberfläche.md:107	1363		TS-Q06-S055		keine externe href-Fundstelle
+Q06-H056	Gruppe	inhaltlich ausgewertet	TU-0614	umwelt/Oberfläche.md:107	2329		TS-Q06-S056		keine externe href-Fundstelle
+Q06-H057	Ausnahme	ohne Sachinhalt · nur Unterstützungslink			25		TS-Q06-S057		Umfeld, Bild oder Sekundärverweis (1)
+Q06-H058	Ausnahme	Literaturnachweise und ggf. Navigation · keine eigene Modellbeschreibung, Fachliteratur separat			22883		TS-Q06-S058		Typ oder Datenbezug offen (1) / Nummernregister separat in Literatur.tsv
+Q07-H000	Gruppe	inhaltlich ausgewertet	TU-0701	umwelt/Bewohnbarkeit.md:3	2154	Vorspann	TS-Q07-S000		Nebenfrage offen (1)
+Q07-H001	Gruppe	inhaltlich ausgewertet	TU-0701	umwelt/Bewohnbarkeit.md:3	13933		TS-Q07-S001	TS-054	Befunde zu Einzelstellen / Nebenfrage offen (10) / Typ oder Datenbezug offen (4) / Umfeld, Bild oder Sekundärverweis (4)
+Q07-H002	Befund	inhaltlich ausgewertet	TU-0702	umwelt/Bewohnbarkeit.md:13	8451		TS-Q07-S002		Nebenfrage offen (25) / Typ oder Datenbezug offen (1)
+Q07-H003	Befund	inhaltlich ausgewertet	TU-0703	umwelt/Bewohnbarkeit.md:23	8284		TS-Q07-S003		Nebenfrage offen (18)
+Q07-H004	Befund	inhaltlich ausgewertet	TU-0704	umwelt/Bewohnbarkeit.md:33	8960		TS-Q07-S004		Nebenfrage offen (10) / Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (2)
+Q07-H005	Befund	inhaltlich ausgewertet	TU-0705	umwelt/Bewohnbarkeit.md:41	7055		TS-Q07-S005		Nebenfrage offen (12) / Umfeld, Bild oder Sekundärverweis (2)
+Q07-H006	Gruppe	inhaltlich ausgewertet	TU-0706	umwelt/Bewohnbarkeit.md:64	298		TS-Q07-S006		keine externe href-Fundstelle
+Q07-H007	Gruppe	inhaltlich ausgewertet	TU-0706	umwelt/Bewohnbarkeit.md:64	9476		TS-Q07-S007	TS-117 TS-053	Befunde zu Einzelstellen / Nebenfrage offen (15) / Typ oder Datenbezug offen (1)
+Q07-H008	Gruppe	inhaltlich ausgewertet	TU-0706	umwelt/Bewohnbarkeit.md:64	8085		TS-Q07-S008	TS-116 TS-081 TS-079 TS-054 TS-052	Befunde zu Einzelstellen / Nebenfrage offen (16)
+Q07-H009	Gruppe	inhaltlich ausgewertet	TU-0707	umwelt/Bewohnbarkeit.md:76	243		TS-Q07-S009		keine externe href-Fundstelle
+Q07-H010	Gruppe	inhaltlich ausgewertet	TU-0707	umwelt/Bewohnbarkeit.md:76	1332		TS-Q07-S010		Nebenfrage offen (4)
+Q07-H011	Gruppe	inhaltlich ausgewertet	TU-0707	umwelt/Bewohnbarkeit.md:76	3592		TS-Q07-S011		Nebenfrage offen (8)
+Q07-H012	Gruppe	inhaltlich ausgewertet	TU-0707	umwelt/Bewohnbarkeit.md:76	738		TS-Q07-S012		Nebenfrage offen (1)
+Q07-H013	Gruppe	inhaltlich ausgewertet	TU-0707	umwelt/Bewohnbarkeit.md:76	1234		TS-Q07-S013		Nebenfrage offen (2)
+Q07-H014	Gruppe	inhaltlich ausgewertet	TU-0707	umwelt/Bewohnbarkeit.md:76	552		TS-Q07-S014		Nebenfrage offen (1)
+Q07-H015	Gruppe	inhaltlich ausgewertet	TU-0708	umwelt/Bewohnbarkeit.md:84	5268		TS-Q07-S015		Nebenfrage offen (6)
+Q07-H016	Gruppe	inhaltlich ausgewertet	TU-0708	umwelt/Bewohnbarkeit.md:84	1983		TS-Q07-S016		Nebenfrage offen (3)
+Q07-H017	Gruppe	inhaltlich ausgewertet	TU-0709	umwelt/Bewohnbarkeit.md:92	5547		TS-Q07-S017		Umfeld, Bild oder Sekundärverweis (1)
+Q07-H018	Gruppe	inhaltlich ausgewertet	TU-0709	umwelt/Bewohnbarkeit.md:92	1943		TS-Q07-S018		keine externe href-Fundstelle
+Q07-H019	Gruppe	inhaltlich ausgewertet	TU-0709	umwelt/Bewohnbarkeit.md:92	2218		TS-Q07-S019		Nebenfrage offen (1)
+Q07-H020	Ausnahme	ohne Sachinhalt · nur Unterstützungslink			25		TS-Q07-S020		Umfeld, Bild oder Sekundärverweis (1)
+Q07-H021	Ausnahme	ohne Sachinhalt · Verweis auf nächsten Teil			6		TS-Q07-S021		keine externe href-Fundstelle
+Q07-H022	Befund	inhaltlich ausgewertet	TU-0710	umwelt/Bewohnbarkeit.md:100	27746		TS-Q07-S022	TS-046	Befunde zu Einzelstellen / Nebenfrage offen (8) / Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (1) / Nummernregister separat in Literatur.tsv
+Q08-H000	Befund	inhaltlich ausgewertet	TP-08-000	blog/Q08.md:5	1311	Vorspann	TS-Q08-S000		Umfeld, Bild oder Sekundärverweis (1)
+Q08-H001	Befund	inhaltlich ausgewertet	TP-08-001	blog/Q08.md:9	10956		TS-Q08-S001		Nebenfrage offen (2) / Umfeld, Bild oder Sekundärverweis (12)
+Q08-H002	Befund	inhaltlich ausgewertet	TP-08-002	blog/Q08.md:21	2995		TS-Q08-S002	TS-006 TS-008	Befunde zu Einzelstellen / Zugriff ohne belastbare Passage (1)
+Q08-H003	Befund	inhaltlich ausgewertet	TP-08-003	blog/Q08.md:25	6829		TS-Q08-S003	TS-039	Befunde zu Einzelstellen / Typ oder Datenbezug offen (2) / Umfeld, Bild oder Sekundärverweis (2)
+Q08-H004	Ausnahme	Titel, Inhalt unter H005	TP-08-004	blog/Q08.md:35	12		TS-Q08-S004		keine externe href-Fundstelle / Fortsetzung S005
+Q08-H005	Befund	inhaltlich ausgewertet, Fortsetzung H004	TP-08-005	blog/Q08.md:39	7482	leerer Titel	TS-Q08-S005	TS-002 TS-014 TS-042 TS-008	Befunde zu Einzelstellen / Umfeld, Bild oder Sekundärverweis (1)
+Q08-H006	Befund	inhaltlich ausgewertet	TP-08-006	blog/Q08.md:48	1787		TS-Q08-S006	TS-017 TS-016 TS-038	Befunde zu Einzelstellen / Typ oder Datenbezug offen (1)
+Q08-H007	Befund	inhaltlich ausgewertet	TP-08-007	blog/Q08.md:52	2192		TS-Q08-S007	TS-037	Befunde zu Einzelstellen
+Q08-H008	Befund	inhaltlich ausgewertet	TP-08-008	blog/Q08.md:56	1326		TS-Q08-S008		keine externe href-Fundstelle
+Q08-H009	Befund	inhaltlich ausgewertet	TP-08-009	blog/Q08.md:60	828		TS-Q08-S009		keine externe href-Fundstelle
+Q08-H010	Befund	inhaltlich ausgewertet	TP-08-010	blog/Q08.md:64	1259		TS-Q08-S010		keine externe href-Fundstelle
+Q08-H011	Befund	inhaltlich ausgewertet	TP-08-011	blog/Q08.md:68	822		TS-Q08-S011		keine externe href-Fundstelle
+Q08-H012	Befund	inhaltlich ausgewertet	TP-08-012	blog/Q08.md:72	1522		TS-Q08-S012		keine externe href-Fundstelle
+Q08-H013	Befund	inhaltlich ausgewertet	TP-08-013	blog/Q08.md:76	2100		TS-Q08-S013	TS-001	Befunde zu Einzelstellen
+Q08-H014	Befund	inhaltlich ausgewertet	TP-08-014	blog/Q08.md:80	1238		TS-Q08-S014	TS-018	Befunde zu Einzelstellen
+Q08-H015	Befund	inhaltlich ausgewertet	TP-08-015	blog/Q08.md:84	2042		TS-Q08-S015		keine externe href-Fundstelle
+Q08-H016	Befund	inhaltlich ausgewertet	TP-08-016	blog/Q08.md:88	1136		TS-Q08-S016		keine externe href-Fundstelle
+Q08-H017	Befund	inhaltlich ausgewertet	TP-08-017	blog/Q08.md:92	4000		TS-Q08-S017	TS-007 TS-019 TS-020	Befunde zu Einzelstellen / Nebenfrage offen (1)
+Q08-H018	Befund	inhaltlich ausgewertet	TP-08-018	blog/Q08.md:102	649		TS-Q08-S018		keine externe href-Fundstelle
+Q08-H019	Befund	inhaltlich ausgewertet	TP-08-019	blog/Q08.md:106	2503		TS-Q08-S019		Typ oder Datenbezug offen (2) / Umfeld, Bild oder Sekundärverweis (6)
+Q08-H020	Befund	inhaltlich ausgewertet	TP-08-020	blog/Q08.md:110	3828		TS-Q08-S020		keine externe href-Fundstelle
+Q08-H021	Befund	inhaltlich ausgewertet	TP-08-021	blog/Q08.md:114	6643		TS-Q08-S021	TS-021	Befunde zu Einzelstellen / Nebenfrage offen (1) / Umfeld, Bild oder Sekundärverweis (2)
+Q08-H022	Befund	inhaltlich ausgewertet	TP-08-022	blog/Q08.md:128	577		TS-Q08-S022		keine externe href-Fundstelle / fiktiver Zeitschnitt
+Q08-H023	Befund	inhaltlich ausgewertet	TP-08-023	blog/Q08.md:129	1153		TS-Q08-S023		keine externe href-Fundstelle / fiktiver Zeitschnitt
+Q08-H024	Befund	inhaltlich ausgewertet	TP-08-024	blog/Q08.md:130	872		TS-Q08-S024		keine externe href-Fundstelle / fiktiver Zeitschnitt
+Q08-H025	Befund	inhaltlich ausgewertet	TP-08-025	blog/Q08.md:131	258		TS-Q08-S025		keine externe href-Fundstelle / fiktiver Zeitschnitt
+Q08-H026	Befund	inhaltlich ausgewertet	TP-08-026	blog/Q08.md:132	868		TS-Q08-S026		keine externe href-Fundstelle / fiktiver Zeitschnitt
+Q08-H027	Befund	inhaltlich ausgewertet	TP-08-027	blog/Q08.md:133	580		TS-Q08-S027		keine externe href-Fundstelle / fiktiver Zeitschnitt
+Q08-H028	Befund	inhaltlich ausgewertet	TP-08-028	blog/Q08.md:134	1180		TS-Q08-S028		keine externe href-Fundstelle / fiktiver Zeitschnitt
+Q08-H029	Befund	inhaltlich ausgewertet	TP-08-029	blog/Q08.md:135	1030		TS-Q08-S029		keine externe href-Fundstelle / fiktiver Zeitschnitt
+Q08-H030	Befund	inhaltlich ausgewertet	TP-08-030	blog/Q08.md:136	742		TS-Q08-S030		keine externe href-Fundstelle / fiktiver Zeitschnitt
+Q08-H031	Befund	inhaltlich ausgewertet	TP-08-031	blog/Q08.md:137	1057		TS-Q08-S031		keine externe href-Fundstelle / fiktiver Zeitschnitt
+Q08-H032	Befund	inhaltlich ausgewertet	TP-08-032	blog/Q08.md:138	1023		TS-Q08-S032		keine externe href-Fundstelle / fiktiver Zeitschnitt
+Q08-H033	Befund	inhaltlich ausgewertet	TP-08-033	blog/Q08.md:139	702		TS-Q08-S033		keine externe href-Fundstelle / fiktiver Zeitschnitt
+Q08-H034	Befund	inhaltlich ausgewertet	TP-08-034	blog/Q08.md:140	429		TS-Q08-S034		keine externe href-Fundstelle / fiktiver Zeitschnitt
+Q08-H035	Befund	inhaltlich ausgewertet	TP-08-035	blog/Q08.md:141	992		TS-Q08-S035		keine externe href-Fundstelle / fiktiver Zeitschnitt
+Q08-H036	Befund	inhaltlich ausgewertet	TP-08-036	blog/Q08.md:142	1155		TS-Q08-S036		keine externe href-Fundstelle / fiktiver Zeitschnitt
+Q08-H037	Befund	inhaltlich ausgewertet	TP-08-037	blog/Q08.md:143	1049		TS-Q08-S037		keine externe href-Fundstelle / fiktiver Zeitschnitt
+Q08-H038	Befund	inhaltlich ausgewertet	TP-08-038	blog/Q08.md:144	778		TS-Q08-S038		keine externe href-Fundstelle / fiktiver Zeitschnitt
+Q08-H039	Befund	inhaltlich ausgewertet	TP-08-039	blog/Q08.md:145	5621		TS-Q08-S039		keine externe href-Fundstelle / fiktiver Zeitschnitt
+Q08-H040	Befund	inhaltlich ausgewertet	TP-08-040	blog/Q08.md:155	1728		TS-Q08-S040		keine externe href-Fundstelle
+Q08-H041	Befund	Hinweis, externer Film außerhalb	TP-08-041	blog/Q08.md:159	319		TS-Q08-S041		Umfeld, Bild oder Sekundärverweis (1)
+Q08-H042	Ausnahme	ausgenommen, Spendenlink	TP-08-042	blog/Q08.md:163	25		TS-Q08-S042		Umfeld, Bild oder Sekundärverweis (1)
+Q08-H043	Ausnahme	Nachspann, 19 Literaturangaben zugeordnet	TP-08-043	blog/Q08.md:167	2782		TS-Q08-S043		Typ oder Datenbezug offen (1) / Nummernregister separat in Literatur.tsv
+Q09-H000	Befund	inhaltlich ausgewertet	TP-09-000	blog/Q09.md:5	1648	Vorspann	TS-Q09-S000	TS-059	Befunde zu Einzelstellen / Typ oder Datenbezug offen (1)
+Q09-H001	Befund	inhaltlich ausgewertet	TP-09-001	blog/Q09.md:9	5789		TS-Q09-S001		Nebenfrage offen (1) / Umfeld, Bild oder Sekundärverweis (2)
+Q09-H002	Befund	inhaltlich ausgewertet	TP-09-002	blog/Q09.md:15	689		TS-Q09-S002		Nebenfrage offen (1)
+Q09-H003	Befund	inhaltlich ausgewertet	TP-09-003	blog/Q09.md:19	3248		TS-Q09-S003	TS-012	Befunde zu Einzelstellen / Nebenfrage offen (9)
+Q09-H004	Befund	inhaltlich ausgewertet	TP-09-004	blog/Q09.md:25	4111		TS-Q09-S004		Nebenfrage offen (10)
+Q09-H005	Befund	inhaltlich ausgewertet	TP-09-005	blog/Q09.md:33	5514		TS-Q09-S005	TS-063 TS-064 TS-065	Befunde zu Einzelstellen / Kernfrage offen (2) / Nebenfrage offen (5) / Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (1)
+Q09-H006	Befund	inhaltlich ausgewertet	TP-09-006	blog/Q09.md:42	2970		TS-Q09-S006		Nebenfrage offen (3) / Typ oder Datenbezug offen (1)
+Q09-H007	Befund	inhaltlich ausgewertet	TP-09-007	blog/Q09.md:48	1673		TS-Q09-S007		Nebenfrage offen (5) / Typ oder Datenbezug offen (1)
+Q09-H008	Befund	inhaltlich ausgewertet	TP-09-008	blog/Q09.md:52	5296		TS-Q09-S008	TS-023 TS-061 TS-066 TS-067 TS-072 TS-068 TS-069 TS-070 TS-071	Befunde zu Einzelstellen
+Q09-H009	Befund	inhaltlich ausgewertet	TP-09-009	blog/Q09.md:60	2868		TS-Q09-S009	TS-073 TS-074	Befunde zu Einzelstellen
+Q09-H010	Befund	inhaltlich ausgewertet	TP-09-010	blog/Q09.md:64	1283		TS-Q09-S010	TS-075	Befunde zu Einzelstellen
+Q09-H011	Befund	inhaltlich ausgewertet	TP-09-011	blog/Q09.md:68	7409		TS-Q09-S011	TS-099 TS-013 TS-076 TS-053 TS-077 TS-078 TS-079 TS-080 TS-081 TS-055 TS-082 TS-083 TS-084 TS-085 TS-003 TS-060 TS-086 TS-012 TS-087 TS-088 TS-068 TS-071 TS-011	Befunde zu Einzelstellen / Kernfrage offen (1) / Typ oder Datenbezug offen (1)
+Q09-H012	Befund	inhaltlich ausgewertet	TP-09-012	blog/Q09.md:78	7808		TS-Q09-S012	TS-089 TS-090 TS-015 TS-067 TS-091 TS-092 TS-093 TS-056 TS-013 TS-094 TS-095 TS-058 TS-026	Befunde zu Einzelstellen / Zugriff ohne belastbare Passage (1)
+Q09-H013	Befund	inhaltlich ausgewertet	TP-09-013	blog/Q09.md:88	2159		TS-Q09-S013	TS-096 TS-098 TS-097 TS-099 TS-100	Befunde zu Einzelstellen
+Q09-H014	Befund	inhaltlich ausgewertet	TP-09-014	blog/Q09.md:92	1618		TS-Q09-S014	TS-022	Befunde zu Einzelstellen / Kernfrage offen (1)
+Q09-H015	Befund	inhaltlich ausgewertet	TP-09-015	blog/Q09.md:96	1352		TS-Q09-S015	TS-101	Befunde zu Einzelstellen
+Q09-H016	Befund	inhaltlich ausgewertet	TP-09-016	blog/Q09.md:100	5257		TS-Q09-S016	TS-099 TS-102 TS-103 TS-104 TS-004 TS-013 TS-075	Befunde zu Einzelstellen / Zugriff ohne belastbare Passage (1)
+Q09-H017	Befund	inhaltlich ausgewertet	TP-09-017	blog/Q09.md:108	5746		TS-Q09-S017	TS-105 TS-109 TS-057 TS-106 TS-107 TS-108	Befunde zu Einzelstellen / Kernfrage offen (1)
+Q09-H018	Befund	inhaltlich ausgewertet	TP-09-018	blog/Q09.md:124	7041		TS-Q09-S018	TS-041 TS-110 TS-005 TS-101 TS-102 TS-111 TS-112 TS-009 TS-010 TS-113 TS-011 TS-114 TS-021 TS-115	Befunde zu Einzelstellen
+Q09-H019	Befund	inhaltlich ausgewertet	TP-09-019	blog/Q09.md:134	5390		TS-Q09-S019	TS-053 TS-058 TS-111 TS-021 TS-099 TS-013 TS-116 TS-100 TS-117 TS-118	Befunde zu Einzelstellen
+Q09-H020	Befund	inhaltlich ausgewertet	TP-09-020	blog/Q09.md:144	9980		TS-Q09-S020	TS-113 TS-118 TS-052	Befunde zu Einzelstellen / Nebenfrage offen (23) / Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (1)
+Q09-H021	Befund	inhaltlich ausgewertet	TP-09-021	blog/Q09.md:157	2420		TS-Q09-S021	TS-040 TS-024	Befunde zu Einzelstellen / Nebenfrage offen (9)
+Q09-H022	Befund	inhaltlich ausgewertet	TP-09-022	blog/Q09.md:163	4956		TS-Q09-S022		keine externe href-Fundstelle
+Q09-H023	Befund	Anmerkungen, externer Vortrag außerhalb	TP-09-023	blog/Q09.md:180	505		TS-Q09-S023	TS-041	Befunde zu Einzelstellen / Umfeld, Bild oder Sekundärverweis (2)
+Q09-H024	Ausnahme	ausgenommen, Spendenlink	TP-09-024	blog/Q09.md:184	25		TS-Q09-S024		Umfeld, Bild oder Sekundärverweis (1)
+Q09-H025	Ausnahme	Nachspann, 134 Literaturangaben zugeordnet	TP-09-025	blog/Q09.md:188	21288		TS-Q09-S025		Typ oder Datenbezug offen (1) / Nummernregister separat in Literatur.tsv
+Q10-H000	Gruppe	inhaltlich ausgewertet	TU-1001	umwelt/Klima.md:5	2082	Vorspann	TS-Q10-S000		Nebenfrage offen (1) / Typ oder Datenbezug offen (1)
+Q10-H001	Gruppe	inhaltlich ausgewertet	TU-1001	umwelt/Klima.md:5	8228		TS-Q10-S001		Nebenfrage offen (1) / Typ oder Datenbezug offen (2) / Umfeld, Bild oder Sekundärverweis (7)
+Q10-H002	Gruppe	inhaltlich ausgewertet	TU-1001	umwelt/Klima.md:5	5161		TS-Q10-S002		Nebenfrage offen (1) / Typ oder Datenbezug offen (1)
+Q10-H003	Gruppe	inhaltlich ausgewertet	TU-1002	umwelt/Klima.md:11	742		TS-Q10-S003		keine externe href-Fundstelle
+Q10-H004	Gruppe	inhaltlich ausgewertet	TU-1002	umwelt/Klima.md:11	3038		TS-Q10-S004		Nebenfrage offen (8)
+Q10-H005	Gruppe	inhaltlich ausgewertet	TU-1002	umwelt/Klima.md:11	2630		TS-Q10-S005		Nebenfrage offen (8)
+Q10-H006	Gruppe	inhaltlich ausgewertet	TU-1002	umwelt/Klima.md:11	1132		TS-Q10-S006		Nebenfrage offen (2)
+Q10-H007	Gruppe	inhaltlich ausgewertet	TU-1002	umwelt/Klima.md:11	5530		TS-Q10-S007		Nebenfrage offen (14) / Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (1)
+Q10-H008	Gruppe	inhaltlich ausgewertet	TU-1002	umwelt/Klima.md:11	6927		TS-Q10-S008		Nebenfrage offen (19) / Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (2)
+Q10-H009	Gruppe	inhaltlich ausgewertet	TU-1002	umwelt/Klima.md:11	2162		TS-Q10-S009		Nebenfrage offen (6)
+Q10-H010	Gruppe	inhaltlich ausgewertet	TU-1002	umwelt/Klima.md:11	1166		TS-Q10-S010		Nebenfrage offen (3)
+Q10-H011	Gruppe	inhaltlich ausgewertet	TU-1003	umwelt/Klima.md:19	183		TS-Q10-S011		keine externe href-Fundstelle
+Q10-H012	Gruppe	inhaltlich ausgewertet	TU-1003	umwelt/Klima.md:19	5737		TS-Q10-S012		Nebenfrage offen (13)
+Q10-H013	Gruppe	inhaltlich ausgewertet	TU-1003	umwelt/Klima.md:19	2376		TS-Q10-S013	TS-054	Befunde zu Einzelstellen / Nebenfrage offen (3)
+Q10-H014	Gruppe	inhaltlich ausgewertet	TU-1003	umwelt/Klima.md:19	2015		TS-Q10-S014		Nebenfrage offen (4) / Typ oder Datenbezug offen (1)
+Q10-H015	Gruppe	inhaltlich ausgewertet	TU-1003	umwelt/Klima.md:19	1412		TS-Q10-S015		Nebenfrage offen (3) / Typ oder Datenbezug offen (1)
+Q10-H016	Gruppe	inhaltlich ausgewertet	TU-1003	umwelt/Klima.md:19	269		TS-Q10-S016		keine externe href-Fundstelle
+Q10-H017	Gruppe	inhaltlich ausgewertet	TU-1003	umwelt/Klima.md:19	1686		TS-Q10-S017		Nebenfrage offen (5)
+Q10-H018	Gruppe	inhaltlich ausgewertet	TU-1003	umwelt/Klima.md:19	341		TS-Q10-S018		Nebenfrage offen (3)
+Q10-H019	Gruppe	inhaltlich ausgewertet	TU-1003	umwelt/Klima.md:19	240		TS-Q10-S019		keine externe href-Fundstelle
+Q10-H020	Gruppe	inhaltlich ausgewertet	TU-1003	umwelt/Klima.md:19	2436		TS-Q10-S020		Nebenfrage offen (5)
+Q10-H021	Gruppe	inhaltlich ausgewertet	TU-1003	umwelt/Klima.md:19	881		TS-Q10-S021		Nebenfrage offen (1)
+Q10-H022	Gruppe	inhaltlich ausgewertet	TU-1004	umwelt/Klima.md:27	750		TS-Q10-S022		Nebenfrage offen (1)
+Q10-H023	Gruppe	inhaltlich ausgewertet	TU-1004	umwelt/Klima.md:27	1071		TS-Q10-S023		Nebenfrage offen (2)
+Q10-H024	Gruppe	inhaltlich ausgewertet	TU-1004	umwelt/Klima.md:27	792		TS-Q10-S024		Nebenfrage offen (1) / Typ oder Datenbezug offen (1)
+Q10-H025	Gruppe	inhaltlich ausgewertet	TU-1004	umwelt/Klima.md:27	326		TS-Q10-S025		Nebenfrage offen (1)
+Q10-H026	Gruppe	inhaltlich ausgewertet	TU-1004	umwelt/Klima.md:27	509		TS-Q10-S026		Nebenfrage offen (1)
+Q10-H027	Gruppe	inhaltlich ausgewertet	TU-1004	umwelt/Klima.md:27	329		TS-Q10-S027		keine externe href-Fundstelle
+Q10-H028	Gruppe	inhaltlich ausgewertet	TU-1004	umwelt/Klima.md:27	1110		TS-Q10-S028	TS-113	Befunde zu Einzelstellen
+Q10-H029	Befund	inhaltlich ausgewertet	TU-1005	umwelt/Klima.md:37	7050		TS-Q10-S029		keine externe href-Fundstelle
+Q10-H030	Gruppe	inhaltlich ausgewertet	TU-1006	umwelt/Klima.md:52	2847		TS-Q10-S030		keine externe href-Fundstelle
+Q10-H031	Gruppe	inhaltlich ausgewertet	TU-1006	umwelt/Klima.md:52	1629		TS-Q10-S031		Nebenfrage offen (2)
+Q10-H032	Ausnahme	ohne Sachinhalt · nur Unterstützungslink			25		TS-Q10-S032		Umfeld, Bild oder Sekundärverweis (1)
+Q10-H033	Ausnahme	ohne Sachinhalt · Verweis auf nächsten Teil			7		TS-Q10-S033		keine externe href-Fundstelle
+Q11-H000	Gruppe	inhaltlich ausgewertet	TU-1101	umwelt/Klima.md:75	2061	Vorspann	TS-Q11-S000		Umfeld, Bild oder Sekundärverweis (2)
+Q11-H001	Gruppe	inhaltlich ausgewertet	TU-1101	umwelt/Klima.md:75	4420		TS-Q11-S001		Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (1)
+Q11-H002	Gruppe	inhaltlich ausgewertet	TU-1101	umwelt/Klima.md:75	416		TS-Q11-S002		keine externe href-Fundstelle
+Q11-H003	Gruppe	inhaltlich ausgewertet	TU-1101	umwelt/Klima.md:75	741		TS-Q11-S003		keine externe href-Fundstelle
+Q11-H004	Gruppe	inhaltlich ausgewertet	TU-1101	umwelt/Klima.md:75	1032		TS-Q11-S004		keine externe href-Fundstelle
+Q11-H005	Gruppe	inhaltlich ausgewertet	TU-1101	umwelt/Klima.md:75	2764		TS-Q11-S005		Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (2)
+Q11-H006	Gruppe	inhaltlich ausgewertet	TU-1101	umwelt/Klima.md:75	1570		TS-Q11-S006		keine externe href-Fundstelle
+Q11-H007	Gruppe	inhaltlich ausgewertet	TU-1102	umwelt/Klima.md:83	698		TS-Q11-S007		Typ oder Datenbezug offen (1)
+Q11-H008	Gruppe	inhaltlich ausgewertet	TU-1102	umwelt/Klima.md:83	1512		TS-Q11-S008		keine externe href-Fundstelle
+Q11-H009	Gruppe	inhaltlich ausgewertet	TU-1102	umwelt/Klima.md:83	3263		TS-Q11-S009		Umfeld, Bild oder Sekundärverweis (2)
+Q11-H010	Gruppe	inhaltlich ausgewertet	TU-1102	umwelt/Klima.md:83	2633		TS-Q11-S010		keine externe href-Fundstelle
+Q11-H011	Gruppe	inhaltlich ausgewertet	TU-1102	umwelt/Klima.md:83	2112		TS-Q11-S011		keine externe href-Fundstelle
+Q11-H012	Gruppe	inhaltlich ausgewertet	TU-1103	umwelt/Klima.md:91	856		TS-Q11-S012		Umfeld, Bild oder Sekundärverweis (2)
+Q11-H013	Gruppe	inhaltlich ausgewertet	TU-1103	umwelt/Klima.md:91	4622		TS-Q11-S013		Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (1)
+Q11-H014	Gruppe	inhaltlich ausgewertet	TU-1103	umwelt/Klima.md:91	1839		TS-Q11-S014		keine externe href-Fundstelle
+Q11-H015	Gruppe	inhaltlich ausgewertet	TU-1103	umwelt/Klima.md:91	538		TS-Q11-S015		keine externe href-Fundstelle
+Q11-H016	Gruppe	inhaltlich ausgewertet	TU-1104	umwelt/Klima.md:97	2412		TS-Q11-S016		keine externe href-Fundstelle
+Q11-H017	Gruppe	inhaltlich ausgewertet	TU-1104	umwelt/Klima.md:97	1054		TS-Q11-S017		Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (1)
+Q11-H018	Gruppe	inhaltlich ausgewertet	TU-1104	umwelt/Klima.md:97	2462		TS-Q11-S018		Nebenfrage offen (1) / Umfeld, Bild oder Sekundärverweis (2)
+Q11-H019	Gruppe	inhaltlich ausgewertet	TU-1104	umwelt/Klima.md:97	3007		TS-Q11-S019		keine externe href-Fundstelle
+Q11-H020	Gruppe	inhaltlich ausgewertet	TU-1104	umwelt/Klima.md:97	1691		TS-Q11-S020		keine externe href-Fundstelle
+Q11-H021	Gruppe	inhaltlich ausgewertet	TU-1105	umwelt/Klima.md:107	704		TS-Q11-S021		Umfeld, Bild oder Sekundärverweis (2)
+Q11-H022	Gruppe	inhaltlich ausgewertet	TU-1105	umwelt/Klima.md:107	1651		TS-Q11-S022		keine externe href-Fundstelle
+Q11-H023	Gruppe	inhaltlich ausgewertet	TU-1105	umwelt/Klima.md:107	1051		TS-Q11-S023		keine externe href-Fundstelle
+Q11-H024	Gruppe	inhaltlich ausgewertet	TU-1105	umwelt/Klima.md:107	1334		TS-Q11-S024		keine externe href-Fundstelle
+Q11-H025	Gruppe	inhaltlich ausgewertet	TU-1105	umwelt/Klima.md:107	546		TS-Q11-S025		keine externe href-Fundstelle
+Q11-H026	Gruppe	inhaltlich ausgewertet	TU-1105	umwelt/Klima.md:107	800		TS-Q11-S026		keine externe href-Fundstelle
+Q11-H027	Gruppe	inhaltlich ausgewertet	TU-1105	umwelt/Klima.md:107	1782		TS-Q11-S027		keine externe href-Fundstelle
+Q11-H028	Gruppe	inhaltlich ausgewertet	TU-1106	umwelt/Klima.md:122	3890		TS-Q11-S028		keine externe href-Fundstelle
+Q11-H029	Gruppe	inhaltlich ausgewertet	TU-1106	umwelt/Klima.md:122	2129		TS-Q11-S029		keine externe href-Fundstelle
+Q11-H030	Gruppe	inhaltlich ausgewertet	TU-1106	umwelt/Klima.md:122	402		TS-Q11-S030		keine externe href-Fundstelle
+Q11-H031	Gruppe	inhaltlich ausgewertet	TU-1107	umwelt/Klima.md:128	66		TS-Q11-S031		keine externe href-Fundstelle
+Q11-H032	Gruppe	inhaltlich ausgewertet	TU-1107	umwelt/Klima.md:128	2791		TS-Q11-S032		Nebenfrage offen (1) / Umfeld, Bild oder Sekundärverweis (2)
+Q11-H033	Gruppe	inhaltlich ausgewertet	TU-1107	umwelt/Klima.md:128	1045		TS-Q11-S033		Umfeld, Bild oder Sekundärverweis (2)
+Q11-H034	Gruppe	inhaltlich ausgewertet	TU-1107	umwelt/Klima.md:128	2513		TS-Q11-S034		Umfeld, Bild oder Sekundärverweis (2)
+Q11-H035	Gruppe	inhaltlich ausgewertet	TU-1107	umwelt/Klima.md:128	273		TS-Q11-S035		keine externe href-Fundstelle
+Q11-H036	Gruppe	inhaltlich ausgewertet	TU-1107	umwelt/Klima.md:128	2983		TS-Q11-S036		Umfeld, Bild oder Sekundärverweis (2)
+Q11-H037	Gruppe	inhaltlich ausgewertet	TU-1107	umwelt/Klima.md:128	971		TS-Q11-S037		Umfeld, Bild oder Sekundärverweis (2)
+Q11-H038	Gruppe	inhaltlich ausgewertet	TU-1107	umwelt/Klima.md:128	1432		TS-Q11-S038		Umfeld, Bild oder Sekundärverweis (2)
+Q11-H039	Gruppe	inhaltlich ausgewertet	TU-1107	umwelt/Klima.md:128	1090		TS-Q11-S039		Umfeld, Bild oder Sekundärverweis (2)
+Q11-H040	Gruppe	inhaltlich ausgewertet	TU-1107	umwelt/Klima.md:128	152		TS-Q11-S040		keine externe href-Fundstelle
+Q11-H041	Gruppe	inhaltlich ausgewertet	TU-1107	umwelt/Klima.md:128	2897		TS-Q11-S041		Umfeld, Bild oder Sekundärverweis (2)
+Q11-H042	Gruppe	inhaltlich ausgewertet	TU-1107	umwelt/Klima.md:128	1743		TS-Q11-S042		Umfeld, Bild oder Sekundärverweis (2)
+Q11-H043	Gruppe	inhaltlich ausgewertet	TU-1107	umwelt/Klima.md:128	2247		TS-Q11-S043		Umfeld, Bild oder Sekundärverweis (2)
+Q11-H044	Gruppe	inhaltlich ausgewertet	TU-1107	umwelt/Klima.md:128	64		TS-Q11-S044		keine externe href-Fundstelle
+Q11-H045	Gruppe	inhaltlich ausgewertet	TU-1107	umwelt/Klima.md:128	2140		TS-Q11-S045		Umfeld, Bild oder Sekundärverweis (2)
+Q11-H046	Gruppe	inhaltlich ausgewertet	TU-1107	umwelt/Klima.md:128	1240		TS-Q11-S046		Umfeld, Bild oder Sekundärverweis (2)
+Q11-H047	Gruppe	inhaltlich ausgewertet	TU-1107	umwelt/Klima.md:128	43		TS-Q11-S047		keine externe href-Fundstelle
+Q11-H048	Gruppe	inhaltlich ausgewertet	TU-1107	umwelt/Klima.md:128	1222		TS-Q11-S048		Umfeld, Bild oder Sekundärverweis (2)
+Q11-H049	Gruppe	inhaltlich ausgewertet	TU-1107	umwelt/Klima.md:128	718		TS-Q11-S049		Umfeld, Bild oder Sekundärverweis (2)
+Q11-H050	Gruppe	inhaltlich ausgewertet	TU-1108	umwelt/Klima.md:149	1861		TS-Q11-S050		Umfeld, Bild oder Sekundärverweis (5)
+Q11-H051	Gruppe	inhaltlich ausgewertet	TU-1108	umwelt/Klima.md:149	1722		TS-Q11-S051		keine externe href-Fundstelle
+Q11-H052	Gruppe	inhaltlich ausgewertet	TU-1108	umwelt/Klima.md:149	1327		TS-Q11-S052		Typ oder Datenbezug offen (5) / Umfeld, Bild oder Sekundärverweis (1)
+Q11-H053	Ausnahme	ohne Sachinhalt · nur Unterstützungslink			25		TS-Q11-S053		Umfeld, Bild oder Sekundärverweis (1)
+Q11-H054	Ausnahme	ohne Sachinhalt · Verweis auf nächsten Teil			7		TS-Q11-S054		keine externe href-Fundstelle
+Q11-H055	Ausnahme	leere Überschrift ohne Folgeinhalt			0	leerer Titel	TS-Q11-S055		keine externe href-Fundstelle
+Q12-H000	Befund	inhaltlich ausgewertet	TP-12-000	blog/Q12.md:5	1234	Vorspann	TS-Q12-S000		Umfeld, Bild oder Sekundärverweis (1) / Bedienung oder Autorenentscheidung
+Q12-H001	Ausnahme	Abschnittswegweiser	TP-12-001	blog/Q12.md:9	74		TS-Q12-S001		keine externe href-Fundstelle / Bedienung oder Autorenentscheidung
+Q12-H002	Befund	inhaltlich ausgewertet	TP-12-002	blog/Q12.md:13	1447		TS-Q12-S002		Umfeld, Bild oder Sekundärverweis (1) / Bedienung oder Autorenentscheidung
+Q12-H003	Befund	inhaltlich ausgewertet	TP-12-003	blog/Q12.md:17	832		TS-Q12-S003		keine externe href-Fundstelle / Bedienung oder Autorenentscheidung
+Q12-H004	Befund	inhaltlich ausgewertet	TP-12-004	blog/Q12.md:21	6261		TS-Q12-S004		keine externe href-Fundstelle / Bedienung oder Autorenentscheidung
+Q12-H005	Befund	inhaltlich ausgewertet	TP-12-005	blog/Q12.md:31	518		TS-Q12-S005		keine externe href-Fundstelle / Bedienung oder Autorenentscheidung
+Q12-H006	Ausnahme	Abschnittswegweiser	TP-12-006	blog/Q12.md:35	148		TS-Q12-S006		keine externe href-Fundstelle / Bedienung oder Autorenentscheidung
+Q12-H007	Befund	inhaltlich ausgewertet	TP-12-007	blog/Q12.md:39	2366		TS-Q12-S007		keine externe href-Fundstelle / Bedienung oder Autorenentscheidung
+Q12-H008	Befund	inhaltlich ausgewertet	TP-12-008	blog/Q12.md:45	2297		TS-Q12-S008		keine externe href-Fundstelle / Bedienung oder Autorenentscheidung
+Q12-H009	Befund	inhaltlich ausgewertet	TP-12-009	blog/Q12.md:51	2369		TS-Q12-S009		Umfeld, Bild oder Sekundärverweis (1) / Bedienung oder Autorenentscheidung
+Q12-H010	Befund	inhaltlich ausgewertet	TP-12-010	blog/Q12.md:55	2258		TS-Q12-S010		keine externe href-Fundstelle / Bedienung oder Autorenentscheidung
+Q12-H011	Befund	inhaltlich ausgewertet	TP-12-011	blog/Q12.md:61	2564		TS-Q12-S011		keine externe href-Fundstelle / Bedienung oder Autorenentscheidung
+Q12-H012	Befund	inhaltlich ausgewertet	TP-12-012	blog/Q12.md:69	2481		TS-Q12-S012		keine externe href-Fundstelle / Bedienung oder Autorenentscheidung
+Q12-H013	Befund	inhaltlich ausgewertet	TP-12-013	blog/Q12.md:75	1911		TS-Q12-S013		keine externe href-Fundstelle / Bedienung oder Autorenentscheidung
+Q12-H014	Befund	inhaltlich ausgewertet	TP-12-014	blog/Q12.md:79	3470		TS-Q12-S014		keine externe href-Fundstelle / Bedienung oder Autorenentscheidung
+Q12-H015	Ausnahme	Abschnittswegweiser	TP-12-015	blog/Q12.md:87	165		TS-Q12-S015		keine externe href-Fundstelle / Bedienung oder Autorenentscheidung
+Q12-H016	Befund	inhaltlich ausgewertet	TP-12-016	blog/Q12.md:91	1917		TS-Q12-S016		keine externe href-Fundstelle / Bedienung oder Autorenentscheidung
+Q12-H017	Befund	inhaltlich ausgewertet	TP-12-017	blog/Q12.md:95	3951		TS-Q12-S017		keine externe href-Fundstelle / Bedienung oder Autorenentscheidung
+Q12-H018	Befund	inhaltlich ausgewertet	TP-12-018	blog/Q12.md:104	2611		TS-Q12-S018		keine externe href-Fundstelle / Bedienung oder Autorenentscheidung
+Q12-H019	Befund	inhaltlich ausgewertet	TP-12-019	blog/Q12.md:112	3448		TS-Q12-S019		keine externe href-Fundstelle / Bedienung oder Autorenentscheidung
+Q12-H020	Befund	inhaltlich ausgewertet	TP-12-020	blog/Q12.md:120	5866		TS-Q12-S020		keine externe href-Fundstelle / Bedienung oder Autorenentscheidung
+Q12-H021	Befund	inhaltlich ausgewertet	TP-12-021	blog/Q12.md:131	1088		TS-Q12-S021		keine externe href-Fundstelle / Bedienung oder Autorenentscheidung
+Q12-H022	Befund	inhaltlich ausgewertet	TP-12-022	blog/Q12.md:135	354		TS-Q12-S022		keine externe href-Fundstelle / Bedienung oder Autorenentscheidung
+Q12-H023	Befund	inhaltlich ausgewertet	TP-12-023	blog/Q12.md:139	5214		TS-Q12-S023		keine externe href-Fundstelle / Bedienung oder Autorenentscheidung
+Q12-H024	Befund	inhaltlich ausgewertet	TP-12-024	blog/Q12.md:148	1729		TS-Q12-S024		keine externe href-Fundstelle / Bedienung oder Autorenentscheidung
+Q12-H025	Befund	inhaltlich ausgewertet	TP-12-025	blog/Q12.md:154	2497		TS-Q12-S025		keine externe href-Fundstelle / Bedienung oder Autorenentscheidung
+Q12-H026	Befund	inhaltlich ausgewertet	TP-12-026	blog/Q12.md:160	2525		TS-Q12-S026		keine externe href-Fundstelle / Bedienung oder Autorenentscheidung
+Q12-H027	Ausnahme	Abschnittswegweiser	TP-12-027	blog/Q12.md:168	299		TS-Q12-S027		keine externe href-Fundstelle / Bedienung oder Autorenentscheidung
+Q12-H028	Befund	inhaltlich ausgewertet	TP-12-028	blog/Q12.md:172	1240		TS-Q12-S028		keine externe href-Fundstelle / Bedienung oder Autorenentscheidung
+Q12-H029	Befund	inhaltlich ausgewertet	TP-12-029	blog/Q12.md:176	2816		TS-Q12-S029		keine externe href-Fundstelle / Bedienung oder Autorenentscheidung
+Q12-H030	Ausnahme	ausgenommen, Spendenlink	TP-12-030	blog/Q12.md:182	25		TS-Q12-S030		Umfeld, Bild oder Sekundärverweis (1) / Bedienung oder Autorenentscheidung
+Q13-H000	Gruppe	inhaltlich ausgewertet	TU-1301	umwelt/Sonderwelten.md:5	1898	Vorspann	TS-Q13-S000		Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (1)
+Q13-H001	Gruppe	inhaltlich ausgewertet	TU-1301	umwelt/Sonderwelten.md:5	418		TS-Q13-S001		keine externe href-Fundstelle
+Q13-H002	Gruppe	inhaltlich ausgewertet	TU-1301	umwelt/Sonderwelten.md:5	4319		TS-Q13-S002		Nebenfrage offen (4)
+Q13-H003	Gruppe	inhaltlich ausgewertet	TU-1301	umwelt/Sonderwelten.md:5	1740		TS-Q13-S003		keine externe href-Fundstelle
+Q13-H004	Gruppe	inhaltlich ausgewertet	TU-1302	umwelt/Sonderwelten.md:9	433		TS-Q13-S004		keine externe href-Fundstelle
+Q13-H005	Gruppe	inhaltlich ausgewertet	TU-1302	umwelt/Sonderwelten.md:9	1452		TS-Q13-S005		Nebenfrage offen (1)
+Q13-H006	Gruppe	inhaltlich ausgewertet	TU-1302	umwelt/Sonderwelten.md:9	1254		TS-Q13-S006		keine externe href-Fundstelle
+Q13-H007	Gruppe	inhaltlich ausgewertet	TU-1303	umwelt/Sonderwelten.md:13	746		TS-Q13-S007		keine externe href-Fundstelle
+Q13-H008	Gruppe	inhaltlich ausgewertet	TU-1303	umwelt/Sonderwelten.md:13	2710		TS-Q13-S008		Umfeld, Bild oder Sekundärverweis (1)
+Q13-H009	Gruppe	inhaltlich ausgewertet	TU-1303	umwelt/Sonderwelten.md:13	1970		TS-Q13-S009		keine externe href-Fundstelle
+Q13-H010	Gruppe	inhaltlich ausgewertet	TU-1304	umwelt/Sonderwelten.md:17	4350		TS-Q13-S010		Nebenfrage offen (1)
+Q13-H011	Gruppe	inhaltlich ausgewertet	TU-1304	umwelt/Sonderwelten.md:17	2310		TS-Q13-S011		keine externe href-Fundstelle
+Q13-H012	Gruppe	inhaltlich ausgewertet	TU-1304	umwelt/Sonderwelten.md:17	1775		TS-Q13-S012		keine externe href-Fundstelle
+Q13-H013	Gruppe	inhaltlich ausgewertet	TU-1304	umwelt/Sonderwelten.md:17	349		TS-Q13-S013		keine externe href-Fundstelle
+Q13-H014	Ausnahme	ohne Sachinhalt · nur Unterstützungslink			25		TS-Q13-S014		Umfeld, Bild oder Sekundärverweis (1)
+Q13-H015	Ausnahme	ohne Sachinhalt · Verweis auf nächsten Teil			7		TS-Q13-S015		keine externe href-Fundstelle
+Q14-H000	Gruppe	inhaltlich ausgewertet	TU-1401	umwelt/Sonderwelten.md:23	3314	Vorspann	TS-Q14-S000		Typ oder Datenbezug offen (1)
+Q14-H001	Gruppe	inhaltlich ausgewertet	TU-1401	umwelt/Sonderwelten.md:23	1960		TS-Q14-S001		Nebenfrage offen (1)
+Q14-H002	Gruppe	inhaltlich ausgewertet	TU-1401	umwelt/Sonderwelten.md:23	1393		TS-Q14-S002		Nebenfrage offen (1) / Umfeld, Bild oder Sekundärverweis (2)
+Q14-H003	Gruppe	inhaltlich ausgewertet	TU-1401	umwelt/Sonderwelten.md:23	974		TS-Q14-S003		Nebenfrage offen (1)
+Q14-H004	Gruppe	inhaltlich ausgewertet	TU-1401	umwelt/Sonderwelten.md:23	562		TS-Q14-S004		Nebenfrage offen (1)
+Q14-H005	Gruppe	inhaltlich ausgewertet	TU-1401	umwelt/Sonderwelten.md:23	1279		TS-Q14-S005		keine externe href-Fundstelle
+Q14-H006	Gruppe	inhaltlich ausgewertet	TU-1401	umwelt/Sonderwelten.md:23	2122		TS-Q14-S006		Nebenfrage offen (4) / Typ oder Datenbezug offen (1)
+Q14-H007	Gruppe	inhaltlich ausgewertet	TU-1402	umwelt/Sonderwelten.md:29	570		TS-Q14-S007		keine externe href-Fundstelle
+Q14-H008	Gruppe	inhaltlich ausgewertet	TU-1402	umwelt/Sonderwelten.md:29	2879		TS-Q14-S008		Nebenfrage offen (4)
+Q14-H009	Gruppe	inhaltlich ausgewertet	TU-1402	umwelt/Sonderwelten.md:29	3260		TS-Q14-S009		Nebenfrage offen (2) / Umfeld, Bild oder Sekundärverweis (1)
+Q14-H010	Befund	inhaltlich ausgewertet	TU-1403	umwelt/Sonderwelten.md:33	5089		TS-Q14-S010		Nebenfrage offen (4)
+Q14-H011	Gruppe	inhaltlich ausgewertet	TU-1404	umwelt/Sonderwelten.md:37	6487		TS-Q14-S011		Nebenfrage offen (12)
+Q14-H012	Gruppe	inhaltlich ausgewertet	TU-1404	umwelt/Sonderwelten.md:37	152		TS-Q14-S012		keine externe href-Fundstelle
+Q14-H013	Gruppe	inhaltlich ausgewertet	TU-1404	umwelt/Sonderwelten.md:37	818		TS-Q14-S013		Nebenfrage offen (1)
+Q14-H014	Gruppe	inhaltlich ausgewertet	TU-1404	umwelt/Sonderwelten.md:37	1653		TS-Q14-S014		Nebenfrage offen (5)
+Q14-H015	Gruppe	inhaltlich ausgewertet	TU-1404	umwelt/Sonderwelten.md:37	1297		TS-Q14-S015		keine externe href-Fundstelle
+Q14-H016	Gruppe	inhaltlich ausgewertet	TU-1405	umwelt/Sonderwelten.md:43	1973		TS-Q14-S016		keine externe href-Fundstelle
+Q14-H017	Gruppe	inhaltlich ausgewertet	TU-1405	umwelt/Sonderwelten.md:43	5769		TS-Q14-S017		Nebenfrage offen (1)
+Q14-H018	Gruppe	inhaltlich ausgewertet	TU-1405	umwelt/Sonderwelten.md:43	2045		TS-Q14-S018		keine externe href-Fundstelle
+Q14-H019	Gruppe	inhaltlich ausgewertet	TU-1405	umwelt/Sonderwelten.md:43	3454		TS-Q14-S019		keine externe href-Fundstelle
+Q14-H020	Gruppe	inhaltlich ausgewertet	TU-1405	umwelt/Sonderwelten.md:43	1942		TS-Q14-S020		Nebenfrage offen (3)
+Q14-H021	Gruppe	inhaltlich ausgewertet	TU-1406	umwelt/Sonderwelten.md:51	2340		TS-Q14-S021		Nebenfrage offen (2)
+Q14-H022	Gruppe	inhaltlich ausgewertet	TU-1406	umwelt/Sonderwelten.md:51	2474		TS-Q14-S022		Nebenfrage offen (2)
+Q14-H023	Gruppe	inhaltlich ausgewertet	TU-1406	umwelt/Sonderwelten.md:51	3581		TS-Q14-S023		Nebenfrage offen (5)
+Q14-H024	Gruppe	inhaltlich ausgewertet	TU-1406	umwelt/Sonderwelten.md:51	4042		TS-Q14-S024		Nebenfrage offen (6)
+Q14-H025	Gruppe	inhaltlich ausgewertet	TU-1406	umwelt/Sonderwelten.md:51	2894		TS-Q14-S025		keine externe href-Fundstelle
+Q14-H026	Gruppe	inhaltlich ausgewertet	TU-1406	umwelt/Sonderwelten.md:51	980		TS-Q14-S026		Nebenfrage offen (1)
+Q14-H027	Ausnahme	ohne Sachinhalt · nur Unterstützungslink			25		TS-Q14-S027		Umfeld, Bild oder Sekundärverweis (1)
+Q14-H028	Ausnahme	ohne Sachinhalt · Verweis auf nächsten Teil			8		TS-Q14-S028		keine externe href-Fundstelle
+Q15-H000	Befund	ausgewertet	TR-15-000	relief/Q15.md:6	2630	Vorspann	TS-Q15-S000		Umfeld, Bild oder Sekundärverweis (2)
+Q15-H001	Befund	ausgewertet	TR-15-001	relief/Q15.md:15	771		TS-Q15-S001		keine externe href-Fundstelle
+Q15-H002	Befund	ausgewertet	TR-15-002	relief/Q15.md:24	2115		TS-Q15-S002		Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (2)
+Q15-H003	Befund	ausgewertet	TR-15-003	relief/Q15.md:33	3301		TS-Q15-S003		Typ oder Datenbezug offen (2) / Umfeld, Bild oder Sekundärverweis (2)
+Q15-H004	Befund	ausgewertet	TR-15-004	relief/Q15.md:42	1421		TS-Q15-S004		keine externe href-Fundstelle
+Q15-H005	Befund	ausgewertet	TR-15-005	relief/Q15.md:51	1555		TS-Q15-S005		keine externe href-Fundstelle
+Q15-H006	Befund	ausgewertet	TR-15-006	relief/Q15.md:60	1223		TS-Q15-S006		Umfeld, Bild oder Sekundärverweis (2)
+Q15-H007	Befund	ausgewertet	TR-15-007	relief/Q15.md:69	293		TS-Q15-S007		Umfeld, Bild oder Sekundärverweis (2)
+Q15-H008	Befund	ausgewertet	TR-15-008	relief/Q15.md:78	1009		TS-Q15-S008		Typ oder Datenbezug offen (1)
+Q15-H009	Befund	ausgewertet	TR-15-009	relief/Q15.md:87	904		TS-Q15-S009		Umfeld, Bild oder Sekundärverweis (1)
+Q15-H010	Befund	ausgewertet	TR-15-010	relief/Q15.md:96	1020		TS-Q15-S010		keine externe href-Fundstelle
+Q15-H011	Befund	ausgewertet	TR-15-011	relief/Q15.md:105	245		TS-Q15-S011		Typ oder Datenbezug offen (1)
+Q15-H012	Befund	ausgewertet	TR-15-012	relief/Q15.md:114	1112		TS-Q15-S012		keine externe href-Fundstelle
+Q15-H013	Befund	ausgewertet	TR-15-013	relief/Q15.md:123	800		TS-Q15-S013		keine externe href-Fundstelle
+Q15-H014	Befund	ausgewertet	TR-15-014	relief/Q15.md:132	950		TS-Q15-S014		keine externe href-Fundstelle
+Q15-H015	Befund	ausgewertet	TR-15-015	relief/Q15.md:141	592		TS-Q15-S015		keine externe href-Fundstelle
+Q15-H016	Befund	ausgewertet	TR-15-016	relief/Q15.md:150	819		TS-Q15-S016		keine externe href-Fundstelle
+Q15-H017	Befund	ausgewertet	TR-15-017	relief/Q15.md:159	119		TS-Q15-S017		keine externe href-Fundstelle
+Q15-H018	Befund	ausgewertet	TR-15-018	relief/Q15.md:168	1734		TS-Q15-S018		Umfeld, Bild oder Sekundärverweis (2)
+Q15-H019	Befund	ausgewertet	TR-15-019	relief/Q15.md:177	4985		TS-Q15-S019		Nebenfrage offen (1) / Umfeld, Bild oder Sekundärverweis (1)
+Q15-H020	Befund	ausgewertet	TR-15-020	relief/Q15.md:188	463		TS-Q15-S020		keine externe href-Fundstelle
+Q15-H021	Befund	ausgewertet	TR-15-021	relief/Q15.md:197	166		TS-Q15-S021		keine externe href-Fundstelle
+Q15-H022	Befund	ausgewertet	TR-15-022	relief/Q15.md:206	3321		TS-Q15-S022		Typ oder Datenbezug offen (1)
+Q15-H023	Befund	ausgewertet	TR-15-023	relief/Q15.md:217	1534		TS-Q15-S023		keine externe href-Fundstelle
+Q15-H024	Befund	ausgewertet	TR-15-024	relief/Q15.md:226	755		TS-Q15-S024		keine externe href-Fundstelle
+Q15-H025	Befund	ausgewertet	TR-15-025	relief/Q15.md:235	2631		TS-Q15-S025	TS-027 TS-043 TS-028 TS-045	Befunde zu Einzelstellen
+Q15-H026	Befund	ausgewertet	TR-15-026	relief/Q15.md:246	3762		TS-Q15-S026		Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (4)
+Q15-H027	Befund	ausgewertet	TR-15-027	relief/Q15.md:257	1905		TS-Q15-S027		keine externe href-Fundstelle
+Q15-H028	Befund	ausgewertet	TR-15-028	relief/Q15.md:266	1086		TS-Q15-S028		Umfeld, Bild oder Sekundärverweis (2)
+Q15-H029	Befund	ausgewertet	TR-15-029	relief/Q15.md:275	1583		TS-Q15-S029		Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (2)
+Q15-H030	Befund	ausgewertet	TR-15-030	relief/Q15.md:284	2214		TS-Q15-S030		Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (4)
+Q15-H031	Befund	ausgewertet	TR-15-031	relief/Q15.md:293	1468		TS-Q15-S031		Umfeld, Bild oder Sekundärverweis (2)
+Q15-H032	Befund	ausgewertet	TR-15-032	relief/Q15.md:302	3915		TS-Q15-S032		Typ oder Datenbezug offen (2) / Umfeld, Bild oder Sekundärverweis (2)
+Q15-H033	Befund	ausgewertet	TR-15-033	relief/Q15.md:313	1305		TS-Q15-S033		Umfeld, Bild oder Sekundärverweis (2)
+Q15-H034	Befund	ausgewertet	TR-15-034	relief/Q15.md:322	1869		TS-Q15-S034		Umfeld, Bild oder Sekundärverweis (2)
+Q15-H035	Befund	ausgewertet	TR-15-035	relief/Q15.md:331	3309		TS-Q15-S035		Umfeld, Bild oder Sekundärverweis (4)
+Q15-H036	Befund	ausgewertet	TR-15-036	relief/Q15.md:342	2312		TS-Q15-S036		Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (3)
+Q15-H037	Befund	ausgewertet	TR-15-037	relief/Q15.md:353	281		TS-Q15-S037		keine externe href-Fundstelle
+Q15-H038	Befund	ausgewertet	TR-15-038	relief/Q15.md:362	1349		TS-Q15-S038		Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (3)
+Q15-H039	Befund	ausgewertet	TR-15-039	relief/Q15.md:371	1081		TS-Q15-S039		Umfeld, Bild oder Sekundärverweis (2)
+Q15-H040	Befund	ausgewertet	TR-15-040	relief/Q15.md:380	1089		TS-Q15-S040		Umfeld, Bild oder Sekundärverweis (2)
+Q15-H041	Befund	ausgewertet	TR-15-041	relief/Q15.md:389	915		TS-Q15-S041		Umfeld, Bild oder Sekundärverweis (2)
+Q15-H042	Befund	ausgewertet	TR-15-042	relief/Q15.md:398	5512		TS-Q15-S042	TS-030 TS-031	Befunde zu Einzelstellen / Umfeld, Bild oder Sekundärverweis (1)
+Q15-H043	Befund	ausgewertet	TR-15-043	relief/Q15.md:409	3106		TS-Q15-S043		keine externe href-Fundstelle
+Q15-H044	Befund	ausgewertet	TR-15-044	relief/Q15.md:418	1605		TS-Q15-S044	TS-031	Befunde zu Einzelstellen
+Q15-H045	Ausnahme	Navigation/Förderung	TR-15-045	relief/Q15.md:425	25		TS-Q15-S045		Umfeld, Bild oder Sekundärverweis (1)
+Q15-H046	Ausnahme	Navigation/Förderung	TR-15-046	relief/Q15.md:430	8		TS-Q15-S046		keine externe href-Fundstelle
+Q16-H000	Gruppe	inhaltlich ausgewertet	TU-1601	umwelt/Modellpraxis.md:19	1353	Vorspann	TS-Q16-S000		keine externe href-Fundstelle
+Q16-H001	Gruppe	inhaltlich ausgewertet	TU-1601	umwelt/Modellpraxis.md:19	5382		TS-Q16-S001		Nebenfrage offen (4) / Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (1)
+Q16-H002	Gruppe	inhaltlich ausgewertet	TU-1602	umwelt/Modellpraxis.md:23	957		TS-Q16-S002		Umfeld, Bild oder Sekundärverweis (1)
+Q16-H003	Gruppe	inhaltlich ausgewertet	TU-1602	umwelt/Modellpraxis.md:23	3978		TS-Q16-S003		Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (4)
+Q16-H004	Gruppe	inhaltlich ausgewertet	TU-1602	umwelt/Modellpraxis.md:23	1023		TS-Q16-S004		Typ oder Datenbezug offen (1)
+Q16-H005	Ausnahme	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst	TU-1602	umwelt/Modellpraxis.md:23	34		TS-Q16-S005		keine externe href-Fundstelle
+Q16-H006	Gruppe	inhaltlich ausgewertet	TU-1602	umwelt/Modellpraxis.md:23	9011	leerer Titel	TS-Q16-S006		Umfeld, Bild oder Sekundärverweis (1)
+Q16-H007	Gruppe	inhaltlich ausgewertet	TU-1602	umwelt/Modellpraxis.md:23	3082		TS-Q16-S007		Typ oder Datenbezug offen (2)
+Q16-H008	Gruppe	inhaltlich ausgewertet	TU-1603	umwelt/Modellpraxis.md:27	6834		TS-Q16-S008		Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (1)
+Q16-H009	Gruppe	inhaltlich ausgewertet	TU-1603	umwelt/Modellpraxis.md:27	2666		TS-Q16-S009		keine externe href-Fundstelle
+Q16-H010	Gruppe	inhaltlich ausgewertet	TU-1604	umwelt/Modellpraxis.md:31	1403		TS-Q16-S010		Umfeld, Bild oder Sekundärverweis (2)
+Q16-H011	Gruppe	inhaltlich ausgewertet	TU-1604	umwelt/Modellpraxis.md:31	1310		TS-Q16-S011		keine externe href-Fundstelle
+Q16-H012	Gruppe	inhaltlich ausgewertet	TU-1604	umwelt/Modellpraxis.md:31	2022		TS-Q16-S012		Umfeld, Bild oder Sekundärverweis (1)
+Q16-H013	Gruppe	inhaltlich ausgewertet	TU-1604	umwelt/Modellpraxis.md:31	901		TS-Q16-S013		keine externe href-Fundstelle
+Q16-H014	Gruppe	inhaltlich ausgewertet	TU-1604	umwelt/Modellpraxis.md:31	2580		TS-Q16-S014		keine externe href-Fundstelle
+Q16-H015	Gruppe	inhaltlich ausgewertet	TU-1604	umwelt/Modellpraxis.md:31	5620		TS-Q16-S015		keine externe href-Fundstelle
+Q16-H016	Befund	inhaltlich ausgewertet	TU-1605	umwelt/Modellpraxis.md:37	6896		TS-Q16-S016		keine externe href-Fundstelle
+Q16-H017	Gruppe	inhaltlich ausgewertet	TU-1606	umwelt/Modellpraxis.md:41	5287		TS-Q16-S017		Umfeld, Bild oder Sekundärverweis (2)
+Q16-H018	Gruppe	inhaltlich ausgewertet	TU-1606	umwelt/Modellpraxis.md:41	6242		TS-Q16-S018		Typ oder Datenbezug offen (4) / Umfeld, Bild oder Sekundärverweis (2)
+Q16-H019	Befund	inhaltlich ausgewertet	TU-1607 TU-1608	umwelt/Modellpraxis.md:47, umwelt/Modellpraxis.md:53	20449		TS-Q16-S019		Umfeld, Bild oder Sekundärverweis (5)
+Q16-H020	Gruppe	inhaltlich ausgewertet	TU-1609	umwelt/Modellpraxis.md:57	5352		TS-Q16-S020		keine externe href-Fundstelle
+Q16-H021	Gruppe	inhaltlich ausgewertet	TU-1609	umwelt/Modellpraxis.md:57	359		TS-Q16-S021		keine externe href-Fundstelle
+Q16-H022	Gruppe	inhaltlich ausgewertet	TU-1609	umwelt/Modellpraxis.md:57	755		TS-Q16-S022		Typ oder Datenbezug offen (2)
+Q16-H023	Gruppe	inhaltlich ausgewertet	TU-1609	umwelt/Modellpraxis.md:57	757		TS-Q16-S023		Umfeld, Bild oder Sekundärverweis (3)
+Q16-H024	Gruppe	inhaltlich ausgewertet	TU-1609	umwelt/Modellpraxis.md:57	1055		TS-Q16-S024		Nebenfrage offen (1) / Typ oder Datenbezug offen (1)
+Q16-H025	Gruppe	inhaltlich ausgewertet	TU-1609	umwelt/Modellpraxis.md:57	792		TS-Q16-S025		keine externe href-Fundstelle
+Q16-H026	Gruppe	inhaltlich ausgewertet	TU-1609	umwelt/Modellpraxis.md:57	489		TS-Q16-S026		Typ oder Datenbezug offen (2)
+Q16-H027	Gruppe	inhaltlich ausgewertet	TU-1610	umwelt/Modellpraxis.md:63	325		TS-Q16-S027		keine externe href-Fundstelle
+Q16-H028	Gruppe	inhaltlich ausgewertet	TU-1610	umwelt/Modellpraxis.md:63	573		TS-Q16-S028		Umfeld, Bild oder Sekundärverweis (1)
+Q16-H029	Gruppe	inhaltlich ausgewertet	TU-1610	umwelt/Modellpraxis.md:63	547		TS-Q16-S029		Typ oder Datenbezug offen (1)
+Q16-H030	Gruppe	inhaltlich ausgewertet	TU-1610	umwelt/Modellpraxis.md:63	240		TS-Q16-S030		Umfeld, Bild oder Sekundärverweis (1)
+Q16-H031	Gruppe	inhaltlich ausgewertet	TU-1610	umwelt/Modellpraxis.md:63	165		TS-Q16-S031		Typ oder Datenbezug offen (1)
+Q16-H032	Gruppe	inhaltlich ausgewertet	TU-1610	umwelt/Modellpraxis.md:63	1031		TS-Q16-S032		keine externe href-Fundstelle
+Q16-H033	Ausnahme	ohne Sachinhalt · nur Unterstützungslink			25		TS-Q16-S033		Umfeld, Bild oder Sekundärverweis (1)
+Q17-H000	Befund	ausgewertet	TR-17-000	relief/Q17.md:6	1758	Vorspann	TS-Q17-S000		Umfeld, Bild oder Sekundärverweis (2)
+Q17-H001	Befund	ausgewertet	TR-17-001	relief/Q17.md:15	2960		TS-Q17-S001		Umfeld, Bild oder Sekundärverweis (1)
+Q17-H002	Befund	ausgewertet	TR-17-002	relief/Q17.md:24	12808		TS-Q17-S002		Typ oder Datenbezug offen (3) / Umfeld, Bild oder Sekundärverweis (5)
+Q17-H003	Befund	ausgewertet	TR-17-003	relief/Q17.md:37	1875		TS-Q17-S003		Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (4)
+Q17-H004	Befund	ausgewertet	TR-17-004	relief/Q17.md:46	2168		TS-Q17-S004	TS-032	Befunde zu Einzelstellen / Umfeld, Bild oder Sekundärverweis (3)
+Q17-H005	Befund	ausgewertet	TR-17-005	relief/Q17.md:55	2418		TS-Q17-S005		Typ oder Datenbezug offen (1)
+Q17-H006	Befund	ausgewertet	TR-17-006	relief/Q17.md:64	1094		TS-Q17-S006		Umfeld, Bild oder Sekundärverweis (2)
+Q17-H007	Befund	ausgewertet	TR-17-007	relief/Q17.md:73	1936		TS-Q17-S007		Umfeld, Bild oder Sekundärverweis (2)
+Q17-H008	Befund	ausgewertet	TR-17-008	relief/Q17.md:82	1337		TS-Q17-S008		Umfeld, Bild oder Sekundärverweis (3)
+Q17-H009	Befund	ausgewertet	TR-17-009	relief/Q17.md:91	3635		TS-Q17-S009		Umfeld, Bild oder Sekundärverweis (2)
+Q17-H010	Befund	ausgewertet	TR-17-010	relief/Q17.md:100	895		TS-Q17-S010		Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (1)
+Q17-H011	Befund	ausgewertet	TR-17-011	relief/Q17.md:109	2388		TS-Q17-S011	TS-033	Befunde zu Einzelstellen / Umfeld, Bild oder Sekundärverweis (4)
+Q17-H012	Befund	ausgewertet	TR-17-012	relief/Q17.md:118	1305		TS-Q17-S012		Umfeld, Bild oder Sekundärverweis (2)
+Q17-H013	Befund	ausgewertet	TR-17-013	relief/Q17.md:127	1951		TS-Q17-S013		Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (2)
+Q17-H014	Befund	ausgewertet	TR-17-014	relief/Q17.md:136	3789		TS-Q17-S014		Umfeld, Bild oder Sekundärverweis (3)
+Q17-H015	Befund	ausgewertet	TR-17-015	relief/Q17.md:147	1632		TS-Q17-S015		Umfeld, Bild oder Sekundärverweis (4)
+Q17-H016	Befund	ausgewertet	TR-17-016	relief/Q17.md:156	2216		TS-Q17-S016		Umfeld, Bild oder Sekundärverweis (4)
+Q17-H017	Befund	ausgewertet	TR-17-017	relief/Q17.md:165	2083		TS-Q17-S017		Umfeld, Bild oder Sekundärverweis (2)
+Q17-H018	Befund	ausgewertet	TR-17-018	relief/Q17.md:174	3167		TS-Q17-S018	TS-034	Befunde zu Einzelstellen / Umfeld, Bild oder Sekundärverweis (2)
+Q17-H019	Befund	ausgewertet	TR-17-019	relief/Q17.md:183	1823		TS-Q17-S019		Umfeld, Bild oder Sekundärverweis (7)
+Q17-H020	Befund	ausgewertet	TR-17-020	relief/Q17.md:192	2755		TS-Q17-S020		Umfeld, Bild oder Sekundärverweis (6)
+Q17-H021	Befund	ausgewertet	TR-17-021	relief/Q17.md:201	1082		TS-Q17-S021		Umfeld, Bild oder Sekundärverweis (2)
+Q17-H022	Befund	ausgewertet	TR-17-022	relief/Q17.md:210	2871		TS-Q17-S022		Umfeld, Bild oder Sekundärverweis (11)
+Q17-H023	Befund	ausgewertet	TR-17-023	relief/Q17.md:219	1543		TS-Q17-S023		Umfeld, Bild oder Sekundärverweis (2)
+Q17-H024	Befund	ausgewertet	TR-17-024	relief/Q17.md:228	1716		TS-Q17-S024		Umfeld, Bild oder Sekundärverweis (4)
+Q17-H025	Befund	ausgewertet	TR-17-025	relief/Q17.md:237	3968		TS-Q17-S025		Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (14)
+Q17-H026	Befund	ausgewertet	TR-17-026	relief/Q17.md:248	2760		TS-Q17-S026		Umfeld, Bild oder Sekundärverweis (4)
+Q17-H027	Befund	ausgewertet	TR-17-027	relief/Q17.md:257	1264		TS-Q17-S027		Umfeld, Bild oder Sekundärverweis (3)
+Q17-H028	Befund	ausgewertet	TR-17-028	relief/Q17.md:266	5360		TS-Q17-S028		Umfeld, Bild oder Sekundärverweis (6)
+Q17-H029	Befund	ausgewertet	TR-17-029	relief/Q17.md:277	2268		TS-Q17-S029		Umfeld, Bild oder Sekundärverweis (4)
+Q17-H030	Befund	ausgewertet	TR-17-030	relief/Q17.md:286	5684		TS-Q17-S030	TS-035	Befunde zu Einzelstellen / Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (13)
+Q17-H031	Befund	ausgewertet	TR-17-031	relief/Q17.md:299	792		TS-Q17-S031		Umfeld, Bild oder Sekundärverweis (4)
+Q17-H032	Befund	ausgewertet	TR-17-032	relief/Q17.md:308	1874		TS-Q17-S032		Umfeld, Bild oder Sekundärverweis (2)
+Q17-H033	Befund	ausgewertet	TR-17-033	relief/Q17.md:317	10563		TS-Q17-S033		Typ oder Datenbezug offen (2) / Umfeld, Bild oder Sekundärverweis (8)
+Q17-H034	Befund	ausgewertet	TR-17-034	relief/Q17.md:330	2843		TS-Q17-S034		Umfeld, Bild oder Sekundärverweis (10)
+Q17-H035	Befund	ausgewertet	TR-17-035	relief/Q17.md:339	1270		TS-Q17-S035		Umfeld, Bild oder Sekundärverweis (4)
+Q17-H036	Befund	ausgewertet	TR-17-036	relief/Q17.md:348	4755		TS-Q17-S036		Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (6)
+Q17-H037	Befund	ausgewertet	TR-17-037	relief/Q17.md:359	1833		TS-Q17-S037		Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (2)
+Q17-H038	Befund	ausgewertet	TR-17-038	relief/Q17.md:368	1734		TS-Q17-S038		Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (3)
+Q17-H039	Befund	ausgewertet	TR-17-039	relief/Q17.md:377	1101		TS-Q17-S039		keine externe href-Fundstelle
+Q17-H040	Befund	ausgewertet	TR-17-040	relief/Q17.md:386	1361		TS-Q17-S040		Umfeld, Bild oder Sekundärverweis (2)
+Q17-H041	Befund	ausgewertet	TR-17-041	relief/Q17.md:395	6250		TS-Q17-S041	TS-036	Befunde zu Einzelstellen / Umfeld, Bild oder Sekundärverweis (6)
+Q17-H042	Befund	ausgewertet	TR-17-042	relief/Q17.md:406	3248		TS-Q17-S042	TS-062	Befunde zu Einzelstellen / Umfeld, Bild oder Sekundärverweis (4)
+Q17-H043	Befund	ausgewertet	TR-17-043	relief/Q17.md:417	1467		TS-Q17-S043		Umfeld, Bild oder Sekundärverweis (4)
+Q17-H044	Befund	ausgewertet	TR-17-044	relief/Q17.md:426	622		TS-Q17-S044		Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (2)
+Q17-H045	Befund	ausgewertet	TR-17-045	relief/Q17.md:435	2205		TS-Q17-S045		Umfeld, Bild oder Sekundärverweis (2)
+Q17-H046	Befund	ausgewertet	TR-17-046	relief/Q17.md:444	327		TS-Q17-S046		Umfeld, Bild oder Sekundärverweis (2)
+Q17-H047	Befund	ausgewertet	TR-17-047	relief/Q17.md:453	185		TS-Q17-S047		Umfeld, Bild oder Sekundärverweis (1)
+Q17-H048	Befund	ausgewertet	TR-17-048	relief/Q17.md:462	2061		TS-Q17-S048	TS-044	Befunde zu Einzelstellen / Umfeld, Bild oder Sekundärverweis (2)
+Q17-H049	Befund	ausgewertet	TR-17-049	relief/Q17.md:471	2111		TS-Q17-S049		Umfeld, Bild oder Sekundärverweis (4)
+Q17-H050	Befund	ausgewertet	TR-17-050	relief/Q17.md:482	951		TS-Q17-S050		Umfeld, Bild oder Sekundärverweis (4)
+Q17-H051	Befund	ausgewertet	TR-17-051	relief/Q17.md:491	1383		TS-Q17-S051		Umfeld, Bild oder Sekundärverweis (4)
+Q17-H052	Befund	ausgewertet	TR-17-052	relief/Q17.md:500	828		TS-Q17-S052		Umfeld, Bild oder Sekundärverweis (2)
+Q17-H053	Befund	ausgewertet	TR-17-053	relief/Q17.md:509	4300		TS-Q17-S053		keine externe href-Fundstelle
+Q17-H054	Befund	ausgewertet	TR-17-054	relief/Q17.md:518	766		TS-Q17-S054		Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (2)
+Q17-H055	Ausnahme	Navigation/Förderung	TR-17-055	relief/Q17.md:527	25		TS-Q17-S055		Umfeld, Bild oder Sekundärverweis (1)
+Q17-H056	Ausnahme	leer	TR-17-056	relief/Q17.md:532	0	leerer Titel	TS-Q17-S056		keine externe href-Fundstelle
+Q17-H057	Ausnahme	Navigation/Förderung	TR-17-057	relief/Q17.md:537	8		TS-Q17-S057		keine externe href-Fundstelle
+Q18-H000	Gruppe	inhaltlich ausgewertet	TU-1801	umwelt/Versuchsreihen.md:5	3744	Vorspann	TS-Q18-S000		Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (1)
+Q18-H001	Gruppe	inhaltlich ausgewertet	TU-1801	umwelt/Versuchsreihen.md:5	1974		TS-Q18-S001		Nebenfrage offen (1) / Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (1)
+Q18-H002	Ausnahme	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst	TU-1802	umwelt/Versuchsreihen.md:11	9		TS-Q18-S002		keine externe href-Fundstelle
+Q18-H003	Gruppe	inhaltlich ausgewertet	TU-1802	umwelt/Versuchsreihen.md:11	901		TS-Q18-S003		keine externe href-Fundstelle
+Q18-H004	Gruppe	inhaltlich ausgewertet	TU-1802	umwelt/Versuchsreihen.md:11	532		TS-Q18-S004		keine externe href-Fundstelle
+Q18-H005	Gruppe	inhaltlich ausgewertet	TU-1802	umwelt/Versuchsreihen.md:11	578		TS-Q18-S005		keine externe href-Fundstelle
+Q18-H006	Gruppe	inhaltlich ausgewertet	TU-1802	umwelt/Versuchsreihen.md:11	795		TS-Q18-S006		keine externe href-Fundstelle
+Q18-H007	Gruppe	inhaltlich ausgewertet	TU-1802	umwelt/Versuchsreihen.md:11	333		TS-Q18-S007		keine externe href-Fundstelle
+Q18-H008	Gruppe	inhaltlich ausgewertet	TU-1802	umwelt/Versuchsreihen.md:11	805		TS-Q18-S008		keine externe href-Fundstelle
+Q18-H009	Ausnahme	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst	TU-1803	umwelt/Versuchsreihen.md:15	10		TS-Q18-S009		keine externe href-Fundstelle
+Q18-H010	Gruppe	inhaltlich ausgewertet	TU-1803	umwelt/Versuchsreihen.md:15	854		TS-Q18-S010		Umfeld, Bild oder Sekundärverweis (2)
+Q18-H011	Gruppe	inhaltlich ausgewertet	TU-1803	umwelt/Versuchsreihen.md:15	638		TS-Q18-S011		keine externe href-Fundstelle
+Q18-H012	Gruppe	inhaltlich ausgewertet	TU-1803	umwelt/Versuchsreihen.md:15	579		TS-Q18-S012		keine externe href-Fundstelle
+Q18-H013	Gruppe	inhaltlich ausgewertet	TU-1803	umwelt/Versuchsreihen.md:15	521		TS-Q18-S013		keine externe href-Fundstelle
+Q18-H014	Gruppe	inhaltlich ausgewertet	TU-1803	umwelt/Versuchsreihen.md:15	866		TS-Q18-S014		keine externe href-Fundstelle
+Q18-H015	Gruppe	inhaltlich ausgewertet	TU-1803	umwelt/Versuchsreihen.md:15	1571		TS-Q18-S015		keine externe href-Fundstelle
+Q18-H016	Ausnahme	ohne Sachinhalt · nur Unterstützungslink			25		TS-Q18-S016		Umfeld, Bild oder Sekundärverweis (1)
+Q18-H017	Ausnahme	ohne Sachinhalt · Verweis auf nächste Versuchsreihe			25		TS-Q18-S017		keine externe href-Fundstelle
+Q19-H000	Befund	inhaltlich ausgewertet	TU-1901 TU-1902 TU-1903	umwelt/Modellpraxis.md:67, umwelt/Modellpraxis.md:73, umwelt/Modellpraxis.md:79	37375	Vorspann	TS-Q19-S000		Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (2)
+Q20-H000	Gruppe	inhaltlich ausgewertet	TU-2001	umwelt/Versuchsreihen.md:19	2746	Vorspann	TS-Q20-S000		keine externe href-Fundstelle
+Q20-H001	Ausnahme	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst	TU-2001	umwelt/Versuchsreihen.md:19	9		TS-Q20-S001		keine externe href-Fundstelle
+Q20-H002	Gruppe	inhaltlich ausgewertet	TU-2001	umwelt/Versuchsreihen.md:19	651		TS-Q20-S002		keine externe href-Fundstelle
+Q20-H003	Gruppe	inhaltlich ausgewertet	TU-2001	umwelt/Versuchsreihen.md:19	517		TS-Q20-S003		keine externe href-Fundstelle
+Q20-H004	Gruppe	inhaltlich ausgewertet	TU-2001	umwelt/Versuchsreihen.md:19	1804		TS-Q20-S004		keine externe href-Fundstelle
+Q20-H005	Ausnahme	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst	TU-2002	umwelt/Versuchsreihen.md:23	10		TS-Q20-S005		keine externe href-Fundstelle
+Q20-H006	Gruppe	inhaltlich ausgewertet	TU-2002	umwelt/Versuchsreihen.md:23	708		TS-Q20-S006		keine externe href-Fundstelle
+Q20-H007	Gruppe	inhaltlich ausgewertet	TU-2002	umwelt/Versuchsreihen.md:23	1038		TS-Q20-S007		keine externe href-Fundstelle
+Q20-H008	Gruppe	inhaltlich ausgewertet	TU-2002	umwelt/Versuchsreihen.md:23	953		TS-Q20-S008		keine externe href-Fundstelle
+Q20-H009	Gruppe	inhaltlich ausgewertet	TU-2002	umwelt/Versuchsreihen.md:23	2728		TS-Q20-S009		keine externe href-Fundstelle
+Q20-H010	Gruppe	inhaltlich ausgewertet	TU-2002	umwelt/Versuchsreihen.md:23	1137		TS-Q20-S010		keine externe href-Fundstelle
+Q20-H011	Gruppe	inhaltlich ausgewertet	TU-2002	umwelt/Versuchsreihen.md:23	1063		TS-Q20-S011		keine externe href-Fundstelle
+Q20-H012	Gruppe	inhaltlich ausgewertet	TU-2003	umwelt/Versuchsreihen.md:27	294		TS-Q20-S012		keine externe href-Fundstelle
+Q20-H013	Gruppe	inhaltlich ausgewertet	TU-2003	umwelt/Versuchsreihen.md:27	2220		TS-Q20-S013		keine externe href-Fundstelle
+Q20-H014	Gruppe	inhaltlich ausgewertet	TU-2003	umwelt/Versuchsreihen.md:27	1608		TS-Q20-S014		keine externe href-Fundstelle
+Q20-H015	Gruppe	inhaltlich ausgewertet	TU-2003	umwelt/Versuchsreihen.md:27	1523		TS-Q20-S015		Nebenfrage offen (1)
+Q20-H016	Ausnahme	ohne Sachinhalt · nur Unterstützungslink			25		TS-Q20-S016		Umfeld, Bild oder Sekundärverweis (1)
+Q20-H017	Ausnahme	ohne Sachinhalt · Verweis auf nächste Versuchsreihe			25		TS-Q20-S017		keine externe href-Fundstelle
+Q21-H000	Gruppe	inhaltlich ausgewertet	TU-2101	umwelt/Sterne.md:3	2015	Vorspann	TS-Q21-S000		Nebenfrage offen (1)
+Q21-H001	Gruppe	inhaltlich ausgewertet	TU-2101	umwelt/Sterne.md:3	5154		TS-Q21-S001		Nebenfrage offen (2) / Umfeld, Bild oder Sekundärverweis (1)
+Q21-H002	Befund	inhaltlich ausgewertet	TU-2102	umwelt/Sterne.md:11	7868		TS-Q21-S002		Umfeld, Bild oder Sekundärverweis (3)
+Q21-H003	Ausnahme	ohne Sachinhalt · nur Unterstützungslink			25		TS-Q21-S003		Umfeld, Bild oder Sekundärverweis (1)
+Q22-H000	Befund	ausgewertet	TR-22-000	relief/Q22.md:6	2251	Vorspann	TS-Q22-S000		keine externe href-Fundstelle
+Q22-H001	Befund	ausgewertet	TR-22-001	relief/Q22.md:15	1153		TS-Q22-S001		keine externe href-Fundstelle
+Q22-H002	Befund	ausgewertet	TR-22-002	relief/Q22.md:24	6489		TS-Q22-S002		Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (2)
+Q22-H003	Befund	ausgewertet	TR-22-003	relief/Q22.md:37	4041		TS-Q22-S003		Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (1)
+Q22-H004	Befund	ausgewertet, Satzabbruch im Original	TR-22-004	relief/Q22.md:48	4289		TS-Q22-S004	TS-025	Befunde zu Einzelstellen / Umfeld, Bild oder Sekundärverweis (3)
+Q22-H005	Befund	ausgewertet	TR-22-005	relief/Q22.md:61	2919		TS-Q22-S005		Umfeld, Bild oder Sekundärverweis (3)
+Q22-H006	Befund	ausgewertet	TR-22-006	relief/Q22.md:70	5335		TS-Q22-S006		keine externe href-Fundstelle
+Q22-H007	Befund	ausgewertet	TR-22-007	relief/Q22.md:81	5433		TS-Q22-S007		Umfeld, Bild oder Sekundärverweis (1)
+Q22-H008	Befund	ausgewertet	TR-22-008	relief/Q22.md:92	2618		TS-Q22-S008		Umfeld, Bild oder Sekundärverweis (3)
+Q22-H009	Befund	ausgewertet	TR-22-009	relief/Q22.md:101	1331		TS-Q22-S009		Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (3)
+Q22-H010	Befund	ausgewertet	TR-22-010	relief/Q22.md:110	7343		TS-Q22-S010		keine externe href-Fundstelle
+Q22-H011	Befund	ausgewertet	TR-22-011	relief/Q22.md:123	9790		TS-Q22-S011		Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (1)
+Q22-H012	Befund	ausgewertet	TR-22-012	relief/Q22.md:140	5103		TS-Q22-S012		Umfeld, Bild oder Sekundärverweis (1)
+Q22-H013	Befund	ausgewertet	TR-22-013	relief/Q22.md:153	797		TS-Q22-S013		keine externe href-Fundstelle
+Q22-H014	Befund	ausgewertet	TR-22-014	relief/Q22.md:162	216		TS-Q22-S014		keine externe href-Fundstelle
+Q22-H015	Befund	ausgewertet	TR-22-015	relief/Q22.md:171	750		TS-Q22-S015		keine externe href-Fundstelle
+Q22-H016	Befund	ausgewertet	TR-22-016	relief/Q22.md:180	1717		TS-Q22-S016		keine externe href-Fundstelle
+Q22-H017	Befund	ausgewertet	TR-22-017	relief/Q22.md:189	1241		TS-Q22-S017		keine externe href-Fundstelle
+Q22-H018	Befund	ausgewertet	TR-22-018	relief/Q22.md:198	943		TS-Q22-S018		keine externe href-Fundstelle
+Q22-H019	Befund	ausgewertet	TR-22-019	relief/Q22.md:207	727		TS-Q22-S019		Umfeld, Bild oder Sekundärverweis (1)
+Q22-H020	Befund	Installationsbericht gelesen, nicht ausgeführt	TR-22-020	relief/Q22.md:216	439		TS-Q22-S020		Umfeld, Bild oder Sekundärverweis (2)
+Q22-H021	Befund	Installationsbericht gelesen, nicht ausgeführt	TR-22-021	relief/Q22.md:225	2466		TS-Q22-S021		Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (4)
+Q22-H022	Befund	Installationsbericht gelesen, nicht ausgeführt	TR-22-022	relief/Q22.md:234	2565		TS-Q22-S022		Umfeld, Bild oder Sekundärverweis (1)
+Q22-H023	Befund	ausgewertet	TR-22-023	relief/Q22.md:243	5061		TS-Q22-S023		Typ oder Datenbezug offen (2) / Umfeld, Bild oder Sekundärverweis (4)
+Q22-H024	Befund	ausgewertet	TR-22-024	relief/Q22.md:254	14471		TS-Q22-S024		Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (1)
+Q22-H025	Befund	ausgewertet	TR-22-025	relief/Q22.md:269	4041		TS-Q22-S025	TS-029	Befunde zu Einzelstellen
+Q22-H026	Befund	ausgewertet	TR-22-026	relief/Q22.md:282	963		TS-Q22-S026		Umfeld, Bild oder Sekundärverweis (1)
+Q22-H027	Befund	ausgewertet	TR-22-027	relief/Q22.md:291	452		TS-Q22-S027		Umfeld, Bild oder Sekundärverweis (1)
+Q22-H028	Ausnahme	Navigation/Förderung	TR-22-028	relief/Q22.md:296	33		TS-Q22-S028		Umfeld, Bild oder Sekundärverweis (1)
+Q23-H000	Befund	inhaltlich ausgewertet	TU-2301	umwelt/Einordnung.md:41	9261	Vorspann	TS-Q23-S000		Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (1)
+Q23-H001	Ausnahme	ohne Sachinhalt · nur Unterstützungslink			25		TS-Q23-S001		Umfeld, Bild oder Sekundärverweis (1)
+Q24-H000	Gruppe	inhaltlich ausgewertet	TU-2401	umwelt/Versuchsreihen.md:31	9896	Vorspann	TS-Q24-S000		Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (2)
+Q24-H001	Gruppe	inhaltlich ausgewertet	TU-2401	umwelt/Versuchsreihen.md:31	119		TS-Q24-S001		keine externe href-Fundstelle
+Q24-H002	Gruppe	inhaltlich ausgewertet	TU-2401	umwelt/Versuchsreihen.md:31	1650		TS-Q24-S002		keine externe href-Fundstelle
+Q24-H003	Gruppe	inhaltlich ausgewertet	TU-2401	umwelt/Versuchsreihen.md:31	1661		TS-Q24-S003		keine externe href-Fundstelle
+Q24-H004	Gruppe	inhaltlich ausgewertet	TU-2401	umwelt/Versuchsreihen.md:31	3183		TS-Q24-S004		keine externe href-Fundstelle
+Q24-H005	Gruppe	inhaltlich ausgewertet	TU-2402	umwelt/Versuchsreihen.md:37	116		TS-Q24-S005		keine externe href-Fundstelle
+Q24-H006	Gruppe	inhaltlich ausgewertet	TU-2402	umwelt/Versuchsreihen.md:37	1325		TS-Q24-S006		keine externe href-Fundstelle
+Q24-H007	Gruppe	inhaltlich ausgewertet	TU-2402	umwelt/Versuchsreihen.md:37	2255		TS-Q24-S007		keine externe href-Fundstelle
+Q24-H008	Gruppe	inhaltlich ausgewertet	TU-2402	umwelt/Versuchsreihen.md:37	1117		TS-Q24-S008		keine externe href-Fundstelle
+Q24-H009	Gruppe	inhaltlich ausgewertet	TU-2402	umwelt/Versuchsreihen.md:37	5323		TS-Q24-S009		keine externe href-Fundstelle
+Q24-H010	Gruppe	inhaltlich ausgewertet	TU-2402	umwelt/Versuchsreihen.md:37	874		TS-Q24-S010		Nebenfrage offen (1) / Typ oder Datenbezug offen (1)
+Q24-H011	Ausnahme	ohne Sachinhalt · nur Unterstützungslink			25		TS-Q24-S011		Umfeld, Bild oder Sekundärverweis (1)
+Q24-H012	Ausnahme	ohne Sachinhalt · Verweis auf nächste Versuchsreihe			28		TS-Q24-S012		keine externe href-Fundstelle
+Q25-H000	Befund	inhaltlich ausgewertet	TU-2501	umwelt/Sonderwelten.md:55	6692	Vorspann	TS-Q25-S000		Nebenfrage offen (1) / Umfeld, Bild oder Sekundärverweis (1)
+Q25-H001	Ausnahme	ohne Sachinhalt · nur Unterstützungslink			25		TS-Q25-S001		Umfeld, Bild oder Sekundärverweis (1)
+Q26-H000	Befund	inhaltlich ausgewertet	TU-2601	umwelt/Vergleiche.md:5	2887	Vorspann	TS-Q26-S000		Nebenfrage offen (3) / Typ oder Datenbezug offen (1)
+Q26-H001	Gruppe	inhaltlich ausgewertet	TU-2602	umwelt/Vergleiche.md:9	664		TS-Q26-S001		keine externe href-Fundstelle
+Q26-H002	Gruppe	inhaltlich ausgewertet	TU-2602	umwelt/Vergleiche.md:9	883		TS-Q26-S002		keine externe href-Fundstelle
+Q26-H003	Gruppe	inhaltlich ausgewertet	TU-2602	umwelt/Vergleiche.md:9	1007		TS-Q26-S003		keine externe href-Fundstelle
+Q26-H004	Gruppe	inhaltlich ausgewertet	TU-2602	umwelt/Vergleiche.md:9	811		TS-Q26-S004		keine externe href-Fundstelle
+Q26-H005	Gruppe	inhaltlich ausgewertet	TU-2603	umwelt/Vergleiche.md:13	1157		TS-Q26-S005		keine externe href-Fundstelle
+Q26-H006	Gruppe	inhaltlich ausgewertet	TU-2603	umwelt/Vergleiche.md:13	587		TS-Q26-S006		keine externe href-Fundstelle
+Q26-H007	Gruppe	inhaltlich ausgewertet	TU-2603	umwelt/Vergleiche.md:13	984		TS-Q26-S007		keine externe href-Fundstelle
+Q26-H008	Gruppe	inhaltlich ausgewertet	TU-2603	umwelt/Vergleiche.md:13	1328		TS-Q26-S008		keine externe href-Fundstelle
+Q26-H009	Gruppe	inhaltlich ausgewertet	TU-2603	umwelt/Vergleiche.md:13	446		TS-Q26-S009		keine externe href-Fundstelle
+Q26-H010	Ausnahme	ohne Sachinhalt · nur Unterstützungslink			25		TS-Q26-S010		Umfeld, Bild oder Sekundärverweis (1)
+Q27-H000	Befund	inhaltlich ausgewertet	TU-2701	umwelt/Vergleiche.md:17	5381	Vorspann	TS-Q27-S000		keine externe href-Fundstelle
+Q27-H001	Ausnahme	ohne Sachinhalt · nur Unterstützungslink			25		TS-Q27-S001		Umfeld, Bild oder Sekundärverweis (1)
+Q28-H000	Gruppe	inhaltlich ausgewertet	TU-2801	umwelt/Versuchsreihen.md:43	4240	Vorspann	TS-Q28-S000		Nebenfrage offen (1) / Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (2)
+Q28-H001	Gruppe	inhaltlich ausgewertet	TU-2801	umwelt/Versuchsreihen.md:43	1602		TS-Q28-S001		keine externe href-Fundstelle
+Q28-H002	Gruppe	inhaltlich ausgewertet	TU-2801	umwelt/Versuchsreihen.md:43	2043		TS-Q28-S002		keine externe href-Fundstelle
+Q28-H003	Gruppe	inhaltlich ausgewertet	TU-2801	umwelt/Versuchsreihen.md:43	1339		TS-Q28-S003		keine externe href-Fundstelle
+Q28-H004	Gruppe	inhaltlich ausgewertet	TU-2802	umwelt/Versuchsreihen.md:47	5479		TS-Q28-S004		keine externe href-Fundstelle
+Q28-H005	Gruppe	inhaltlich ausgewertet	TU-2802	umwelt/Versuchsreihen.md:47	1164		TS-Q28-S005		keine externe href-Fundstelle
+Q28-H006	Gruppe	inhaltlich ausgewertet	TU-2802	umwelt/Versuchsreihen.md:47	2126		TS-Q28-S006		keine externe href-Fundstelle
+Q28-H007	Ausnahme	ohne Sachinhalt · Verweis auf nächste Versuchsreihe			74		TS-Q28-S007		Umfeld, Bild oder Sekundärverweis (1)
+Q29-H000	Befund	inhaltlich ausgewertet	TU-2901 TU-2902	umwelt/Einordnung.md:47, umwelt/Einordnung.md:53	17249	Vorspann	TS-Q29-S000		Nebenfrage offen (5) / Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (1)
+Q30-H000	Gruppe	inhaltlich ausgewertet	TU-3001	umwelt/Sonderwelten.md:59	10831	Vorspann	TS-Q30-S000		ferner Kontext offen (26) / Typ oder Datenbezug offen (2) / Umfeld, Bild oder Sekundärverweis (4)
+Q30-H001	Gruppe	inhaltlich ausgewertet	TU-3001	umwelt/Sonderwelten.md:59	3150		TS-Q30-S001		ferner Kontext offen (1) / Umfeld, Bild oder Sekundärverweis (3)
+Q30-H002	Gruppe	inhaltlich ausgewertet	TU-3001	umwelt/Sonderwelten.md:59	3182		TS-Q30-S002		ferner Kontext offen (2)
+Q30-H003	Gruppe	inhaltlich ausgewertet	TU-3002	umwelt/Sonderwelten.md:63	3616		TS-Q30-S003		ferner Kontext offen (4)
+Q30-H004	Gruppe	inhaltlich ausgewertet	TU-3002	umwelt/Sonderwelten.md:63	4256		TS-Q30-S004		ferner Kontext offen (11)
+Q30-H005	Gruppe	inhaltlich ausgewertet	TU-3002	umwelt/Sonderwelten.md:63	5040		TS-Q30-S005		Umfeld, Bild oder Sekundärverweis (1) / Nummernregister separat in Literatur.tsv
+Q31-H000	Befund	inhaltlich ausgewertet	TU-3101 TU-3102	umwelt/Sonderwelten.md:67, umwelt/Sonderwelten.md:73	11545	Vorspann	TS-Q31-S000		Nebenfrage offen (1) / Umfeld, Bild oder Sekundärverweis (2)
+Q31-H001	Ausnahme	ohne Sachinhalt · nur Unterstützungslink			25		TS-Q31-S001		Umfeld, Bild oder Sekundärverweis (1)
+Q32-H000	Befund	inhaltlich ausgewertet	TU-3201	umwelt/Vergleiche.md:23	4751	Vorspann	TS-Q32-S000		Typ oder Datenbezug offen (3)
+Q32-H001	Ausnahme	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst	TU-3202	umwelt/Vergleiche.md:27	86		TS-Q32-S001		keine externe href-Fundstelle / Studienlink im Folgeabschnitt
+Q32-H002	Gruppe	inhaltlich ausgewertet	TU-3202	umwelt/Vergleiche.md:27	4963		TS-Q32-S002	TS-047 TS-008 TS-048	Befunde zu Einzelstellen / Typ oder Datenbezug offen (1)
+Q32-H003	Ausnahme	ohne Sachinhalt · nur Unterstützungslink			25		TS-Q32-S003		Umfeld, Bild oder Sekundärverweis (1)
+Q32-H004	Ausnahme	leere Überschrift ohne Folgeinhalt			0	leerer Titel	TS-Q32-S004		keine externe href-Fundstelle
+Q33-H000	Gruppe	inhaltlich ausgewertet	TU-3301	umwelt/Vergleiche.md:33	2436	Vorspann	TS-Q33-S000		Nebenfrage offen (6)
+Q33-H001	Ausnahme	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst	TU-3301	umwelt/Vergleiche.md:33	76		TS-Q33-S001		keine externe href-Fundstelle / Studienlink im Folgeabschnitt
+Q33-H002	Gruppe	inhaltlich ausgewertet	TU-3301	umwelt/Vergleiche.md:33	4287		TS-Q33-S002	TS-050	Befunde zu Einzelstellen / Nebenfrage offen (2) / Typ oder Datenbezug offen (1)
+Q33-H003	Ausnahme	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst	TU-3302	umwelt/Vergleiche.md:39	39		TS-Q33-S003		keine externe href-Fundstelle / Studienlink im Folgeabschnitt
+Q33-H004	Gruppe	inhaltlich ausgewertet	TU-3302	umwelt/Vergleiche.md:39	3013		TS-Q33-S004	TS-050	Befunde zu Einzelstellen / Nebenfrage offen (5)
+Q33-H005	Ausnahme	ohne Sachinhalt · nur Unterstützungslink			25		TS-Q33-S005		Umfeld, Bild oder Sekundärverweis (1)
+Q34-H000	Gruppe	inhaltlich ausgewertet	TU-3401	umwelt/Bioklima.md:82	2415	Vorspann	TS-Q34-S000		keine externe href-Fundstelle
+Q34-H001	Gruppe	inhaltlich ausgewertet	TU-3401	umwelt/Bioklima.md:82	7359		TS-Q34-S001		Typ oder Datenbezug offen (2) / Umfeld, Bild oder Sekundärverweis (2)
+Q34-H002	Gruppe	inhaltlich ausgewertet	TU-3401	umwelt/Bioklima.md:82	11366		TS-Q34-S002		Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (1)
+Q34-H003	Gruppe	inhaltlich ausgewertet	TU-3402	umwelt/Bioklima.md:86	3481		TS-Q34-S003		Nebenfrage offen (3)
+Q34-H004	Gruppe	inhaltlich ausgewertet	TU-3402	umwelt/Bioklima.md:86	1247		TS-Q34-S004		Typ oder Datenbezug offen (1)
+Q34-H005	Gruppe	inhaltlich ausgewertet	TU-3402	umwelt/Bioklima.md:86	1253		TS-Q34-S005		Nebenfrage offen (2)
+Q34-H006	Gruppe	inhaltlich ausgewertet	TU-3402	umwelt/Bioklima.md:86	1291		TS-Q34-S006		Nebenfrage offen (2) / Umfeld, Bild oder Sekundärverweis (1)
+Q34-H007	Gruppe	inhaltlich ausgewertet	TU-3403	umwelt/Bioklima.md:92	4704		TS-Q34-S007		Nebenfrage offen (2) / Umfeld, Bild oder Sekundärverweis (3)
+Q34-H008	Gruppe	inhaltlich ausgewertet	TU-3403	umwelt/Bioklima.md:92	4444		TS-Q34-S008		Nebenfrage offen (3) / Umfeld, Bild oder Sekundärverweis (1)
+Q34-H009	Ausnahme	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst	TU-3404	umwelt/Bioklima.md:98	15		TS-Q34-S009		keine externe href-Fundstelle
+Q34-H010	Gruppe	inhaltlich ausgewertet	TU-3404	umwelt/Bioklima.md:98	2650	leerer Titel	TS-Q34-S010		Nebenfrage offen (2) / Typ oder Datenbezug offen (1)
+Q34-H011	Gruppe	inhaltlich ausgewertet	TU-3404	umwelt/Bioklima.md:98	1142		TS-Q34-S011		keine externe href-Fundstelle
+Q34-H012	Gruppe	inhaltlich ausgewertet	TU-3404	umwelt/Bioklima.md:98	1138		TS-Q34-S012		Nebenfrage offen (1) / Typ oder Datenbezug offen (1)
+Q34-H013	Ausnahme	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst	TU-3404	umwelt/Bioklima.md:98	19		TS-Q34-S013		keine externe href-Fundstelle
+Q34-H014	Gruppe	inhaltlich ausgewertet	TU-3404	umwelt/Bioklima.md:98	1025	leerer Titel	TS-Q34-S014		Nebenfrage offen (1)
+Q34-H015	Gruppe	inhaltlich ausgewertet	TU-3404	umwelt/Bioklima.md:98	1498		TS-Q34-S015		Nebenfrage offen (2)
+Q34-H016	Ausnahme	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst	TU-3405	umwelt/Bioklima.md:102	23		TS-Q34-S016		keine externe href-Fundstelle
+Q34-H017	Ausnahme	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst	TU-3405	umwelt/Bioklima.md:102	0	leerer Titel	TS-Q34-S017		keine externe href-Fundstelle
+Q34-H018	Gruppe	inhaltlich ausgewertet	TU-3405	umwelt/Bioklima.md:102	1672	leerer Titel	TS-Q34-S018		Nebenfrage offen (2)
+Q34-H019	Ausnahme	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst	TU-3405	umwelt/Bioklima.md:102	0	leerer Titel	TS-Q34-S019		keine externe href-Fundstelle
+Q34-H020	Gruppe	inhaltlich ausgewertet	TU-3405	umwelt/Bioklima.md:102	6524		TS-Q34-S020		Nebenfrage offen (2) / Typ oder Datenbezug offen (1)
+Q34-H021	Gruppe	inhaltlich ausgewertet	TU-3405	umwelt/Bioklima.md:102	299		TS-Q34-S021		keine externe href-Fundstelle
+Q34-H022	Ausnahme	ohne Sachinhalt · nur Unterstützungslink			25		TS-Q34-S022		Umfeld, Bild oder Sekundärverweis (1)
+Q35-H000	Befund	inhaltlich ausgewertet	TU-3501	umwelt/Karten.md:5	4730	Vorspann	TS-Q35-S000		Umfeld, Bild oder Sekundärverweis (7)
+Q35-H001	Ausnahme	ohne Sachinhalt · nur Unterstützungslink			25		TS-Q35-S001		Umfeld, Bild oder Sekundärverweis (1)
+Q36-H000	Gruppe	inhaltlich ausgewertet	TU-3601	umwelt/Bioklima.md:5	1033	Vorspann	TS-Q36-S000		keine externe href-Fundstelle
+Q36-H001	Gruppe	inhaltlich ausgewertet	TU-3601	umwelt/Bioklima.md:5	9233		TS-Q36-S001		Nebenfrage offen (3) / Umfeld, Bild oder Sekundärverweis (1) / Textspur Prentice offen
+Q36-H002	Gruppe	inhaltlich ausgewertet	TU-3601	umwelt/Bioklima.md:5	6761		TS-Q36-S002		Nebenfrage offen (7) / Typ oder Datenbezug offen (2) / Textspur Prentice offen
+Q36-H003	Gruppe	inhaltlich ausgewertet	TU-3601	umwelt/Bioklima.md:5	895		TS-Q36-S003		keine externe href-Fundstelle
+Q36-H004	Gruppe	inhaltlich ausgewertet	TU-3602	umwelt/Bioklima.md:11	12085		TS-Q36-S004		Nebenfrage offen (3)
+Q36-H005	Gruppe	inhaltlich ausgewertet	TU-3602	umwelt/Bioklima.md:11	7427		TS-Q36-S005		Nebenfrage offen (1) / Textspur Prentice offen
+Q36-H006	Gruppe	inhaltlich ausgewertet	TU-3602	umwelt/Bioklima.md:11	6247		TS-Q36-S006		keine externe href-Fundstelle
+Q36-H007	Gruppe	inhaltlich ausgewertet	TU-3602	umwelt/Bioklima.md:11	1752		TS-Q36-S007		keine externe href-Fundstelle
+Q36-H008	Gruppe	inhaltlich ausgewertet	TU-3602	umwelt/Bioklima.md:11	7304		TS-Q36-S008		Nebenfrage offen (5)
+Q36-H009	Gruppe	inhaltlich ausgewertet	TU-3602	umwelt/Bioklima.md:11	1960		TS-Q36-S009		keine externe href-Fundstelle
+Q36-H010	Gruppe	inhaltlich ausgewertet	TU-3602	umwelt/Bioklima.md:11	3414		TS-Q36-S010		Nebenfrage offen (1)
+Q36-H011	Gruppe	inhaltlich ausgewertet	TU-3603	umwelt/Bioklima.md:20	2740		TS-Q36-S011		keine externe href-Fundstelle
+Q36-H012	Gruppe	inhaltlich ausgewertet	TU-3603	umwelt/Bioklima.md:20	2685		TS-Q36-S012		keine externe href-Fundstelle / Textspur Prentice offen
+Q36-H013	Gruppe	inhaltlich ausgewertet	TU-3603	umwelt/Bioklima.md:20	1895		TS-Q36-S013		Umfeld, Bild oder Sekundärverweis (1)
+Q36-H014	Gruppe	inhaltlich ausgewertet	TU-3604	umwelt/Bioklima.md:31	10625		TS-Q36-S014		Nebenfrage offen (5) / Textspur Prentice offen
+Q36-H015	Gruppe	inhaltlich ausgewertet	TU-3604	umwelt/Bioklima.md:31	2953		TS-Q36-S015		keine externe href-Fundstelle
+Q36-H016	Gruppe	inhaltlich ausgewertet	TU-3605	umwelt/Bioklima.md:41	5932		TS-Q36-S016		Nebenfrage offen (2) / Textspur Prentice offen
+Q36-H017	Gruppe	inhaltlich ausgewertet	TU-3605	umwelt/Bioklima.md:41	2667		TS-Q36-S017		keine externe href-Fundstelle
+Q36-H018	Gruppe	inhaltlich ausgewertet	TU-3605	umwelt/Bioklima.md:41	1072		TS-Q36-S018		keine externe href-Fundstelle
+Q36-H019	Gruppe	inhaltlich ausgewertet	TU-3605	umwelt/Bioklima.md:41	3356		TS-Q36-S019		keine externe href-Fundstelle
+Q36-H020	Befund	inhaltlich ausgewertet	TU-3606	umwelt/Bioklima.md:59	19462		TS-Q36-S020		Typ oder Datenbezug offen (1)
+Q36-H021	Befund	inhaltlich ausgewertet	TU-3607	umwelt/Bioklima.md:78	2247		TS-Q36-S021		Umfeld, Bild oder Sekundärverweis (1)
+Q36-H022	Ausnahme	ohne Sachinhalt · nur Unterstützungslink			25		TS-Q36-S022		Umfeld, Bild oder Sekundärverweis (1)
+Q37-H000	Befund	inhaltlich ausgewertet	TU-3701	umwelt/Vergleiche.md:43	13168	Vorspann	TS-Q37-S000		Nebenfrage offen (6) / Typ oder Datenbezug offen (3) / Umfeld, Bild oder Sekundärverweis (4)
+Q37-H001	Ausnahme	ohne Sachinhalt · nur Unterstützungslink			25		TS-Q37-S001		Umfeld, Bild oder Sekundärverweis (1)
+Q37-H002	Ausnahme	leere Überschrift ohne Folgeinhalt			0	leerer Titel	TS-Q37-S002		keine externe href-Fundstelle
+Q38-H000	Gruppe	inhaltlich ausgewertet	TU-3801	umwelt/Bioklima.md:106	728	Vorspann	TS-Q38-S000		keine externe href-Fundstelle
+Q38-H001	Gruppe	inhaltlich ausgewertet	TU-3801	umwelt/Bioklima.md:106	3966		TS-Q38-S001		Umfeld, Bild oder Sekundärverweis (1)
+Q38-H002	Gruppe	inhaltlich ausgewertet	TU-3801	umwelt/Bioklima.md:106	396		TS-Q38-S002		keine externe href-Fundstelle
+Q38-H003	Gruppe	inhaltlich ausgewertet	TU-3802	umwelt/Bioklima.md:110	3174		TS-Q38-S003		Typ oder Datenbezug offen (3) / Umfeld, Bild oder Sekundärverweis (4)
+Q38-H004	Gruppe	inhaltlich ausgewertet	TU-3802	umwelt/Bioklima.md:110	3352		TS-Q38-S004		Umfeld, Bild oder Sekundärverweis (3)
+Q38-H005	Gruppe	inhaltlich ausgewertet	TU-3802	umwelt/Bioklima.md:110	2248		TS-Q38-S005		Typ oder Datenbezug offen (3) / Umfeld, Bild oder Sekundärverweis (8)
+Q38-H006	Gruppe	inhaltlich ausgewertet	TU-3803	umwelt/Bioklima.md:118	2249		TS-Q38-S006		Typ oder Datenbezug offen (3) / Umfeld, Bild oder Sekundärverweis (2)
+Q38-H007	Gruppe	inhaltlich ausgewertet	TU-3803	umwelt/Bioklima.md:118	3704		TS-Q38-S007		Typ oder Datenbezug offen (4) / Umfeld, Bild oder Sekundärverweis (3)
+Q38-H008	Gruppe	inhaltlich ausgewertet	TU-3803	umwelt/Bioklima.md:118	1293		TS-Q38-S008		Typ oder Datenbezug offen (2)
+Q38-H009	Gruppe	inhaltlich ausgewertet	TU-3803	umwelt/Bioklima.md:118	3654		TS-Q38-S009		keine externe href-Fundstelle
+Q38-H010	Gruppe	inhaltlich ausgewertet	TU-3804	umwelt/Bioklima.md:126	188		TS-Q38-S010		keine externe href-Fundstelle
+Q38-H011	Gruppe	inhaltlich ausgewertet	TU-3804	umwelt/Bioklima.md:126	94		TS-Q38-S011		keine externe href-Fundstelle
+Q38-H012	Gruppe	inhaltlich ausgewertet	TU-3804	umwelt/Bioklima.md:126	2745		TS-Q38-S012		keine externe href-Fundstelle
+Q38-H013	Gruppe	inhaltlich ausgewertet	TU-3804	umwelt/Bioklima.md:126	1652		TS-Q38-S013		keine externe href-Fundstelle
+Q38-H014	Gruppe	inhaltlich ausgewertet	TU-3804	umwelt/Bioklima.md:126	66		TS-Q38-S014		keine externe href-Fundstelle
+Q38-H015	Gruppe	inhaltlich ausgewertet	TU-3804	umwelt/Bioklima.md:126	1997		TS-Q38-S015		keine externe href-Fundstelle
+Q38-H016	Gruppe	inhaltlich ausgewertet	TU-3804	umwelt/Bioklima.md:126	4091		TS-Q38-S016		keine externe href-Fundstelle
+Q38-H017	Gruppe	inhaltlich ausgewertet	TU-3805	umwelt/Bioklima.md:130	82		TS-Q38-S017		keine externe href-Fundstelle
+Q38-H018	Gruppe	inhaltlich ausgewertet	TU-3805	umwelt/Bioklima.md:130	1498		TS-Q38-S018		keine externe href-Fundstelle
+Q38-H019	Gruppe	inhaltlich ausgewertet	TU-3805	umwelt/Bioklima.md:130	3524		TS-Q38-S019		keine externe href-Fundstelle
+Q38-H020	Gruppe	inhaltlich ausgewertet	TU-3805	umwelt/Bioklima.md:130	2587		TS-Q38-S020		keine externe href-Fundstelle
+Q38-H021	Gruppe	inhaltlich ausgewertet	TU-3806	umwelt/Bioklima.md:136	1967		TS-Q38-S021		keine externe href-Fundstelle
+Q38-H022	Gruppe	inhaltlich ausgewertet	TU-3806	umwelt/Bioklima.md:136	2489		TS-Q38-S022		Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (2)
+Q38-H023	Ausnahme	ohne Sachinhalt · nur Unterstützungslink			44		TS-Q38-S023		Umfeld, Bild oder Sekundärverweis (1)
+Q39-H000	Gruppe	inhaltlich ausgewertet	TU-3901	umwelt/Versuchsreihen.md:53	6801	Vorspann	TS-Q39-S000		Umfeld, Bild oder Sekundärverweis (3)
+Q39-H001	Gruppe	inhaltlich ausgewertet	TU-3901	umwelt/Versuchsreihen.md:53	520		TS-Q39-S001		Nebenfrage offen (1)
+Q39-H002	Gruppe	inhaltlich ausgewertet	TU-3901	umwelt/Versuchsreihen.md:53	1690		TS-Q39-S002		keine externe href-Fundstelle
+Q39-H003	Gruppe	inhaltlich ausgewertet	TU-3901	umwelt/Versuchsreihen.md:53	3910		TS-Q39-S003		keine externe href-Fundstelle
+Q39-H004	Gruppe	inhaltlich ausgewertet	TU-3901	umwelt/Versuchsreihen.md:53	2066		TS-Q39-S004		keine externe href-Fundstelle
+Q39-H005	Gruppe	inhaltlich ausgewertet	TU-3902	umwelt/Versuchsreihen.md:59	462		TS-Q39-S005		keine externe href-Fundstelle
+Q39-H006	Gruppe	inhaltlich ausgewertet	TU-3902	umwelt/Versuchsreihen.md:59	1107		TS-Q39-S006		keine externe href-Fundstelle
+Q39-H007	Gruppe	inhaltlich ausgewertet	TU-3902	umwelt/Versuchsreihen.md:59	1649		TS-Q39-S007		keine externe href-Fundstelle
+Q39-H008	Gruppe	inhaltlich ausgewertet	TU-3902	umwelt/Versuchsreihen.md:59	2777		TS-Q39-S008		keine externe href-Fundstelle
+Q39-H009	Gruppe	inhaltlich ausgewertet	TU-3903	umwelt/Versuchsreihen.md:63	343		TS-Q39-S009		keine externe href-Fundstelle
+Q39-H010	Gruppe	inhaltlich ausgewertet	TU-3903	umwelt/Versuchsreihen.md:63	972		TS-Q39-S010		keine externe href-Fundstelle
+Q39-H011	Gruppe	inhaltlich ausgewertet	TU-3903	umwelt/Versuchsreihen.md:63	2002		TS-Q39-S011		keine externe href-Fundstelle
+Q39-H012	Gruppe	inhaltlich ausgewertet	TU-3903	umwelt/Versuchsreihen.md:63	2560		TS-Q39-S012		keine externe href-Fundstelle
+Q39-H013	Ausnahme	ohne Sachinhalt · Verweis auf nächste Versuchsreihe			68		TS-Q39-S013		Umfeld, Bild oder Sekundärverweis (1)
+Q40-H000	Befund	inhaltlich ausgewertet	TU-4001	umwelt/Einordnung.md:9	534	Vorspann	TS-Q40-S000		Typ oder Datenbezug offen (1)
+Q41-H000	Befund	inhaltlich ausgewertet	TU-4101 TU-4102 TU-4103	umwelt/Vergleiche.md:49, umwelt/Vergleiche.md:53, umwelt/Vergleiche.md:57	12699	Vorspann	TS-Q41-S000	TS-047 TS-050	Befunde zu Einzelstellen / Nebenfrage offen (4) / Typ oder Datenbezug offen (1)
+Q41-H001	Ausnahme	geprüft · Festivalprogramm und Plakat ohne Klimabefund			599		TS-Q41-S001		Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (5)
+Q42-H000	Gruppe	inhaltlich ausgewertet	TU-4201	umwelt/Sonderwelten.md:77	5264	Vorspann	TS-Q42-S000		Nebenfrage offen (1) / Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (2)
+Q42-H001	Gruppe	inhaltlich ausgewertet	TU-4201	umwelt/Sonderwelten.md:77	5892		TS-Q42-S001		Umfeld, Bild oder Sekundärverweis (2)
+Q42-H002	Befund	inhaltlich ausgewertet	TU-4202	umwelt/Sonderwelten.md:85	12337		TS-Q42-S002		Nebenfrage offen (1) / Umfeld, Bild oder Sekundärverweis (1)
+Q42-H003	Befund	inhaltlich ausgewertet	TU-4203	umwelt/Sonderwelten.md:93	7280		TS-Q42-S003		Umfeld, Bild oder Sekundärverweis (1)
+Q42-H004	Gruppe	inhaltlich ausgewertet	TU-4204	umwelt/Sonderwelten.md:99	5419		TS-Q42-S004		Umfeld, Bild oder Sekundärverweis (1)
+Q42-H005	Gruppe	inhaltlich ausgewertet	TU-4204	umwelt/Sonderwelten.md:99	3646		TS-Q42-S005		keine externe href-Fundstelle
+Q42-H006	Befund	inhaltlich ausgewertet	TU-4205	umwelt/Sonderwelten.md:107	6797		TS-Q42-S006		keine externe href-Fundstelle
+Q42-H007	Ausnahme	ohne Sachinhalt · nur Unterstützungslink			44		TS-Q42-S007		Umfeld, Bild oder Sekundärverweis (1)
+Q43-H000	Gruppe	inhaltlich ausgewertet	TU-4301	umwelt/Versuchsreihen.md:67	4607	Vorspann	TS-Q43-S000		Nebenfrage offen (1)
+Q43-H001	Ausnahme	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst	TU-4301	umwelt/Versuchsreihen.md:67	14		TS-Q43-S001		keine externe href-Fundstelle
+Q43-H002	Gruppe	inhaltlich ausgewertet	TU-4301	umwelt/Versuchsreihen.md:67	1326		TS-Q43-S002		Umfeld, Bild oder Sekundärverweis (1)
+Q43-H003	Gruppe	inhaltlich ausgewertet	TU-4301	umwelt/Versuchsreihen.md:67	2056		TS-Q43-S003		Nebenfrage offen (1)
+Q43-H004	Gruppe	inhaltlich ausgewertet	TU-4301	umwelt/Versuchsreihen.md:67	1484		TS-Q43-S004		keine externe href-Fundstelle
+Q43-H005	Ausnahme	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst	TU-4302	umwelt/Versuchsreihen.md:71	13		TS-Q43-S005		keine externe href-Fundstelle
+Q43-H006	Gruppe	inhaltlich ausgewertet	TU-4302	umwelt/Versuchsreihen.md:71	1423		TS-Q43-S006		keine externe href-Fundstelle
+Q43-H007	Gruppe	inhaltlich ausgewertet	TU-4302	umwelt/Versuchsreihen.md:71	1509		TS-Q43-S007		keine externe href-Fundstelle
+Q43-H008	Gruppe	inhaltlich ausgewertet	TU-4302	umwelt/Versuchsreihen.md:71	4557		TS-Q43-S008		Nebenfrage offen (2)
+Q43-H009	Ausnahme	ohne Sachinhalt · nur Unterstützungslink			44		TS-Q43-S009		Umfeld, Bild oder Sekundärverweis (1)
+Q43-H010	Ausnahme	ohne Sachinhalt · Verweis auf nächste Versuchsreihe			26		TS-Q43-S010		keine externe href-Fundstelle
+Q44-H000	Befund	inhaltlich ausgewertet	TU-4401	umwelt/Vergleiche.md:61	4075	Vorspann	TS-Q44-S000		Typ oder Datenbezug offen (1)
+Q44-H001	Gruppe	inhaltlich ausgewertet	TU-4402	umwelt/Vergleiche.md:65	5635		TS-Q44-S001		Typ oder Datenbezug offen (1)
+Q44-H002	Gruppe	inhaltlich ausgewertet	TU-4402	umwelt/Vergleiche.md:65	5518		TS-Q44-S002		keine externe href-Fundstelle
+Q44-H003	Gruppe	inhaltlich ausgewertet	TU-4402	umwelt/Vergleiche.md:65	2203		TS-Q44-S003		keine externe href-Fundstelle
+Q44-H004	Ausnahme	ohne Sachinhalt · nur Unterstützungslink			44		TS-Q44-S004		Umfeld, Bild oder Sekundärverweis (1)
+Q45-H000	Gruppe	inhaltlich ausgewertet	TU-4501	umwelt/Karten.md:11	2062	Vorspann	TS-Q45-S000		keine externe href-Fundstelle
+Q45-H001	Gruppe	inhaltlich ausgewertet	TU-4501	umwelt/Karten.md:11	2075		TS-Q45-S001		Typ oder Datenbezug offen (3) / Umfeld, Bild oder Sekundärverweis (3)
+Q45-H002	Gruppe	inhaltlich ausgewertet	TU-4501	umwelt/Karten.md:11	3650		TS-Q45-S002		Typ oder Datenbezug offen (1)
+Q45-H003	Gruppe	inhaltlich ausgewertet	TU-4501	umwelt/Karten.md:11	3196		TS-Q45-S003		Umfeld, Bild oder Sekundärverweis (1)
+Q45-H004	Gruppe	inhaltlich ausgewertet	TU-4501	umwelt/Karten.md:11	2835		TS-Q45-S004		keine externe href-Fundstelle
+Q45-H005	Gruppe	inhaltlich ausgewertet	TU-4502	umwelt/Karten.md:17	12571		TS-Q45-S005		Nebenfrage offen (1) / Typ oder Datenbezug offen (6) / Umfeld, Bild oder Sekundärverweis (5)
+Q45-H006	Gruppe	inhaltlich ausgewertet	TU-4502	umwelt/Karten.md:17	4603		TS-Q45-S006		keine externe href-Fundstelle
+Q45-H007	Gruppe	inhaltlich ausgewertet	TU-4502	umwelt/Karten.md:17	5085		TS-Q45-S007		Typ oder Datenbezug offen (10) / Umfeld, Bild oder Sekundärverweis (7)
+Q45-H008	Gruppe	inhaltlich ausgewertet	TU-4503	umwelt/Karten.md:25	1229		TS-Q45-S008		keine externe href-Fundstelle
+Q45-H009	Gruppe	inhaltlich ausgewertet	TU-4503	umwelt/Karten.md:25	1507		TS-Q45-S009		keine externe href-Fundstelle
+Q45-H010	Gruppe	inhaltlich ausgewertet	TU-4503	umwelt/Karten.md:25	1622		TS-Q45-S010		keine externe href-Fundstelle
+Q45-H011	Gruppe	inhaltlich ausgewertet	TU-4503	umwelt/Karten.md:25	1830		TS-Q45-S011		keine externe href-Fundstelle
+Q45-H012	Gruppe	inhaltlich ausgewertet	TU-4503	umwelt/Karten.md:25	680		TS-Q45-S012		keine externe href-Fundstelle
+Q45-H013	Gruppe	inhaltlich ausgewertet	TU-4503	umwelt/Karten.md:25	406		TS-Q45-S013		keine externe href-Fundstelle
+Q45-H014	Gruppe	inhaltlich ausgewertet	TU-4504	umwelt/Karten.md:29	1698		TS-Q45-S014		keine externe href-Fundstelle
+Q45-H015	Gruppe	inhaltlich ausgewertet	TU-4504	umwelt/Karten.md:29	1117		TS-Q45-S015		keine externe href-Fundstelle
+Q45-H016	Gruppe	inhaltlich ausgewertet	TU-4504	umwelt/Karten.md:29	856		TS-Q45-S016		keine externe href-Fundstelle
+Q45-H017	Gruppe	inhaltlich ausgewertet	TU-4504	umwelt/Karten.md:29	944		TS-Q45-S017		keine externe href-Fundstelle
+Q45-H018	Gruppe	inhaltlich ausgewertet	TU-4504	umwelt/Karten.md:29	352		TS-Q45-S018		keine externe href-Fundstelle
+Q45-H019	Gruppe	inhaltlich ausgewertet	TU-4504	umwelt/Karten.md:29	615		TS-Q45-S019		keine externe href-Fundstelle
+Q45-H020	Gruppe	inhaltlich ausgewertet	TU-4504	umwelt/Karten.md:29	900		TS-Q45-S020		Nebenfrage offen (1)
+Q45-H021	Gruppe	inhaltlich ausgewertet	TU-4504	umwelt/Karten.md:29	510		TS-Q45-S021		keine externe href-Fundstelle
+Q45-H022	Gruppe	inhaltlich ausgewertet	TU-4504	umwelt/Karten.md:29	452		TS-Q45-S022		keine externe href-Fundstelle
+Q45-H023	Gruppe	inhaltlich ausgewertet	TU-4504	umwelt/Karten.md:29	1580		TS-Q45-S023		keine externe href-Fundstelle
+Q45-H024	Gruppe	inhaltlich ausgewertet	TU-4504	umwelt/Karten.md:29	1046		TS-Q45-S024		keine externe href-Fundstelle
+Q45-H025	Gruppe	inhaltlich ausgewertet	TU-4505	umwelt/Karten.md:46	6208		TS-Q45-S025		Typ oder Datenbezug offen (3) / Umfeld, Bild oder Sekundärverweis (2)
+Q45-H026	Gruppe	inhaltlich ausgewertet	TU-4505	umwelt/Karten.md:46	1279		TS-Q45-S026		keine externe href-Fundstelle
+Q45-H027	Gruppe	inhaltlich ausgewertet	TU-4505	umwelt/Karten.md:46	1554		TS-Q45-S027		Umfeld, Bild oder Sekundärverweis (2)
+Q45-H028	Gruppe	inhaltlich ausgewertet	TU-4506	umwelt/Karten.md:52	3075		TS-Q45-S028		keine externe href-Fundstelle
+Q45-H029	Gruppe	inhaltlich ausgewertet	TU-4506	umwelt/Karten.md:52	1385		TS-Q45-S029		Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (1)
+Q45-H030	Gruppe	inhaltlich ausgewertet	TU-4506	umwelt/Karten.md:52	1129		TS-Q45-S030		keine externe href-Fundstelle
+Q45-H031	Gruppe	inhaltlich ausgewertet	TU-4506	umwelt/Karten.md:52	1194		TS-Q45-S031		keine externe href-Fundstelle
+Q45-H032	Gruppe	inhaltlich ausgewertet	TU-4506	umwelt/Karten.md:52	1607		TS-Q45-S032		keine externe href-Fundstelle
+Q45-H033	Gruppe	inhaltlich ausgewertet	TU-4506	umwelt/Karten.md:52	1239		TS-Q45-S033		keine externe href-Fundstelle
+Q45-H034	Gruppe	inhaltlich ausgewertet	TU-4507	umwelt/Karten.md:56	1378		TS-Q45-S034		keine externe href-Fundstelle
+Q45-H035	Gruppe	inhaltlich ausgewertet	TU-4507	umwelt/Karten.md:56	1351		TS-Q45-S035		keine externe href-Fundstelle
+Q45-H036	Gruppe	inhaltlich ausgewertet	TU-4507	umwelt/Karten.md:56	895		TS-Q45-S036		keine externe href-Fundstelle
+Q45-H037	Gruppe	inhaltlich ausgewertet	TU-4507	umwelt/Karten.md:56	1152		TS-Q45-S037		keine externe href-Fundstelle
+Q45-H038	Gruppe	inhaltlich ausgewertet	TU-4507	umwelt/Karten.md:56	1970		TS-Q45-S038		Nebenfrage offen (1)
+Q45-H039	Gruppe	inhaltlich ausgewertet	TU-4507	umwelt/Karten.md:56	1031		TS-Q45-S039		keine externe href-Fundstelle
+Q45-H040	Gruppe	inhaltlich ausgewertet	TU-4508	umwelt/Karten.md:60	3290		TS-Q45-S040		keine externe href-Fundstelle
+Q45-H041	Gruppe	inhaltlich ausgewertet	TU-4508	umwelt/Karten.md:60	788		TS-Q45-S041		keine externe href-Fundstelle
+Q45-H042	Gruppe	inhaltlich ausgewertet	TU-4508	umwelt/Karten.md:60	903		TS-Q45-S042		keine externe href-Fundstelle
+Q45-H043	Gruppe	inhaltlich ausgewertet	TU-4508	umwelt/Karten.md:60	707		TS-Q45-S043		keine externe href-Fundstelle
+Q45-H044	Gruppe	inhaltlich ausgewertet	TU-4508	umwelt/Karten.md:60	1578		TS-Q45-S044		keine externe href-Fundstelle
+Q45-H045	Gruppe	inhaltlich ausgewertet	TU-4508	umwelt/Karten.md:60	1443		TS-Q45-S045		keine externe href-Fundstelle
+Q45-H046	Gruppe	inhaltlich ausgewertet	TU-4508	umwelt/Karten.md:60	450		TS-Q45-S046		keine externe href-Fundstelle
+Q45-H047	Gruppe	inhaltlich ausgewertet	TU-4508	umwelt/Karten.md:60	1340		TS-Q45-S047		Typ oder Datenbezug offen (1)
+Q45-H048	Gruppe	inhaltlich ausgewertet	TU-4508	umwelt/Karten.md:60	1855		TS-Q45-S048		keine externe href-Fundstelle
+Q45-H049	Gruppe	inhaltlich ausgewertet	TU-4508	umwelt/Karten.md:60	899		TS-Q45-S049		keine externe href-Fundstelle
+Q45-H050	Gruppe	inhaltlich ausgewertet	TU-4509	umwelt/Karten.md:66	5870		TS-Q45-S050		Nebenfrage offen (1) / Umfeld, Bild oder Sekundärverweis (6)
+Q45-H051	Gruppe	inhaltlich ausgewertet	TU-4509	umwelt/Karten.md:66	3130		TS-Q45-S051		Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (2)
+Q45-H052	Gruppe	inhaltlich ausgewertet	TU-4509	umwelt/Karten.md:66	878		TS-Q45-S052		keine externe href-Fundstelle
+Q45-H053	Gruppe	inhaltlich ausgewertet	TU-4509	umwelt/Karten.md:66	3423		TS-Q45-S053		Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (2)
+Q45-H054	Gruppe	inhaltlich ausgewertet	TU-4509	umwelt/Karten.md:66	2471		TS-Q45-S054		Umfeld, Bild oder Sekundärverweis (2)
+Q45-H055	Gruppe	inhaltlich ausgewertet	TU-4510	umwelt/Karten.md:77	122		TS-Q45-S055		keine externe href-Fundstelle
+Q45-H056	Gruppe	inhaltlich ausgewertet	TU-4510	umwelt/Karten.md:77	2221		TS-Q45-S056		Typ oder Datenbezug offen (1)
+Q45-H057	Gruppe	inhaltlich ausgewertet	TU-4510	umwelt/Karten.md:77	1043		TS-Q45-S057		keine externe href-Fundstelle
+Q45-H058	Gruppe	inhaltlich ausgewertet	TU-4510	umwelt/Karten.md:77	994		TS-Q45-S058		keine externe href-Fundstelle
+Q45-H059	Gruppe	inhaltlich ausgewertet	TU-4510	umwelt/Karten.md:77	1109		TS-Q45-S059		Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (2)
+Q45-H060	Gruppe	inhaltlich ausgewertet	TU-4510	umwelt/Karten.md:77	3080		TS-Q45-S060		Typ oder Datenbezug offen (2)
+Q45-H061	Gruppe	inhaltlich ausgewertet	TU-4511	umwelt/Karten.md:81	587		TS-Q45-S061		Umfeld, Bild oder Sekundärverweis (1)
+Q45-H062	Gruppe	inhaltlich ausgewertet	TU-4511	umwelt/Karten.md:81	6955		TS-Q45-S062		Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (3)
+Q45-H063	Gruppe	inhaltlich ausgewertet	TU-4511	umwelt/Karten.md:81	2153		TS-Q45-S063		keine externe href-Fundstelle
+Q45-H064	Gruppe	inhaltlich ausgewertet	TU-4511	umwelt/Karten.md:81	5612		TS-Q45-S064		Typ oder Datenbezug offen (7) / Umfeld, Bild oder Sekundärverweis (2)
+Q45-H065	Gruppe	inhaltlich ausgewertet	TU-4511	umwelt/Karten.md:81	1092		TS-Q45-S065		keine externe href-Fundstelle
+Q45-H066	Gruppe	inhaltlich ausgewertet	TU-4512	umwelt/Karten.md:87	1138		TS-Q45-S066		Typ oder Datenbezug offen (4) / Umfeld, Bild oder Sekundärverweis (4)
+Q45-H067	Gruppe	inhaltlich ausgewertet	TU-4512	umwelt/Karten.md:87	3930		TS-Q45-S067		keine externe href-Fundstelle
+Q45-H068	Gruppe	inhaltlich ausgewertet	TU-4512	umwelt/Karten.md:87	3082		TS-Q45-S068		keine externe href-Fundstelle
+Q45-H069	Ausnahme	ohne Sachinhalt · nur Unterstützungslink			44		TS-Q45-S069		Umfeld, Bild oder Sekundärverweis (1)
+Q46-H000	Gruppe	inhaltlich ausgewertet	TU-4601	umwelt/Versuchsreihen.md:75	4754	Vorspann	TS-Q46-S000		Nebenfrage offen (2)
+Q46-H001	Ausnahme	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst	TU-4601	umwelt/Versuchsreihen.md:75	14		TS-Q46-S001		keine externe href-Fundstelle
+Q46-H002	Ausnahme	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst	TU-4601	umwelt/Versuchsreihen.md:75	0	leerer Titel	TS-Q46-S002		keine externe href-Fundstelle
+Q46-H003	Ausnahme	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst	TU-4601	umwelt/Versuchsreihen.md:75	12		TS-Q46-S003		keine externe href-Fundstelle
+Q46-H004	Gruppe	inhaltlich ausgewertet	TU-4601	umwelt/Versuchsreihen.md:75	1133	leerer Titel	TS-Q46-S004		keine externe href-Fundstelle
+Q46-H005	Ausnahme	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst	TU-4601	umwelt/Versuchsreihen.md:75	13		TS-Q46-S005		keine externe href-Fundstelle
+Q46-H006	Gruppe	inhaltlich ausgewertet	TU-4601	umwelt/Versuchsreihen.md:75	915	leerer Titel	TS-Q46-S006		keine externe href-Fundstelle
+Q46-H007	Gruppe	inhaltlich ausgewertet	TU-4601	umwelt/Versuchsreihen.md:75	1784		TS-Q46-S007		Typ oder Datenbezug offen (1)
+Q46-H008	Ausnahme	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst	TU-4602	umwelt/Versuchsreihen.md:79	13		TS-Q46-S008		keine externe href-Fundstelle
+Q46-H009	Gruppe	inhaltlich ausgewertet	TU-4602	umwelt/Versuchsreihen.md:79	1266		TS-Q46-S009		Nebenfrage offen (1)
+Q46-H010	Ausnahme	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst	TU-4602	umwelt/Versuchsreihen.md:79	10		TS-Q46-S010		keine externe href-Fundstelle
+Q46-H011	Gruppe	inhaltlich ausgewertet	TU-4602	umwelt/Versuchsreihen.md:79	1508	leerer Titel	TS-Q46-S011		keine externe href-Fundstelle
+Q46-H012	Gruppe	inhaltlich ausgewertet	TU-4602	umwelt/Versuchsreihen.md:79	2167		TS-Q46-S012		keine externe href-Fundstelle
+Q46-H013	Ausnahme	ohne Sachinhalt · nur Unterstützungslink			44		TS-Q46-S013		Umfeld, Bild oder Sekundärverweis (1)
+Q47-H000	Befund	inhaltlich ausgewertet	TU-4701	umwelt/Vergleiche.md:71	9311	Vorspann	TS-Q47-S000		Nebenfrage offen (1) / Umfeld, Bild oder Sekundärverweis (1)
+Q47-H001	Ausnahme	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst	TU-4702	umwelt/Vergleiche.md:75	49		TS-Q47-S001		keine externe href-Fundstelle / Studienlink im Folgeabschnitt
+Q47-H002	Gruppe	inhaltlich ausgewertet	TU-4702	umwelt/Vergleiche.md:75	8467		TS-Q47-S002	TS-049	Befunde zu Einzelstellen / Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (1)
+Q47-H003	Ausnahme	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst	TU-4703	umwelt/Vergleiche.md:79	111		TS-Q47-S003		keine externe href-Fundstelle / Studienlink im Folgeabschnitt
+Q47-H004	Gruppe	inhaltlich ausgewertet	TU-4703	umwelt/Vergleiche.md:79	7649		TS-Q47-S004	TS-049	Befunde zu Einzelstellen / Typ oder Datenbezug offen (1)
+Q47-H005	Ausnahme	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst	TU-4704	umwelt/Vergleiche.md:87	62		TS-Q47-S005		keine externe href-Fundstelle / Studienlink im Folgeabschnitt
+Q47-H006	Gruppe	inhaltlich ausgewertet	TU-4704	umwelt/Vergleiche.md:87	2603		TS-Q47-S006	TS-051	Befunde zu Einzelstellen / Typ oder Datenbezug offen (1)
+Q47-H007	Ausnahme	ohne Sachinhalt · nur Unterstützungslink			44		TS-Q47-S007		Umfeld, Bild oder Sekundärverweis (1)
+Q48-H000	Befund	inhaltlich ausgewertet	TU-4801	umwelt/Vergleiche.md:91	7171	Vorspann	TS-Q48-S000	TS-048	Befunde zu Einzelstellen / Nebenfrage offen (2) / Typ oder Datenbezug offen (3) / Umfeld, Bild oder Sekundärverweis (1) / Textspur Prentice offen
+Q48-H001	Ausnahme	ohne Sachinhalt · nur Unterstützungslink			44		TS-Q48-S001		Umfeld, Bild oder Sekundärverweis (1)
+Q49-H000	Ausnahme	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst	TU-4901	umwelt/Einordnung.md:13	0	Vorspann	TS-Q49-S000		keine externe href-Fundstelle
+Q49-H001	Ausnahme	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst	TU-4901	umwelt/Einordnung.md:13	29		TS-Q49-S001		keine externe href-Fundstelle
+Q49-H002	Gruppe	inhaltlich ausgewertet	TU-4901	umwelt/Einordnung.md:13	2400		TS-Q49-S002		keine externe href-Fundstelle
+Q49-H003	Ausnahme	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst	TU-4901	umwelt/Einordnung.md:13	0	leerer Titel	TS-Q49-S003		keine externe href-Fundstelle
+Q49-H004	Ausnahme	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst	TU-4901	umwelt/Einordnung.md:13	0	leerer Titel	TS-Q49-S004		keine externe href-Fundstelle
+Q49-H005	Ausnahme	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst	TU-4901	umwelt/Einordnung.md:13	19		TS-Q49-S005		keine externe href-Fundstelle
+Q49-H006	Gruppe	inhaltlich ausgewertet	TU-4901	umwelt/Einordnung.md:13	299	leerer Titel	TS-Q49-S006		keine externe href-Fundstelle
+Q49-H007	Gruppe	inhaltlich ausgewertet	TU-4901	umwelt/Einordnung.md:13	255		TS-Q49-S007		keine externe href-Fundstelle
+Q49-H008	Gruppe	inhaltlich ausgewertet	TU-4901	umwelt/Einordnung.md:13	364		TS-Q49-S008		keine externe href-Fundstelle
+Q49-H009	Gruppe	inhaltlich ausgewertet	TU-4901	umwelt/Einordnung.md:13	311		TS-Q49-S009		keine externe href-Fundstelle
+Q49-H010	Gruppe	inhaltlich ausgewertet	TU-4901	umwelt/Einordnung.md:13	210		TS-Q49-S010		keine externe href-Fundstelle
+Q49-H011	Gruppe	inhaltlich ausgewertet	TU-4901	umwelt/Einordnung.md:13	150		TS-Q49-S011		keine externe href-Fundstelle
+Q49-H012	Gruppe	inhaltlich ausgewertet	TU-4901	umwelt/Einordnung.md:13	93		TS-Q49-S012		keine externe href-Fundstelle
+Q49-H013	Gruppe	inhaltlich ausgewertet	TU-4901	umwelt/Einordnung.md:13	135		TS-Q49-S013		keine externe href-Fundstelle
+Q50-H000	Gruppe	inhaltlich ausgewertet	TU-5001	umwelt/Einordnung.md:17	88	Vorspann	TS-Q50-S000		keine externe href-Fundstelle
+Q50-H001	Gruppe	inhaltlich ausgewertet	TU-5001	umwelt/Einordnung.md:17	733		TS-Q50-S001		Nebenfrage offen (1)
+Q50-H002	Gruppe	inhaltlich ausgewertet	TU-5001	umwelt/Einordnung.md:17	724		TS-Q50-S002		Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (1)
+Q51-H000	Gruppe	inhaltlich ausgewertet	TU-5101	umwelt/Einordnung.md:21	511	Vorspann	TS-Q51-S000		keine externe href-Fundstelle
+Q51-H001	Gruppe	inhaltlich ausgewertet	TU-5101	umwelt/Einordnung.md:21	2969		TS-Q51-S001		keine externe href-Fundstelle
+Q51-H002	Gruppe	inhaltlich ausgewertet	TU-5101	umwelt/Einordnung.md:21	98		TS-Q51-S002		keine externe href-Fundstelle
+Q51-H003	Gruppe	inhaltlich ausgewertet	TU-5101	umwelt/Einordnung.md:21	199		TS-Q51-S003		keine externe href-Fundstelle
+Q51-H004	Gruppe	inhaltlich ausgewertet	TU-5101	umwelt/Einordnung.md:21	737		TS-Q51-S004		keine externe href-Fundstelle
+Q51-H005	Gruppe	inhaltlich ausgewertet	TU-5101	umwelt/Einordnung.md:21	1217		TS-Q51-S005		keine externe href-Fundstelle
+Q51-H006	Gruppe	inhaltlich ausgewertet	TU-5101	umwelt/Einordnung.md:21	162		TS-Q51-S006		keine externe href-Fundstelle
+Q51-H007	Gruppe	inhaltlich ausgewertet	TU-5101	umwelt/Einordnung.md:21	116		TS-Q51-S007		keine externe href-Fundstelle
+Q51-H008	Gruppe	inhaltlich ausgewertet	TU-5102	umwelt/Einordnung.md:25	75		TS-Q51-S008		keine externe href-Fundstelle
+Q51-H009	Gruppe	inhaltlich ausgewertet	TU-5102	umwelt/Einordnung.md:25	1956		TS-Q51-S009		keine externe href-Fundstelle
+Q51-H010	Gruppe	inhaltlich ausgewertet	TU-5102	umwelt/Einordnung.md:25	81		TS-Q51-S010		keine externe href-Fundstelle
+Q51-H011	Gruppe	inhaltlich ausgewertet	TU-5102	umwelt/Einordnung.md:25	305		TS-Q51-S011		keine externe href-Fundstelle
+Q51-H012	Gruppe	inhaltlich ausgewertet	TU-5102	umwelt/Einordnung.md:25	229		TS-Q51-S012		keine externe href-Fundstelle
+Q51-H013	Gruppe	inhaltlich ausgewertet	TU-5102	umwelt/Einordnung.md:25	157		TS-Q51-S013		keine externe href-Fundstelle
+Q51-H014	Gruppe	inhaltlich ausgewertet	TU-5102	umwelt/Einordnung.md:25	95		TS-Q51-S014		keine externe href-Fundstelle
+Q51-H015	Gruppe	inhaltlich ausgewertet	TU-5102	umwelt/Einordnung.md:25	1676		TS-Q51-S015		keine externe href-Fundstelle
+Q51-H016	Gruppe	inhaltlich ausgewertet	TU-5102	umwelt/Einordnung.md:25	88		TS-Q51-S016		keine externe href-Fundstelle
+Q51-H017	Gruppe	inhaltlich ausgewertet	TU-5102	umwelt/Einordnung.md:25	69		TS-Q51-S017		keine externe href-Fundstelle
+Q51-H018	Gruppe	inhaltlich ausgewertet	TU-5103	umwelt/Einordnung.md:29	374		TS-Q51-S018		Umfeld, Bild oder Sekundärverweis (2)
+Q51-H019	Gruppe	inhaltlich ausgewertet	TU-5103	umwelt/Einordnung.md:29	420		TS-Q51-S019		keine externe href-Fundstelle
+Q51-H020	Gruppe	inhaltlich ausgewertet	TU-5103	umwelt/Einordnung.md:29	709		TS-Q51-S020		keine externe href-Fundstelle
+Q51-H021	Gruppe	inhaltlich ausgewertet	TU-5103	umwelt/Einordnung.md:29	544		TS-Q51-S021		keine externe href-Fundstelle
+Q51-H022	Gruppe	inhaltlich ausgewertet	TU-5103	umwelt/Einordnung.md:29	90		TS-Q51-S022		keine externe href-Fundstelle
+Q51-H023	Gruppe	inhaltlich ausgewertet	TU-5103	umwelt/Einordnung.md:29	95		TS-Q51-S023		Umfeld, Bild oder Sekundärverweis (1)
+Q51-H024	Gruppe	inhaltlich ausgewertet	TU-5103	umwelt/Einordnung.md:29	142		TS-Q51-S024		keine externe href-Fundstelle
+Q51-H025	Gruppe	inhaltlich ausgewertet	TU-5103	umwelt/Einordnung.md:29	36		TS-Q51-S025		keine externe href-Fundstelle
+Q52-H000	Gruppe	inhaltlich ausgewertet	TU-5201	umwelt/Einordnung.md:33	90	Vorspann	TS-Q52-S000		keine externe href-Fundstelle
+Q52-H001	Ausnahme	Gliederung ohne eigenen Absatz · im Gruppenbefund erfasst	TU-5201	umwelt/Einordnung.md:33	27		TS-Q52-S001		keine externe href-Fundstelle
+Q52-H002	Gruppe	inhaltlich ausgewertet	TU-5201	umwelt/Einordnung.md:33	1109	leerer Titel	TS-Q52-S002		Umfeld, Bild oder Sekundärverweis (5)
+Q52-H003	Gruppe	inhaltlich ausgewertet	TU-5201	umwelt/Einordnung.md:33	1120		TS-Q52-S003		Nebenfrage offen (1) / Typ oder Datenbezug offen (6)
+Q52-H004	Gruppe	inhaltlich ausgewertet	TU-5201	umwelt/Einordnung.md:33	912		TS-Q52-S004		Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (3)
+Q52-H005	Gruppe	inhaltlich ausgewertet	TU-5201	umwelt/Einordnung.md:33	351		TS-Q52-S005		Umfeld, Bild oder Sekundärverweis (2)
+Q52-H006	Gruppe	inhaltlich ausgewertet	TU-5201	umwelt/Einordnung.md:33	683		TS-Q52-S006		Nebenfrage offen (1) / Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (4)
+Q52-H007	Gruppe	inhaltlich ausgewertet	TU-5201	umwelt/Einordnung.md:33	563		TS-Q52-S007		Typ oder Datenbezug offen (1) / Umfeld, Bild oder Sekundärverweis (3)
+Q53-H000	Gruppe	inhaltlich ausgewertet	TU-5301	umwelt/Einordnung.md:37	82	Vorspann	TS-Q53-S000		keine externe href-Fundstelle
+Q53-H001	Gruppe	inhaltlich ausgewertet	TU-5301	umwelt/Einordnung.md:37	122		TS-Q53-S001		Umfeld, Bild oder Sekundärverweis (1)
+Q53-H002	Gruppe	inhaltlich ausgewertet	TU-5301	umwelt/Einordnung.md:37	124		TS-Q53-S002		Typ oder Datenbezug offen (2)
+Q53-H003	Gruppe	inhaltlich ausgewertet	TU-5301	umwelt/Einordnung.md:37	56		TS-Q53-S003		Umfeld, Bild oder Sekundärverweis (1)

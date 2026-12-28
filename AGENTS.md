@@ -1,12 +1,43 @@
-# Arbeit an vectorTectonic
+# Working on vectorTectonic
 
-## GitHub und Code zusammenhalten
+Read the [project goal](weltenbau/README.md), [E-001 on information ownership](DECISIONS.md#e-001) and [E-002 on scope](DECISIONS.md#e-002). The game should generate a reproducible world from a seed, with regional vector detail explained by its geological history.
 
-- Bei der Weiterarbeit zuerst die [Roadmap #15](https://github.com/timjonaswechler/vectorTectonic/issues/15) und die [laufenden Issues](https://github.com/timjonaswechler/vectorTectonic/issues?q=is%3Aissue%20is%3Aopen%20label%3Ain-arbeit) samt letzten Kommentaren lesen. Das [Projektdokument](vectorTectonic-Start.md) enthält Ziel, Quellen und Feature-Kürzel.
-- Für ein Arbeitspaket das passende Issue fortführen oder bei Bedarf eines anlegen und in der Roadmap verlinken. Nur begonnene Arbeit mit `in-arbeit` markieren. Frage, Gegenprobe und erwartetes Ergebnis auf Deutsch formulieren.
-- Bei einem Befund, einer Richtungsänderung oder einer Unterbrechung den neuen Stand im Issue festhalten. Was wurde beobachtet? Was folgt daraus? Welche Prüfung kommt als Nächstes? Vermutungen und Messwerte unterscheiden. Identische Statusmeldungen vermeiden.
-- Im Code nicht offensichtliche Modellannahmen, Einheiten und Vorzeichen direkt bei der Berechnung erklären. Die Gegenprobe als benannten Test mit erwarteten Werten und begründeter Toleranz ablegen. Bei Fehlern den kleinsten reproduzierbaren Fall sichern.
-- Bei beauftragten Commits das zugehörige Issue im Footer mit `Refs #<Nummer>` verknüpfen. In Pull Requests die relevanten Tests und offenen Grenzen nennen. `Closes #<Nummer>` nur verwenden, wenn der Merge das Arbeitspaket abschließt.
-- Sobald Änderungen auf GitHub verfügbar sind, im Issue auf den konkreten Commit, die betroffenen Code- und Teststellen oder den Pull Request verweisen. Lokale Ergebnisse als solche kennzeichnen. Beim Abschluss Ergebnis und offene Folgefragen festhalten, das Label entfernen und die Roadmap aktualisieren.
+## Start an assignment
 
-Das Repository ist öffentlich. Nur projektbezogene Ergebnisse veröffentlichen. Private Chatverläufe, lokale Pfade und Zugangsdaten bleiben außen vor.
+1. Open the assigned draft in [Current Work](https://github.com/users/timjonaswechler/projects/3/views/3) or find its ID in the [Roadmap](https://github.com/users/timjonaswechler/projects/3/views/2). Read the objective, completion check, dependencies and latest handoff. Check [Decisions](https://github.com/users/timjonaswechler/projects/3/views/1) for answers that affect it.
+2. Compare the assignment with the actual working tree and the linked material. Preserve unrelated local changes. If sources disagree, identify the conflict and continue only the independent steps. If the Project is unavailable, state which details you could not verify.
+3. Identify the expected result, exclusions and how to verify completion. A proposal, a **Ready** item or a [catalog entry](weltenbau/vertiefung/synthese/Katalog.md) alone does not authorize implementation. Mark the assigned draft **In progress** when work starts.
+4. For research, follow the [source review rules](weltenbau/AGENTS.md) and the [research overview](weltenbau/vertiefung/synthese/README.md). Keep evidence, interpretations and proposed checks distinct.
+
+## Handle interruptions
+
+| What changed? | Action |
+|---|---|
+| A clarification concerns the current goal | Answer it and resume the same step. |
+| A defect invalidates the current check | Capture the smallest case and expected versus observed behavior. If repair is in scope, fix it and rerun the check. For a review-only task, report the finding. |
+| A prerequisite is missing or the repair exceeds scope | Record the dependency, impact and restart point. Mark the affected item **Blocked** when it cannot advance. Continue independent work. |
+| An unrelated bug appears | Record a **Bug** draft with a reproduction and impact. Return to the assignment. |
+| A new idea or research question appears | Check for duplicates. Capture the reason to revisit it as **Idea** or **Research** with **Proposed** status. Resume the current task. |
+| The goal, priorities or underlying model would change | Ask the owner to decide. Explain what would be displaced. Prepare a handoff before switching goals and suggest a separate thread for independent work. |
+
+## Record an owner decision
+
+Use a private **Decision** draft. Put the question in its title. Include the recommendation, alternatives, consequences, urgency and what can proceed meanwhile. Keep unanswered or disputed questions open. Silence and requests to discuss are not approval.
+
+An explicit answer in the project or conversation is sufficient. Move the draft to **Review**, record durable decisions in the [decision log](DECISIONS.md), update affected references and attach the result before marking it **Done**. A decision about a feature does not itself assign implementation.
+
+## Hand off or finish
+
+Keep the same private draft current at meaningful changes. Before a pause or thread change, add a dated handoff that another agent can use without the conversation.
+
+- **Scope** — objective, exclusions and completion check.
+- **Verified** — results, checks run, limitations and relevant decision IDs.
+- **Workspace** — local changes, what remains uncommitted and where to find it.
+- **Open** — blocking questions, dependencies and deferred ideas.
+- **Resume** — the exact next action, file or item ID and expected observation.
+
+For example, a reviewer checking catalog links could write “Open [W1b](weltenbau/vertiefung/synthese/Welt.md#w1b) from the catalog and compare the heading with the entry. Report any mismatch without editing the text.” Recheck the state before resuming.
+
+At **Review**, compare the result with each completion criterion and try a counterexample. Record the outcome and remaining limits. A completed validation may have **Failed** evidence. Keep unmet work open unless the owner explicitly revises the criterion. Mark the draft **Done** only after documenting the result.
+
+Use English for project items and working agreements. Cite repository-relative paths for local work. Keep private conversations, machine paths and credentials out of GitHub. Publish only explicitly approved material.
