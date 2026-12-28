@@ -1,0 +1,4 @@
+interface:
+  display_name: "vectorTectonic Execution"
+  short_description: "Check model settings and coordinate independent review"
+  default_prompt: "Use $project-execution to verify the selected work package’s model settings, budget and review requirements before starting any authorized work."

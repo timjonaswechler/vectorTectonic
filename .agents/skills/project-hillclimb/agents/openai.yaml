@@ -1,0 +1,4 @@
+interface:
+  display_name: "vectorTectonic Hillclimb"
+  short_description: "Prepare verifiable vectorTectonic work packages"
+  default_prompt: "Use $project-hillclimb to create or update this work package in the private vectorTectonic GitHub Project with a clear goal and a repeatable way to measure progress."

@@ -2,7 +2,13 @@
 
 Read the [project goal](weltenbau/README.md), [E-001 on information ownership](DECISIONS.md#e-001) and [E-002 on scope](DECISIONS.md#e-002). The game should generate a reproducible world from a seed, with regional vector detail explained by its geological history.
 
+## Prepare a technical work package
+
+When creating, updating or reviewing a technical assignment for the private Project, use [`$project-hillclimb`](.agents/skills/project-hillclimb/SKILL.md). Give the next agent a goal and a repeatable way to measure progress without regressions. Leave implementation choices open unless the assignment or a decision fixes them.
+
 ## Start an assignment
+
+For a package with execution settings, use [`$project-execution`](.agents/skills/project-execution/SKILL.md) before dispatch, on resume and at review. Use the private item's model choices, attempt limits and review requirement. A required independent review must pass on the final candidate before Done.
 
 1. Open the assigned draft in [Current Work](https://github.com/users/timjonaswechler/projects/3/views/3) or find its ID in the [Roadmap](https://github.com/users/timjonaswechler/projects/3/views/2). Read the objective, completion check, dependencies and latest handoff. Check [Decisions](https://github.com/users/timjonaswechler/projects/3/views/1) for answers that affect it.
 2. Compare the assignment with the actual working tree and the linked material. Preserve unrelated local changes. If sources disagree, identify the conflict and continue only the independent steps. If the Project is unavailable, state which details you could not verify.
