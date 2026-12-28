@@ -1,0 +1,7 @@
+[workspace]
+members = ["crates/tectonic-core", "crates/tectonic-host"]
+resolver = "3"
+
+[workspace.package]
+edition = "2024"
+publish = false

@@ -1,0 +1,11 @@
+[package]
+name = "tectonic-host"
+version = "0.1.0"
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+tectonic-core = { path = "../tectonic-core" }
+bevy_app = "0.20.1"
+bevy_camera = "0.20.1"
+bevy_ecs = "0.20.1"
