@@ -72,6 +72,16 @@ This log records choices the project owner has confirmed. Open questions belong 
 
 **Effect.** Apply these [checks](weltenbau/vertiefung/synthese/Roadmap.md#abnahme-verformung) to the outcome in [E-003](#e-003), including [evolving relief](#e-004) and [regional detail](#e-006). A quiet seed is valid. Continental breakup and erosion remain later studies under [E-005](#e-005). The criteria define what to verify. Evidence requires a generator run.
 
+## E-008
+
+**Ownership of the geological world** · Accepted 2026-12-28 · **Active**
+
+**Decision.** An engine-independent Rust library owns the world state, simulation time, material history, saving, loading and queries. A Bevy plugin connects the game and its views to the library. The same operations must work without Bevy or a renderer.
+
+**Reason.** A player can revisit a location after its original material has moved elsewhere. Both histories must remain available after unloading a region or reopening a save. A persistent Bevy ECS world could also run without rendering. Keeping the records in the library lets the game and isolated checks ask the same questions directly.
+
+**Effect.** The library controls stable identities and dated events. Bevy can discard and rebuild views without changing geological history. The plugin must keep those views consistent with the state they show. The [worked example and alternatives](ARCHITECTURE.md) explain the trade-off. Crate layout, storage format and mechanics remain open.
+
 ## Maintaining the log
 
 - Give each new decision the next unused `E-NNN` heading. Record its original acceptance date, **Active** status, decision, reason and practical effect. Keep routine execution details in the work item.

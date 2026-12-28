@@ -14,3 +14,4 @@ Generate a reproducible game world on a sphere from a seed. Its geological histo
 - [Current work and handoffs](https://github.com/users/timjonaswechler/projects/3/views/3) · Private GitHub Project
 - [Working agreement](AGENTS.md)
 - [Decision log](DECISIONS.md)
+- [World queries and Bevy integration](ARCHITECTURE.md)
