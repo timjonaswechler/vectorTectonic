@@ -1,0 +1,456 @@
+use std::collections::BTreeSet;
+
+use tectonic_core::{
+    geometry::calculation::{CellId, CutPoint, ErrorInterval},
+    geometry::{Direction, EdgeId, EdgeUse, Location},
+    initial_world::{
+        CalculatedWorld, CoreId, Crust, DATE, HEIGHT_BOUND_M, InitialWorld, InvalidStart, P,
+        POSITION_BOUND_M, PROFILE, Reading, SurfaceWater, WaterConnectivity,
+    },
+};
+
+fn direction(ray: [f64; 3]) -> Direction {
+    Direction::from_xyz(ray).unwrap()
+}
+
+fn angular_distance(a: Direction, b: Direction) -> f64 {
+    let chord = a
+        .xyz()
+        .into_iter()
+        .zip(b.xyz())
+        .map(|(a, b)| (a - b).powi(2))
+        .sum::<f64>()
+        .sqrt();
+    2.0 * (chord / 2.0).clamp(0.0, 1.0).asin()
+}
+
+fn read(world: &InitialWorld, direction: Direction) -> Reading {
+    world.locate(DATE, direction, 0.0).unwrap()
+}
+
+fn crust_contour(world: &InitialWorld) -> BTreeSet<EdgeId> {
+    let geometry = world.geometry();
+    let mut outline = BTreeSet::new();
+    for material in world
+        .materials()
+        .iter()
+        .filter(|material| material.crust == Crust::Continental)
+    {
+        for usage in geometry.face(material.face).unwrap().loops.iter().flatten() {
+            if geometry
+                .incidence(usage.edge)
+                .unwrap()
+                .iter()
+                .any(|side| world.material(side.face).unwrap().crust == Crust::Oceanic)
+            {
+                outline.insert(usage.edge);
+            }
+        }
+    }
+    outline
+}
+
+fn contour_lengths(world: &InitialWorld) -> Vec<f64> {
+    let geometry = world.geometry();
+    let mut lengths: Vec<_> = crust_contour(world)
+        .into_iter()
+        .map(|edge| {
+            let edge = geometry.edge(edge).unwrap();
+            let [a, b] = [edge.start, edge.end].map(|id| geometry.vertex(id).unwrap().direction);
+            angular_distance(a, b)
+        })
+        .collect();
+    lengths.sort_by(f64::total_cmp);
+    lengths
+}
+
+#[test]
+fn independent_vector_inventory_replays_for_both_seeds_and_changes_intrinsic_shape() {
+    assert_eq!(
+        [-1, 65_536].map(|seed| InitialWorld::create(seed).err().unwrap().reason),
+        [InvalidStart::SeedOutOfRange, InvalidStart::SeedOutOfRange]
+    );
+    let [a, b] = [0, 64].map(|seed| {
+        let world = InitialWorld::create(seed).unwrap();
+        let repeat = InitialWorld::create(seed).unwrap();
+        let g = world.geometry();
+        let rg = repeat.geometry();
+        assert_eq!(world.profile(), PROFILE);
+        assert_eq!(g.date(), DATE);
+        assert_eq!(g.counts(), rg.counts());
+        assert_eq!(world.materials(), repeat.materials());
+        assert_eq!(world.marker_groups(), repeat.marker_groups());
+        assert_eq!(world.zones(), repeat.zones());
+        assert_eq!(world.slabs(), repeat.slabs());
+        assert_eq!(world.anomalies(), repeat.anomalies());
+        assert!(world.events().is_empty());
+        assert_eq!(
+            world.water_connectivity(),
+            WaterConnectivity {
+                dry_components: 1,
+                exterior_sea: true,
+                isolated_low_components: 0,
+            }
+        );
+        let tracked = world.follow(DATE, world.tracked_marker()).unwrap();
+        assert_eq!(
+            tracked,
+            repeat.follow(DATE, repeat.tracked_marker()).unwrap()
+        );
+        assert_eq!(tracked.reading, read(&world, world.fixed_direction()));
+        assert_eq!(
+            tracked.reading.sectors[0].material.id,
+            world.tracked_marker().portion
+        );
+        assert_eq!(tracked.reading.sectors[0].material.carrier, P);
+        assert_eq!(tracked.reading.sectors[0].material.core, None);
+        assert_eq!(tracked.reading.sectors[0].water, SurfaceWater::Dry);
+        assert_eq!(
+            world
+                .materials()
+                .iter()
+                .filter(|material| material.potential_weakness)
+                .count(),
+            usize::from(seed == 64)
+        );
+        for core in [CoreId::West, CoreId::East] {
+            assert!(
+                world
+                    .materials()
+                    .iter()
+                    .any(|material| material.core == Some(core))
+            );
+        }
+        for material in world.materials() {
+            assert!(material.chart.is_none());
+            assert_ne!(material.id.0, material.face.0);
+            let face = g.face(material.face).unwrap();
+            let other = rg.face(material.face).unwrap();
+            assert_eq!(face.witness, other.witness);
+            assert_eq!(face.loops, other.loops);
+            assert_eq!(g.edge_neighbors(face.id), rg.edge_neighbors(face.id));
+            assert_eq!(
+                world.ground_triangles(face.id).collect::<Vec<_>>(),
+                repeat.ground_triangles(face.id).collect::<Vec<_>>()
+            );
+            let witness = read(&world, face.witness);
+            assert_eq!(witness, read(&repeat, face.witness));
+            assert_eq!(witness.location, Location::Face(face.id));
+            assert_eq!(witness.sectors[0].material.id, material.id);
+            for usage in face.loops.iter().flatten() {
+                let edge = g.edge(usage.edge).unwrap();
+                for vertex in [edge.start, edge.end] {
+                    assert_eq!(
+                        g.vertex(vertex).unwrap().direction,
+                        rg.vertex(vertex).unwrap().direction
+                    );
+                }
+            }
+        }
+        for anomaly in world.anomalies() {
+            let at = g.face(anomaly.footprint).unwrap().witness;
+            assert_eq!(read(&world, at).sectors[0].anomaly, Some(*anomaly));
+        }
+        let lengths = contour_lengths(&world);
+        assert_eq!(lengths.len(), 12);
+        lengths
+    });
+    // The sorted lengths are invariant under rotation and cyclic relabeling.
+    assert!(a.iter().zip(b).any(|(a, b)| (a - b).abs() > 0.01));
+}
+
+#[test]
+fn fronts_have_closed_proper_intervals_and_water_only_moves_the_shore() {
+    for seed in [0, 64] {
+        let world = InitialWorld::create(seed).unwrap();
+        let repeat = InitialWorld::create(seed).unwrap();
+        let geometry = world.geometry();
+        for zone in world.zones() {
+            let [front] = zone.segments.as_slice() else {
+                panic!("expected one proper subarc")
+            };
+            let edge = front.traversal.edge;
+            let angular_length = angular_distance(
+                geometry.minor_arc_point(edge, 0.0).unwrap(),
+                geometry.minor_arc_point(edge, 1.0).unwrap(),
+            );
+            let [start, end] = front.interval;
+            assert!(0.0 < start && start < end && end < 1.0);
+            let beyond = 1e-9 / angular_length;
+            let mut banks = None;
+            for (fraction, expected) in [
+                (0.1, false),
+                (start - beyond, false),
+                (start, true),
+                ((start + end) / 2.0, true),
+                (end, true),
+                (end + beyond, false),
+                (0.9, false),
+            ] {
+                let at = geometry.minor_arc_point(edge, fraction).unwrap();
+                let reading = read(&world, at);
+                assert_eq!(reading, read(&repeat, at));
+                assert_eq!(reading.location, Location::Edge(edge));
+                assert_eq!(
+                    reading.fronts,
+                    if expected {
+                        vec![(zone.id, *front)]
+                    } else {
+                        vec![]
+                    }
+                );
+                let observed: Vec<_> = reading
+                    .sectors
+                    .iter()
+                    .map(|side| {
+                        (
+                            side.material.id,
+                            side.material.carrier,
+                            side.edge_neighbors.clone(),
+                        )
+                    })
+                    .collect();
+                assert_eq!(observed.len(), 2);
+                assert!(
+                    observed
+                        .iter()
+                        .any(|(id, plate, _)| *id == front.upper() && *plate == zone.upper_plate)
+                );
+                assert!(
+                    observed
+                        .iter()
+                        .any(|(id, plate, _)| *id == front.lower() && *plate == zone.lower_plate)
+                );
+                assert_eq!(banks.get_or_insert(observed.clone()), &observed);
+            }
+        }
+
+        let edge = *crust_contour(&world).first().unwrap();
+        let rim = geometry.minor_arc_point(edge, 0.5).unwrap();
+        let crust_boundary = read(&world, rim);
+        assert_eq!(crust_boundary.location, Location::Edge(edge));
+        let continental = crust_boundary
+            .sectors
+            .iter()
+            .find(|side| side.material.crust == Crust::Continental)
+            .unwrap()
+            .material;
+        assert!(
+            crust_boundary
+                .sectors
+                .iter()
+                .any(|side| side.material.crust == Crust::Oceanic)
+        );
+
+        let [high, low1, low2] = world.ground_triangles(continental.face).next().unwrap();
+        assert!(high.height_m > 120.0 && low1.height_m == -120.0 && low2.height_m == -120.0);
+        let at_height = |height| {
+            let f = (high.height_m - height) / (high.height_m - low1.height_m);
+            direction(std::array::from_fn(|i| {
+                (1.0 - f) * high.ray[i] + f * (low1.ray[i] + low2.ray[i]) / 2.0
+            }))
+        };
+        let raised = world.compare_water_level(120.0).unwrap();
+        for (height, wet_before, wet_after) in [
+            (-60.0, true, true),
+            (60.0, false, true),
+            (180.0, false, false),
+        ] {
+            let at = at_height(height);
+            let before = read(&world, at);
+            let after = raised.locate(DATE, at, 0.0).unwrap();
+            assert_eq!(before.location, Location::Face(continental.face));
+            assert_eq!(before.location, after.location);
+            let mut sample = after.sectors[0].clone();
+            assert!((sample.ground_m - height).abs() < HEIGHT_BOUND_M);
+            assert_eq!(
+                matches!(before.sectors[0].water, SurfaceWater::Sea { .. }),
+                wet_before
+            );
+            assert_eq!(matches!(sample.water, SurfaceWater::Sea { .. }), wet_after);
+            sample.water = before.sectors[0].water;
+            assert_eq!(sample, before.sectors[0]);
+        }
+        let shore = at_height(0.0);
+        let shifted = at_height(120.0);
+        assert!(angular_distance(shore, shifted) * geometry.radius_m() > 100.0);
+        assert!(read(&world, shore).sectors[0].ground_m.abs() < HEIGHT_BOUND_M);
+        assert!(
+            (raised.locate(DATE, shifted, 0.0).unwrap().sectors[0].ground_m - 120.0).abs()
+                < HEIGHT_BOUND_M
+        );
+        let front = world.zones()[0].segments[0]
+            .direction(geometry, 0.5)
+            .unwrap();
+        for at in [rim, front] {
+            let original = read(&world, at);
+            let after = raised.locate(DATE, at, 0.0).unwrap();
+            assert_eq!(original.location, after.location);
+            assert_eq!(original.fronts, after.fronts);
+            for (old, mut new) in original.sectors.into_iter().zip(after.sectors) {
+                new.water = old.water;
+                assert_eq!(old, new);
+            }
+        }
+    }
+}
+
+#[test]
+fn refining_a_coastal_portion_preserves_all_geological_readings() {
+    for seed in [0, 64] {
+        let world = InitialWorld::create(seed).unwrap();
+        let g = world.geometry();
+        let rim = *crust_contour(&world).first().unwrap();
+        let face = g
+            .incidence(rim)
+            .unwrap()
+            .iter()
+            .map(|side| side.face)
+            .find(|&face| world.material(face).unwrap().crust == Crust::Continental)
+            .unwrap();
+        let polygon = g.face(face).unwrap();
+        let boundary = &polygon.loops[0];
+        let cut = [boundary[0], boundary[2]].map(|usage| CutPoint {
+            edge: usage.edge,
+            fraction: 0.5,
+        });
+        let [p, q] = cut.map(|point| g.minor_arc_point(point.edge, point.fraction).unwrap().xyz());
+        let seam = direction(std::array::from_fn(|i| p[i] + q[i]));
+        let toward_crust_edge = g.minor_arc_point(rim, 0.5).unwrap().xyz();
+        let sides = [-1e-6, 1e-6].map(|epsilon| {
+            direction(std::array::from_fn(|i| {
+                seam.xyz()[i] + epsilon * toward_crust_edge[i]
+            }))
+        });
+        assert!(angular_distance(sides[0], sides[1]) * g.radius_m() > 2.0 * POSITION_BOUND_M);
+        let tracked = world.marker_groups()[&face].markers[0];
+        let front = world.zones()[0].segments[0].direction(g, 0.5).unwrap();
+        let probes = [
+            seam,
+            sides[0],
+            sides[1],
+            world.fixed_direction(),
+            tracked.direction,
+            g.minor_arc_point(rim, 0.5).unwrap(),
+            g.minor_arc_point(cut[0].edge, 0.5).unwrap(),
+            front,
+        ];
+        let before = probes.map(|at| read(&world, at));
+        assert!(
+            before[..3]
+                .iter()
+                .all(|reading| reading.location == Location::Face(face))
+        );
+        let original = world.follow(DATE, tracked.id).unwrap();
+        let mut calculated = CalculatedWorld::new(&world).unwrap();
+        let baseline = g.counts();
+        let marker_count = world.marker_groups().len() * 3;
+        let compare = |world: &CalculatedWorld<'_>| {
+            for (at, expected) in probes.into_iter().zip(&before) {
+                assert_eq!(world.locate(DATE, at, 0.0).unwrap().reading, *expected);
+            }
+            let after = world.follow(DATE, tracked.id).unwrap();
+            assert_eq!(after.marker, original.marker);
+            assert_eq!(after.observation.reading, original.reading);
+            assert_eq!(world.mesh().markers().count(), marker_count);
+        };
+        compare(&calculated);
+        let children = calculated.split(face, cut).unwrap();
+        assert_eq!(
+            calculated.mesh().counts(),
+            (baseline.0 + 2, baseline.1 + 3, baseline.2 + 1)
+        );
+        assert_eq!(g.counts(), baseline);
+        let mesh = calculated.mesh();
+        let parent_area = world.material(face).unwrap().area_m2;
+        let child_area = children
+            .into_iter()
+            .map(|id| {
+                let cell = mesh.cell(id).unwrap();
+                assert_eq!(cell.material, polygon.material);
+                cell.area_m2
+            })
+            .sum::<f64>();
+        assert!((parent_area - child_area).abs() <= 10.0);
+        let at = |direction| calculated.locate(DATE, direction, 0.0).unwrap().cells;
+        assert_eq!(at(seam).len(), 2);
+        let [left, right] = sides.map(at);
+        assert_eq!(left.len(), 1);
+        assert_eq!(right.len(), 1);
+        assert_ne!(left, right);
+        let intervals = mesh
+            .intervals(EdgeUse {
+                edge: cut[0].edge,
+                forward: true,
+            })
+            .unwrap();
+        assert_eq!(intervals.len(), 2);
+        compare(&calculated);
+        assert_eq!(
+            calculated
+                .coarsen(
+                    face,
+                    ErrorInterval {
+                        lower: 0.0,
+                        upper: 0.0
+                    },
+                    0.0
+                )
+                .unwrap(),
+            CellId::Root(face)
+        );
+        assert_eq!(calculated.mesh().counts(), baseline);
+        compare(&calculated);
+        assert_eq!(
+            calculated.locate(DATE, seam, 0.0).unwrap().cells,
+            vec![CellId::Root(face)]
+        );
+        assert!(world.events().is_empty());
+    }
+}
+
+#[test]
+fn angular_boundary_band_keeps_relief_available_for_both_banks() {
+    for seed in [0, 64] {
+        let world = InitialWorld::create(seed).unwrap();
+        let geometry = world.geometry();
+        let edges: BTreeSet<_> = world
+            .materials()
+            .iter()
+            .flat_map(|material| {
+                geometry
+                    .face(material.face)
+                    .unwrap()
+                    .loops
+                    .iter()
+                    .flatten()
+                    .map(|usage| usage.edge)
+            })
+            .collect();
+        for edge in edges {
+            let stored = geometry.edge(edge).unwrap();
+            let [a, b] =
+                [stored.start, stored.end].map(|id| geometry.vertex(id).unwrap().direction.xyz());
+            let normal = direction([
+                a[1] * b[2] - a[2] * b[1],
+                a[2] * b[0] - a[0] * b[2],
+                a[0] * b[1] - a[1] * b[0],
+            ])
+            .xyz();
+            let midpoint = geometry.minor_arc_point(edge, 0.5).unwrap();
+            let exact = read(&world, midpoint);
+            for offset in [-1.9e-12, 1.9e-12] {
+                let at = direction(std::array::from_fn(|i| {
+                    midpoint.xyz()[i] + offset * normal[i]
+                }));
+                let actual = read(&world, at);
+                assert_eq!(actual.location, Location::Edge(edge));
+                assert_eq!(actual.sectors.len(), 2);
+                for (observed, expected) in actual.sectors.iter().zip(&exact.sectors) {
+                    assert_eq!(observed.material, expected.material);
+                    assert!((observed.ground_m - expected.ground_m).abs() <= HEIGHT_BOUND_M);
+                }
+            }
+        }
+    }
+}

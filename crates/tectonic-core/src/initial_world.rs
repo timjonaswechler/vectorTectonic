@@ -1,20 +1,14 @@
-//! The bounded model C reference world at t0. See INITIAL_WORLD.md for its chart
-//! and assumptions. All IDs are local to a world and stable under chart rotation.
-//!
-//! The 65,536 inputs give a synthetic family rather than a landscape diversity
-//! estimate. For example, seeds 0 and 128 differ only in an inactive location bit.
-//! Relief is a continuous piecewise-linear field in the original cube chart.
-//! Its diagonals subdivide height support alone. Heights and levels are metres
-//! above the reference sphere, temperatures are differences in kelvin, and the
-//! slab records record attachment and polarity without a depth or motion model.
-//! Positions and heights have separate bounds. The uncertainty parameter of a
-//! read applies to geological location. Water and ground values describe its
-//! certified sectors at the query direction. The comparison view varies only
-//! the water level at t0. All state is in memory.
+//! The seeded model C starting world at t0. Geological contours own their
+//! spherical topology. Relief, calculation cells and display triangles can use
+//! separate supports. INITIAL_WORLD.md also describes the projected-cube fixture.
 
+mod calculation;
 mod chart;
 mod fronts;
+mod vector;
 mod water;
+
+pub use calculation::{CalculatedFollowed, CalculatedReading, CalculatedWorld};
 
 use water::WaterMap;
 pub use water::{
@@ -34,7 +28,8 @@ use crate::geometry::{
     Subdivision, VertexId,
 };
 
-pub const PROFILE: &str = "model-c-reference-v1";
+pub const PROFILE: &str = "model-c-vector-v1";
+pub const CUBE_PROFILE: &str = "model-c-reference-v1";
 pub const DATE: Date = Date {
     elapsed_years: 0,
     revision: 0,
@@ -138,7 +133,7 @@ pub enum Origin {
 pub struct Material {
     pub id: MaterialId,
     pub face: FaceId,
-    pub chart: FaceKey,
+    pub chart: Option<FaceKey>,
     pub carrier: PlateId,
     pub crust: Crust,
     pub core: Option<CoreId>,
@@ -166,7 +161,7 @@ pub struct MarkerId {
 pub struct Marker {
     pub id: MarkerId,
     pub carrier: PlateId,
-    /// Offsets in the original chart square, in increasing chart coordinates.
+    /// Coefficients in the original local reference support.
     pub offsets: [f64; 2],
     pub direction: Direction,
     pub ground_m: f64,
@@ -174,17 +169,17 @@ pub struct Marker {
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct MarkerGroup {
-    pub face: FaceKey,
+    pub face: FaceId,
     pub markers: [Marker; 3],
     /// In order 0→1, 1→2, 2→0. The ordered triangle is counterclockwise from outside.
     pub distances_m: [f64; 3],
-    /// Corresponding groups in increasing column and increasing row.
-    pub across: Option<FaceKey>,
-    pub along: Option<FaceKey>,
+    /// Corresponding groups in the local cross-region and along-region directions.
+    pub across: Option<FaceId>,
+    pub along: Option<FaceId>,
 }
 
-/// Decoded choices in original chart coordinates, with west/north first in pairs.
-/// Bit assignments are fixed by the model C reference profile.
+/// Seed and inherited starting parameters. Chart coordinates here are specific
+/// to the projected-cube fixture. The vector profile has its own stored geometry.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub struct SeedReport {
     pub seed: u16,
@@ -237,15 +232,15 @@ pub enum InvalidStart {
     CoverageCounts { observed: (usize, usize, usize) },
     SurfaceArea { observed_m2: f64, expected_m2: f64 },
     DisconnectedCarrier(PlateId),
-    InvalidInventory(FaceKey),
-    MissingInterveningMaterial(FaceKey),
+    InvalidInventory(FaceId),
+    MissingInterveningMaterial(FaceId),
     InvalidCore(CoreId),
     InvalidMarker(MarkerId),
-    MissingSlab { zone: ZoneId, edges: [EdgeId; 3] },
+    MissingSlab { zone: ZoneId, edges: Vec<EdgeId> },
     InvalidFront { zone: ZoneId, edge: EdgeId },
     InvalidAnomalies,
     WaterConnectivity { observed: WaterConnectivity },
-    InvalidDryMaterial(FaceKey),
+    InvalidDryMaterial(FaceId),
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -306,13 +301,29 @@ pub enum ReadError {
     UnknownMarker(MarkerId),
 }
 
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct GroundVertex {
+    /// Original support ray before normalization. Interpolate here before
+    /// projecting onto the sphere, for both relief sampling and drawing.
+    pub ray: [f64; 3],
+    pub height_m: f64,
+}
+
+enum Terrain {
+    Cube {
+        chart: chart::Chart,
+        heights: BTreeMap<chart::Point, f64>,
+    },
+    Vector(vector::VectorTerrain),
+}
+
 pub struct InitialWorld {
     report: SeedReport,
-    chart: chart::Chart,
+    terrain: Terrain,
     geometry: Subdivision,
     materials: Vec<Material>,
-    heights: BTreeMap<chart::Point, f64>,
-    markers: BTreeMap<FaceKey, MarkerGroup>,
+    markers: BTreeMap<FaceId, MarkerGroup>,
+    observation_face: FaceId,
     zones: [Zone; 2],
     slabs: [Slab; 2],
     anomalies: [Anomaly; 2],
@@ -322,24 +333,47 @@ pub struct InitialWorld {
 impl InitialWorld {
     /// Build and validate one start. Invalid inputs never select a replacement seed.
     pub fn create(seed: i64) -> Result<Self, CreationError> {
-        Self::candidate(seed)?.validated()
+        let report = Self::decode(seed, PROFILE)?;
+        vector::generate(report)
+            .map_err(|reason| CreationError {
+                profile: PROFILE,
+                date: DATE,
+                seed,
+                reason,
+            })?
+            .validated()
     }
 
-    fn candidate(seed: i64) -> Result<Self, CreationError> {
-        let fail = |reason| CreationError {
-            profile: PROFILE,
-            date: DATE,
-            seed,
-            reason,
-        };
-        let report = SeedReport::decode(
-            u16::try_from(seed).map_err(|_| fail(InvalidStart::SeedOutOfRange))?,
-        );
+    /// The original projected-cube family with its hand-worked observations.
+    pub fn cube_fixture(seed: i64) -> Result<Self, CreationError> {
+        Self::cube_candidate(seed)?.validated()
+    }
+
+    fn decode(seed: i64, profile: &'static str) -> Result<SeedReport, CreationError> {
+        u16::try_from(seed)
+            .map(SeedReport::decode)
+            .map_err(|_| CreationError {
+                profile,
+                date: DATE,
+                seed,
+                reason: InvalidStart::SeedOutOfRange,
+            })
+    }
+
+    fn cube_candidate(seed: i64) -> Result<Self, CreationError> {
+        let report = Self::decode(seed, CUBE_PROFILE)?;
         let chart = chart::Chart::new();
         let geometry = chart
             .mesh(report.quarter_turns)
-            .map_err(|error| fail(InvalidStart::Geometry(error)))?;
-        let materials = FaceKey::all().map(|key| material(report, key)).collect();
+            .map_err(|error| CreationError {
+                profile: CUBE_PROFILE,
+                date: DATE,
+                seed,
+                reason: InvalidStart::Geometry(error),
+            })?;
+        let materials = FaceKey::all()
+            .map(|key| material(report, key, &geometry))
+            .collect();
         let heights = chart
             .points
             .keys()
@@ -350,26 +384,41 @@ impl InitialWorld {
         let water = WaterMap::new(&heights, INITIAL_LEVEL_M);
         let mut world = Self {
             report,
-            chart,
             geometry,
             materials,
-            heights,
-            markers: BTreeMap::new(),
             zones,
             slabs,
             anomalies,
             water,
+            terrain: Terrain::Cube { chart, heights },
+            markers: BTreeMap::new(),
+            observation_face: FaceKey::plus_x(0, 0).face_id().unwrap(),
         };
         world.markers = (-3..=2)
             .flat_map(|i| [-1, 0].map(move |j| FaceKey::plus_x(i, j)))
-            .map(|key| (key, world.marker_group(key)))
+            .map(|key| {
+                let group = world.cube_marker_group(key);
+                (group.face, group)
+            })
             .collect();
         Ok(world)
     }
 
+    pub fn is_cube_fixture(&self) -> bool {
+        matches!(self.terrain, Terrain::Cube { .. })
+    }
+
+    pub fn profile(&self) -> &'static str {
+        if self.is_cube_fixture() {
+            CUBE_PROFILE
+        } else {
+            PROFILE
+        }
+    }
+
     fn validated(self) -> Result<Self, CreationError> {
         self.validate().map_err(|reason| CreationError {
-            profile: PROFILE,
+            profile: self.profile(),
             date: DATE,
             seed: i64::from(self.report.seed),
             reason,
@@ -390,31 +439,79 @@ impl InitialWorld {
     }
 
     pub fn material(&self, face: FaceId) -> Option<&Material> {
-        self.materials.get(usize::try_from(face.0).ok()?)
+        let index = self
+            .materials
+            .binary_search_by_key(&face, |material| material.face)
+            .ok()?;
+        self.materials.get(index)
+    }
+
+    pub fn material_by_id(&self, id: MaterialId) -> Option<&Material> {
+        self.materials.iter().find(|material| material.id == id)
     }
 
     pub fn vertex_id(&self, chart_point: [i8; 3]) -> Option<VertexId> {
-        self.chart.points.get(&chart_point).copied()
+        let Terrain::Cube { chart, .. } = &self.terrain else {
+            return None;
+        };
+        chart.points.get(&chart_point).copied()
     }
 
     pub fn vertex_height_m(&self, chart_point: [i8; 3]) -> Option<f64> {
-        self.heights.get(&chart_point).copied()
+        let Terrain::Cube { heights, .. } = &self.terrain else {
+            return None;
+        };
+        heights.get(&chart_point).copied()
     }
 
     pub fn edge_id(&self, start: [i8; 3], end: [i8; 3]) -> Option<EdgeId> {
-        self.chart.edges.get(&chart::edge_key(start, end)).copied()
+        let Terrain::Cube { chart, .. } = &self.terrain else {
+            return None;
+        };
+        chart.edges.get(&chart::edge_key(start, end)).copied()
     }
 
-    pub fn marker_groups(&self) -> &BTreeMap<FaceKey, MarkerGroup> {
+    pub fn ground_triangles(&self, face: FaceId) -> impl Iterator<Item = [GroundVertex; 3]> + '_ {
+        let (cube, vector) = match &self.terrain {
+            Terrain::Cube { heights, .. } => {
+                let cube = self
+                    .material(face)
+                    .and_then(|material| material.chart)
+                    .map(|key| {
+                        let [a, b, c, d] = key.corners().map(|point| GroundVertex {
+                            ray: chart::rotate(self.report.quarter_turns, point.map(f64::from)),
+                            height_m: heights[&point],
+                        });
+                        [[a, b, c], [a, c, d]]
+                    });
+                (cube, None)
+            }
+            Terrain::Vector(terrain) => {
+                (None, self.material(face).map(|_| terrain.triangles(face)))
+            }
+        };
+        cube.into_iter()
+            .flatten()
+            .chain(vector.into_iter().flatten())
+    }
+
+    fn water_map(&self, level_m: f64) -> WaterMap {
+        match &self.terrain {
+            Terrain::Cube { heights, .. } => WaterMap::new(heights, level_m),
+            Terrain::Vector(terrain) => terrain.water_map(level_m),
+        }
+    }
+
+    pub fn marker_groups(&self) -> &BTreeMap<FaceId, MarkerGroup> {
         &self.markers
     }
 
     pub fn fixed_direction(&self) -> Direction {
-        self.markers[&FaceKey::plus_x(0, 0)].markers[0].direction
+        self.markers[&self.observation_face].markers[0].direction
     }
 
     pub fn tracked_marker(&self) -> MarkerId {
-        self.markers[&FaceKey::plus_x(0, 0)].markers[0].id
+        self.markers[&self.observation_face].markers[0].id
     }
 
     pub fn zones(&self) -> &[Zone; 2] {
@@ -462,6 +559,16 @@ impl InitialWorld {
             .geometry
             .locate(direction, uncertainty_m)
             .map_err(ReadError::Geometry)?;
+        Ok(self.reading_at(water, date, direction, location))
+    }
+
+    fn reading_at(
+        &self,
+        water: &WaterMap,
+        date: Date,
+        direction: Direction,
+        location: Location,
+    ) -> Reading {
         let sectors = match location {
             Location::Face(face) => vec![self.sample(face, None, direction, water)],
             Location::Edge(edge) => self
@@ -483,7 +590,7 @@ impl InitialWorld {
             .zones
             .iter()
             .flat_map(|zone| {
-                zone.segments.into_iter().filter_map(|segment| {
+                zone.segments.iter().copied().filter_map(|segment| {
                     let touches = match location {
                         Location::Edge(edge) => segment.traversal.edge == edge,
                         Location::Vertex(vertex) => {
@@ -492,30 +599,34 @@ impl InitialWorld {
                         }
                         _ => false,
                     };
-                    touches.then_some((zone.id, segment))
+                    (touches && segment.contains(&self.geometry, direction))
+                        .then_some((zone.id, segment))
                 })
             })
             .collect();
-        Ok(Reading {
+        Reading {
             fronts,
             date,
             water_level_m: water.level_m,
             direction,
             location,
             sectors,
-        })
+        }
     }
 
     pub fn follow(&self, date: Date, id: MarkerId) -> Result<Followed, ReadError> {
         check_date(date)?;
-        let marker = self
-            .material(FaceId(id.portion.0))
-            .and_then(|material| self.markers.get(&material.chart))
-            .and_then(|group| group.markers.get(usize::from(id.ordinal)))
-            .copied()
-            .ok_or(ReadError::UnknownMarker(id))?;
+        let marker = self.marker(id)?;
         let reading = self.locate(date, marker.direction, 0.0)?;
         Ok(Followed { marker, reading })
+    }
+
+    fn marker(&self, id: MarkerId) -> Result<Marker, ReadError> {
+        self.material_by_id(id.portion)
+            .and_then(|material| self.markers.get(&material.face))
+            .and_then(|group| group.markers.get(usize::from(id.ordinal)))
+            .copied()
+            .ok_or(ReadError::UnknownMarker(id))
     }
 
     fn sample(
@@ -528,15 +639,29 @@ impl InitialWorld {
         let material = *self
             .material(face)
             .expect("geometry has a matching inventory");
-        let offsets = material.chart.offsets(self.report.quarter_turns, direction);
         let anomaly = self
             .anomalies
             .iter()
-            .find(|anomaly| anomaly.footprint == material.chart)
+            .find(|anomaly| anomaly.footprint == face)
             .copied();
-        let ground_m = self.ground(material.chart, offsets);
+        let (ground_m, surface_water) = match &self.terrain {
+            Terrain::Cube { heights, .. } => {
+                let key = material.chart.unwrap();
+                let offsets = key.offsets(self.report.quarter_turns, direction);
+                let ground = cube_ground(heights, key, offsets);
+                (ground, water.classify(key, offsets, ground))
+            }
+            Terrain::Vector(terrain) => {
+                let mut incident = terrain.incident_triangles(face, direction).peekable();
+                let &(_, ground) = incident.peek().expect("geological face has relief support");
+                (
+                    ground,
+                    water.classify_triangles(incident.map(|(i, _)| i), ground),
+                )
+            }
+        };
         Sample {
-            water: water.classify(material.chart, offsets, ground_m),
+            water: surface_water,
             anomaly,
             excess_k: anomaly.map_or(0.0, |anomaly| anomaly.excess_k),
             material,
@@ -548,16 +673,10 @@ impl InitialWorld {
         }
     }
 
-    fn ground(&self, key: FaceKey, [u, v]: [f64; 2]) -> f64 {
-        let [a, b, c, d] = key.corners().map(|point| self.heights[&point]);
-        if u >= v {
-            a + (b - a) * (u - v) + (c - a) * v
-        } else {
-            a + (d - a) * (v - u) + (c - a) * u
-        }
-    }
-
-    fn marker_group(&self, key: FaceKey) -> MarkerGroup {
+    fn cube_marker_group(&self, key: FaceKey) -> MarkerGroup {
+        let Terrain::Cube { heights, .. } = &self.terrain else {
+            unreachable!("cube marker groups belong to cube terrain");
+        };
         let mut offsets = [[0.5, 0.25], [0.75, 0.25], [0.5, 0.75]].into_iter();
         let markers = std::array::from_fn(|i| {
             let offsets = offsets.next().unwrap();
@@ -569,44 +688,42 @@ impl InitialWorld {
                 carrier: key.carrier(),
                 offsets,
                 direction: key.direction(self.report.quarter_turns, offsets),
-                ground_m: self.ground(key, offsets),
+                ground_m: cube_ground(heights, key, offsets),
             }
         });
         MarkerGroup {
-            face: key,
+            face: key.face_id().unwrap(),
             distances_m: std::array::from_fn(|i| {
                 chart::distance(markers[i].direction, markers[(i + 1) % 3].direction)
             }),
             markers,
-            across: (key.i < 2).then(|| FaceKey::plus_x(key.i + 1, key.j)),
-            along: (key.j < 0).then(|| FaceKey::plus_x(key.i, key.j + 1)),
+            across: (key.i < 2).then(|| FaceKey::plus_x(key.i + 1, key.j).face_id().unwrap()),
+            along: (key.j < 0).then(|| FaceKey::plus_x(key.i, key.j + 1).face_id().unwrap()),
         }
     }
 
     fn validate(&self) -> Result<(), InvalidStart> {
         let counts = self.geometry.counts();
-        if counts != (866, 1728, 864) {
+        if self.is_cube_fixture() && counts != (866, 1728, 864) {
             return Err(InvalidStart::CoverageCounts { observed: counts });
         }
-        for key in FaceKey::all() {
-            let id = key.face_id().unwrap();
-            let face = self.geometry.face(id).unwrap();
-            let valid = self.material(id).is_some_and(|material| {
-                material.chart == key
-                    && material.id == face.material
-                    && material.face == face.id
-                    && material.carrier == face.carrier
-                    && material.area_m2.is_finite()
-                    && material.area_m2 > 0.0
-                    && key.corners().iter().all(|point| {
-                        self.heights
-                            .get(point)
-                            .is_some_and(|height| height.is_finite())
-                    })
-            });
+        let mut ids = BTreeSet::new();
+        for material in &self.materials {
+            let valid = self.geometry.face(material.face).is_some_and(|face| {
+                material.id == face.material && material.carrier == face.carrier
+            }) && ids.insert(material.id.0)
+                && material.area_m2.is_finite()
+                && material.area_m2 > 0.0
+                && self
+                    .ground_triangles(material.face)
+                    .flatten()
+                    .all(|point| point.height_m.is_finite());
             if !valid {
-                return Err(InvalidStart::InvalidInventory(key));
+                return Err(InvalidStart::InvalidInventory(material.face));
             }
+        }
+        if ids.len() != counts.2 {
+            return Err(InvalidStart::CoverageCounts { observed: counts });
         }
         let observed_m2: f64 = self.materials.iter().map(|material| material.area_m2).sum();
         let expected_m2 = 4.0 * std::f64::consts::PI * RADIUS_M.powi(2);
@@ -633,16 +750,28 @@ impl InitialWorld {
                 return Err(InvalidStart::InvalidCore(core));
             }
         }
-        for i in -2..2 {
-            for j in -1..=0 {
-                let key = FaceKey::plus_x(i, j);
-                let material = self.material(key.face_id().unwrap()).unwrap();
-                if material.core.is_some()
-                    || material.carrier != P
-                    || material.crust != Crust::Continental
-                {
-                    return Err(InvalidStart::MissingInterveningMaterial(key));
+        let is_intervening = |material: &Material| {
+            material.core.is_none() && material.carrier == P && material.crust == Crust::Continental
+        };
+        if self.is_cube_fixture() {
+            for i in -2..2 {
+                for j in -1..=0 {
+                    let face = FaceKey::plus_x(i, j).face_id().unwrap();
+                    if !self.material(face).is_some_and(is_intervening) {
+                        return Err(InvalidStart::MissingInterveningMaterial(face));
+                    }
                 }
+            }
+        } else {
+            let face = self.observation_face;
+            let neighbors = self.geometry.edge_neighbors(face).unwrap();
+            let connects_both = [CoreId::West, CoreId::East].into_iter().all(|core| {
+                neighbors
+                    .iter()
+                    .any(|&neighbor| self.material(neighbor).unwrap().core == Some(core))
+            });
+            if !self.material(face).is_some_and(is_intervening) || !connects_both {
+                return Err(InvalidStart::MissingInterveningMaterial(face));
             }
         }
         self.validate_fronts()?;
@@ -653,9 +782,10 @@ impl InitialWorld {
                 return Err(InvalidStart::InvalidMarker(group.markers[0].id));
             }
             for marker in group.markers {
-                let face = group.face.face_id().unwrap();
+                let face = group.face;
                 if self.geometry.locate(marker.direction, 0.0) != Ok(Location::Face(face))
                     || self.geometry.face(face).unwrap().carrier != marker.carrier
+                    || self.geometry.face(face).unwrap().material != marker.id.portion
                 {
                     return Err(InvalidStart::InvalidMarker(marker.id));
                 }
@@ -678,9 +808,12 @@ impl InitialWorld {
         for material in &self.materials {
             let needs_dry_ground = material.core.is_some();
             let admits_dry_ground = material.carrier == P && material.crust == Crust::Continental;
-            let has_dry_ground = self.water.has_dry_ground(material.chart);
+            let has_dry_ground = match &self.terrain {
+                Terrain::Cube { .. } => self.water.has_dry_ground(material.chart.unwrap()),
+                Terrain::Vector(terrain) => terrain.has_dry_ground(material.face, &self.water),
+            };
             if (needs_dry_ground && !has_dry_ground) || (has_dry_ground && !admits_dry_ground) {
-                return Err(InvalidStart::InvalidDryMaterial(material.chart));
+                return Err(InvalidStart::InvalidDryMaterial(material.face));
             }
         }
         Ok(())
@@ -718,7 +851,7 @@ fn check_date(date: Date) -> Result<(), ReadError> {
     Ok(())
 }
 
-fn material(report: SeedReport, key: FaceKey) -> Material {
+fn material(report: SeedReport, key: FaceKey, geometry: &Subdivision) -> Material {
     let core = if key.side == Side::PlusX {
         match key.i {
             -3 if (-1..=i8::from(report.core_extension[0])).contains(&key.j) => Some(CoreId::West),
@@ -728,14 +861,34 @@ fn material(report: SeedReport, key: FaceKey) -> Material {
     } else {
         None
     };
+    let face = geometry.face(key.face_id().unwrap()).unwrap();
     Material {
-        id: key.material_id().unwrap(),
-        face: key.face_id().unwrap(),
-        chart: key,
-        carrier: key.carrier(),
         crust: key.crust(),
         core,
         potential_weakness: report.weak_face == Some(key),
+        area_m2: chart::area(key),
+        ..inherited_material(face, Some(key))
+    }
+}
+
+fn cube_ground(heights: &BTreeMap<chart::Point, f64>, key: FaceKey, [u, v]: [f64; 2]) -> f64 {
+    let [a, b, c, d] = key.corners().map(|point| heights[&point]);
+    if u >= v {
+        a + (b - a) * (u - v) + (c - a) * v
+    } else {
+        a + (d - a) * (v - u) + (c - a) * u
+    }
+}
+
+fn inherited_material(face: &crate::geometry::Face, chart: Option<FaceKey>) -> Material {
+    Material {
+        id: face.material,
+        face: face.id,
+        chart,
+        carrier: face.carrier,
+        crust: Crust::Oceanic,
+        core: None,
+        potential_weakness: false,
         cover: &[],
         origin: Origin::InitialInventory,
         predecessor: None,
@@ -745,7 +898,7 @@ fn material(report: SeedReport, key: FaceKey) -> Material {
         prior_strain: Knowledge::Unknown(UnknownReason::OmittedPrehistory),
         strength_pa: Knowledge::Unknown(UnknownReason::UnspecifiedByProfile),
         stored_stress_pa: Knowledge::Assumed(0.0),
-        area_m2: chart::area(key),
+        area_m2: 0.0,
     }
 }
 
@@ -770,15 +923,17 @@ mod tests {
 
     #[test]
     fn e_withholds_the_generated_world_if_the_west_slab_link_is_removed() {
-        let edges = InitialWorld::create(0).unwrap().zones()[0]
+        let edges = InitialWorld::cube_fixture(0).unwrap().zones()[0]
             .segments
-            .map(|segment| segment.traversal.edge);
-        let mut candidate = InitialWorld::candidate(0).unwrap();
+            .iter()
+            .map(|segment| segment.traversal.edge)
+            .collect();
+        let mut candidate = InitialWorld::cube_candidate(0).unwrap();
         candidate.zones[0].slab = None;
         assert_eq!(
             candidate.validated().err(),
             Some(CreationError {
-                profile: PROFILE,
+                profile: CUBE_PROFILE,
                 date: DATE,
                 seed: 0,
                 reason: InvalidStart::MissingSlab {

@@ -2,7 +2,7 @@ use std::collections::BTreeMap;
 
 use crate::geometry::{Date, Direction};
 
-use super::chart::{Point, edge_key};
+use super::chart::Point;
 use super::{FaceKey, HEIGHT_BOUND_M, InitialWorld, ReadError, Reading};
 
 pub const INITIAL_LEVEL_M: f64 = 0.0;
@@ -55,7 +55,7 @@ impl<'a> WaterView<'a> {
         }
         Ok(Self {
             world,
-            map: WaterMap::new(&world.heights, level_m),
+            map: world.water_map(level_m),
         })
     }
 
@@ -90,16 +90,27 @@ impl WaterMap {
             })
             .collect();
 
-        let dry = Components::new(&triangles, |point| heights[&point] > level_m);
-        let wet = Components::new(&triangles, |point| heights[&point] < level_m);
-        let sea = if heights[&EXTERIOR_SOURCE] < level_m {
-            triangles
-                .iter()
-                .position(|points| points.contains(&EXTERIOR_SOURCE))
-                .and_then(|triangle| wet.labels[triangle])
-        } else {
-            None
-        };
+        Self::from_triangles(
+            &triangles,
+            |point| heights[&point],
+            EXTERIOR_SOURCE,
+            level_m,
+        )
+    }
+
+    pub(super) fn from_triangles<K: Copy + Ord>(
+        triangles: &[[K; 3]],
+        height: impl Fn(K) -> f64,
+        source: K,
+        level_m: f64,
+    ) -> Self {
+        let dry = Components::new(triangles, |point| height(point) > level_m);
+        let wet = Components::new(triangles, |point| height(point) < level_m);
+        let sea = triangles
+            .iter()
+            .position(|points| points.contains(&source))
+            .filter(|_| height(source) < level_m)
+            .and_then(|triangle| wet.labels[triangle]);
         Self {
             level_m,
             dry,
@@ -128,20 +139,30 @@ impl WaterMap {
         // Sufficient to cover arithmetic roundoff when a direction is on the
         // interpolation diagonal. An exact tie uses both incident triangles.
         let diagonal_bound = 1e-12;
-        let mut sectors = ContactSectors::default();
-        for (index, incident) in [u + diagonal_bound >= v, v + diagonal_bound >= u]
+        let incident = [u + diagonal_bound >= v, v + diagonal_bound >= u]
             .into_iter()
             .enumerate()
-        {
-            if incident {
-                let triangle = first + index;
-                sectors.dry |= self.dry.labels[triangle].is_some();
-                if let Some(component) = self.wet.labels[triangle] {
-                    if Some(component) == self.sea {
-                        sectors.exterior_sea = true;
-                    } else {
-                        sectors.isolated_low = true;
-                    }
+            .filter_map(|(index, incident)| incident.then_some(first + index));
+        self.classify_triangles(incident, ground_m)
+    }
+
+    pub(super) fn is_dry(&self, triangle: usize) -> bool {
+        self.dry.labels[triangle].is_some()
+    }
+
+    pub(super) fn classify_triangles(
+        &self,
+        incident: impl IntoIterator<Item = usize>,
+        ground_m: f64,
+    ) -> SurfaceWater {
+        let mut sectors = ContactSectors::default();
+        for triangle in incident {
+            sectors.dry |= self.is_dry(triangle);
+            if let Some(component) = self.wet.labels[triangle] {
+                if Some(component) == self.sea {
+                    sectors.exterior_sea = true;
+                } else {
+                    sectors.isolated_low = true;
                 }
             }
         }
@@ -175,7 +196,7 @@ struct Components {
 }
 
 impl Components {
-    fn new(triangles: &[[Point; 3]], inside: impl Fn(Point) -> bool) -> Self {
+    fn new<K: Copy + Ord>(triangles: &[[K; 3]], inside: impl Fn(K) -> bool) -> Self {
         // A strict half-plane clip of a linear triangle is either empty or a single
         // positive-area piece. A shared linear edge contributes a positive-length
         // interval exactly when at least one endpoint passes the same strict test.
@@ -188,7 +209,7 @@ impl Components {
         for (triangle, &[a, b, c]) in triangles.iter().enumerate() {
             for [start, end] in [[a, b], [b, c], [c, a]] {
                 if inside(start) || inside(end) {
-                    let key = edge_key(start, end);
+                    let key = [start.min(end), start.max(end)];
                     if let Some(other) = earlier.remove(&key) {
                         neighbors[triangle].push(other);
                         neighbors[other].push(triangle);
@@ -226,21 +247,21 @@ mod tests {
 
     #[test]
     fn d_rejects_an_enclosed_low_and_does_not_flood_through_a_point_contact() {
-        let mut world = InitialWorld::create(0).unwrap();
+        let mut world = InitialWorld::cube_fixture(0).unwrap();
         // One sea source, one low meeting it at a single level vertex, and one
         // enclosed low far from that contact. All surrounding heights are +100 m.
         let touch = [-6, 1, 0];
         let near = [-6, 2, 0];
         let enclosed = [6, 0, 0];
-        world
-            .heights
-            .values_mut()
-            .for_each(|height| *height = 100.0);
+        let super::super::Terrain::Cube { heights, .. } = &mut world.terrain else {
+            unreachable!();
+        };
+        heights.values_mut().for_each(|height| *height = 100.0);
         for point in [EXTERIOR_SOURCE, near, enclosed] {
-            world.heights.insert(point, -100.0);
+            heights.insert(point, -100.0);
         }
-        world.heights.insert(touch, 0.0);
-        let map = WaterMap::new(&world.heights, INITIAL_LEVEL_M);
+        heights.insert(touch, 0.0);
+        let map = WaterMap::new(heights, INITIAL_LEVEL_M);
         assert_eq!(
             map.connectivity(),
             WaterConnectivity {

@@ -78,7 +78,7 @@ impl FaceKey {
     }
 }
 
-fn rotate(turns: u8, [x, y, z]: [f64; 3]) -> [f64; 3] {
+pub(super) fn rotate(turns: u8, [x, y, z]: [f64; 3]) -> [f64; 3] {
     match turns {
         0 => [x, y, z],
         1 => [z, y, -x],

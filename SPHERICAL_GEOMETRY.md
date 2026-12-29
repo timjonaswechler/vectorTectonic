@@ -16,6 +16,8 @@ Use the right-handed planet frame of TECH-01. A unit direction points outward. N
 | Fields and features | Attach marker frames, deformation, loading history and solid elevation to their dated supports. Retain active zone ID, polarity, slab connection and thermal field independently. A material edge on one plate need not be active. A plate edge need not be a coast. |
 | Computation and view | Cells reference faces and portions. A cell side on a boundary refers to an interval on the shared edge. Render triangles reference a committed revision and may be discarded. Neither cell nor triangle IDs serve as material IDs. |
 
+[E-010](DECISIONS.md#e-010) governs which contours a view draws. For example, a land view follows the shoreline even where the continental crust continues underwater. A fault on a shared edge uses only its recorded interval.
+
 Split a geological edge where its incident pair changes. Collect the outgoing uses around a vertex in cyclic order in its tangent plane, viewed from outside. Preserve repeated sectors of the same face. Define neighbors by a shared arc of positive length and report vertex-only contacts separately. Do not infer traversability from a common point.
 
 ### Construction and lookup
@@ -66,6 +68,8 @@ For each side request the dated crust and cover, carrier, origin, last effective
 Use half-open validity intervals with the successor visible on a resolved change. A calculation revision at one date does not advance the clock. Preserve the earlier records. A t1 request against S0 alone returns unavailable. In the complete profile at t2, `follow(m)` returns M on P and the height events H1 then H2. Reopening t1 returns H1 alone, even after reading t2 first. The t1 edge heights are unspecified. The +130 m observation belongs to m.
 
 ### Cross-check on the generated faces
+
+This section exercises the projected-cube fixture. Under [E-009](DECISIONS.md#e-009), the chart keys below are local to the example. General geological features can start and end between mesh vertices and cross cell boundaries.
 
 The [seed 0 example](INITIAL_WORLD.md#a-generated-case-worked-by-hand) uses its own history, radius 6,000,000 m, t0 at 0 model years and revision 0. Keep the saved radius with each history. Its q₀ and m₀ are distinct from the strip probes. Take unit directions through these +X chart points, with the original integer triples as vertex keys. Every incident portion below is continental on P, at +240 m with water level 0 m and no simulated event.
 

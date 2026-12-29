@@ -82,6 +82,30 @@ This log records choices the project owner has confirmed. Open questions belong 
 
 **Effect.** The library controls stable identities and dated events. Bevy can discard and rebuild views without changing geological history. The plugin must keep those views consistent with the state they show. The [worked example and alternatives](ARCHITECTURE.md) explain the trade-off. Crate layout, storage format and mechanics remain open.
 
+## E-009
+
+**Geological features on the sphere** · Accepted 2026-12-29 · **Active**
+
+**Decision.** A geological feature has its own identity and a dated location on the sphere. It can refer to a point, a line or curve, a polygon, or just a section of a curve or part of an area. The seed can generate these geometries directly. Adjacent polygons may share a boundary. A fault may follow only part of it.
+
+**Reason.** If cell addresses determine material IDs and contours, changing resolution can change what exists. The projected cube in [TECH-03](INITIAL_WORLD.md#1-obtain-the-abstract-faces) was chosen for hand-checkable examples. Its 864 faces are specific to that test.
+
+**Effect.** Calculation meshes, drawing triangles and spatial indexes may be rebuilt. Their edges alone cannot create a geological boundary or constrain where a feature begins or ends. The curve representation and numerical methods remain open.
+
+**Check.** Place an irregular polygon on the sphere, attach a feature to a proper subarc with both endpoints between polygon vertices, and place a point inside. Query the point and the boundary inside and outside that subarc. Repeat with a different mesh crossing the contour. Require the same IDs, feature extent, neighbors and answers within declared geometric tolerances. An extra mesh edge through the interior must leave the material intact.
+
+## E-010
+
+**Contours in each view** · Accepted 2026-12-29 · **Active**
+
+**Decision.** Draw the geometry of the object or layer shown at the selected date. A filled region and its outline must follow the same contour. A fault follows only its recorded section of a curve. A point symbol stays anchored at the point's location.
+
+**Reason.** Several objects can occupy the same place while having different boundaries. For example, continental crust can extend under the sea. Drawing the shoreline as the crust boundary would hide the submerged part.
+
+**Effect.** Derive display triangles from the relevant [feature geometry](#e-009). Preserve shared edges without gaps as the view changes scale. Picking must identify the object shown. This leaves the number and design of calculation meshes open.
+
+**Check.** Show a coastal region with a submerged shelf. Switch between land and continental crust. The land fill ends at the shore and the crust fill extends to the crust boundary. Change only water level on a sloping coast. The shoreline moves while the crust boundary stays fixed. Inspect a point between the two contours in each view.
+
 ## Maintaining the log
 
 - Give each new decision the next unused `E-NNN` heading. Record its original acceptance date, **Active** status, decision, reason and practical effect. Keep routine execution details in the work item.

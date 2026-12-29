@@ -1,8 +1,22 @@
 # Inspecting model C before the first step
 
-**TECH-03 design study** · Create the entire starting state S0 in the independent Rust library, validate it, then let the globe and a headless caller inspect the same dated records. [E-008](DECISIONS.md#e-008) settles ownership. [Model C](weltenbau/vertiefung/synthese/Antrieb.md) and [the start check](weltenbau/vertiefung/synthese/Roadmap.md#a--ausgangswelt-erzeugen-und-auf-der-kugel-abfragen) require a connected landmass on one carrier, an outer ocean, existing subduction and regional heat. Everything below about sampling, numbers, records and operations is a proposal. No generator or replay has run.
+**TECH-03 design study** · [Model C](weltenbau/vertiefung/synthese/Antrieb.md) and [the start check](weltenbau/vertiefung/synthese/Roadmap.md#a--ausgangswelt-erzeugen-und-auf-der-kugel-abfragen) require a connected landmass on one carrier, an outer ocean, existing subduction and regional heat. [E-008](DECISIONS.md#e-008) assigns ownership to the Rust library.
 
-I recommend constructing a small family of admissible starts on a closed set of abstract faces. This gives a reader a way to derive an answer from a seed, including a point on a submerged continental margin. Keep the [TECH-01 profile](ARCHITECTURE.md#one-point-two-histories) as an independent test of the query.
+## The seeded vector profile
+
+`InitialWorld::create` builds the same starting world for `--globe` and `--headless`. A fixed-width seed sequence varies the angular spacing and radial extent of the geological contours around +X. The initial geography is a mainland with two stable cores and an intervening interior on carrier P, a submerged continental shelf, an oceanic apron on P, and two exterior oceanic carriers. Each region has its own material ID and dated spherical topology. The angular edge lengths of the continental outline distinguish seeds 0 and 64 without using the orientation or the renderer.
+
+The ground field interpolates linearly over support triangles before projection onto the sphere. The 0 m water contour is the clip of that field at sea level, inside the continental edge. The shelf falls to −120 m at the crust boundary. A +120 m comparison raises the water surface over the same ground, crust and carriers. Core water connectivity checks strict wet and dry pieces across intervals of positive length. The desktop view uses the original S0 water level.
+
+The two inherited subduction zones occupy the closed angular fractions [0.21, 0.73] of their respective shared carrier arcs. Both endpoints lie inside a single stored arc. Their oriented material banks and attached slabs are recorded at t₀. Regional +20 K excess, reference markers, potential weakness, unknown formation ages and baseline stress assumptions are carried in the same core inventory. The empty event list represents the paused starting date.
+
+The checks use stored region witnesses, arc fractions and height-support rays chosen independently of display triangles. The angular comparison band is `2e-12` rad. The declared position, height and area bounds are 0.0005 m, 0.000001 m and 10 m². Tests probe 1e-9 rad beyond the front endpoints, compare wet and dry sides at two levels, and split and rejoin one convex coastal portion for seeds 0 and 64. The new interior calculation edge changes the cell result while the material, marker, date, events, ground, water and original shared boundaries give the same readings. The cut API supports convex, single-loop regions with minor-arc sides.
+
+The profile has a fixed regional layout and varies its free contours, field values and initial attributes. It represents one mainland at t₀. Later dates, deformation, persistence and cross-platform numerical replay remain outside these checks.
+
+## Projected-cube fixture
+
+The rest of this study describes the original synthetic family, used in regression tests through `InitialWorld::cube_fixture`. Its cube coordinates, 12 by 12 layout, one portion per square and count checks apply to that family. The 0 and 64 fixture seeds deliberately share the same chart-derived crust contour and material addresses.
 
 ## Choice of starting distribution
 
@@ -27,7 +41,7 @@ Use the [proposed TECH-01 frame](ARCHITECTURE.md#shared-conventions-under-consid
 
 Geometry supplies stable vertices, directed edges with two opposite uses, oriented face interiors, cyclic incidence, local coordinates and a way to locate a direction. The generator assigns properties by these IDs. Drawing and calculation subdivisions must map back to them. It must be possible to query an edge before loading either side.
 
-A concrete input to that contract makes the following choices reproducible. It places no requirement on the internal mesh or spatial index.
+The following input makes the probes reproducible by hand. The project chose the subdivision count. Source I3 supplies only the projection precedent.
 
 - Take a cube with coordinates from −6 to 6 on each axis. Divide each side into 12 by 12 unit squares. Identify coincident vertices and edges across sides, then project rays from the center to the unit sphere. A straight side segment projects to a short great-circle arc. Each ray meets the cube surface once, with shared incidence at ties. See [I3](#technical-evidence) for the projection precedent.
 - Label vertices by integer triples before rotation. Direct each edge from the lexicographically smaller endpoint to the larger. Label faces by signed side and the two lower cell coordinates in remaining X, Y, Z order. On +X, `F(i,j)` spans Y from i to i+1 and Z from j to j+1. Orient loops with the interior on the left. Retain the sign of each edge use.

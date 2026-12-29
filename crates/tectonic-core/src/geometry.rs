@@ -1,13 +1,16 @@
 //! Shared minor great-circle arcs and location queries on a dated sphere.
 
 mod arc;
+pub mod calculation;
+pub mod free_demo;
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::f64::consts::{PI, TAU};
 use std::ops::Range;
 
 pub use arc::Direction;
-use arc::{Arc, Node, TOLERANCE};
+pub(crate) use arc::TOLERANCE;
+use arc::{Arc, Node};
 
 use crate::MaterialId;
 
@@ -594,6 +597,33 @@ impl Subdivision {
 
     pub fn vertex(&self, id: VertexId) -> Option<&Vertex> {
         self.vertices.get(&id)
+    }
+
+    /// Sample a single stored minor arc at a fraction of its angular length.
+    pub fn minor_arc_point(&self, id: EdgeId, fraction: f64) -> Option<Direction> {
+        let edge = self.edge(id)?;
+        if !edge.via.is_empty() || !(0.0..=1.0).contains(&fraction) {
+            return None;
+        }
+        let a = self.vertex(edge.start)?.direction;
+        let b = self.vertex(edge.end)?.direction;
+        if fraction == 0.0 || fraction == 1.0 {
+            return Some(if fraction == 0.0 { a } else { b });
+        }
+        let (sine, cosine) = (a.angle(b) * fraction).sin_cos();
+        (a.0 * cosine + a.tangent(b)? * sine).unit().map(Direction)
+    }
+
+    /// Fraction and endpoint comparison band for a direction already on this arc.
+    pub(crate) fn minor_arc_fraction(&self, id: EdgeId, point: Direction) -> Option<(f64, f64)> {
+        let edge = self.edge(id)?;
+        if !edge.via.is_empty() {
+            return None;
+        }
+        let a = self.vertex(edge.start)?.direction;
+        let b = self.vertex(edge.end)?.direction;
+        let length = a.angle(b);
+        Some((a.angle(point) / length, TOLERANCE / length))
     }
 
     pub fn edge(&self, id: EdgeId) -> Option<&Edge> {

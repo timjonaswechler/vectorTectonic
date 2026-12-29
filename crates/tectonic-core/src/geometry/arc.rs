@@ -5,7 +5,7 @@ use super::{EdgeId, VertexId};
 
 // An angular roundoff band (~13 micrometres on the strip sphere). Endpoints and
 // arcs that cannot be distinguished at this resolution are rejected at construction.
-pub(super) const TOLERANCE: f64 = 2e-12;
+pub(crate) const TOLERANCE: f64 = 2e-12;
 const MIN_ARC: f64 = 64.0 * TOLERANCE;
 
 #[derive(Clone, Copy, Debug, PartialEq)]

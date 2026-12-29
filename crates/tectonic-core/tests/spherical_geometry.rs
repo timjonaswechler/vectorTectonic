@@ -582,3 +582,362 @@ fn e_coverage_detects_both_local_defects_despite_equal_total_area() {
         }
     );
 }
+
+#[test]
+fn calculation_cut_on_frozen_strip_preserves_coverage_and_each_stock() {
+    use tectonic_core::geometry::calculation::{
+        CalculationMarker, CalculationMesh, CellId, CellStock, CutPoint, ErrorInterval, Limits,
+        MeshError, ResolutionDecision,
+    };
+    use tectonic_core::initial_world::MarkerId;
+
+    const KG: f64 = 0.0005;
+    const SHARE: f64 = 0.00000625;
+    // Reserve room for reference and floating-point evaluation in these narrow,
+    // well-conditioned strip cells. The angular geometry band accounts for
+    // roughly 0.000013 m at this radius. The area reserve is over 500 ulps at M.
+    const POSITION_RESERVE_M: f64 = 0.00002;
+    const AREA_RESERVE_M2: f64 = 0.00005;
+    const STOCK_RESERVE_KG: f64 = 0.0000001;
+    const SHARE_RESERVE: f64 = 0.000000001;
+    let input = strip(STATIONS_1, false);
+    let lm = input.edge(VertexId(1), J);
+    let mr = input.edge(VertexId(2), VertexId(6));
+    let geology = input.build(STRIP_RADIUS, T1).unwrap();
+    let m = CalculationMarker {
+        id: MarkerId {
+            portion: MaterialId(M.0),
+            ordinal: 0,
+        },
+        position: strip_point(42_025.0, 0.0),
+    };
+    // These are frozen observations. The same record is joined by the marker ID
+    // through all calculation revisions.
+    let marker_history =
+        BTreeMap::from([((m.id.portion.0, m.id.ordinal), (T1, P, "H1", 130.0, 0.05))]);
+    let l = CellStock {
+        cell: CellId::Root(L),
+        origin: MaterialId(L.0),
+        layer: 0,
+        kg: 20.0,
+    };
+    let mid = CellStock {
+        cell: CellId::Root(M),
+        origin: MaterialId(M.0),
+        layer: 0,
+        kg: 80.0,
+    };
+    let limits = Limits {
+        area_m2: HALF_AREA_LIMIT_M2,
+        stock_kg: KG,
+        share: SHARE,
+    };
+    let mut mesh = CalculationMesh::new(&geology, limits, vec![m], vec![l, mid]).unwrap();
+    let cut = [lm, mr].map(|edge| CutPoint {
+        edge,
+        fraction: 0.5,
+    });
+    let q = strip_point(41_000.0, 0.0);
+    let j = strip_point(41_000.0, 10_000.0);
+    let observed_area = |width: f64| {
+        4.0 * STRIP_RADIUS.powi(2)
+            * ((10_000.0 / STRIP_RADIUS).sin() * (width / (2.0 * STRIP_RADIUS)).tan()).atan()
+    };
+    let area = |actual: f64, expected: f64| {
+        assert!(
+            (actual - expected).abs() + AREA_RESERVE_M2 <= HALF_AREA_LIMIT_M2,
+            "area {actual} vs {expected}"
+        );
+    };
+    let preserved = |mesh: &CalculationMesh<'_>| {
+        assert_eq!(mesh.date(), T1);
+        assert_eq!(geology.counts(), (8, 10, 4));
+        assert_eq!(mesh.locate(q, 0.0).unwrap().geology, Location::Edge(lm));
+        assert_eq!(mesh.locate(j, 0.0).unwrap().geology, Location::Vertex(J));
+        assert_cycle(&fan(&geology, J), &[L, M, N]);
+        let tracked = mesh.locate(m.position, 0.0).unwrap();
+        assert_eq!(tracked.geology, Location::Face(M));
+        let owners: Vec<_> = mesh.markers().collect();
+        let [(marker, owner)] = owners.as_slice() else {
+            panic!("expected exactly one marker")
+        };
+        assert_eq!(*marker, m);
+        assert!(tracked.cells.contains(owner));
+        assert_eq!(
+            marker_history[&(marker.id.portion.0, marker.id.ordinal)],
+            (T1, P, "H1", 130.0, 0.05)
+        );
+        for (x, face) in [(40_999.0, L), (41_001.0, M)] {
+            assert_eq!(
+                mesh.locate(strip_point(x, 0.0), 0.0).unwrap().geology,
+                Location::Face(face)
+            );
+        }
+        area(
+            mesh.cell(CellId::Root(L)).unwrap().area_m2,
+            observed_area(41_000.0),
+        );
+        area(
+            mesh.cell(CellId::Root(R)).unwrap().area_m2,
+            observed_area(41_000.0),
+        );
+    };
+
+    let flat = ErrorInterval {
+        lower: 0.0,
+        upper: 0.0,
+    };
+    let unresolved = ErrorInterval {
+        lower: 0.0,
+        upper: 2.0,
+    };
+    let resolved_miss = ErrorInterval {
+        lower: 2.0,
+        upper: 3.0,
+    };
+    assert_eq!(mesh.counts(), (8, 10, 4));
+    assert_eq!(mesh.stock(), &[l, mid]);
+    assert_eq!(
+        mesh.decision(M, resolved_miss, 1.0),
+        Ok(ResolutionDecision::Refine)
+    );
+    assert_eq!(mesh.decision(N, flat, 1.0), Ok(ResolutionDecision::Keep));
+    let n_read = mesh.locate(ray([-1.0, 0.0, 0.0]), 0.0).unwrap();
+    let n_cell = mesh.cell(CellId::Root(N));
+    area(
+        mesh.cell(CellId::Root(M)).unwrap().area_m2,
+        observed_area(20_500.0),
+    );
+    preserved(&mesh);
+
+    let [north, south] = mesh.split(M, cut).unwrap();
+    assert_eq!(mesh.counts(), (10, 13, 5));
+    assert_eq!(
+        mesh.locate(m.position, 0.0).unwrap().cells,
+        vec![north, south]
+    );
+    assert_eq!(mesh.locate(ray([-1.0, 0.0, 0.0]), 0.0).unwrap(), n_read);
+    assert_eq!(mesh.cell(CellId::Root(N)), n_cell);
+    preserved(&mesh);
+    for (edge, x, expected) in [
+        (
+            lm,
+            41_000.0,
+            [[CellId::Root(L), south], [CellId::Root(L), north]],
+        ),
+        (
+            mr,
+            61_500.0,
+            [[south, CellId::Root(R)], [north, CellId::Root(R)]],
+        ),
+    ] {
+        let forward = EdgeUse {
+            edge,
+            forward: true,
+        };
+        let intervals = mesh.intervals(forward).unwrap();
+        let reverse = mesh.intervals(forward.twin()).unwrap();
+        assert_eq!(intervals.len(), 2);
+        assert_eq!(reverse.len(), 2);
+        for i in 0..2 {
+            assert_eq!(intervals[i].cells, expected[i]);
+            assert_eq!(reverse[1 - i].cells, [expected[i][1], expected[i][0]]);
+            assert_eq!(
+                intervals[i].fractions,
+                [i as f64 / 2.0, (i + 1) as f64 / 2.0]
+            );
+            assert_eq!(
+                reverse[1 - i].fractions,
+                [intervals[i].fractions[1], intervals[i].fractions[0]]
+            );
+            for end in 0..2 {
+                let direction = intervals[i].directions[end];
+                assert_eq!(direction, reverse[1 - i].directions[1 - end]);
+                let expected = strip_point(x, -10_000.0 + 10_000.0 * (i + end) as f64);
+                assert!(
+                    angular_distance(direction, expected) * STRIP_RADIUS + POSITION_RESERVE_M
+                        <= POSITION_LIMIT_M
+                );
+            }
+        }
+    }
+    let fine = [north, south].map(|cell| CellStock {
+        cell,
+        kg: 40.0,
+        ..mid
+    });
+    assert_eq!(mesh.stock().len(), 3);
+    assert_eq!(mesh.stock()[0], l);
+    for (observed, expected) in mesh.stock()[1..].iter().zip(fine) {
+        assert_eq!(
+            (observed.cell, observed.origin, observed.layer),
+            (expected.cell, expected.origin, expected.layer)
+        );
+        assert!((observed.kg - expected.kg).abs() + STOCK_RESERVE_KG <= KG);
+        let cell = mesh.cell(observed.cell).unwrap();
+        assert_eq!((cell.material, cell.carrier), (MaterialId(M.0), P));
+        area(cell.area_m2, 205_000_092.698_316_43);
+    }
+    let split_record = &mesh.changes()[0];
+    assert_eq!(
+        (split_record.date, split_record.calculation_revision),
+        (T1, 1)
+    );
+    for (i, overlap) in split_record.overlaps.iter().enumerate() {
+        assert_eq!(
+            (overlap.source, overlap.destination),
+            (mid.cell, fine[i].cell)
+        );
+        area(overlap.area_m2, mesh.cell(fine[i].cell).unwrap().area_m2);
+        assert!((split_record.stock[i].share_of_source - 0.5).abs() + SHARE_RESERVE <= SHARE);
+    }
+    let total_stock: f64 = mesh.stock().iter().map(|stock| stock.kg).sum();
+    assert!((total_stock - 100.0).abs() + STOCK_RESERVE_KG <= KG);
+    area(
+        split_record
+            .overlaps
+            .iter()
+            .map(|overlap| overlap.area_m2)
+            .sum(),
+        observed_area(20_500.0),
+    );
+
+    let reading_before_rejections = mesh.locate(q, 0.0).unwrap();
+    let [mut smaller, mut larger] = fine;
+    smaller.kg = 39.0;
+    larger.kg = 41.0;
+    assert_eq!(
+        mesh.coarsen(M, flat, 1.0, &[smaller, larger]),
+        Err(MeshError::Stock(north))
+    );
+    let wrong_origin = CellStock {
+        origin: l.origin,
+        ..fine[0]
+    };
+    assert_eq!(
+        mesh.coarsen(M, flat, 1.0, &[wrong_origin, fine[1]]),
+        Err(MeshError::Stock(north))
+    );
+    assert_eq!(
+        mesh.coarsen(M, unresolved, 1.0, &fine),
+        Err(MeshError::UnsafeMerge(M))
+    );
+    let bad_cut = [cut[0], cut[0]];
+    assert_eq!(mesh.split(L, bad_cut), Err(MeshError::InvalidCut(L)));
+    assert_eq!(mesh.locate(q, 0.0).unwrap(), reading_before_rejections);
+    assert_eq!(mesh.counts(), (10, 13, 5));
+    assert_eq!(mesh.changes().len(), 1);
+    preserved(&mesh);
+
+    assert_eq!(mesh.coarsen(M, flat, 1.0, &fine), Ok(CellId::Root(M)));
+    let merge_record = &mesh.changes()[1];
+    assert_eq!(
+        (merge_record.date, merge_record.calculation_revision),
+        (T1, 2)
+    );
+    for (source, (overlap, contribution)) in fine
+        .into_iter()
+        .zip(merge_record.overlaps.iter().zip(&merge_record.stock))
+    {
+        assert_eq!(
+            (overlap.source, overlap.destination),
+            (source.cell, mid.cell)
+        );
+        area(overlap.area_m2, 205_000_092.698_316_43);
+        assert_eq!(contribution.source, source.cell);
+        assert_eq!(contribution.destination, CellStock { kg: 40.0, ..mid });
+    }
+    assert_eq!(mesh.counts(), (8, 10, 4));
+    assert_eq!(mesh.stock(), &[l, mid]);
+    for edge in [lm, mr] {
+        assert_eq!(
+            mesh.intervals(EdgeUse {
+                edge,
+                forward: true
+            })
+            .unwrap()
+            .len(),
+            1
+        );
+    }
+    preserved(&mesh);
+
+    assert_eq!(mesh.split(M, [cut[1], cut[0]]), Ok([north, south]));
+    mesh.coarsen(M, flat, 1.0, &fine).unwrap();
+    assert_eq!(mesh.counts(), (8, 10, 4));
+    assert_eq!(mesh.stock(), &[l, mid]);
+    preserved(&mesh);
+}
+
+#[test]
+fn coarsening_keeps_breakpoints_still_needed_by_an_adjacent_cut() {
+    use tectonic_core::geometry::calculation::{
+        CalculationMesh, CellId, CutPoint, ErrorInterval, Limits,
+    };
+
+    let input = strip(STATIONS_1, false);
+    let west = input.edge(VertexId(0), VertexId(4));
+    let lm = input.edge(VertexId(1), J);
+    let mr = input.edge(VertexId(2), VertexId(6));
+    let geology = input.build(STRIP_RADIUS, T1).unwrap();
+    let limits = Limits {
+        area_m2: HALF_AREA_LIMIT_M2,
+        stock_kg: 0.0005,
+        share: 0.00000625,
+    };
+    let flat = ErrorInterval {
+        lower: 0.0,
+        upper: 0.0,
+    };
+    let lm_use = EdgeUse {
+        edge: lm,
+        forward: true,
+    };
+
+    for (other_cut, expected_counts, q_cells) in [(0.5, (11, 15, 6), 4), (0.75, (12, 16, 6), 3)] {
+        let mut mesh = CalculationMesh::new(&geology, limits, Vec::new(), Vec::new()).unwrap();
+        mesh.split(
+            M,
+            [lm, mr].map(|edge| CutPoint {
+                edge,
+                fraction: 0.5,
+            }),
+        )
+        .unwrap();
+        let l_children = mesh
+            .split(
+                L,
+                [
+                    CutPoint {
+                        edge: west,
+                        fraction: other_cut,
+                    },
+                    CutPoint {
+                        edge: lm,
+                        fraction: other_cut,
+                    },
+                ],
+            )
+            .unwrap();
+        assert_eq!(mesh.counts(), expected_counts);
+        let q = strip_point(41_000.0, 0.0);
+        let reading = mesh.locate(q, 0.0).unwrap();
+        assert_eq!(reading.geology, Location::Edge(lm));
+        assert_eq!(reading.cells.len(), q_cells);
+        mesh.coarsen(M, flat, 0.0, &[]).unwrap();
+
+        let remaining = mesh.intervals(lm_use).unwrap();
+        assert_eq!(mesh.counts(), (10, 13, 5));
+        assert_eq!(mesh.cells_in(L), l_children);
+        assert_eq!(remaining.len(), 2);
+        assert_eq!(remaining[0].fractions, [0.0, other_cut]);
+        assert_eq!(remaining[1].fractions, [other_cut, 1.0]);
+        for interval in remaining {
+            assert!(l_children.contains(&interval.cells[0]));
+            assert_eq!(interval.cells[1], CellId::Root(M));
+        }
+        mesh.coarsen(L, flat, 0.0, &[]).unwrap();
+        assert_eq!(mesh.counts(), (8, 10, 4));
+        assert_eq!(mesh.intervals(lm_use).unwrap().len(), 1);
+    }
+}
