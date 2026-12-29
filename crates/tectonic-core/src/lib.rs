@@ -1,6 +1,7 @@
 //! Engine-independent geological state and queries.
 
 pub mod geometry;
+pub mod initial_world;
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub struct MaterialId(pub u64);
