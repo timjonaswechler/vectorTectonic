@@ -1,4 +1,6 @@
-//! Engine-independent reads of a hand-built test fixture.
+//! Engine-independent geological state and queries.
+
+pub mod geometry;
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub struct MaterialId(pub u64);
