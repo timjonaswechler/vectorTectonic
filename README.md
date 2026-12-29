@@ -2,24 +2,40 @@
 
 Generate a reproducible game world on a sphere from a seed. Its geological history should explain the shape of the vector regions and their local detail.
 
-## Run the test fixture
+## Open the seeded starting world
 
-Install Rust via [rustup](https://rustup.rs/) and a native linker (on macOS, the Xcode Command Line Tools). Run these commands from the repository root. [rust-toolchain.toml](rust-toolchain.toml) selects Rust and Cargo 1.100.0. The first build needs access to the toolchain and crates. [Cargo.lock](Cargo.lock) fixes the dependency versions.
+Install Rust through [rustup](https://rustup.rs/) and a native linker. On macOS, install the Xcode Command Line Tools. The desktop viewer needs a graphics-capable session. [rust-toolchain.toml](rust-toolchain.toml) selects Rust and Cargo 1.100.0. The first build downloads the toolchain and the dependencies pinned in [Cargo.lock](Cargo.lock).
 
 ```sh
-cargo build --locked --workspace
+cargo run --locked -p tectonic-host -- --globe
+cargo run --locked -p tectonic-host -- --globe 64
+```
+
+The viewer opens the paused world at t₀ with seed 0 by default. Enter a whole number from 0 to 65,535 and press Enter or **Generate** to replace the world and clear both selections. An invalid seed leaves the current world active.
+
+- Drag to rotate and scroll or use **+** and **−** to zoom. **Reset view** restores the starting camera. **Center** aims it at the active selection.
+- Switch between **Water**, **Crust**, **Plates**, **Elevation**, **Subduction** and **Heat**. Compare the Water shore with the Crust boundary to see the submerged shelf. The Subduction view draws the active section of each front with teeth toward the upper plate. **Material edges** shows the stored region boundaries in the Crust view.
+- Click the sphere to inspect the core's location result and surface pick bound in metres. Near boundaries the inspector offers exact region, edge and junction observations. Use **q₀**, **Shared edge** and **Junction** for exact probes. On Subduction, use **West front** or **East front** for the center of the active section.
+- **Pin m₀** or **Other markers** opens the separate material reading. The aqua ring marks the fixed location and the amber diamond marks the material pin. Expand **Neighbors and provenance** for edge neighbors, point-only contacts and the records for each incident side. **Hide neighboring region** changes the view while the inspector retains the region's records.
+
+The core owns spherical contours, material IDs, heights and dated observations. The view tessellates them for display and uses the reference sphere for picking. The [starting-world profile](INITIAL_WORLD.md#the-seeded-vector-profile) explains the seed variation, water and numerical checks.
+
+## Run without a window
+
+```sh
+cargo run --locked -p tectonic-host -- --headless 0
+cargo run --locked -p tectonic-host -- --headless 64
+```
+
+The headless mode generates the same seeded world and prints the exact q₀ and m₀ reads through the core. Run the existing hand-built two-material fixture with no arguments.
+
+```sh
 cargo run --locked -p tectonic-host
 ```
 
-The host runs one Bevy update without a window or renderer, prints the hand-built fixture and exits. The two probes sample a single model date. There is no generated world or simulation step.
+## Run the regression tests
 
-```text
-Test fixture (hand-built)
-A: material 41, 1200 model years, revision 7
-B: material 73, 1200 model years, revision 7
-```
-
-## Check the boundary
+The [free geometry checks](crates/tectonic-host/src/globe/tests/free_geometry.rs) cover an irregular polygon, a partial fault and an independent point. The [projected-cube checks](crates/tectonic-core/tests/initial_world.rs) reproduce the [worked example](INITIAL_WORLD.md#a-generated-case-worked-by-hand). Both run in the test suite without opening a window.
 
 [tectonic-core](crates/tectonic-core/src/lib.rs) owns the fixture, material IDs, elapsed model years, revision and read operation. The first command should print only the core package. The second runs its [headless test](crates/tectonic-core/tests/fixture.rs) independently.
 
@@ -29,7 +45,7 @@ cargo test --locked -p tectonic-core
 cargo test --locked --workspace
 ```
 
-The [host](crates/tectonic-host/src/main.rs) uses Bevy 0.20.1 directly through `bevy_app` for the plugin and schedule, `bevy_ecs` for the session and views, and `bevy_camera` for camera activation. The [workspace tests](crates/tectonic-host/src/tests.rs) compare direct reads with plugin results after removing and rebuilding a view, switching cameras and reversing the probe order. See [E-008](DECISIONS.md#e-008) for the ownership decision.
+The [viewer](crates/tectonic-host/src/globe/mod.rs) uses Bevy 0.20.1 and Egui. Its [tests](crates/tectonic-host/src/globe/tests.rs) compare core reads with exact and cursor observations, rotation, zoom, layer changes and missing or reordered regions. The [fixture tests](crates/tectonic-host/src/tests.rs) cover headless view rebuilds, camera switching and probe order. [E-008](DECISIONS.md#e-008) records the ownership decision.
 
 ## Explore the research
 

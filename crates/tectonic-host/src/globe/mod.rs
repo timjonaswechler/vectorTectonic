@@ -1,0 +1,170 @@
+mod inspector;
+mod orbit;
+mod panel;
+mod scene;
+mod session;
+
+#[cfg(test)]
+mod tests;
+
+use bevy::{
+    camera::{CameraOutputMode, visibility::RenderLayers},
+    light::GlobalAmbientLight,
+    prelude::*,
+    render::{
+        render_resource::BlendState,
+        view::{DebandDither, Tonemapping},
+    },
+    window::{WindowPlugin, WindowResizeConstraints},
+};
+use bevy_egui::{EguiGlobalSettings, EguiPlugin, EguiPrimaryContextPass, PrimaryEguiContext};
+use tectonic_core::initial_world::CreationError;
+
+use orbit::{FIELD_OF_VIEW, Orbit};
+use panel::PanelState;
+use scene::{ViewSettings, build_meshes, visible_faces};
+use session::GlobeSession;
+
+#[derive(Component)]
+struct GlobeCamera;
+
+#[derive(Component)]
+struct KeyLight;
+
+#[derive(Component)]
+struct GlobeMesh(usize);
+
+pub(super) fn run(seed: i64) -> Result<(), CreationError> {
+    let session = GlobeSession::new(seed)?;
+    let orbit = Orbit::new(session.world().fixed_direction());
+    App::new()
+        .insert_resource(orbit)
+        .insert_resource(ClearColor(Color::srgb_u8(11, 20, 33)))
+        .insert_resource(GlobalAmbientLight {
+            color: Color::srgb_u8(199, 222, 255),
+            brightness: 640.0,
+            ..default()
+        })
+        .add_plugins(DefaultPlugins.set(WindowPlugin {
+            primary_window: Some(Window {
+                title: "vectorTectonic · Starting world".into(),
+                resolution: (1240, 800).into(),
+                resize_constraints: WindowResizeConstraints {
+                    min_width: 900.0,
+                    min_height: 630.0,
+                    ..default()
+                },
+                ..default()
+            }),
+            ..default()
+        }))
+        .add_plugins(EguiPlugin::default())
+        .add_systems(Startup, setup)
+        .add_systems(Update, update_orbit)
+        .insert_resource(session)
+        .insert_resource(PanelState::new(seed))
+        .init_resource::<ViewSettings>()
+        .add_systems(Update, update_meshes)
+        .add_systems(EguiPrimaryContextPass, panel::show)
+        .run();
+    Ok(())
+}
+
+fn setup(
+    mut commands: Commands,
+    orbit: Res<Orbit>,
+    mut materials: ResMut<Assets<StandardMaterial>>,
+    mut egui: ResMut<EguiGlobalSettings>,
+) {
+    egui.auto_create_primary_context = false;
+    commands.spawn((
+        GlobeCamera,
+        Camera3d::default(),
+        Projection::Perspective(PerspectiveProjection {
+            fov: FIELD_OF_VIEW,
+            near: 0.08,
+            ..default()
+        }),
+        Tonemapping::None,
+        DebandDither::Disabled,
+        orbit.transform(),
+    ));
+    commands.spawn((
+        PrimaryEguiContext,
+        Camera2d,
+        RenderLayers::none(),
+        Camera {
+            order: 1,
+            output_mode: CameraOutputMode::Write {
+                blend_state: Some(BlendState::ALPHA_BLENDING),
+                clear_color: ClearColorConfig::None,
+            },
+            clear_color: ClearColorConfig::Custom(Color::NONE),
+            ..default()
+        },
+    ));
+    commands.spawn((
+        KeyLight,
+        DirectionalLight {
+            color: Color::srgb_u8(255, 244, 224),
+            illuminance: 4700.0,
+            ..default()
+        },
+    ));
+    for (index, unlit) in [false, true].into_iter().enumerate() {
+        commands.spawn((
+            GlobeMesh(index),
+            Mesh3d::default(),
+            MeshMaterial3d(materials.add(StandardMaterial {
+                unlit,
+                perceptual_roughness: 0.88,
+                reflectance: 0.1,
+                ..default()
+            })),
+        ));
+    }
+}
+
+fn update_orbit(
+    orbit: Res<Orbit>,
+    mut camera: Single<&mut Transform, With<GlobeCamera>>,
+    mut light: Single<&mut Transform, (With<KeyLight>, Without<GlobeCamera>)>,
+) {
+    if !orbit.is_changed() {
+        return;
+    }
+    let camera_transform = orbit.transform();
+    **camera = camera_transform;
+    let offset = camera_transform.rotation * Vec3::new(-1.7, 2.2, 2.6);
+    **light = Transform::from_translation(offset).looking_at(Vec3::ZERO, Vec3::Y);
+}
+
+fn update_meshes(
+    session: Res<GlobeSession>,
+    settings: Res<ViewSettings>,
+    mut previous: Local<Option<(u16, ViewSettings)>>,
+    mut meshes: ResMut<Assets<Mesh>>,
+    mut surfaces: Query<(&GlobeMesh, &mut Mesh3d)>,
+) {
+    let world = session.world();
+    let request = (world.report().seed, *settings);
+    if *previous == Some(request) {
+        return;
+    }
+    let [surface, lines] = build_meshes(
+        world,
+        settings.layer,
+        settings.grid,
+        visible_faces(world, settings.hidden),
+    );
+    let lines = if lines.count_vertices() == 0 {
+        Handle::default()
+    } else {
+        meshes.add(lines)
+    };
+    let handles = [meshes.add(surface), lines];
+    for (index, mut mesh) in &mut surfaces {
+        mesh.0 = handles[index.0].clone();
+    }
+    *previous = Some(request);
+}

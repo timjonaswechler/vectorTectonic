@@ -6,6 +6,10 @@ publish.workspace = true
 
 [dependencies]
 tectonic-core = { path = "../tectonic-core" }
-bevy_app = "0.20.1"
-bevy_camera = "0.20.1"
-bevy_ecs = "0.20.1"
+bevy = { version = "0.20.1", default-features = false, features = [
+    "std", "default_app", "multi_threaded", "bevy_winit", "x11", "wayland",
+    "bevy_render", "bevy_core_pipeline", "bevy_light", "bevy_pbr",
+] }
+bevy_egui = { version = "0.43.2", default-features = false, features = [
+    "render", "default_fonts", "manage_clipboard",
+] }
