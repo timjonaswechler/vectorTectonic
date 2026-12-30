@@ -420,6 +420,7 @@ fn vector_layers_paint_submerged_crust_and_draw_only_the_recorded_front() {
             .iter()
             .find(|material| {
                 material.crust == Crust::Continental
+                    && geometry.face(material.face).unwrap().loops.len() == 1
                     && geometry
                         .edge_neighbors(material.face)
                         .unwrap()
@@ -605,7 +606,24 @@ fn long_ocean_boundaries_clear_the_surface_between_strip_vertices() {
             else {
                 panic!("expected outline positions");
             };
-            for edge in [EdgeId(48), EdgeId(49)] {
+            let ocean = world.materials().iter().find(|m| m.carrier == W).unwrap();
+            let contact: Vec<EdgeId> = geometry
+                .face(ocean.face)
+                .unwrap()
+                .loops
+                .iter()
+                .flatten()
+                .map(|side| side.edge)
+                .filter(|&edge| {
+                    geometry
+                        .incidence(edge)
+                        .unwrap()
+                        .iter()
+                        .any(|side| world.material(side.face).unwrap().carrier == E)
+                })
+                .collect();
+            assert_eq!(contact.len(), 2);
+            for edge in contact {
                 let [left, right] = geometry
                     .incidence(edge)
                     .unwrap()

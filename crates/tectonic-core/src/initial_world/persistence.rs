@@ -45,7 +45,7 @@ impl InitialWorld {
             return Err(SnapshotError::IncompatibleModel);
         };
         snapshot::encode(
-            PROFILE,
+            self.profile(),
             &Records {
                 identity: self.identity,
                 frame: FRAME.into(),
@@ -67,15 +67,31 @@ impl InitialWorld {
 
     /// Restore one complete S0 without invoking the generator.
     pub fn resume(bytes: &[u8]) -> Result<Self, SnapshotError> {
-        let records: Records = snapshot::decode(PROFILE, bytes)?;
-        records.restore()
+        match snapshot::decode::<Records>(PROFILE, bytes) {
+            Ok(records) => records.restore(PROFILE),
+            Err(SnapshotError::IncompatibleModel) => {
+                snapshot::decode::<Records>(super::LEGACY_PROFILE, bytes)?
+                    .restore(super::LEGACY_PROFILE)
+            }
+            Err(e) => Err(e),
+        }
     }
 }
 
 impl Records {
-    fn restore(self) -> Result<InitialWorld, SnapshotError> {
+    fn restore(self, profile: &'static str) -> Result<InitialWorld, SnapshotError> {
         let invalid = SnapshotError::InvalidRecord;
         if self.frame != FRAME || self.units != UNITS {
+            return Err(SnapshotError::IncompatibleModel);
+        }
+        // The envelope model label is outside the payload checksum. Keep
+        // old plate assignments and geometry in their original namespace.
+        let base = if profile == PROFILE {
+            super::CONTINENT_HISTORY_BASE
+        } else {
+            0
+        };
+        if !(base..=base + u64::from(u16::MAX)).contains(&self.identity.history.0) {
             return Err(SnapshotError::IncompatibleModel);
         }
         if self.surface.date != DATE
@@ -125,13 +141,18 @@ impl Records {
         }
         for group in markers.values() {
             let neighbors = geometry.edge_neighbors(group.face).unwrap();
-            let [Some(across), Some(along)] = [group.across, group.along] else {
-                return Err(invalid("adjacent marker group"));
-            };
-            if across == along
-                || [across, along].into_iter().any(|neighbor| {
-                    !markers.contains_key(&neighbor) || !neighbors.contains(&neighbor)
-                })
+            let linked = [group.across, group.along];
+            let count = neighbors
+                .iter()
+                .filter(|id| markers.contains_key(id))
+                .count();
+            if group.across.is_none()
+                || group.across == group.along
+                || group.along.is_some() != (count >= 2)
+                || linked
+                    .into_iter()
+                    .flatten()
+                    .any(|id| !markers.contains_key(&id) || !neighbors.contains(&id))
             {
                 return Err(invalid("adjacent marker group"));
             }
@@ -161,6 +182,7 @@ impl Records {
         }
         let water = relief.water_map(self.water_level_m);
         let world = InitialWorld {
+            profile,
             identity: self.identity,
             report: self.report,
             terrain: Terrain::Vector(relief),
@@ -224,6 +246,17 @@ mod tests {
     use crate::initial_world::{InvalidStart, Knowledge};
 
     use super::*;
+
+    #[test]
+    fn changing_the_header_cannot_turn_a_new_continent_into_a_legacy_world() {
+        let bytes = InitialWorld::create(0).unwrap().snapshot().unwrap();
+        let original = String::from_utf8(bytes).unwrap();
+        let renamed = original.replacen(PROFILE, super::super::LEGACY_PROFILE, 1);
+        assert!(matches!(
+            InitialWorld::resume(renamed.as_bytes()),
+            Err(SnapshotError::IncompatibleModel)
+        ));
+    }
 
     #[test]
     fn loader_uses_the_stored_inventory_when_seed_provenance_disagrees() {

@@ -151,10 +151,13 @@ fn independent_vector_inventory_replays_for_both_seeds_and_changes_intrinsic_sha
             let at = g.face(anomaly.footprint).unwrap().witness;
             assert_eq!(read(&world, at).sectors[0].anomaly, Some(*anomaly));
         }
-        let lengths = contour_lengths(&world);
-        assert_eq!(lengths.len(), 12);
-        lengths
+        contour_lengths(&world)
     });
+    assert_ne!(
+        a.len(),
+        b.len(),
+        "a fixed rim count would mask the old sector template"
+    );
     // The sorted lengths are invariant under rotation and cyclic relabeling.
     assert!(a.iter().zip(b).any(|(a, b)| (a - b).abs() > 0.01));
 }
@@ -529,5 +532,85 @@ fn the_entire_seeded_inventory_and_s0_date_replay() {
                 available: DATE
             }),
         );
+    }
+}
+
+#[test]
+fn independent_cratons_are_inland_holes_in_one_common_crust() {
+    let mut counts = BTreeSet::new();
+    for seed in [0, 64, 514, 1028, 1542, 65535] {
+        let w = InitialWorld::create(seed).unwrap();
+        let g = w.geometry();
+        let central = w.material_by_id(w.tracked_marker().portion).unwrap();
+        let matrix = g.face(central.face).unwrap();
+        let mut ids = BTreeSet::new();
+        let raised = w.compare_water_level(120.).unwrap();
+        for m in w.materials().iter().filter(|m| m.core.is_some()) {
+            assert!(ids.insert(m.core.unwrap()));
+            assert_eq!(m.carrier, P);
+            let core = g.face(m.face).unwrap();
+            assert_eq!(core.loops.len(), 1);
+            // The very same arcs must enclose the hole with opposite uses.
+            let boundary: BTreeSet<_> = core.loops[0].iter().map(|u| u.twin()).collect();
+            assert!(
+                matrix.loops[1..]
+                    .iter()
+                    .any(|hole| hole.iter().copied().collect::<BTreeSet<_>>() == boundary)
+            );
+            assert_eq!(
+                g.edge_neighbors(m.face).unwrap(),
+                BTreeSet::from([central.face])
+            );
+            for edge in &core.loops[0] {
+                let at = g.minor_arc_point(edge.edge, 0.5).unwrap();
+                let sides = read(&w, at).sectors;
+                assert_eq!(sides.len(), 2);
+                assert!(
+                    sides
+                        .iter()
+                        .all(|side| side.material.crust == Crust::Continental
+                            && side.material.carrier == P
+                            && side.water == SurfaceWater::Dry)
+                );
+            }
+            let at = core.witness;
+            assert_eq!(raised.locate(DATE, at, 0.).unwrap().sectors[0].material, *m);
+        }
+        assert_eq!(matrix.loops.len(), ids.len() + 1);
+        counts.insert(ids.len());
+    }
+    assert_eq!(counts, BTreeSet::from([2, 3, 4, 5]));
+}
+
+#[test]
+fn bay_exits_and_reenters_crust_on_a_single_ray() {
+    // A reproducible transect on the sphere from +X at 54° in the YZ plane.
+    // The projected distances straddle crossings near 0.305, 0.612 and 0.998.
+    let world = InitialWorld::create(2056).unwrap();
+    let angle = 54_f64.to_radians();
+    let probes = [0.0, 0.44, 0.8, 1.15].map(|r| {
+        let reading = read(&world, direction([1., r * angle.cos(), r * angle.sin()]));
+        assert!(matches!(reading.location, Location::Face(_)));
+        (reading.sectors[0].material.crust, reading.sectors[0].water)
+    });
+    use Crust::{Continental, Oceanic};
+    assert_eq!(
+        probes.map(|p| p.0),
+        [Continental, Oceanic, Continental, Oceanic]
+    );
+    assert_eq!(
+        probes.map(|p| p.1 == SurfaceWater::Dry),
+        [true, false, true, false]
+    );
+}
+
+#[test]
+fn tapered_shelves_restore_with_positive_triangle_areas() {
+    for seed in [37356, 42146, 54146, 54482, 55748, 56165, 59922] {
+        let world = InitialWorld::create(seed).unwrap();
+        // Restore checks the orientation of every relief triangle separately.
+        let bytes = world.snapshot().unwrap();
+        let loaded = InitialWorld::resume(&bytes).unwrap();
+        assert_eq!(loaded.materials(), world.materials());
     }
 }

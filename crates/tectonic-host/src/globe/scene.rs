@@ -48,6 +48,7 @@ impl Layer {
                 ("Crust boundary", CRUST_EDGE),
                 ("West core", WEST_CORE),
                 ("East core", EAST_CORE),
+                ("Other cratons", OTHER_CORE),
                 ("Potential weakness", WEAKNESS),
             ],
             Self::Plates => &[
@@ -84,6 +85,7 @@ impl Layer {
                     (Crust::Oceanic, _) => OCEANIC,
                     (_, Some(CoreId::West)) => WEST_CORE,
                     (_, Some(CoreId::East)) => EAST_CORE,
+                    (_, Some(CoreId::Additional(_))) => OTHER_CORE,
                     _ => CONTINENTAL,
                 }
             }),
@@ -133,6 +135,7 @@ impl Layer {
 
 const OCEANIC: u32 = 0x264757;
 const CONTINENTAL: u32 = 0x508777;
+const OTHER_CORE: u32 = 0xc3bb84;
 const WEST_CORE: u32 = 0xf0c685;
 const EAST_CORE: u32 = 0xd88760;
 const WEAKNESS: u32 = 0xb990c4;

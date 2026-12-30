@@ -2,7 +2,6 @@
 
 use std::{
     collections::{BTreeMap, BTreeSet},
-    f64::consts::TAU,
     ops::Range,
 };
 
@@ -21,26 +20,17 @@ use super::{
     MarkerGroup, MarkerId, P, RADIUS_M, SeedReport, Slab, SlabId, Terrain, UpperSide, W, Zone,
     ZoneId,
     chart::{cross, distance, dot},
+    continent::{Continent, triangulate},
     fronts::{Anomaly, AnomalyId, ThermalReference},
     inherited_material,
     water::{INITIAL_LEVEL_M, WaterMap},
 };
 
-const SECTORS: usize = 12;
-const CENTER: usize = 0;
-const INNER: usize = 1;
-const CRUST_RIM: usize = INNER + SECTORS;
-const PLATE_RIM: usize = CRUST_RIM + SECTORS;
-const BACK: usize = PLATE_RIM + SECTORS;
-
+const MARGINS: [FaceId; 2] = [FaceId(1001), FaceId(1002)];
 const INTERIOR: FaceId = FaceId(1000);
 const APRON: FaceId = FaceId(1020);
 const WEST_OCEAN: FaceId = FaceId(1030);
 const EAST_OCEAN: FaceId = FaceId(1040);
-
-fn coastal_portion(sector: usize) -> FaceId {
-    FaceId(1001 + sector as u64)
-}
 
 struct Region {
     face: Face,
@@ -50,8 +40,22 @@ struct Region {
 }
 
 pub(super) fn generate(report: SeedReport) -> Result<InitialWorld, InvalidStart> {
-    let rays = contour_rays(report);
-    let direction = |index: usize| direction_from_ray(rays[index]);
+    let Continent {
+        mut vertices,
+        cores,
+        rim,
+        matrix,
+        margins,
+        ground,
+        apron,
+        plate,
+    } = Continent::generate(report)?;
+    let back = vertices.len();
+    vertices.push(GroundVertex {
+        ray: [-1., 0., 0.],
+        height_m: f64::from(report.deep_floor_m),
+    });
+    let direction = |index: usize| direction_from_ray(vertices[index].ray);
     let mut edges = BTreeMap::new();
     let mut supports = BTreeMap::new();
     let mut regions = Vec::new();
@@ -76,7 +80,8 @@ pub(super) fn generate(report: SeedReport) -> Result<InitialWorld, InvalidStart>
                 })
                 .collect();
 
-            let witness = direction_from_ray(blend(triangles[0].map(|i| rays[i]), [1.0 / 3.0; 3]));
+            let witness =
+                direction_from_ray(blend(triangles[0].map(|i| vertices[i].ray), [1.0 / 3.0; 3]));
             regions.push(Region {
                 face: Face {
                     id,
@@ -92,65 +97,48 @@ pub(super) fn generate(report: SeedReport) -> Result<InitialWorld, InvalidStart>
             supports.insert(id, triangles);
         };
 
-    let next = |sector: usize| (sector + 1) % SECTORS;
-    let ring = |base: usize| (base..base + SECTORS).collect::<Vec<_>>();
-    let wedge = |inner: usize, outer: usize, i: usize| {
-        [inner + i, outer + i, outer + next(i), inner + next(i)]
-    };
-    let triangles = |[a, b, c, d]: [usize; 4]| [[a, b, c], [a, c, d]];
-
-    region(
-        INTERIOR,
-        P,
-        Crust::Continental,
-        None,
-        false,
-        vec![ring(INNER)],
-        (0..SECTORS)
-            .map(|i| [CENTER, INNER + i, INNER + next(i)])
-            .collect(),
-    );
-    for i in 0..SECTORS {
-        let core = match i {
-            5 | 6 => Some(CoreId::West),
-            4 if report.core_extension[0] => Some(CoreId::West),
-            0 | 11 => Some(CoreId::East),
-            10 if report.core_extension[1] => Some(CoreId::East),
-            _ => None,
-        };
-        let weak_sector = 7 + usize::from(report.seed & (1 << 7) != 0);
-        let rim = wedge(INNER, CRUST_RIM, i);
+    let weak = usize::from(report.seed & (1 << 7) != 0);
+    for (i, [a, b, c, d]) in margins.into_iter().enumerate() {
         region(
-            coastal_portion(i),
+            MARGINS[i],
             P,
             Crust::Continental,
-            core,
-            report.seed & (1 << 6) != 0 && i == weak_sector,
-            vec![rim.to_vec()],
-            triangles(rim).to_vec(),
+            None,
+            report.seed & (1 << 6) != 0 && i == weak,
+            vec![vec![a, b, c, d]],
+            vec![[a, b, c], [a, c, d]],
         );
     }
-    let mut hole = ring(CRUST_RIM);
-    hole.reverse();
+    region(INTERIOR, P, Crust::Continental, None, false, matrix, ground);
+    for (index, (core, ring)) in cores.into_iter().enumerate() {
+        let triangles = triangulate(&vertices, &ring, [])?;
+        region(
+            FaceId(1003 + index as u64),
+            P,
+            Crust::Continental,
+            Some(core),
+            false,
+            vec![ring],
+            triangles,
+        );
+    }
     region(
         APRON,
         P,
         Crust::Oceanic,
         None,
         false,
-        vec![ring(PLATE_RIM), hole],
-        (0..SECTORS)
-            .flat_map(|i| triangles(wedge(CRUST_RIM, PLATE_RIM, i)))
-            .collect(),
+        vec![plate.clone(), rim.into_iter().rev().collect()],
+        apron,
     );
 
     // The two exterior carriers meet along arcs through the far-side point, with
     // both front-bearing contacts on the rim of the main carrier.
     for (id, carrier, start) in [(WEST_OCEAN, W, 3), (EAST_OCEAN, E, 9)] {
-        let half: Vec<_> = (start..=start + SECTORS / 2)
-            .map(|i| PLATE_RIM + i % SECTORS)
+        let half: Vec<_> = (start..=start + plate.len() / 2)
+            .map(|i| plate[i % plate.len()])
             .collect();
-        let rim = half.iter().rev().copied().chain([BACK]).collect();
+        let rim = half.iter().rev().copied().chain([back]).collect();
         region(
             id,
             carrier,
@@ -159,15 +147,19 @@ pub(super) fn generate(report: SeedReport) -> Result<InitialWorld, InvalidStart>
             false,
             vec![rim],
             half.windows(2)
-                .map(|pair| [pair[1], pair[0], BACK])
+                .map(|pair| [pair[1], pair[0], back])
                 .collect(),
         );
     }
 
+    regions.sort_by_key(|r| r.face.id);
+    // Relief-only samples on the inland slope have no geological identity.
+    let boundary_vertices: BTreeSet<_> = edges.keys().flatten().copied().collect();
     let geometry = Subdivision::new(
         DATE,
         RADIUS_M,
-        (INNER..=BACK)
+        boundary_vertices
+            .into_iter()
             .map(|i| Vertex {
                 id: VertexId(i as u64),
                 direction: direction(i),
@@ -186,7 +178,7 @@ pub(super) fn generate(report: SeedReport) -> Result<InitialWorld, InvalidStart>
     )
     .map_err(InvalidStart::Geometry)?;
 
-    let support = VectorTerrain::new(relief_vertices(report, rays), supports, BACK);
+    let support = VectorTerrain::new(vertices, supports, back);
     let materials = regions
         .iter()
         .map(|region| {
@@ -203,11 +195,15 @@ pub(super) fn generate(report: SeedReport) -> Result<InitialWorld, InvalidStart>
         .filter(|region| region.crust == Crust::Continental)
         .map(|region| {
             let face = region.face.id;
+            let mut adjacent = geometry
+                .edge_neighbors(face)
+                .unwrap()
+                .into_iter()
+                .filter(|&id| id != APRON);
             let (across, along) = if face == INTERIOR {
-                (Some(coastal_portion(6)), Some(coastal_portion(0)))
+                (Some(FaceId(1003)), Some(FaceId(1004)))
             } else {
-                let sector = (face.0 - coastal_portion(0).0) as usize;
-                (Some(INTERIOR), Some(coastal_portion(next(sector))))
+                (adjacent.next(), adjacent.next())
             };
             (face, support.marker_group(&region.face, across, along))
         })
@@ -228,7 +224,7 @@ pub(super) fn generate(report: SeedReport) -> Result<InitialWorld, InvalidStart>
         ),
     ];
     let zones = layout.map(|(id, slab, lower_plate, i)| {
-        let edge = edges[&[PLATE_RIM + i, PLATE_RIM + i + 1]];
+        let edge = edges[&[plate[i], plate[i + 1]]];
         let [left, right] = geometry
             .incidence(edge)
             .unwrap()
@@ -272,20 +268,19 @@ pub(super) fn generate(report: SeedReport) -> Result<InitialWorld, InvalidStart>
         lower_plate,
         date: DATE,
     });
-    let anomalies = [
-        (AnomalyId::West, 5 + ((report.seed >> 10) & 3)),
-        (AnomalyId::East, (report.seed >> 12) & 3),
-    ]
-    .map(|(id, sector)| Anomaly {
-        id,
-        footprint: coastal_portion(usize::from(sector)),
+    let anomalies = std::array::from_fn(|i| Anomaly {
+        id: [AnomalyId::West, AnomalyId::East][i],
+        footprint: MARGINS[i],
         date: DATE,
         reference: ThermalReference::CommonInitialReference,
         excess_k: 20.0,
     });
     let water = support.water_map(INITIAL_LEVEL_M);
     Ok(InitialWorld {
-        identity: HistoryIdentity::root(HistoryId(u64::from(report.seed))),
+        profile: super::PROFILE,
+        identity: HistoryIdentity::root(HistoryId(
+            super::CONTINENT_HISTORY_BASE + u64::from(report.seed),
+        )),
         report,
         geometry,
         materials,
@@ -297,44 +292,6 @@ pub(super) fn generate(report: SeedReport) -> Result<InitialWorld, InvalidStart>
         terrain: Terrain::Vector(support),
         observation_face: INTERIOR,
     })
-}
-
-fn contour_rays(report: SeedReport) -> Vec<[f64; 3]> {
-    let mut state = u32::from(report.seed);
-    let mut draw = || {
-        // Fixed-width recurrence; high bits provide a repeatable sample in [0,1).
-        state = state.wrapping_mul(1_664_525).wrapping_add(1_013_904_223);
-        f64::from(state >> 8) / 16_777_216.0
-    };
-    let mut rays = vec![[1.0, 0.0, 0.0]];
-    let axes: Vec<_> = (0..SECTORS)
-        .map(|i| TAU * i as f64 / SECTORS as f64 + (draw() - 0.5) * 0.27)
-        .collect();
-    for (minimum, variation) in [(0.28, 0.15), (0.59, 0.49), (1.85, 0.52)] {
-        for &angle in &axes {
-            let radius = minimum + variation * draw();
-            let (z, y) = angle.sin_cos();
-            rays.push([1.0, radius * y, radius * z]);
-        }
-    }
-    rays.push([-1.0, 0.0, 0.0]);
-    rays
-}
-
-fn relief_vertices(report: SeedReport, rays: Vec<[f64; 3]>) -> Vec<GroundVertex> {
-    rays.into_iter()
-        .enumerate()
-        .map(|(i, ray)| {
-            let height_m = if i < CRUST_RIM {
-                f64::from(report.highland_m)
-            } else if i < PLATE_RIM {
-                -120.0
-            } else {
-                f64::from(report.deep_floor_m)
-            };
-            GroundVertex { ray, height_m }
-        })
-        .collect()
 }
 
 fn direction_from_ray(ray: [f64; 3]) -> Direction {

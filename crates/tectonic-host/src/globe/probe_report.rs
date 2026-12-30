@@ -29,6 +29,7 @@ pub(super) fn shelf(world: &InitialWorld) -> Option<Direction> {
     let geometry = world.geometry();
     let coast = world.materials().iter().filter(|region| {
         region.crust == Crust::Continental
+            && geometry.face(region.face).unwrap().loops.len() == 1
             && geometry
                 .edge_neighbors(region.face)
                 .unwrap()

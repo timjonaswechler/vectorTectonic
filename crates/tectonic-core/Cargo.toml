@@ -8,3 +8,4 @@ publish.workspace = true
 crc32fast = "1"
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["float_roundtrip"] }
+spade = "2.15.1"

@@ -4,8 +4,8 @@ use bevy_egui::egui::{self, Frame, Margin, RichText};
 use tectonic_core::{
     geometry::{FaceId, Feature, Location, PlateId, UncertaintyReason},
     initial_world::{
-        ContactSectors, E, FaceKey, InitialWorld, Knowledge, Origin, P, Reading, Sample, Side,
-        SurfaceWater, UnknownReason, W,
+        ContactSectors, CoreId, E, FaceKey, InitialWorld, Knowledge, Origin, P, Reading, Sample,
+        Side, SurfaceWater, UnknownReason, W,
     },
 };
 
@@ -459,7 +459,15 @@ fn sample_card(ui: &mut egui::Ui, world: &InitialWorld, side: &Sample, label: &s
                 material.crust
             ));
             if let Some(core) = material.core {
-                value(ui, "Stable core", format!("{core:?}"));
+                value(
+                    ui,
+                    "Craton",
+                    match core {
+                        CoreId::West => "West".to_owned(),
+                        CoreId::East => "East".to_owned(),
+                        CoreId::Additional(n) => format!("#{}", u16::from(n) + 2),
+                    },
+                );
             }
             if material.potential_weakness {
                 ui.label(RichText::new("Potential weakness").color(AMBER));

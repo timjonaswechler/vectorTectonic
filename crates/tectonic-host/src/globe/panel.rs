@@ -352,6 +352,16 @@ fn reset_inspector(
 fn legend(ui: &mut egui::Ui, layer: Layer, session: &GlobeSession) {
     ui.horizontal_wrapped(|ui| {
         ui.label(RichText::new(layer.label()).strong());
+        if layer == Layer::Crust {
+            let count = session
+                .world()
+                .materials()
+                .iter()
+                .filter_map(|m| m.core)
+                .collect::<std::collections::BTreeSet<_>>()
+                .len();
+            ui.label(format!("{count} cratons"));
+        }
         ui.separator();
         for &(label, hex) in layer.legend() {
             let fill = Color32::from_rgb((hex >> 16) as u8, (hex >> 8) as u8, hex as u8);

@@ -6,6 +6,7 @@ use serde::{Deserialize, Serialize};
 
 mod calculation;
 mod chart;
+mod continent;
 mod fronts;
 mod persistence;
 mod vector;
@@ -31,9 +32,11 @@ use crate::geometry::{
 };
 use crate::{HistoryId, HistoryIdentity, MaterialId};
 
-pub const PROFILE: &str = "model-c-vector-v1";
+pub const PROFILE: &str = "model-c-vector-v2";
+const LEGACY_PROFILE: &str = "model-c-vector-v1";
 pub const CUBE_PROFILE: &str = "model-c-reference-v1";
-// The vector profile uses the first 65,536 history IDs.
+// The first 65,536 histories belong to the first vector profile.
+const CONTINENT_HISTORY_BASE: u64 = 2 << u16::BITS;
 const CUBE_HISTORY_BASE: u64 = 1 << u16::BITS;
 pub const DATE: Date = Date {
     elapsed_years: 0,
@@ -115,6 +118,7 @@ pub enum Crust {
 pub enum CoreId {
     West,
     East,
+    Additional(u8),
 }
 
 #[derive(Serialize, Deserialize, Clone, Copy, Debug, Eq, PartialEq)]
@@ -255,6 +259,7 @@ pub struct CreationError {
 #[derive(Debug, PartialEq)]
 pub enum InvalidStart {
     SeedOutOfRange,
+    ContinentalOutline,
     Geometry(GeometryError),
     CoverageCounts {
         observed: (usize, usize, usize),
@@ -369,6 +374,7 @@ enum Terrain {
 }
 
 pub struct InitialWorld {
+    profile: &'static str,
     identity: HistoryIdentity,
     report: SeedReport,
     terrain: Terrain,
@@ -435,6 +441,7 @@ impl InitialWorld {
         let anomalies = fronts::anomalies(report);
         let water = WaterMap::new(&heights, INITIAL_LEVEL_M);
         let mut world = Self {
+            profile: CUBE_PROFILE,
             identity: HistoryIdentity::root(HistoryId(CUBE_HISTORY_BASE + u64::from(report.seed))),
             report,
             geometry,
@@ -462,11 +469,7 @@ impl InitialWorld {
     }
 
     pub fn profile(&self) -> &'static str {
-        if self.is_cube_fixture() {
-            CUBE_PROFILE
-        } else {
-            PROFILE
-        }
+        self.profile
     }
 
     fn validated(self) -> Result<Self, CreationError> {
@@ -806,8 +809,22 @@ impl InitialWorld {
                 return Err(InvalidStart::DisconnectedCarrier(carrier));
             }
         }
-        for core in [CoreId::West, CoreId::East] {
+        let mut cores = BTreeSet::from([CoreId::West, CoreId::East]);
+        cores.extend(self.materials.iter().filter_map(|m| m.core));
+        for core in cores {
             let belongs = |material: &Material| material.core == Some(core);
+            if self.profile == PROFILE {
+                let mut pieces = self.materials.iter().filter(|m| belongs(m));
+                let Some(piece) = pieces.next() else {
+                    return Err(InvalidStart::InvalidCore(core));
+                };
+                if pieces.next().is_some()
+                    || self.geometry.edge_neighbors(piece.face).unwrap()
+                        != BTreeSet::from([self.observation_face])
+                {
+                    return Err(InvalidStart::InvalidCore(core));
+                }
+            }
             if !self.connected_faces(belongs)
                 || self
                     .materials
