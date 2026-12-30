@@ -34,6 +34,10 @@ An explicit answer in the project or conversation is sufficient. Move the draft 
 
 ## Hand off or finish
 
+Update [Feature Progress](https://github.com/users/timjonaswechler/projects/3/views/9) when a package changes the evidence for a catalog step. Use the existing feature or validation draft. Keep each child ID in exactly one column. **Open** includes unanswered and conditional steps, **Designed** has a written design, **Prototype** demonstrates part of the behavior, **Implemented** covers the full step, **Validated** also passes its counterexample and regressions, and **Deferred** follows the catalog. Keep D3a as local context.
+
+Summarize the evidence and remaining limits in **Coverage**. This field includes the row in the view. Link the supporting package or check in the draft. Read back the row and compare the IDs with the [catalog](weltenbau/vertiefung/synthese/Katalog.md). Task status and feature coverage are independent. Completing a prototype alone cannot close its parent.
+
 Keep the same private draft current at meaningful changes. Before a pause or thread change, add a dated handoff that another agent can use without the conversation.
 
 - **Scope** — objective, exclusions and completion check.
