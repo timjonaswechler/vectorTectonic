@@ -101,6 +101,7 @@ pub(super) fn refine(
 
 #[cfg(test)]
 mod tests {
+    mod moving;
     use super::*;
     use crate::geometry::Direction;
     use crate::initial_world::{
@@ -227,3 +228,5 @@ mod tests {
         assert!(gain > 0);
     }
 }
+
+mod local;
