@@ -4,7 +4,7 @@
 
 ## Starting-world contract
 
-[E-011](DECISIONS.md#e-011) leaves the outer ocean partially known. This is the target for a revised generator. The [runnable profile](#the-seeded-vector-profile) still assigns a plate everywhere.
+The [runnable profile](#the-seeded-vector-profile) implements [E-011](DECISIONS.md#e-011). Material covers the globe. Plate membership in the inherited ocean remains unresolved beyond the recorded local contacts.
 
 ### What the sources establish
 
@@ -40,15 +40,19 @@ Spade triangulates the supplied contours with constraints for relief interpolati
 
 **Checks** · The same 257 seeds contained two to five inland cores, with 36 to 52 crust edges and three portions adjoining the ocean. None of the cores touched oceanic crust. Continental crust covered 5.6414–11.3518% of the sphere in this sample. On seed 2056 the [transect test](crates/tectonic-core/tests/vector_world.rs) starts at +X and heads along a great circle at 54° in the YZ plane. Four probes encounter dry continent, ocean, dry continent and ocean in that order. A radial outline cannot reproduce the second land crossing.
 
-**Identity** · New worlds use `model-c-vector-v2` and root history IDs starting at 131072. The snapshot schema remains version 2. Loading `model-c-vector-v1` restores its original polygons, plate assignments and history without regenerating the continent. A craton enclosed by a single material has one adjacent marker group. The second neighbor field is explicitly null in that case.
+**Identity** · New worlds use `model-c-vector-v3` and root history IDs starting at 196608. The snapshot schema remains version 2. Loading `model-c-vector-v1` or `model-c-vector-v2` restores the original polygons, explicit P/W/E assignments and history without regenerating the continent. A craton enclosed by a single material has one adjacent marker group. The second neighbor field is explicitly null in that case.
 
 The ground field interpolates linearly over support triangles before projection onto the sphere. The 0 m water contour is the clip of that field at sea level, inside the continental edge. The shelf falls to −120 m at the crust boundary. A +120 m comparison raises the water surface over the same ground, crust and carriers. Core water connectivity checks strict wet and dry pieces across intervals of positive length. The desktop view uses the original S0 water level.
 
-The two inherited subduction zones occupy the closed angular fractions [0.21, 0.73] of their respective shared carrier arcs. Both endpoints lie inside a single stored arc. Their oriented material banks and attached slabs are recorded at t₀. Regional +20 K excess, reference markers, potential weakness, unknown formation ages and baseline stress assumptions are carried in the same core inventory. The empty event list represents the paused starting date.
+**Ocean and fronts** · The apron and the exterior each have an inherited material record. Both carry an explicit unresolved assignment because the old ocean boundaries were omitted. The apron rim still separates the two materials. The far-side point at −X supports relief only. In **Plates**, the fill on P shows where membership is known. The change to unresolved fill supplies no evidence for a plate edge. `PlateMembership::same_plate` returns no answer if either side is unresolved.
 
-The checks use stored region witnesses, arc fractions and height-support rays chosen independently of display triangles. The angular comparison band is `2e-12` rad. The declared position, height and area bounds are 0.0005 m, 0.000001 m and 10 m². Tests probe 1e-9 rad beyond the front endpoints, compare wet and dry sides at two levels, and split and rejoin one convex coastal portion for seeds 0 and 64. The new interior calculation edge changes the cell result while the material, marker, date, events, ground, water and original shared boundaries give the same readings. The cut API supports convex, single-loop regions with minor-arc sides.
+The two inherited subduction zones still occupy the closed angular fractions [0.21, 0.73] of two apron rim arcs. On each marked stretch the local upper side belongs to P. The lower bank is identified by its zone and carries its own slab attachment. Both contacts can reference the same seafloor material without establishing any relation between global lower plates. A read just past either tip returns both material portions and no contact. **Plates** and **Subduction** draw only those two stretches. No motion is specified.
 
-The profile retains the two exterior ocean plates pending the separate [E-011](DECISIONS.md#e-011) change. It represents one mainland at t₀. Later dates, deformation and cross-platform numerical replay remain outside these checks.
+**Initial fields** · Regional +20 K excess, reference markers, potential weakness, unknown formation ages and baseline stress assumptions are carried in the same core inventory. The empty event list represents the paused starting date.
+
+The checks use stored region witnesses, arc fractions and height-support rays chosen independently of display triangles. The angular comparison band is `2e-12` rad. The declared position, height and area bounds are 0.0005 m, 0.000001 m and 10 m². Tests probe 1e-9 rad beyond the front endpoints, compare wet and dry sides at two levels, and split and rejoin one convex coastal portion for seeds 0, 64 and 2056. The new interior calculation edge changes the cell result while the material, marker, date, events, ground, water and original shared boundaries give the same readings. The cut API supports convex, single-loop regions with minor-arc sides.
+
+The [audit](crates/tectonic-core/examples/start_audit.rs) reports one known plate, two unresolved oceanic material portions and two active fronts for each of the 257 seeds. The continental area percentages and normalized edge lengths match the previous profile at the reported precision. The [reload checks](crates/tectonic-core/tests/vector_world.rs) include the −X ocean probe and original schema-2 saves from both previous profiles. Later dates, deformation and cross-platform numerical replay remain outside these checks.
 
 ## Projected-cube fixture
 

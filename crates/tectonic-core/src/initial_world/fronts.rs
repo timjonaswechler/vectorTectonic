@@ -1,6 +1,6 @@
 use crate::MaterialId;
 use crate::geometry::{
-    Date, Direction, EdgeUse, FaceId, Location, PlateId, Subdivision, TOLERANCE,
+    Date, Direction, EdgeUse, FaceId, Location, PlateId, PlateMembership, Subdivision, TOLERANCE,
 };
 
 use serde::{Deserialize, Serialize};
@@ -20,11 +20,35 @@ pub enum SlabId {
     East,
 }
 
+/// A local lower bank is scoped to its front. Two such references say
+/// nothing about whether the same global plate sinks at both fronts.
+/// Older profiles record a global plate number instead.
+#[derive(Serialize, Deserialize, Clone, Copy, Debug, Eq, PartialEq)]
+#[serde(deny_unknown_fields)]
+pub enum LowerBank {
+    Local {
+        zone: ZoneId,
+    },
+    #[serde(untagged)]
+    Global(PlateId),
+}
+
+impl LowerBank {
+    pub fn membership(self) -> PlateMembership {
+        match self {
+            Self::Global(id) => PlateMembership::Known(id),
+            Self::Local { .. } => super::UNRESOLVED_OCEAN,
+        }
+    }
+}
+
 #[derive(Serialize, Deserialize, Clone, Copy, Debug, Eq, PartialEq)]
 #[serde(deny_unknown_fields)]
 pub struct Slab {
     pub id: SlabId,
-    pub lower_plate: PlateId,
+    // Keep the schema-2 key so numeric legacy records round-trip unchanged.
+    #[serde(rename = "lower_plate")]
+    pub lower_bank: LowerBank,
     pub date: Date,
 }
 
@@ -150,10 +174,35 @@ pub struct Zone {
     pub id: ZoneId,
     pub date: Date,
     pub upper_plate: PlateId,
-    pub lower_plate: PlateId,
+    // Keep the schema-2 key so numeric legacy records round-trip unchanged.
+    #[serde(rename = "lower_plate")]
+    pub lower_bank: LowerBank,
     pub segments: Vec<FrontSegment>,
     #[serde(deserialize_with = "crate::snapshot::present_option")]
     pub slab: Option<SlabId>,
+}
+
+/// Local evidence at a marked point. This does not assign either whole
+/// material portion to a plate.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct FrontContact {
+    pub zone: ZoneId,
+    pub segment: FrontSegment,
+    pub upper_plate: PlateId,
+    pub lower_bank: LowerBank,
+    pub slab: SlabId,
+}
+
+impl Zone {
+    pub(super) fn contact(&self, segment: FrontSegment) -> FrontContact {
+        FrontContact {
+            zone: self.id,
+            segment,
+            upper_plate: self.upper_plate,
+            lower_bank: self.lower_bank,
+            slab: self.slab.expect("validated starting slab"),
+        }
+    }
 }
 
 #[derive(Serialize, Deserialize, Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd)]
@@ -218,7 +267,7 @@ pub(super) fn fronts(
         id,
         date: DATE,
         upper_plate: P,
-        lower_plate,
+        lower_bank: LowerBank::Global(lower_plate),
         segments: (0..3)
             .map(|i| {
                 let z = start_z + i as i8;
@@ -255,7 +304,7 @@ pub(super) fn fronts(
     });
     let slabs = layout.map(|(_, id, lower_plate, _, _, _)| Slab {
         id,
-        lower_plate,
+        lower_bank: LowerBank::Global(lower_plate),
         date: DATE,
     });
     (zones, slabs)
@@ -271,7 +320,7 @@ impl super::InitialWorld {
                 .collect();
             let attached = self.slabs.iter().any(|slab| {
                 Some(slab.id) == zone.slab
-                    && slab.lower_plate == zone.lower_plate
+                    && slab.lower_bank == zone.lower_bank
                     && slab.date == DATE
             });
             if !attached {
@@ -298,6 +347,18 @@ impl super::InitialWorld {
                     .map(|use_| self.geometry.face(use_.face).unwrap().material);
                 let upper = self.material_by_id(segment.upper()).ok_or_else(invalid)?;
                 let lower = self.material_by_id(segment.lower()).ok_or_else(invalid)?;
+                let valid_banks = match zone.lower_bank {
+                    LowerBank::Global(_) => {
+                        upper.carrier == PlateMembership::Known(zone.upper_plate)
+                    }
+                    LowerBank::Local { zone: owner } => {
+                        owner == zone.id
+                            && zone.upper_plate == P
+                            && upper.face == super::vector::APRON
+                            && lower.face == super::vector::EXTERIOR
+                            && upper.carrier == super::UNRESOLVED_OCEAN
+                    }
+                };
                 if (left, right) != (segment.left, segment.right)
                     || !segment.traversal.forward
                     || !(0.0..segment.interval[1]).contains(&segment.interval[0])
@@ -305,8 +366,8 @@ impl super::InitialWorld {
                     || last_end.is_some_and(|(last, fraction)| {
                         last != edge.start || fraction != 1.0 || segment.interval[0] != 0.0
                     })
-                    || upper.carrier != zone.upper_plate
-                    || lower.carrier != zone.lower_plate
+                    || !valid_banks
+                    || lower.carrier != zone.lower_bank.membership()
                     || lower.crust != Crust::Oceanic
                 {
                     return Err(invalid());

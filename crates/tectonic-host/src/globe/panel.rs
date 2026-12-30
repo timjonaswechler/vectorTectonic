@@ -363,7 +363,7 @@ fn legend(ui: &mut egui::Ui, layer: Layer, session: &GlobeSession) {
             ui.label(format!("{count} cratons"));
         }
         ui.separator();
-        for &(label, hex) in layer.legend() {
+        for &(label, hex) in layer.legend(session.world()) {
             let fill = Color32::from_rgb((hex >> 16) as u8, (hex >> 8) as u8, hex as u8);
             let (square, _) = ui.allocate_exact_size(egui::vec2(11.0, 11.0), egui::Sense::hover());
             ui.painter().rect_filled(square, 3.0, fill);

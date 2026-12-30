@@ -2,8 +2,8 @@ use std::collections::BTreeSet;
 
 use bevy::{asset::RenderAssetUsages, mesh::PrimitiveTopology, prelude::*};
 use tectonic_core::{
-    geometry::FaceId,
-    initial_world::{CoreId, Crust, E, INITIAL_LEVEL_M, InitialWorld, Material, W},
+    geometry::{FaceId, PlateMembership},
+    initial_world::{CoreId, Crust, E, INITIAL_LEVEL_M, InitialWorld, LowerBank, Material, W},
 };
 
 use super::orbit::scene_point;
@@ -40,7 +40,8 @@ impl Layer {
         }
     }
 
-    pub fn legend(self) -> &'static [(&'static str, u32)] {
+    pub fn legend(self, world: &InitialWorld) -> &'static [(&'static str, u32)] {
+        let local = matches!(world.zones()[0].lower_bank, LowerBank::Local { .. });
         match self {
             Self::Crust => &[
                 ("Oceanic", OCEANIC),
@@ -50,6 +51,11 @@ impl Layer {
                 ("East core", EAST_CORE),
                 ("Other cratons", OTHER_CORE),
                 ("Potential weakness", WEAKNESS),
+            ],
+            Self::Plates if local => &[
+                ("P · known extent", PLATE_P),
+                ("Plate unresolved", UNRESOLVED),
+                ("Local contact", PLATE_EDGE),
             ],
             Self::Plates => &[
                 ("P · main", PLATE_P),
@@ -67,6 +73,7 @@ impl Layer {
                 ("Dry land", LAND),
                 ("Shore", COAST),
             ],
+            Self::Subduction if local => &[("Active front · teeth on upper side", FRONT)],
             Self::Subduction => &[
                 ("Different carriers", PLATE_EDGE),
                 ("Active front · teeth on upper side", FRONT),
@@ -90,9 +97,10 @@ impl Layer {
                 }
             }),
             Self::Plates => rgb(match material.carrier {
-                W => PLATE_W,
-                E => PLATE_E,
-                _ => PLATE_P,
+                PlateMembership::Known(W) => PLATE_W,
+                PlateMembership::Known(E) => PLATE_E,
+                PlateMembership::Known(_) => PLATE_P,
+                PlateMembership::Unresolved(_) => UNRESOLVED,
             }),
             Self::Elevation if point.height < 0.0 => rgb(DATUM).lerp(
                 rgb(DEEP),
@@ -139,6 +147,7 @@ const OTHER_CORE: u32 = 0xc3bb84;
 const WEST_CORE: u32 = 0xf0c685;
 const EAST_CORE: u32 = 0xd88760;
 const WEAKNESS: u32 = 0xb990c4;
+const UNRESOLVED: u32 = 0x344452;
 const PLATE_P: u32 = 0x588f8a;
 const PLATE_W: u32 = 0x4f699a;
 const PLATE_E: u32 = 0xa26778;
@@ -254,8 +263,12 @@ pub(super) fn build_meshes(
         let endpoints =
             [edge.start, edge.end].map(|id| scene_point(geometry.vertex(id).unwrap().direction));
         let [left, right] = geometry.incidence(edge_id).unwrap();
-        let plate_contact =
-            geometry.face(left.face).unwrap().carrier != geometry.face(right.face).unwrap().carrier;
+        let plate_contact = geometry
+            .face(left.face)
+            .unwrap()
+            .carrier
+            .same_plate(geometry.face(right.face).unwrap().carrier)
+            == Some(false);
         if plate_contact && matches!(layer, Layer::Plates | Layer::Subduction) {
             lines.arc(endpoints[0], endpoints[1], 0.0040, PLATE_EDGE, 1.001);
         } else if layer == Layer::Crust
@@ -267,8 +280,15 @@ pub(super) fn build_meshes(
         }
     }
 
-    if layer == Layer::Subduction {
-        for segment in world.zones().iter().flat_map(|zone| &zone.segments) {
+    if matches!(layer, Layer::Plates | Layer::Subduction) {
+        for segment in world
+            .zones()
+            .iter()
+            .filter(|zone| {
+                layer == Layer::Subduction || matches!(zone.lower_bank, LowerBank::Local { .. })
+            })
+            .flat_map(|zone| &zone.segments)
+        {
             let edge_id = segment.traversal.edge;
             if !edges.contains(&edge_id) {
                 continue;
@@ -280,6 +300,10 @@ pub(super) fn build_meshes(
             let Some(tangent) = chord.try_normalize() else {
                 continue;
             };
+            if layer == Layer::Plates {
+                lines.arc(a, b, 0.0040, PLATE_EDGE, 1.001);
+                continue;
+            }
             lines.arc(a, b, 0.0065, FRONT, 1.002);
             const TOOTH_HALF_LENGTH: f32 = 0.013;
             if chord.length() < 2.0 * TOOTH_HALF_LENGTH {

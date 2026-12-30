@@ -28,6 +28,34 @@ pub struct FaceId(pub u64);
 #[derive(Serialize, Deserialize, Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd)]
 pub struct PlateId(pub u64);
 
+/// Equality compares the stored evidence. Use same_plate for a geological comparison.
+/// Numeric assignments retain their representation in earlier snapshots.
+#[derive(Serialize, Deserialize, Clone, Copy, Debug, Eq, PartialEq)]
+pub enum PlateMembership {
+    Unresolved(PlateGap),
+    #[serde(untagged)]
+    Known(PlateId),
+}
+
+#[derive(Serialize, Deserialize, Clone, Copy, Debug, Eq, PartialEq)]
+pub enum PlateGap {
+    InheritedOceanBoundariesUnrecorded,
+}
+
+impl PlateMembership {
+    pub fn known(self) -> Option<PlateId> {
+        match self {
+            Self::Known(id) => Some(id),
+            Self::Unresolved(_) => None,
+        }
+    }
+
+    /// Neither a shared plate nor a boundary follows from missing assignments.
+    pub fn same_plate(self, other: Self) -> Option<bool> {
+        Some(self.known()? == other.known()?)
+    }
+}
+
 #[derive(Serialize, Deserialize, Clone, Copy, Debug, Eq, PartialEq)]
 #[serde(deny_unknown_fields)]
 pub struct Date {
@@ -73,7 +101,7 @@ impl EdgeUse {
 pub struct Face {
     pub id: FaceId,
     pub material: MaterialId,
-    pub carrier: PlateId,
+    pub carrier: PlateMembership,
     /// A direction in the open face. On a sphere this fixes which side of a loop is used.
     pub witness: Direction,
     /// Each cycle keeps the face on its left, including cycles around holes.

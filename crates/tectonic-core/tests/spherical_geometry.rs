@@ -4,7 +4,7 @@ use std::f64::consts::{FRAC_PI_2, PI};
 use tectonic_core::MaterialId;
 use tectonic_core::geometry::{
     CoverageSide, Date, Direction, Edge, EdgeId, EdgeUse, Face, FaceId, Feature, GeometryError,
-    Location, PlateId, Subdivision, UncertaintyReason, Vertex, VertexId,
+    Location, PlateId, PlateMembership, Subdivision, UncertaintyReason, Vertex, VertexId,
 };
 
 const STRIP_RADIUS: f64 = 6_371_000.0;
@@ -19,7 +19,7 @@ const M: FaceId = FaceId(1);
 const R: FaceId = FaceId(2);
 const N: FaceId = FaceId(3);
 const J: VertexId = VertexId(5);
-const P: PlateId = PlateId(0);
+const P: PlateMembership = PlateMembership::Known(PlateId(0));
 
 type Point = [i32; 3];
 

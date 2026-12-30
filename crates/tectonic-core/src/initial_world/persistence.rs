@@ -10,8 +10,9 @@ use crate::{
 
 use super::{
     AREA_BOUND_M2, Anomaly, Crust, DATE, Direction, E, EventId, FaceId, HEIGHT_BOUND_M,
-    INITIAL_LEVEL_M, InitialWorld, MarkerGroup, Material, P, POSITION_BOUND_M, PROFILE, RADIUS_M,
-    SeedReport, Slab, SlabId, Terrain, UpperSide, W, Zone, ZoneId, chart, vector::ReliefRecords,
+    INITIAL_LEVEL_M, InitialWorld, LowerBank, MarkerGroup, Material, P, POSITION_BOUND_M, PROFILE,
+    RADIUS_M, SeedReport, Slab, SlabId, Terrain, UpperSide, W, Zone, ZoneId, chart,
+    vector::ReliefRecords,
 };
 
 const FRAME: &str = "planet-fixed; +X origin; +Y east; +Z north";
@@ -67,14 +68,13 @@ impl InitialWorld {
 
     /// Restore one complete S0 without invoking the generator.
     pub fn resume(bytes: &[u8]) -> Result<Self, SnapshotError> {
-        match snapshot::decode::<Records>(PROFILE, bytes) {
-            Ok(records) => records.restore(PROFILE),
-            Err(SnapshotError::IncompatibleModel) => {
-                snapshot::decode::<Records>(super::LEGACY_PROFILE, bytes)?
-                    .restore(super::LEGACY_PROFILE)
+        for profile in [PROFILE, super::CONTINENT_PROFILE, super::LEGACY_PROFILE] {
+            match snapshot::decode::<Records>(profile, bytes) {
+                Err(SnapshotError::IncompatibleModel) => continue,
+                result => return result?.restore(profile),
             }
-            Err(e) => Err(e),
         }
+        Err(SnapshotError::IncompatibleModel)
     }
 }
 
@@ -86,10 +86,11 @@ impl Records {
         }
         // The envelope model label is outside the payload checksum. Keep
         // old plate assignments and geometry in their original namespace.
-        let base = if profile == PROFILE {
-            super::CONTINENT_HISTORY_BASE
-        } else {
-            0
+        let base = match profile {
+            PROFILE => super::INHERITED_HISTORY_BASE,
+            super::CONTINENT_PROFILE => super::CONTINENT_HISTORY_BASE,
+            super::LEGACY_PROFILE => 0,
+            _ => return Err(SnapshotError::IncompatibleModel),
         };
         if !(base..=base + u64::from(u16::MAX)).contains(&self.identity.history.0) {
             return Err(SnapshotError::IncompatibleModel);
@@ -110,7 +111,6 @@ impl Records {
         materials.sort_by_key(|material| material.face);
         for material in &materials {
             if geometry.face(material.face).is_none()
-                || !matches!(material.carrier, P | W | E)
                 || material.chart.is_some()
                 || material.predecessor.is_some()
                 || material.surface_exit.is_some()
@@ -206,16 +206,28 @@ impl InitialWorld {
         let invalid = SnapshotError::InvalidRecord;
         let [west, east] = &self.zones;
         if (west.id, east.id) != (ZoneId::West, ZoneId::East)
-            || self.slabs.map(|slab| (slab.id, slab.lower_plate))
-                != [(SlabId::West, W), (SlabId::East, E)]
+            || self.slabs.map(|slab| slab.id) != [SlabId::West, SlabId::East]
             || self.anomalies[0].id == self.anomalies[1].id
+            || west.segments.iter().any(|a| {
+                east.segments.iter().any(|b| {
+                    a.traversal == b.traversal
+                        && a.interval[0] <= b.interval[1]
+                        && b.interval[0] <= a.interval[1]
+                })
+            })
         {
             return Err(invalid("zone, slab or anomaly inventory"));
         }
-        for (zone, lower) in [west, east].into_iter().zip([W, E]) {
+        for (zone, lower, slab) in [(west, W, SlabId::West), (east, E, SlabId::East)] {
+            let bank = if self.profile == PROFILE {
+                LowerBank::Local { zone: zone.id }
+            } else {
+                LowerBank::Global(lower)
+            };
             if zone.date != DATE
                 || zone.upper_plate != P
-                || zone.lower_plate != lower
+                || zone.lower_bank != bank
+                || zone.slab != Some(slab)
                 || zone.segments.is_empty()
             {
                 return Err(invalid("dated front inventory"));
@@ -251,11 +263,90 @@ mod tests {
     fn changing_the_header_cannot_turn_a_new_continent_into_a_legacy_world() {
         let bytes = InitialWorld::create(0).unwrap().snapshot().unwrap();
         let original = String::from_utf8(bytes).unwrap();
-        let renamed = original.replacen(PROFILE, super::super::LEGACY_PROFILE, 1);
-        assert!(matches!(
-            InitialWorld::resume(renamed.as_bytes()),
-            Err(SnapshotError::IncompatibleModel)
-        ));
+        for profile in [
+            super::super::LEGACY_PROFILE,
+            super::super::CONTINENT_PROFILE,
+        ] {
+            let renamed = original.replacen(PROFILE, profile, 1);
+            assert!(matches!(
+                InitialWorld::resume(renamed.as_bytes()),
+                Err(SnapshotError::IncompatibleModel)
+            ));
+        }
+    }
+
+    #[test]
+    fn only_explicit_unknowns_and_attached_local_banks_are_valid_in_the_inherited_ocean() {
+        use crate::geometry::PlateMembership;
+        let bytes = InitialWorld::create(2056).unwrap().snapshot().unwrap();
+        let original = || snapshot::decode::<Records>(PROFILE, &bytes).unwrap();
+        let rejected = |r: Records| {
+            assert!(InitialWorld::resume(&snapshot::encode(PROFILE, &r).unwrap()).is_err());
+        };
+
+        // Corrupt both copies consistently. Checking agreement alone would accept them.
+        for (crust, wrong) in [
+            (Crust::Oceanic, PlateMembership::Known(W)),
+            (Crust::Oceanic, PlateMembership::Known(P)),
+            (Crust::Continental, super::super::UNRESOLVED_OCEAN),
+        ] {
+            let mut r = original();
+            let m = r.materials.iter_mut().find(|m| m.crust == crust).unwrap();
+            m.carrier = wrong;
+            r.surface
+                .faces
+                .iter_mut()
+                .find(|f| f.id == m.face)
+                .unwrap()
+                .carrier = wrong;
+            rejected(r);
+        }
+        let mut r = original();
+        r.slabs[0].lower_bank = r.slabs[1].lower_bank;
+        rejected(r);
+        let mut r = original();
+        r.zones[1].segments = r.zones[0].segments.clone();
+        rejected(r);
+        let mut r = original();
+        r.zones[0].lower_bank = LowerBank::Global(W);
+        r.slabs[0].lower_bank = LowerBank::Global(W);
+        rejected(r);
+
+        for (list, key) in [
+            ("/materials", "carrier"),
+            ("/surface/faces", "carrier"),
+            ("/zones", "lower_plate"),
+            ("/slabs", "lower_plate"),
+        ] {
+            let mut edited = serde_json::to_value(original()).unwrap();
+            let record = edited
+                .pointer_mut(list)
+                .unwrap()
+                .as_array_mut()
+                .unwrap()
+                .last_mut()
+                .unwrap();
+            assert!(record.as_object_mut().unwrap().remove(key).is_some());
+            assert!(matches!(
+                InitialWorld::resume(&snapshot::encode(PROFILE, &edited).unwrap()),
+                Err(SnapshotError::Records(_))
+            ));
+        }
+        let mut r = original();
+        let ocean = r
+            .materials
+            .iter_mut()
+            .find(|m| m.crust == Crust::Oceanic)
+            .unwrap();
+        ocean.formation_year = Knowledge::Known(-100);
+        let restored = InitialWorld::resume(&snapshot::encode(PROFILE, &r).unwrap()).unwrap();
+        let ocean = restored
+            .materials()
+            .iter()
+            .find(|m| m.crust == Crust::Oceanic)
+            .unwrap();
+        assert_eq!(ocean.formation_year, Knowledge::Known(-100));
+        assert_eq!(ocean.carrier, super::super::UNRESOLVED_OCEAN);
     }
 
     #[test]
@@ -308,7 +399,7 @@ mod tests {
             assert_eq!(m.reading.identity, identity);
             assert_eq!(m.marker.id, root.tracked_marker());
             assert_eq!(q.sectors[0].material.id, root.tracked_marker().portion);
-            assert_eq!(q.sectors[0].material.carrier, P);
+            assert_eq!(q.sectors[0].material.carrier.known(), Some(P));
         }
 
         let mut incomplete = serde_json::to_value(branch).unwrap();
@@ -465,7 +556,7 @@ mod tests {
                 assert_eq!(
                     read.fronts,
                     if marked {
-                        vec![(ZoneId::West, front)]
+                        vec![reopened.zones()[0].contact(front)]
                     } else {
                         vec![]
                     }

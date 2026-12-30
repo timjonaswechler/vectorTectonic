@@ -9,7 +9,7 @@ use crate::MaterialId;
 use crate::initial_world::MarkerId;
 
 use super::{
-    Date, Direction, EdgeId, EdgeUse, FaceId, GeometryError, Location, PlateId, QueryError,
+    Date, Direction, EdgeId, EdgeUse, FaceId, GeometryError, Location, PlateMembership, QueryError,
     Subdivision,
 };
 use topology::Topology;
@@ -60,7 +60,7 @@ pub struct EdgeInterval {
 pub struct Cell {
     pub id: CellId,
     pub material: MaterialId,
-    pub carrier: PlateId,
+    pub carrier: PlateMembership,
     pub area_m2: f64,
 }
 

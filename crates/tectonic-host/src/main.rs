@@ -90,7 +90,11 @@ fn run_headless(world: &InitialWorld) {
             "{name}: region {}, material {}, plate {}, {:?} ground {:.1} m",
             sample.material.face.0,
             sample.material.id.0,
-            sample.material.carrier.0,
+            sample
+                .material
+                .carrier
+                .known()
+                .map_or_else(|| "unresolved".into(), |id| id.0.to_string()),
             sample.material.crust,
             sample.ground_m
         );

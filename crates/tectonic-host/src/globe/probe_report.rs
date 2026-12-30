@@ -5,9 +5,14 @@ use tectonic_core::{
 
 use super::session::{FRONT_PROBES, Witness};
 
+pub(super) fn remote_ocean() -> Direction {
+    Direction::from_xyz([-1.0, 0.0, 0.0]).unwrap()
+}
+
 pub(super) fn probes(world: &InitialWorld) -> Vec<(String, Direction)> {
     let mut points = vec![
         ("q₀".into(), Witness::Interior.direction(world)),
+        ("Remote ocean".into(), remote_ocean()),
         ("Shared edge".into(), Witness::Edge.direction(world)),
         ("Junction".into(), Witness::Vertex.direction(world)),
     ];

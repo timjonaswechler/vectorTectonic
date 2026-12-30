@@ -17,7 +17,7 @@ pub(super) struct Continent {
     pub margins: [[usize; 4]; 2],
     pub ground: Triangles,
     pub apron: Triangles,
-    pub plate: Ring,
+    pub apron_rim: Ring,
 }
 
 struct Draw(u32);
@@ -180,7 +180,7 @@ impl Continent {
         for (_, core) in &cores {
             matrix.push(core.iter().rev().copied().collect());
         }
-        let plate: Ring = (0..12)
+        let apron_rim: Ring = (0..12)
             .map(|i| {
                 let a = TAU * i as f64 / 12. + draw.between(-0.11, 0.11) - turn;
                 let r = draw.between(1.85, 2.37);
@@ -220,7 +220,7 @@ impl Continent {
                 ground.extend(pair);
             }
         }
-        let apron = triangulate(&vertices, &plate, [&rim])?;
+        let apron = triangulate(&vertices, &apron_rim, [&rim])?;
         Ok(Self {
             vertices,
             cores,
@@ -229,7 +229,7 @@ impl Continent {
             margins,
             ground,
             apron,
-            plate,
+            apron_rim,
         })
     }
 }

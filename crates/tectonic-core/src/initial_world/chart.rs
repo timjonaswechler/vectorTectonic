@@ -198,7 +198,7 @@ impl Chart {
                 Face {
                     id: key.face_id().expect("chart enumerates valid faces"),
                     material: key.material_id().expect("chart enumerates valid faces"),
-                    carrier: key.carrier(),
+                    carrier: super::PlateMembership::Known(key.carrier()),
                     witness: key.direction(turns, [0.5, 0.5]),
                     loops: vec![cycle],
                 }

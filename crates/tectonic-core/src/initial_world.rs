@@ -21,21 +21,24 @@ pub use water::{
 };
 
 pub use fronts::{
-    Anomaly, AnomalyId, FrontSegment, Slab, SlabId, ThermalReference, UpperSide, Zone, ZoneId,
+    Anomaly, AnomalyId, FrontContact, FrontSegment, LowerBank, Slab, SlabId, ThermalReference,
+    UpperSide, Zone, ZoneId,
 };
 
 use std::collections::{BTreeMap, BTreeSet};
 
 use crate::geometry::{
-    Date, Direction, EdgeId, EdgeUse, FaceId, GeometryError, Location, PlateId, QueryError,
-    Subdivision, VertexId,
+    Date, Direction, EdgeId, EdgeUse, FaceId, GeometryError, Location, PlateGap, PlateId,
+    PlateMembership, QueryError, Subdivision, VertexId,
 };
 use crate::{HistoryId, HistoryIdentity, MaterialId};
 
-pub const PROFILE: &str = "model-c-vector-v2";
+pub const PROFILE: &str = "model-c-vector-v3";
+const CONTINENT_PROFILE: &str = "model-c-vector-v2";
 const LEGACY_PROFILE: &str = "model-c-vector-v1";
 pub const CUBE_PROFILE: &str = "model-c-reference-v1";
 // The first 65,536 histories belong to the first vector profile.
+const INHERITED_HISTORY_BASE: u64 = 3 << u16::BITS;
 const CONTINENT_HISTORY_BASE: u64 = 2 << u16::BITS;
 const CUBE_HISTORY_BASE: u64 = 1 << u16::BITS;
 pub const DATE: Date = Date {
@@ -46,6 +49,8 @@ pub const RADIUS_M: f64 = 6_000_000.0;
 pub const POSITION_BOUND_M: f64 = 0.0005;
 pub const HEIGHT_BOUND_M: f64 = 0.000001;
 pub const AREA_BOUND_M2: f64 = 10.0;
+const UNRESOLVED_OCEAN: PlateMembership =
+    PlateMembership::Unresolved(PlateGap::InheritedOceanBoundariesUnrecorded);
 pub const P: PlateId = PlateId(0);
 pub const W: PlateId = PlateId(1);
 pub const E: PlateId = PlateId(2);
@@ -146,7 +151,7 @@ pub struct Material {
     pub face: FaceId,
     #[serde(deserialize_with = "crate::snapshot::present_option")]
     pub chart: Option<FaceKey>,
-    pub carrier: PlateId,
+    pub carrier: PlateMembership,
     pub crust: Crust,
     #[serde(deserialize_with = "crate::snapshot::present_option")]
     pub core: Option<CoreId>,
@@ -324,7 +329,7 @@ pub struct Reading {
     /// One interior, left and right of the stored edge, or a cyclic vertex fan.
     /// An uncertain pick has no certified sectors.
     pub sectors: Vec<Sample>,
-    pub fronts: Vec<(ZoneId, FrontSegment)>,
+    pub fronts: Vec<FrontContact>,
 }
 
 impl Reading {
@@ -660,7 +665,7 @@ impl InitialWorld {
                         _ => false,
                     };
                     (touches && segment.contains(&self.geometry, direction))
-                        .then_some((zone.id, segment))
+                        .then(|| zone.contact(segment))
                 })
             })
             .collect();
@@ -780,9 +785,16 @@ impl InitialWorld {
                     formation_year,
                 });
             }
-            let valid = self.geometry.face(material.face).is_some_and(|face| {
-                material.id == face.material && material.carrier == face.carrier
-            }) && ids.insert(material.id.0)
+            let valid_carrier = match (self.profile, material.crust) {
+                (PROFILE, Crust::Continental) => material.carrier == PlateMembership::Known(P),
+                (PROFILE, Crust::Oceanic) => material.carrier == UNRESOLVED_OCEAN,
+                _ => matches!(material.carrier, PlateMembership::Known(P | W | E)),
+            };
+            let valid = valid_carrier
+                && self.geometry.face(material.face).is_some_and(|face| {
+                    material.id == face.material && material.carrier == face.carrier
+                })
+                && ids.insert(material.id.0)
                 && material.area_m2.is_finite()
                 && material.area_m2 > 0.0
                 && self
@@ -804,8 +816,14 @@ impl InitialWorld {
                 expected_m2,
             });
         }
-        for carrier in [P, W, E] {
-            if !self.connected_faces(|material| material.carrier == carrier) {
+        let required: &[PlateId] = if self.profile == PROFILE {
+            &[P]
+        } else {
+            &[P, W, E]
+        };
+        for &carrier in required {
+            if !self.connected_faces(|material| material.carrier == PlateMembership::Known(carrier))
+            {
                 return Err(InvalidStart::DisconnectedCarrier(carrier));
             }
         }
@@ -813,7 +831,7 @@ impl InitialWorld {
         cores.extend(self.materials.iter().filter_map(|m| m.core));
         for core in cores {
             let belongs = |material: &Material| material.core == Some(core);
-            if self.profile == PROFILE {
+            if matches!(self.profile, PROFILE | CONTINENT_PROFILE) {
                 let mut pieces = self.materials.iter().filter(|m| belongs(m));
                 let Some(piece) = pieces.next() else {
                     return Err(InvalidStart::InvalidCore(core));
@@ -830,13 +848,18 @@ impl InitialWorld {
                     .materials
                     .iter()
                     .filter(|material| belongs(material))
-                    .any(|material| material.crust != Crust::Continental || material.carrier != P)
+                    .any(|material| {
+                        material.crust != Crust::Continental
+                            || material.carrier != PlateMembership::Known(P)
+                    })
             {
                 return Err(InvalidStart::InvalidCore(core));
             }
         }
         let is_intervening = |material: &Material| {
-            material.core.is_none() && material.carrier == P && material.crust == Crust::Continental
+            material.core.is_none()
+                && material.carrier == PlateMembership::Known(P)
+                && material.crust == Crust::Continental
         };
         if self.is_cube_fixture() {
             for i in -2..2 {
@@ -869,7 +892,8 @@ impl InitialWorld {
             for marker in group.markers {
                 let face = group.face;
                 if self.geometry.locate(marker.direction, 0.0) != Ok(Location::Face(face))
-                    || self.geometry.face(face).unwrap().carrier != marker.carrier
+                    || self.geometry.face(face).unwrap().carrier
+                        != PlateMembership::Known(marker.carrier)
                     || self.geometry.face(face).unwrap().material != marker.id.portion
                 {
                     return Err(InvalidStart::InvalidMarker(marker.id));
@@ -892,7 +916,8 @@ impl InitialWorld {
         }
         for material in &self.materials {
             let needs_dry_ground = material.core.is_some();
-            let admits_dry_ground = material.carrier == P && material.crust == Crust::Continental;
+            let admits_dry_ground = material.carrier == PlateMembership::Known(P)
+                && material.crust == Crust::Continental;
             let has_dry_ground = match &self.terrain {
                 Terrain::Cube { .. } => self.water.has_dry_ground(material.chart.unwrap()),
                 Terrain::Vector(terrain) => terrain.has_dry_ground(material.face, &self.water),

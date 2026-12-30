@@ -4,8 +4,8 @@ use super::session::{GlobeSession, Observation, Witness};
 use tectonic_core::{
     geometry::{Direction, EdgeUse, Feature, Location},
     initial_world::{
-        Crust, DATE, FaceKey, HEIGHT_BOUND_M, InitialWorld, Knowledge, Origin, P, POSITION_BOUND_M,
-        Reading, SurfaceWater, UnknownReason,
+        Crust, DATE, FaceKey, HEIGHT_BOUND_M, InitialWorld, Knowledge, LowerBank, Origin, P,
+        POSITION_BOUND_M, Reading, SurfaceWater, UnknownReason,
     },
 };
 
@@ -60,7 +60,7 @@ fn seed_zero_witnesses_and_pin_match_the_worked_example_and_headless_reads() {
             assert_eq!(side.excess_k, expected.excess_k);
             assert_eq!(side.anomaly, expected.anomaly);
             assert_eq!(side.material.crust, Crust::Continental);
-            assert_eq!(side.material.carrier, P);
+            assert_eq!(side.material.carrier.known(), Some(P));
             assert_eq!(side.material.origin, Origin::InitialInventory);
             assert_eq!(
                 side.material.formation_year,
@@ -295,9 +295,10 @@ fn an_uncertain_front_pick_offers_an_exact_core_witness_with_both_banks_and_pola
         .world()
         .zones()
         .iter()
-        .find(|zone| zone.lower_plate == E)
+        .find(|zone| zone.lower_bank == LowerBank::Global(E))
         .unwrap();
     let expected_segment = zone.segments[1];
+    let expected_zone = zone.id;
     let edge = expected_segment.traversal.edge;
     let feature = Feature::Edge(edge);
     let exact = exact_feature(session.world(), feature).unwrap();
@@ -320,12 +321,14 @@ fn an_uncertain_front_pick_offers_an_exact_core_witness_with_both_banks_and_pola
         .unwrap();
     let reading = &session.fixed.as_ref().unwrap().reading;
     assert_eq!(reading.location, Location::Edge(edge));
-    assert_eq!(
-        reading.fronts.as_slice(),
-        &[(tectonic_core::initial_world::ZoneId::East, expected_segment)]
-    );
+    assert_eq!(reading.fronts.len(), 1);
+    assert_eq!(reading.fronts[0].zone, expected_zone);
+    assert_eq!(reading.fronts[0].segment, expected_segment);
     let banks = reading.oriented_edge(expected_segment.traversal).unwrap();
-    assert_eq!(banks.map(|side| side.material.carrier), [P, E]);
+    assert_eq!(
+        banks.map(|side| side.material.carrier.known()),
+        [Some(P), Some(E)]
+    );
     assert_eq!(
         banks.map(|side| side.material.id),
         [expected_segment.upper(), expected_segment.lower()]
@@ -528,7 +531,102 @@ fn vector_layers_paint_submerged_crust_and_draw_only_the_recorded_front() {
 }
 
 #[test]
-fn long_ocean_boundaries_clear_the_surface_between_strip_vertices() {
+fn only_local_contacts_are_drawn_on_the_inherited_ocean() {
+    use super::{
+        orbit::scene_point,
+        scene::{Layer, build_meshes, rgb, visible_faces},
+    };
+    use bevy::{
+        mesh::VertexAttributeValues,
+        prelude::{Mesh, Vec3},
+    };
+
+    fn colors(mesh: &Mesh) -> &[[f32; 4]] {
+        let Some(VertexAttributeValues::Float32x4(colors)) = mesh.attribute(Mesh::ATTRIBUTE_COLOR)
+        else {
+            panic!("missing mesh colors")
+        };
+        colors
+    }
+    for seed in [2056, 0, 64] {
+        let fresh = InitialWorld::create(seed).unwrap();
+        let copy = InitialWorld::resume(&fresh.snapshot().unwrap()).unwrap();
+        for world in [&fresh, &copy] {
+            for layer in [Layer::Plates, Layer::Subduction] {
+                let [surface, lines] = build_meshes(world, layer, true, visible_faces(world, None));
+                if layer == Layer::Plates {
+                    let legend = layer.legend(world);
+                    let color_for = |label| {
+                        let (_, hex) = legend.iter().find(|(name, _)| *name == label).unwrap();
+                        rgb(*hex).extend(1.).to_array()
+                    };
+                    let known = color_for("P · known extent");
+                    let unknown = color_for("Plate unresolved");
+                    assert_ne!(known, unknown);
+                    assert_eq!(legend.len(), 3);
+                    let fills = colors(&surface);
+                    assert!(fills.contains(&known) && fills.contains(&unknown));
+                    assert!(fills.iter().all(|c| *c == known || *c == unknown));
+                    let ocean = world
+                        .materials()
+                        .iter()
+                        .filter(|m| m.crust == Crust::Oceanic)
+                        .map(|m| m.face);
+                    let [sea, _] = build_meshes(world, layer, false, ocean);
+                    assert!(colors(&sea).iter().all(|c| *c == unknown));
+                }
+                let Some(VertexAttributeValues::Float32x3(points)) =
+                    lines.attribute(Mesh::ATTRIBUTE_POSITION)
+                else {
+                    panic!("missing line positions")
+                };
+                let expected = if layer == Layer::Plates {
+                    0xa1ced5
+                } else {
+                    0xffc583
+                };
+                assert!(
+                    colors(&lines)
+                        .iter()
+                        .all(|c| *c == rgb(expected).extend(1.).to_array())
+                );
+                let points: Vec<_> = points
+                    .iter()
+                    .map(|p| Vec3::from_array(*p).normalize())
+                    .collect();
+                let mut covered = vec![false; points.len()];
+                for zone in world.zones() {
+                    let segment = zone.segments[0];
+                    let [a, b] = [0., 1.]
+                        .map(|f| scene_point(segment.direction(world.geometry(), f).unwrap()));
+                    let normal = a.cross(b).normalize();
+                    let mut range = [f32::INFINITY, f32::NEG_INFINITY];
+                    let mut tooth = false;
+                    for (point, on_front) in points.iter().zip(&mut covered) {
+                        let along = point.dot(normal.cross(a)).atan2(point.dot(a));
+                        if along >= -1e-6
+                            && along <= a.angle_between(b) + 1e-6
+                            && point.dot(normal).abs() <= 0.023
+                        {
+                            *on_front = true;
+                            range = [range[0].min(along), range[1].max(along)];
+                            tooth |= point.dot(scene_point(segment.lower_to_upper)) > 0.02;
+                        }
+                    }
+                    assert!(range[0].abs() < 1e-6 && (range[1] - a.angle_between(b)).abs() < 1e-6);
+                    assert_eq!(tooth, layer == Layer::Subduction);
+                }
+                assert!(
+                    covered.into_iter().all(|on_front| on_front),
+                    "unexpected plate edge"
+                );
+            }
+        }
+    }
+}
+
+#[test]
+fn legacy_long_ocean_boundaries_clear_the_surface_between_strip_vertices() {
     use super::{
         orbit::scene_point,
         scene::{Layer, build_meshes, rgb, visible_faces},
@@ -592,8 +690,12 @@ fn long_ocean_boundaries_clear_the_surface_between_strip_vertices() {
     };
 
     let mut buried = Vec::new();
-    for seed in [0, 64] {
-        let world = InitialWorld::create(seed).unwrap();
+    for bytes in [
+        include_bytes!("../../../tectonic-core/tests/data/vector-v1-0.vts").as_slice(),
+        include_bytes!("../../../tectonic-core/tests/data/vector-v2-64.vts").as_slice(),
+    ] {
+        let world = InitialWorld::resume(bytes).unwrap();
+        let seed = world.report().seed;
         let geometry = world.geometry();
         for layer in [Layer::Plates, Layer::Subduction] {
             let [surface, outlines] =
@@ -606,28 +708,31 @@ fn long_ocean_boundaries_clear_the_surface_between_strip_vertices() {
             else {
                 panic!("expected outline positions");
             };
-            let ocean = world.materials().iter().find(|m| m.carrier == W).unwrap();
-            let contact: Vec<EdgeId> = geometry
-                .face(ocean.face)
-                .unwrap()
-                .loops
+            let ocean = world
+                .materials()
                 .iter()
-                .flatten()
-                .map(|side| side.edge)
-                .filter(|&edge| {
-                    geometry
-                        .incidence(edge)
-                        .unwrap()
-                        .iter()
-                        .any(|side| world.material(side.face).unwrap().carrier == E)
-                })
-                .collect();
+                .find(|m| m.carrier.known() == Some(W))
+                .unwrap();
+            let contact: Vec<EdgeId> =
+                geometry
+                    .face(ocean.face)
+                    .unwrap()
+                    .loops
+                    .iter()
+                    .flatten()
+                    .map(|side| side.edge)
+                    .filter(|&edge| {
+                        geometry.incidence(edge).unwrap().iter().any(|side| {
+                            world.material(side.face).unwrap().carrier.known() == Some(E)
+                        })
+                    })
+                    .collect();
             assert_eq!(contact.len(), 2);
             for edge in contact {
                 let [left, right] = geometry
                     .incidence(edge)
                     .unwrap()
-                    .map(|side| world.material(side.face).unwrap().carrier);
+                    .map(|side| world.material(side.face).unwrap().carrier.known().unwrap());
                 assert!((left == W && right == E) || (left == E && right == W));
                 let at = |fraction| {
                     scene_point(geometry.minor_arc_point(edge, fraction).unwrap())
@@ -698,7 +803,7 @@ fn snapshot_globe_repeats_named_probes_and_preserves_a_failed_live_reload() {
 
     let folder = tempfile::tempdir().unwrap();
     let path = folder.path().join("world.vts");
-    for seed in [0, 64] {
+    for seed in [0, 64, 2056] {
         let fresh = InitialWorld::create(seed).unwrap();
         crate::snapshot_file::write(&path, &fresh).unwrap();
         let mut session = GlobeSession::from_world(fresh);
@@ -711,7 +816,11 @@ fn snapshot_globe_repeats_named_probes_and_preserves_a_failed_live_reload() {
         for (name, at) in &probe_points {
             session.select(q(*at)).unwrap();
             let reading = &session.fixed.as_ref().unwrap().reading;
-            if name == "Shelf" {
+            if name == "Remote ocean" {
+                assert!(matches!(reading.location, Location::Face(_)));
+                assert_eq!(reading.sectors[0].material.origin, Origin::InitialInventory);
+                assert_eq!(reading.sectors[0].material.carrier.known(), None);
+            } else if name == "Shelf" {
                 assert_eq!(reading.sectors[0].material.crust, Crust::Continental);
                 assert!(matches!(reading.sectors[0].water, SurfaceWater::Sea { .. }));
                 assert!((reading.sectors[0].ground_m + 60.0).abs() <= HEIGHT_BOUND_M);
@@ -761,7 +870,7 @@ fn snapshot_globe_repeats_named_probes_and_preserves_a_failed_live_reload() {
             assert_eq!(session.pinned, pin);
             if name == "Shared edge" || name == "Junction" {
                 let hide = session.neighboring_view().unwrap();
-                for layer in [Layer::Subduction, Layer::Water, Layer::Crust] {
+                for layer in [Layer::Subduction, Layer::Plates, Layer::Water, Layer::Crust] {
                     let [mesh, _] = build_meshes(
                         session.world(),
                         layer,
@@ -935,7 +1044,7 @@ fn narrow_front_uses_only_finite_geometry_within_its_extent() {
         mesh::VertexAttributeValues,
         prelude::{Mesh, Vec3},
     };
-    use tectonic_core::{geometry::Location, initial_world::W};
+    use tectonic_core::geometry::Location;
 
     let mut nonfinite = Vec::new();
     let mut overlay_failures = Vec::new();
@@ -964,25 +1073,17 @@ fn narrow_front_uses_only_finite_geometry_within_its_extent() {
             {
                 let read = world.locate(DATE, at, 0.0).unwrap();
                 assert_eq!(read.location, Location::Edge(front.traversal.edge));
-                assert_eq!(
-                    read.fronts,
-                    if marked {
-                        vec![(zone.id, front)]
-                    } else {
-                        vec![]
-                    }
-                );
+                assert_eq!(read.fronts.len(), usize::from(marked));
+                if marked {
+                    assert_eq!(read.fronts[0].zone, zone.id);
+                    assert_eq!(read.fronts[0].segment, front);
+                }
             }
 
-            // Draw the west ocean so the east front cannot supply amber geometry.
-            let west = geometry
-                .incidence(front.traversal.edge)
-                .unwrap()
-                .into_iter()
-                .find(|side| geometry.face(side.face).unwrap().carrier == W)
-                .unwrap()
-                .face;
-            let [_, lines] = build_meshes(&world, Layer::Subduction, false, [west]);
+            // Both contacts share these material supports. Isolate the west
+            // strip spatially below, without inferring plate IDs from a face.
+            let ocean = world.material_by_id(front.lower()).unwrap().face;
+            let [_, lines] = build_meshes(&world, Layer::Subduction, false, [ocean]);
             let (
                 Some(VertexAttributeValues::Float32x3(positions)),
                 Some(VertexAttributeValues::Float32x3(normals)),
@@ -995,10 +1096,7 @@ fn narrow_front_uses_only_finite_geometry_within_its_extent() {
             else {
                 panic!("expected line positions, normals and colors");
             };
-            assert!(
-                !positions.is_empty(),
-                "the carrier boundary remains visible"
-            );
+            assert!(!positions.is_empty(), "the east front remains visible");
             if positions
                 .iter()
                 .chain(normals)
@@ -1014,6 +1112,7 @@ fn narrow_front_uses_only_finite_geometry_within_its_extent() {
                 .iter()
                 .zip(colors)
                 .filter_map(|(&point, &color)| (color == amber).then_some(Vec3::from_array(point)))
+                .filter(|p| p.distance(a) < 0.1)
                 .collect();
             if scene_endpoints_coincide {
                 assert!(outline.is_empty());

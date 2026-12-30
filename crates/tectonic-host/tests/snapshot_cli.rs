@@ -3,7 +3,7 @@ use std::process::Command;
 #[test]
 fn fresh_processes_replay_the_same_named_probes_in_reverse_order() {
     let dir = tempfile::tempdir().unwrap();
-    for seed in ["0", "64"] {
+    for seed in ["0", "64", "2056"] {
         let file = dir.path().join(format!("seed-{seed}.vts"));
         let run = |arguments: &[&str]| {
             let output = Command::new(env!("CARGO_BIN_EXE_tectonic-host"))
@@ -25,7 +25,28 @@ fn fresh_processes_replay_the_same_named_probes_in_reverse_order() {
         assert_eq!(fresh.next(), restored.next());
         let fresh: Vec<_> = fresh.collect();
         let restored: Vec<_> = restored.collect();
-        assert_eq!(fresh.len(), 15);
+        assert_eq!(fresh.len(), 16);
+        let remote = fresh
+            .iter()
+            .find(|line| line.starts_with("Remote ocean:"))
+            .unwrap();
+        assert!(remote.contains("Unresolved(InheritedOceanBoundariesUnrecorded)"));
+        assert!(remote.contains("origin: InitialInventory"));
+        for zone in ["West", "East"] {
+            let at = |name| {
+                fresh
+                    .iter()
+                    .find(|line| line.starts_with(&format!("{zone} front {name}:")))
+                    .unwrap()
+            };
+            for name in ["Start", "Middle", "End"] {
+                assert!(at(name).contains(&format!("lower_bank: Local {{ zone: {zone} }}")));
+                assert!(at(name).contains(&format!("slab: {zone}")));
+            }
+            for name in ["Before", "After"] {
+                assert!(at(name).contains("fronts: []"));
+            }
+        }
         assert_eq!(fresh, restored.into_iter().rev().collect::<Vec<_>>());
     }
 }

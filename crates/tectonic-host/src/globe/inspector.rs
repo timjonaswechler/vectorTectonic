@@ -2,17 +2,17 @@ use std::{collections::BTreeSet, fmt::Display};
 
 use bevy_egui::egui::{self, Frame, Margin, RichText};
 use tectonic_core::{
-    geometry::{FaceId, Feature, Location, PlateId, UncertaintyReason},
+    geometry::{FaceId, Feature, Location, PlateId, PlateMembership, UncertaintyReason},
     initial_world::{
-        ContactSectors, CoreId, E, FaceKey, InitialWorld, Knowledge, Origin, P, Reading, Sample,
-        Side, SurfaceWater, UnknownReason, W,
+        ContactSectors, CoreId, E, FaceKey, InitialWorld, Knowledge, LowerBank, Origin, P, Reading,
+        Sample, Side, SurfaceWater, UnknownReason, W,
     },
 };
 
 use super::{
     orbit::Orbit,
     panel::{AMBER, AQUA, CARD, MUTED, PanelState},
-    probe_report::shelf,
+    probe_report::{remote_ocean, shelf},
     scene::{Layer, ViewSettings},
     session::{FRONT_PROBES, GlobeSession, Observation, Witness, exact_feature},
 };
@@ -59,8 +59,14 @@ pub(super) fn show(
             });
         }
     });
-    if settings.layer == Layer::Subduction {
-        ui.horizontal(|ui| {
+    if matches!(settings.layer, Layer::Subduction | Layer::Plates) {
+        ui.horizontal_wrapped(|ui| {
+            if ui.button("Remote ocean").clicked() {
+                exact_observation = Some(Observation {
+                    direction: remote_ocean(),
+                    uncertainty_m: 0.0,
+                });
+            }
             for zone in session.world().zones() {
                 if ui.button(format!("{:?} front", zone.id)).clicked() {
                     let middle = zone.segments[zone.segments.len() / 2];
@@ -379,8 +385,9 @@ fn read(
             },
         );
     }
-    for (id, segment) in &reading.fronts {
-        let zone = world.zones().iter().find(|zone| zone.id == *id).unwrap();
+    for contact in &reading.fronts {
+        let id = contact.zone;
+        let segment = contact.segment;
         Frame::new()
             .fill(CARD)
             .inner_margin(Margin::same(10))
@@ -410,18 +417,22 @@ fn read(
                     "Upper",
                     format!(
                         "Plate {} · portion {}",
-                        plate(zone.upper_plate),
+                        plate(contact.upper_plate),
                         segment.upper().0
                     ),
                 );
                 value(
                     ui,
                     "Lower",
-                    format!(
-                        "Plate {} · portion {}",
-                        plate(zone.lower_plate),
-                        segment.lower().0
-                    ),
+                    match contact.lower_bank {
+                        LowerBank::Global(id) => {
+                            format!("Plate {} · portion {}", plate(id), segment.lower().0)
+                        }
+                        LowerBank::Local { zone } => format!(
+                            "{zone:?} bank · portion {} · global plate unresolved",
+                            segment.lower().0
+                        ),
+                    },
                 );
                 let [x, y, z] = segment.lower_to_upper.xyz();
                 value(
@@ -432,9 +443,10 @@ fn read(
                 value(
                     ui,
                     "Slab",
-                    zone.slab.map_or("Unknown attachment".into(), |slab| {
-                        format!("{slab:?} · depth and dip unknown")
-                    }),
+                    format!(
+                        "{:?} · attached to lower bank · depth and dip unknown",
+                        contact.slab
+                    ),
                 );
             });
     }
@@ -453,11 +465,17 @@ fn sample_card(ui: &mut egui::Ui, world: &InitialWorld, side: &Sample, label: &s
                 RichText::new(format!("{label} · {}", face_name(world, material.face))).strong(),
             );
             ui.label(format!(
-                "Portion {}  /  Plate {}  /  {:?}",
-                material.id.0,
-                plate(material.carrier),
-                material.crust
+                "Portion {}  /  {:?}",
+                material.id.0, material.crust
             ));
+            match material.carrier {
+                PlateMembership::Known(id) => value(ui, "Plate", plate(id)),
+                PlateMembership::Unresolved(_) => value(
+                    ui,
+                    "Plate for whole portion",
+                    "Unresolved · inherited ocean boundaries unrecorded",
+                ),
+            }
             if let Some(core) = material.core {
                 value(
                     ui,

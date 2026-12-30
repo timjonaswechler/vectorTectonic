@@ -2,7 +2,7 @@
 
 Generate a reproducible game world on a sphere from a seed. Its geological history should explain the shape of the vector regions and their local detail.
 
-The [starting-world design](INITIAL_WORLD.md#starting-world-contract) leaves distant ocean plate boundaries open. The prototype generates individual cratons inside one continental envelope. It still assigns the outer ocean to two exterior plates.
+The [starting world](INITIAL_WORLD.md#starting-world-contract) has individual cratons inside one continental envelope on plate P. The inherited ocean has material everywhere. Only local stretches of its plate boundaries are known.
 
 ## Open the seeded starting world
 
@@ -19,7 +19,7 @@ The viewer opens the paused world at t₀ with seed 0 by default. Enter a whole 
 
 - Drag to rotate and scroll or use **+** and **−** to zoom. **Reset view** restores the starting camera. **Center** aims it at the active selection.
 - Switch between **Water**, **Crust**, **Plates**, **Elevation**, **Subduction** and **Heat**. Compare the Water shore with the Crust boundary to see the submerged shelf. The Subduction view draws the active section of each front with teeth toward the upper plate. **Material edges** shows the stored region boundaries in the Crust view.
-- Click the sphere to inspect the core's location result and surface pick bound in metres. Near boundaries the inspector offers exact region, edge and junction observations. Use **q₀**, **Shared edge**, **Junction** and **Shelf** for exact probes. In Subduction, use **West front** or **East front** for the center of the active section. Expand **Front extents** to inspect both closed ends and points just beyond them.
+- Click the sphere to inspect the core's location result and surface pick bound in metres. Near boundaries the inspector offers exact region, edge and junction observations. Use **q₀**, **Shared edge**, **Junction** and **Shelf** for exact probes. In Plates or Subduction, compare **Remote ocean** with **West front** or **East front**. The first shows inherited material with unresolved plate membership. The front centers identify the upper and lower banks and the attached slab. Expand **Front extents** to inspect both closed ends and points just beyond them.
 - **Pin m₀** or **Other markers** opens the separate material reading. The aqua ring marks the fixed location and the amber diamond marks the material pin. Expand **Neighbors and provenance** for edge neighbors, point-only contacts and the records for each incident side. **Hide neighboring region** changes the view while the inspector retains the region's records.
 
 The core owns spherical contours, material IDs, heights and dated observations. The view tessellates them for display and uses the reference sphere for picking. The [starting-world profile](INITIAL_WORLD.md#the-seeded-vector-profile) explains the seed variation, water and numerical checks.

@@ -2,7 +2,7 @@ use std::collections::BTreeSet;
 
 use tectonic_core::geometry::{Date, Direction, Location};
 use tectonic_core::initial_world::{
-    CoreId, Crust, FaceKey, InitialWorld, Knowledge, Origin, P, UnknownReason,
+    CoreId, Crust, FaceKey, InitialWorld, Knowledge, LowerBank, Origin, P, UnknownReason,
 };
 
 const T0: Date = Date {
@@ -72,7 +72,7 @@ fn a_replays_the_inventory_and_both_probes() {
     assert_eq!(tracked.reading.sectors, fixed.sectors);
     height(sample.ground_m, 240.0);
     assert_eq!(sample.material.id, f(0, 0).material_id().unwrap());
-    assert_eq!(sample.material.carrier, P);
+    assert_eq!(sample.material.carrier.known(), Some(P));
     assert_eq!(sample.material.crust, Crust::Continental);
     assert_eq!(sample.material.core, None);
     assert!(!sample.material.potential_weakness);
@@ -229,7 +229,7 @@ fn b_joins_oriented_edges_cyclic_sectors_and_existing_fronts_after_rotation() {
         assert_eq!(sectors.len(), 4);
         assert!((0..4).any(|start| (0..4).all(|i| sectors[(start + i) % 4] == expected[i])));
         for sector in vertex.sectors {
-            assert_eq!(sector.material.carrier, P);
+            assert_eq!(sector.material.carrier.known(), Some(P));
             assert_eq!(sector.last_event, None);
             height(sector.ground_m, 240.0);
         }
@@ -255,20 +255,26 @@ fn b_joins_oriented_edges_cyclic_sectors_and_existing_fronts_after_rotation() {
         ] {
             let zone = &world.zones()[index];
             assert_eq!(
-                (zone.id, zone.upper_plate, zone.lower_plate),
-                (id, P, lower)
+                (zone.id, zone.upper_plate, zone.lower_bank),
+                (id, P, LowerBank::Global(lower))
             );
             assert_eq!(zone.slab, Some(slab));
             assert_eq!(
-                (world.slabs()[index].id, world.slabs()[index].lower_plate),
-                (slab, lower)
+                (world.slabs()[index].id, world.slabs()[index].lower_bank),
+                (slab, LowerBank::Global(lower))
             );
             for (segment, z) in zone.segments.iter().copied().zip(-2..1) {
                 let probe = locate([6.0, f64::from(y), f64::from(z) + 0.5]);
                 let edge_id = world.edge_id([6, y, z], [6, y, z + 1]).unwrap();
                 assert_eq!(Some(edge_id), base.edge_id([6, y, z], [6, y, z + 1]));
                 assert_eq!(probe.location, Location::Edge(edge_id));
-                assert_eq!(probe.fronts, vec![(id, segment)]);
+                assert_eq!(probe.fronts.len(), 1);
+                let contact = probe.fronts[0];
+                assert_eq!(
+                    (contact.zone, contact.segment, contact.slab),
+                    (id, segment, slab)
+                );
+                assert_eq!(contact.lower_bank, LowerBank::Global(lower));
                 assert_eq!(
                     segment.traversal,
                     EdgeUse {
@@ -426,7 +432,7 @@ fn d_floods_the_exterior_and_leaves_the_solid_surface_and_s0_unchanged() {
             panic!("interpolation diagonal is one face")
         };
         assert_eq!(sample.material.crust, crust);
-        assert_eq!(sample.material.carrier, P);
+        assert_eq!(sample.material.carrier.known(), Some(P));
         height(sample.ground_m, ground);
         let SurfaceWater::Sea { depth_m } = sample.water else {
             panic!("expected sea")

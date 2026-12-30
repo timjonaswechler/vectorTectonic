@@ -4,7 +4,7 @@ use tectonic_core::initial_world::{Crust, InitialWorld, RADIUS_M};
 
 fn main() {
     println!(
-        "seed,crust_percent,outline_edges,rim_materials,cores,cores_on_rim,carriers,fronts,normalized_arc_lengths"
+        "seed,crust_percent,outline_edges,rim_materials,cores,cores_on_rim,known_plates,unresolved_portions,fronts,normalized_arc_lengths"
     );
     // Evenly spaced seeds across the full range plus the viewer check at 64.
     for seed in (0..=255).map(|i| i * 257).chain([64]) {
@@ -13,15 +13,22 @@ fn main() {
         let copy = InitialWorld::resume(&saved).unwrap();
         assert_eq!(copy.materials(), world.materials());
         assert_eq!(copy.zones(), world.zones());
+        assert_eq!(copy.slabs(), world.slabs());
         let g = world.geometry();
         let mut rim = BTreeSet::new();
         let mut cores = BTreeSet::new();
         let mut exposed = BTreeSet::new();
         let mut carriers = BTreeSet::new();
+        let mut unresolved = 0;
         let mut area = 0.0;
         let mut lengths = Vec::new();
         for m in world.materials() {
-            carriers.insert(m.carrier);
+            match m.carrier.known() {
+                Some(plate) => {
+                    carriers.insert(plate);
+                }
+                None => unresolved += 1,
+            }
             if m.crust != Crust::Continental {
                 continue;
             }
@@ -68,13 +75,14 @@ fn main() {
             .collect::<Vec<_>>()
             .join(" ");
         println!(
-            "{seed},{:.4},{},{},{},{},{},{},{signature}",
+            "{seed},{:.4},{},{},{},{},{},{},{},{signature}",
             100.0 * fraction,
             lengths.len(),
             rim.len(),
             cores.len(),
             exposed.len(),
             carriers.len(),
+            unresolved,
             world.zones().len()
         );
     }

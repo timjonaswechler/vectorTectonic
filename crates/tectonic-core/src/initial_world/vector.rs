@@ -10,15 +10,16 @@ use serde::{Deserialize, Serialize};
 use crate::{
     HistoryId, HistoryIdentity, MaterialId,
     geometry::{
-        Direction, Edge, EdgeId, EdgeUse, Face, FaceId, Subdivision, TOLERANCE, Vertex, VertexId,
+        Direction, Edge, EdgeId, EdgeUse, Face, FaceId, PlateMembership, Subdivision, TOLERANCE,
+        Vertex, VertexId,
     },
     snapshot::SnapshotError,
 };
 
 use super::{
-    CoreId, Crust, DATE, E, FrontSegment, GroundVertex, InitialWorld, InvalidStart, Marker,
-    MarkerGroup, MarkerId, P, RADIUS_M, SeedReport, Slab, SlabId, Terrain, UpperSide, W, Zone,
-    ZoneId,
+    CoreId, Crust, DATE, FrontSegment, GroundVertex, InitialWorld, InvalidStart, LowerBank, Marker,
+    MarkerGroup, MarkerId, P, RADIUS_M, SeedReport, Slab, SlabId, Terrain, UNRESOLVED_OCEAN,
+    UpperSide, Zone, ZoneId,
     chart::{cross, distance, dot},
     continent::{Continent, triangulate},
     fronts::{Anomaly, AnomalyId, ThermalReference},
@@ -28,9 +29,8 @@ use super::{
 
 const MARGINS: [FaceId; 2] = [FaceId(1001), FaceId(1002)];
 const INTERIOR: FaceId = FaceId(1000);
-const APRON: FaceId = FaceId(1020);
-const WEST_OCEAN: FaceId = FaceId(1030);
-const EAST_OCEAN: FaceId = FaceId(1040);
+pub(super) const APRON: FaceId = FaceId(1020);
+pub(super) const EXTERIOR: FaceId = FaceId(1030);
 
 struct Region {
     face: Face,
@@ -48,7 +48,7 @@ pub(super) fn generate(report: SeedReport) -> Result<InitialWorld, InvalidStart>
         margins,
         ground,
         apron,
-        plate,
+        apron_rim,
     } = Continent::generate(report)?;
     let back = vertices.len();
     vertices.push(GroundVertex {
@@ -101,7 +101,7 @@ pub(super) fn generate(report: SeedReport) -> Result<InitialWorld, InvalidStart>
     for (i, [a, b, c, d]) in margins.into_iter().enumerate() {
         region(
             MARGINS[i],
-            P,
+            PlateMembership::Known(P),
             Crust::Continental,
             None,
             report.seed & (1 << 6) != 0 && i == weak,
@@ -109,12 +109,20 @@ pub(super) fn generate(report: SeedReport) -> Result<InitialWorld, InvalidStart>
             vec![[a, b, c], [a, c, d]],
         );
     }
-    region(INTERIOR, P, Crust::Continental, None, false, matrix, ground);
+    region(
+        INTERIOR,
+        PlateMembership::Known(P),
+        Crust::Continental,
+        None,
+        false,
+        matrix,
+        ground,
+    );
     for (index, (core, ring)) in cores.into_iter().enumerate() {
         let triangles = triangulate(&vertices, &ring, [])?;
         region(
             FaceId(1003 + index as u64),
-            P,
+            PlateMembership::Known(P),
             Crust::Continental,
             Some(core),
             false,
@@ -124,33 +132,31 @@ pub(super) fn generate(report: SeedReport) -> Result<InitialWorld, InvalidStart>
     }
     region(
         APRON,
-        P,
+        UNRESOLVED_OCEAN,
         Crust::Oceanic,
         None,
         false,
-        vec![plate.clone(), rim.into_iter().rev().collect()],
+        vec![apron_rim.clone(), rim.into_iter().rev().collect()],
         apron,
     );
 
-    // The two exterior carriers meet along arcs through the far-side point, with
-    // both front-bearing contacts on the rim of the main carrier.
-    for (id, carrier, start) in [(WEST_OCEAN, W, 3), (EAST_OCEAN, E, 9)] {
-        let half: Vec<_> = (start..=start + plate.len() / 2)
-            .map(|i| plate[i % plate.len()])
-            .collect();
-        let rim = half.iter().rev().copied().chain([back]).collect();
-        region(
-            id,
-            carrier,
-            Crust::Oceanic,
-            None,
-            false,
-            vec![rim],
-            half.windows(2)
-                .map(|pair| [pair[1], pair[0], back])
-                .collect(),
-        );
-    }
+    // The apron rim separates material supports only. The far-side point
+    // triangulates the relief and has no geological vertex or seam.
+    let exterior = apron_rim
+        .iter()
+        .copied()
+        .zip(apron_rim.iter().copied().cycle().skip(1))
+        .map(|(a, b)| [b, a, back])
+        .collect();
+    region(
+        EXTERIOR,
+        UNRESOLVED_OCEAN,
+        Crust::Oceanic,
+        None,
+        false,
+        vec![apron_rim.iter().rev().copied().collect()],
+        exterior,
+    );
 
     regions.sort_by_key(|r| r.face.id);
     // Relief-only samples on the inland slope have no geological identity.
@@ -213,18 +219,16 @@ pub(super) fn generate(report: SeedReport) -> Result<InitialWorld, InvalidStart>
         (
             ZoneId::West,
             SlabId::West,
-            W,
             6 + usize::from(report.seed & (1 << 8) != 0),
         ),
         (
             ZoneId::East,
             SlabId::East,
-            E,
             1 + usize::from(report.seed & (1 << 9) != 0),
         ),
     ];
-    let zones = layout.map(|(id, slab, lower_plate, i)| {
-        let edge = edges[&[plate[i], plate[i + 1]]];
+    let zones = layout.map(|(id, slab, i)| {
+        let edge = edges[&[apron_rim[i], apron_rim[i + 1]]];
         let [left, right] = geometry
             .incidence(edge)
             .unwrap()
@@ -233,7 +237,7 @@ pub(super) fn generate(report: SeedReport) -> Result<InitialWorld, InvalidStart>
         let [a, b] =
             [contact.start, contact.end].map(|id| geometry.vertex(id).unwrap().direction.xyz());
         let normal = cross(a, b);
-        let upper_side = if left.carrier == P {
+        let upper_side = if left.id == APRON {
             UpperSide::Left
         } else {
             UpperSide::Right
@@ -258,14 +262,14 @@ pub(super) fn generate(report: SeedReport) -> Result<InitialWorld, InvalidStart>
             id,
             date: DATE,
             upper_plate: P,
-            lower_plate,
+            lower_bank: LowerBank::Local { zone: id },
             segments: vec![segment],
             slab: Some(slab),
         }
     });
-    let slabs = layout.map(|(_, id, lower_plate, _)| Slab {
+    let slabs = layout.map(|(zone, id, _)| Slab {
         id,
-        lower_plate,
+        lower_bank: LowerBank::Local { zone },
         date: DATE,
     });
     let anomalies = std::array::from_fn(|i| Anomaly {
@@ -279,7 +283,7 @@ pub(super) fn generate(report: SeedReport) -> Result<InitialWorld, InvalidStart>
     Ok(InitialWorld {
         profile: super::PROFILE,
         identity: HistoryIdentity::root(HistoryId(
-            super::CONTINENT_HISTORY_BASE + u64::from(report.seed),
+            super::INHERITED_HISTORY_BASE + u64::from(report.seed),
         )),
         report,
         geometry,
@@ -513,7 +517,7 @@ impl VectorTerrain {
                     portion: face.material,
                     ordinal: 0,
                 },
-                carrier: face.carrier,
+                carrier: P,
                 offsets,
                 direction,
                 ground_m,

@@ -5,8 +5,8 @@ use serde::{Deserialize, Serialize};
 use std::f64::consts::PI;
 
 use super::{
-    Date, Direction, Edge, EdgeId, EdgeUse, Face, FaceId, Feature, Location, PlateId, QueryError,
-    Subdivision, SurfaceRecords, TOLERANCE, Vertex, VertexId,
+    Date, Direction, Edge, EdgeId, EdgeUse, Face, FaceId, Feature, Location, PlateId,
+    PlateMembership, QueryError, Subdivision, SurfaceRecords, TOLERANCE, Vertex, VertexId,
     arc::{Arc, Node},
 };
 use crate::{
@@ -134,14 +134,14 @@ impl DemoWorld {
             Face {
                 id: REGION,
                 material: MaterialId(601),
-                carrier: PlateId(11),
+                carrier: PlateMembership::Known(PlateId(11)),
                 witness: degrees([0.0, 0.0]),
                 loops: vec![contour],
             },
             Face {
                 id: EXTERIOR,
                 material: MaterialId(602),
-                carrier: PlateId(12),
+                carrier: PlateMembership::Known(PlateId(12)),
                 witness: degrees([180.0, 0.0]),
                 loops: vec![complement],
             },
@@ -188,8 +188,15 @@ impl DemoWorld {
             fault,
             point,
         } = snapshot::decode(MODEL, bytes)?;
-        let surface = surface.restore().map_err(SnapshotError::Geometry)?;
         let invalid = SnapshotError::InvalidRecord;
+        if surface
+            .faces
+            .iter()
+            .any(|face| face.carrier.known().is_none())
+        {
+            return Err(invalid("missing explicit demo plate"));
+        }
+        let surface = surface.restore().map_err(SnapshotError::Geometry)?;
         let [start, end] = fault.fractions;
         if !(0.0 < start && start < end && end < 1.0) {
             return Err(invalid("fault interval"));
