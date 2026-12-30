@@ -2,7 +2,7 @@
 
 [Ausgangswelt](Grundlagen.md#ausgangswelt) · [Katalog](Katalog.md) · [Roadmap](Roadmap.md)
 
-**Zielmodell C** · Der Seed erzeugt einen Superkontinent auf einer gemeinsamen Platte, einen Außenozean mit bereits aktiven Subduktionszonen und regionale thermische Anomalien. Eine Anomalie ist hier ein Bereich, der gegenüber seiner Umgebung wärmer ist. Danach entscheidet der Weltzustand zusammen mit den Modellregeln über die Entwicklung. Ort, Zeitpunkt und Erfolg eines Aufbruchs bleiben offen.
+**Zielmodell C** · Der Seed erzeugt einen Superkontinent auf einer gemeinsamen Platte, einen Außenozean mit bereits aktiven Subduktionszonen und regionale thermische Anomalien. Eine Anomalie ist hier ein Bereich, der gegenüber seiner Umgebung wärmer ist. Die [örtlichen Kontakte](Grundlagen.md#aussenozean) begründen keine globale Plattenaufteilung. Benötigt eine Rechnung die Bewegung einer ungeklärten Fernseite, fehlt ihr dafür eine Eingabe. Danach entscheidet der Weltzustand zusammen mit den Modellregeln über die Entwicklung. Ort, Zeitpunkt und Erfolg eines Aufbruchs bleiben offen.
 
 **Untersuchungsstand** · Zwei getrennte Gegenrechnungen prüfen, welche Schlüsse aus den Startbedingungen zulässig sind. Die Zahlen sind frei gewählte Rechenbeispiele. Sie liefern weder geologische Messwerte noch einen kalibrierten Antrieb. Die Buchstaben A, B und C bezeichnen hier Versuchsvarianten, unabhängig von den Etappen der Roadmap.
 

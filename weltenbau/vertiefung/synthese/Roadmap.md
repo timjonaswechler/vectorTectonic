@@ -58,7 +58,7 @@ Für den ersten Verformungsfall vergleichen wir dasselbe Material und die Gelän
 
 **Zielmodell C** · Aktive Subduktionszonen im Außenozean und regionale Wärmeanomalien gehören zum Ausgangszustand. Der [Beginn neuer Subduktionszonen](Tektonik.md#t3a) im späteren Verlauf bleibt eine eigene Frage.
 
-**Reihenfolge der Untersuchung** · Zuerst [Subduktion allein](Antrieb.md#subduktion) und [Erwärmung allein](Antrieb.md#waerme) prüfen. Vor der [Kombination](Antrieb.md#kombination) klären, wie die Unterplatte Kräfte auf die Oberplatte überträgt und welche thermischen Wirkungen wir berücksichtigen. Die genaue Plattenaufteilung im Außenozean bleibt offen.
+**Reihenfolge der Untersuchung** · Zuerst [Subduktion allein](Antrieb.md#subduktion) und [Erwärmung allein](Antrieb.md#waerme) prüfen. Vor der [Kombination](Antrieb.md#kombination) klären, wie die Unterplatte Kräfte auf die Oberplatte überträgt und welche thermischen Wirkungen wir berücksichtigen. Im alten Außenozean werden nur örtlich bekannte Kontakte festgelegt. Die verbleibende Aufteilung bleibt zu Beginn ausdrücklich ungeklärt.
 
 - **Anfang** · [W1a](Welt.md#w1a), [W2a](Welt.md#w2a), [U1d](Umwelt.md#u1d). Aus dem Seed müssen ein zulässiger Anfangsbestand, seine räumliche Verteilung und die als bekannt gesetzte Vorgeschichte hervorgehen. Bisher fehlen begründete Verteilungen für Kerne, Schwächezonen, tiefe Verbindungen und Wärme. Eine Anfangsnaht kann Eingang einer Hypothese sein. Dann darf ihr späteres Wiederaufreißen diese Hypothese nicht unabhängig bestätigen.
 - **Anlass** · [T5a](Tektonik.md#t5a), [T2a](Tektonik.md#t2a), [T3a](Tektonik.md#t3a). Für jeden Kandidaten den wirksamen Zusammenhang, die möglichen Alternativen einschließlich Ausbleiben, die Ausschlüsse und die verbleibende Unsicherheit angeben. Eine spätere Zufallsauswahl zwischen gleichwertigen Möglichkeiten kommt erst bei einem konkreten, fachlich begründeten Fall zur Diskussion.
@@ -71,7 +71,7 @@ Die Prüfungen A bis E bündeln Anforderungen aus mehreren Untersuchungsschritte
 
 ### A · Ausgangswelt erzeugen und auf der Kugel abfragen
 
-**Startprüfung** · Aus demselben Seed zweimal dieselbe zusammenhängende Landfläche und dieselbe Plattenzugehörigkeit erzeugen. Krustenkerne als Bestandteile der Hülle zählen. Auch unter dem Ozean muss jeder Ort zugeordnet sein. Die künftige Teilung darf in keiner Ebene vorgezeichnet sein.
+**Startprüfung** · Aus demselben Seed zweimal dieselbe zusammenhängende Landfläche und dieselbe Plattenzugehörigkeit erzeugen. Krustenkerne als Bestandteile der Hülle zählen. Jeder Ort im Ozean muss Material haben. An einer aktiven Strecke beide Seiten prüfen. Im fernen alten Ozean muss die Plattenzugehörigkeit auch nach erneutem Laden ungeklärt bleiben. Die künftige Teilung darf in keiner Ebene vorgezeichnet sein.
 
 **Braucht** den begrenzten Anfangsrahmen. Vektorflächen mit eindeutigem Innenraum, gemeinsam gerichteten Teilkanten, Knoten und Zeitbezug vorsehen. Nachbarn benutzen dieselbe Kante in entgegengesetztem Umlauf. Material, Bewegungsbereich, Deckschicht, aktive Zone und Spur bleiben gesondert abfragbar. Ein Bereich kann innere Bewegung und starre Einschlüsse enthalten.
 

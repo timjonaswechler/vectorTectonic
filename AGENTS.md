@@ -1,6 +1,6 @@
 # Working on vectorTectonic
 
-Read the [project goal](weltenbau/README.md), [E-001 on information ownership](DECISIONS.md#e-001), [E-002 on scope](DECISIONS.md#e-002) and [E-009 on geological geometry](DECISIONS.md#e-009). The game should generate a reproducible world from a seed, with regional vector detail explained by its geological history. Geological objects define their own shapes on the sphere independently of calculation and display meshes.
+Read the [project goal](weltenbau/README.md), [E-001 on information ownership](DECISIONS.md#e-001), [E-002 on scope](DECISIONS.md#e-002), [E-009 on geological geometry](DECISIONS.md#e-009) and [E-011 on the inherited ocean](DECISIONS.md#e-011). The game should generate a reproducible world from a seed, with regional vector detail explained by its geological history. Geological objects define their own shapes on the sphere independently of calculation and display meshes.
 
 ## Prepare a technical work package
 

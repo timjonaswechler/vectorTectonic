@@ -1,6 +1,6 @@
 # Vom Seed zur Spielwelt
 
-**Ein Kontinent auf einer gemeinsamen Platte. Was setzt die erste Veränderung in Gang?** Wir starten mit aktiven Subduktionszonen im Außenozean und regionalen Wärmeanomalien. Ob und wo die Kruste aufbricht, muss die Simulation selbst entscheiden.
+**Ein Kontinent auf einer gemeinsamen Platte. Was setzt die erste Veränderung in Gang?** Im [alten Außenozean](Grundlagen.md#aussenozean) kennen wir den Boden und einzelne aktive Subduktionszonen. Die übrigen Plattengrenzen bleiben zunächst offen. Hinzu kommen regionale Wärmeanomalien. Ob und wo die Kruste aufbricht, muss die Simulation selbst entscheiden.
 
 - [Ausgangswelt, Materialmechanik und adaptive Vektorgeometrie](Grundlagen.md)
 - [Erste Gegenrechnungen zu Subduktion und Erwärmung](Antrieb.md)

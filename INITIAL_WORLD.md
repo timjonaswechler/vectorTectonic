@@ -2,6 +2,34 @@
 
 **TECH-03 design study** · [Model C](weltenbau/vertiefung/synthese/Antrieb.md) and [the start check](weltenbau/vertiefung/synthese/Roadmap.md#a--ausgangswelt-erzeugen-und-auf-der-kugel-abfragen) require a connected landmass on one carrier, an outer ocean, existing subduction and regional heat. [E-008](DECISIONS.md#e-008) assigns ownership to the Rust library.
 
+## Starting-world contract
+
+[E-011](DECISIONS.md#e-011) leaves the outer ocean partially known. This is the target for a revised generator. The [runnable profile](#the-seeded-vector-profile) still assigns a plate everywhere.
+
+### What the sources establish
+
+[Worldbuilding Pasta, Part Va](https://worldbuildingpasta.blogspot.com/2020/01/an-apple-pie-from-scratch-part-va.html) explicitly omits old ocean boundaries in the paragraphs immediately before 850 Ma. The author then chooses a rift and subduction zones and distinguishes younger seafloor at 800 Ma. [Our GPlates notes](weltenbau/vertiefung/blog/Q12.md#tp-12-004--making-your-first-supercontinent--b-026) and [Artifexian 10, 05:38–16:56](weltenbau/vertiefung/video/Log-10.md) describe separate core polygons and a common envelope. In [episode 12, 04:05–09:44](weltenbau/vertiefung/video/Log-12.md), the author already knows the motion when placing the initial trenches. This is unavailable to the generator. Neither the number of cores nor the first fracture in a drawing is an input rule.
+
+The primary text of Part Va was checked on 2026-12-30. The tutorial and episode details above come from the project’s earlier section and frame reviews. [Niu 2014, sections 5.1–5.3](https://yaolingniu.webspace.durham.ac.uk/wp-content/uploads/sites/234/2021/04/2014Niu-GTM.pdf#page=7) contrasts extension at a distant ridge with extension in a weak upper plate. This motivates a counterexample to automatic coastal rifting. It supplies no calibrated starting forces.
+
+### Proposed construction and observable checks
+
+1. **Cores and surrounding crust.** Generate individually identifiable polygons on the sphere and a common envelope with intervening material. Include a case with a fully interior core and one with an asymmetric margin. Count each patch of crust once. The envelope may contain several cores moving together. Keep the two observation cores for the deformation check without making them the only possible cores.
+2. **Ground and water.** Derive dry land from ground elevation and the starting water level. Verify one connected landmass, also across the map seam. Raising water over a sloped shelf changes the shore while core membership, the crust edge and assigned plates remain stable.
+3. **Inherited seafloor.** Every location has material and provenance. An unknown formation date and an unresolved plate are independent facts. A remote ocean read returns the material and a reason for unresolved membership. Two unresolved reads cannot establish a shared plate or an intervening plate boundary. A change of material alone cannot close a plate loop.
+4. **Local contacts and heat.** Store the active curve, orientation, two local sides and attached slab. A local lower side must remain identifiable without assigning all distant ocean to its plate. Probe the midpoint, endpoints and just beyond them. Beyond a tip the front ends, even if a material contour continues. Place heat independently of any future rupture. Keep the [separate forcing checks](weltenbau/vertiefung/synthese/Antrieb.md). If a force calculation requires an unknown remote motion, identify the missing input. Never substitute zero velocity.
+5. **Calculation and display.** Derive both from the recorded objects. Refine near a curved boundary or local field variation and coarsen in a quiet interior. A changed triangle count must leave the preceding observations, material stock, IDs and neighbors intact. Draw only the known parts of the plate layer. The crust and water layers still cover the globe where applicable.
+
+Repeat the probes after a seed-free restore, changing the order of location queries and using the other view. Preserve existing explicit plate assignments in older saves. Treat an absent required record as corruption. Only an explicitly recorded unknown is valid. Compare the same seed across repeated generations of the same profile. A new profile must be distinguishable from prior histories even if a seed is reused.
+
+### Reproducible baseline
+
+Run `cargo run --locked -p tectonic-core --example start_audit`. It reads generated objects and checks material and front records after saving and restoring. The sample covers 256 evenly spaced seeds from 0 to 65535 at interval 257 plus seed 64. Each byte repeats in the evenly spaced subset, so this is a structural probe with limited bit combinations.
+
+On `dafa76c` the 257 worlds gave 257 different sorted crust-edge length signatures after division by perimeter and rounding to six decimal places. Continental crust occupied 8.7178–13.2027% of the sphere. Every world had twelve rim portions, two cores both touching oceanic crust, three carriers and two fronts. The [construction](crates/tectonic-core/src/initial_world/vector.rs) assigns cores only to wedges adjoining oceanic crust, so even an unsampled seed cannot place one wholly inland. The angular perturbations preserve a common radial center. A bay hidden behind a headland along a ray from that center cannot occur.
+
+The signatures distinguish edge lengths and are sensitive to subdivision. Adding points along an unchanged curve can change the signature. For a replacement, verify the inland core by adjacency and geometric containment, check that an indentation can cross the same outward ray more than once, and inspect both a local front and the unresolved far ocean. Repeating the signature count alone cannot pass these checks.
+
 ## The seeded vector profile
 
 `InitialWorld::create` builds the same starting world for `--globe` and `--headless`. A fixed-width seed sequence varies the angular spacing and radial extent of the geological contours around +X. The initial geography is a mainland with two stable cores and an intervening interior on carrier P, a submerged continental shelf, an oceanic apron on P, and two exterior oceanic carriers. Each region has its own material ID and dated spherical topology. The angular edge lengths of the continental outline distinguish seeds 0 and 64 without using the orientation or the renderer.

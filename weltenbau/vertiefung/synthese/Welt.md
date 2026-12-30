@@ -81,7 +81,7 @@ An jedem Ort getrennt fragen, wer ihn gerade bewegt, was dort liegt und was frü
 **Natur und Daten** · Lithosphäre und stoffliche Kruste haben verschiedene Grenzen. Ein Träger kann mehrere Kratone und Meeresboden tragen. **Autor** · Zahl und Umriss der Kerne sind gesetzt. Die Verteilung aus einem Seed ist offen.
 
 1. Eine geschlossene Kugel als Bezugsfläche setzen.
-2. Jedem Flächeninneren genau eine kinematische Zuständigkeit zuordnen. Das kann auch eine Region mit innerer Verformung sein.
+2. Für jedes Flächeninnere den Kenntnisstand zur Bewegung angeben. Ein bekannter Träger darf sich innen verformen. Im [alten Außenozean](Grundlagen.md#aussenozean) darf die Zugehörigkeit ausdrücklich ungeklärt sein. Das Material bleibt flächendeckend zugeordnet.
 3. Die darauf liegenden Materialstücke mit eigener Herkunft abgrenzen.
 4. Für ein Stück Kern, Rand oder ungewissen Übergang vermerken.
 5. Spätere Decken in zeitlicher Folge zuordnen.
@@ -112,7 +112,7 @@ An jedem Ort getrennt fragen, wer ihn gerade bewegt, was dort liegt und was frü
 
 1. Je Abschnitt Endknoten und orientierte Nachbarseiten feststellen.
 2. Bei Wechsel eines Nachbarn den Abschnitt unterteilen.
-3. Die Randstücke je Träger in Umlaufrichtung verbinden.
+3. Die Randstücke geschlossener Flächen in Umlaufrichtung verbinden. Eine örtlich bekannte Subduktionslinie darf offen enden. Aus ihr keinen geschlossenen Plattenrand ergänzen.
 4. Geschlossene Innenräume einschließlich möglicher Löcher prüfen.
 5. Je Zwischenstand auf unbelegte und mehrfach belegte Innenräume prüfen.
 
@@ -233,7 +233,7 @@ An jedem Ort getrennt fragen, wer ihn gerade bewegt, was dort liegt und was frü
 **Spiel** · Die kleinste Abfrage lautet „Auf welchem Krustenstück stehe ich und wohin gehört es heute?“ Für Land, Schiff, Eis und biologischen Austausch gelten zusätzliche Bedingungen. Fehlen Höhe oder Wasser, bleibt die Passage unbestimmt.
 
 1. Ort und Datum im Kugelzustand auflösen.
-2. Im Inneren das Material und seinen aktuellen Träger melden.
+2. Im Inneren das Material und seinen aktuellen Träger melden. Ist die Zuordnung im alten Ozean offen, diese Ungewissheit samt Grund zurückgeben.
 3. Auf der Kante alle angrenzenden Seiten melden, am Knoten alle Beteiligten.
 4. Bei Bedarf Ursprung und letztes wirksames Ereignis verfolgen.
 5. Für eine Wegefrage nur die zum Datum durchgängigen Abschnitte der verlangten Art verbinden.

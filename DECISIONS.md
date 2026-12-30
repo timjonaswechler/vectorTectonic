@@ -112,3 +112,15 @@ This log records choices the project owner has confirmed. Open questions belong 
 - If a decision changes, preserve its original text, date and heading. Replace **Active** with **Superseded**. Record the change date and link forward using `Superseded by [E-NNN](#e-nnn)`. In the new entry, link back with `Replaces [E-MMM](#e-mmm)`. Use the actual identifiers for both links. Update current instructions and affected work items in the same change.
 - Follow the links from the old identifier to exactly one active decision. Check that the successor links back and the current instructions agree. Keep historical references readable.
 - Write a separate architecture decision record (ADR) only for a choice that is costly to reverse, surprising without context and made between meaningful alternatives. Link the rationale and trade-offs from this log. See [Matt Pocock’s ADR criteria](https://github.com/mattpocock/skills/blob/main/skills/engineering/domain-modeling/ADR-FORMAT.md).
+
+## E-011
+
+**Inherited outer ocean at the starting date** · Accepted 2026-12-30 · **Active**
+
+**Decision.** Start with one connected continent on one plate. Keep material throughout the inherited ocean and active subduction on local stretches. Leave the remaining outer-ocean plate boundaries unresolved at the starting date.
+
+**Reason.** A known patch of seafloor and the polarity of a nearby trench do not identify a boundary across the far side of the planet. A complete partition would add an assumed history. Starting with a single global plate would instead require an explanation for the onset of subduction and change [E-005](#e-005).
+
+**Effect.** Require complete material coverage. Report where plate membership is unknown. A local front identifies the upper and lower sides and the attached slab. Two fronts alone establish neither shared nor distinct global lower plates. Keep regional heat in model C. The first fracture and motion remain outcomes. See the [starting-world checks](INITIAL_WORLD.md#starting-world-contract).
+
+**Check.** Inspect the continental interior, the two sides of a marked trench and a remote patch of inherited ocean. The last must have material, provenance and an unresolved plate assignment. After saving, restoring without a seed and refining the calculation mesh, these answers must persist. No plate edge may appear at an unmarked extension of the trench.

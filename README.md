@@ -2,6 +2,8 @@
 
 Generate a reproducible game world on a sphere from a seed. Its geological history should explain the shape of the vector regions and their local detail.
 
+The [starting-world design](INITIAL_WORLD.md#starting-world-contract) leaves distant ocean plate boundaries open. The runnable prototype below still uses two exterior plates and a fixed coastal layout.
+
 ## Open the seeded starting world
 
 Install Rust through [rustup](https://rustup.rs/) and a native linker. On macOS, install the Xcode Command Line Tools. The desktop viewer needs a graphics-capable session. [rust-toolchain.toml](rust-toolchain.toml) selects Rust and Cargo 1.100.0. The first build downloads the toolchain and the dependencies pinned in [Cargo.lock](Cargo.lock).
