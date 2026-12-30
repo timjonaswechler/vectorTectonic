@@ -124,3 +124,15 @@ This log records choices the project owner has confirmed. Open questions belong 
 **Effect.** Require complete material coverage. Report where plate membership is unknown. A local front identifies the upper and lower sides and the attached slab. Two fronts alone establish neither shared nor distinct global lower plates. Keep regional heat in model C. The first fracture and motion remain outcomes. See the [starting-world checks](INITIAL_WORLD.md#starting-world-contract).
 
 **Check.** Inspect the continental interior, the two sides of a marked trench and a remote patch of inherited ocean. The last must have material, provenance and an unresolved plate assignment. After saving, restoring without a seed and refining the calculation mesh, these answers must persist. No plate edge may appear at an unmarked extension of the trench.
+
+## E-012
+
+**Material weakness as a local field** · Accepted 2026-12-30 · **Active**
+
+**Decision.** Derive local resistance to deformation from material composition and state, including inherited structure and prior deformation where known. Show relative weakness as a gradient that can vary within a material. A mapped fault or suture can contribute to the field. Its outline cannot prescribe a uniform weak area. [Regional temperature](INITIAL_HEAT.md) is a separate input.
+
+**Reason.** A binary flag forces a whole region to share one response. Copying thermal values would lose differences between materials at the same temperature. A continuous color scale can also show real jumps at material contacts without smoothing them away.
+
+**Effect.** Carry inherited properties with the material. Query resistance independently of display triangles. The model still needs a loading regime, units and a constitutive law. Report missing values as unknown. The [existing starting profile](INITIAL_WORLD.md#inherited-weakness-at-the-starting-date) contains a provisional flag and cannot yet supply this field.
+
+**Check.** At fixed temperature compare different compositions and then vary prior damage within a single material. Repeat the same samples after changing only the display mesh. Preserve physical differences and the [unloaded control](#e-007). A gradient alone cannot initiate motion or draw a future rupture.

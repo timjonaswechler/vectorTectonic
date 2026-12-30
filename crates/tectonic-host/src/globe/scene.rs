@@ -50,7 +50,6 @@ impl Layer {
                 ("West core", WEST_CORE),
                 ("East core", EAST_CORE),
                 ("Other cratons", OTHER_CORE),
-                ("Potential weakness", WEAKNESS),
             ],
             Self::Plates if local => &[
                 ("P · known extent", PLATE_P),
@@ -85,16 +84,12 @@ impl Layer {
     fn color(self, world: &InitialWorld, material: &Material, point: Vertex, wet: bool) -> Vec3 {
         let limits = world.report();
         match self {
-            Self::Crust => rgb(if material.potential_weakness {
-                WEAKNESS
-            } else {
-                match (material.crust, material.core) {
-                    (Crust::Oceanic, _) => OCEANIC,
-                    (_, Some(CoreId::West)) => WEST_CORE,
-                    (_, Some(CoreId::East)) => EAST_CORE,
-                    (_, Some(CoreId::Additional(_))) => OTHER_CORE,
-                    _ => CONTINENTAL,
-                }
+            Self::Crust => rgb(match (material.crust, material.core) {
+                (Crust::Oceanic, _) => OCEANIC,
+                (_, Some(CoreId::West)) => WEST_CORE,
+                (_, Some(CoreId::East)) => EAST_CORE,
+                (_, Some(CoreId::Additional(_))) => OTHER_CORE,
+                _ => CONTINENTAL,
             }),
             Self::Plates => rgb(match material.carrier {
                 PlateMembership::Known(W) => PLATE_W,
@@ -146,7 +141,6 @@ const CONTINENTAL: u32 = 0x508777;
 const OTHER_CORE: u32 = 0xc3bb84;
 const WEST_CORE: u32 = 0xf0c685;
 const EAST_CORE: u32 = 0xd88760;
-const WEAKNESS: u32 = 0xb990c4;
 const UNRESOLVED: u32 = 0x344452;
 const PLATE_P: u32 = 0x588f8a;
 const PLATE_W: u32 = 0x4f699a;

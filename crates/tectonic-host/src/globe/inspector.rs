@@ -488,7 +488,7 @@ fn sample_card(ui: &mut egui::Ui, world: &InitialWorld, side: &Sample, label: &s
                 );
             }
             if material.potential_weakness {
-                ui.label(RichText::new("Potential weakness").color(AMBER));
+                ui.label(RichText::new("Provisional flag · strength unknown").color(AMBER));
             }
             value(ui, "Solid", format!("{:+.2} m", side.ground_m));
             value(ui, "Water", water(side.water));

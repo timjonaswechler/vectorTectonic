@@ -6,11 +6,21 @@
 
 The [runnable profile](#the-seeded-vector-profile) implements [E-011](DECISIONS.md#e-011). Material covers the globe. Plate membership in the inherited ocean remains unresolved beyond the recorded local contacts.
 
+Each inherited [front](INITIAL_FRONTS.md) lies on a local plate boundary. In this profile the outer ocean descends beneath the plate carrying the continent. That plate can extend offshore. Moving the shoreline cannot move the trench or reverse its polarity. The date of continental assembly does not establish a local seafloor age.
+
 ### What the sources establish
 
 [Worldbuilding Pasta, Part Va](https://worldbuildingpasta.blogspot.com/2020/01/an-apple-pie-from-scratch-part-va.html) explicitly omits old ocean boundaries in the paragraphs immediately before 850 Ma. The author then chooses a rift and subduction zones and distinguishes younger seafloor at 800 Ma. [Our GPlates notes](weltenbau/vertiefung/blog/Q12.md#tp-12-004--making-your-first-supercontinent--b-026) and [Artifexian 10, 05:38–16:56](weltenbau/vertiefung/video/Log-10.md) describe separate core polygons and a common envelope. In [episode 12, 04:05–09:44](weltenbau/vertiefung/video/Log-12.md), the author already knows the motion when placing the initial trenches. This is unavailable to the generator. Neither the number of cores nor the first fracture in a drawing is an input rule.
 
 The primary text of Part Va was checked on 2026-12-30. The tutorial and episode details above come from the project’s earlier section and frame reviews. [Niu 2014, sections 5.1–5.3](https://yaolingniu.webspace.durham.ac.uk/wp-content/uploads/sites/234/2021/04/2014Niu-GTM.pdf#page=7) contrasts extension at a distant ridge with extension in a weak upper plate. This motivates a counterexample to automatic coastal rifting. It supplies no calibrated starting forces.
+
+### Inherited weakness at the starting date
+
+[E-012](DECISIONS.md#e-012) requires a material-derived gradient. The existing `potential_weakness` flag records a provisional selection only. Composition and the local strength law are missing. The viewer therefore omits the uniform weakness fill and exposes the flag only in the inspector. Display and relief triangles carry no mechanical meaning.
+
+[Worldbuilding Pasta, Part Va](https://worldbuildingpasta.blogspot.com/2020/01/an-apple-pie-from-scratch-part-va.html) identifies faults around old collision sutures and abandoned rift arms as possible sites of renewed deformation. In the Artifexian reviews, [TV-10-11](weltenbau/vertiefung/video/Log-10.md) routes a rift around stable cores and [TV-17-04](weltenbau/vertiefung/video/Log-17.md) shows it crossing an old suture repeatedly. These are drawing choices. [Structural inheritance in rifts](https://se.copernicus.org/articles/15/989/2024/) gives a physical reason to test orientation relative to loading. Even a developed shear zone can remain inactive.
+
+**Proposed [T2a](weltenbau/vertiefung/synthese/Tektonik.md#t2a) comparison.** At a plausible join between assembled continental blocks, record an assumed former collision belt on the material. Compare lower resistance there with a healed belt under identical loading and [thermal conditions](INITIAL_HEAT.md). Being between cores alone is insufficient evidence. Only include a failed rift arm if its earlier extension is recorded or explicitly assumed. This requires no simulated prehistory. Neither case supplies a future crack path. With no load or stored stress both must stay intact under [E-007](DECISIONS.md#e-007).
 
 ### Proposed construction and observable checks
 
