@@ -11,6 +11,7 @@ Install Rust through [rustup](https://rustup.rs/) and a native linker. On macOS,
 ```sh
 cargo run --locked -p tectonic-host -- --globe
 cargo run --locked -p tectonic-host -- --globe 2056
+cargo run --locked -p tectonic-host -- --globe --mesh 2056
 ```
 
 Try **Crust** with seed **0** for four cratons, **64** for two and **1028** for five. Select a colored core to inspect its material. Switch between **Crust** and **Water** on **2056** to see a bay with land beyond it.
@@ -19,6 +20,7 @@ The viewer opens the paused world at t₀ with seed 0 by default. Enter a whole 
 
 - Drag to rotate and scroll or use **+** and **−** to zoom. **Reset view** restores the starting camera. **Center** aims it at the active selection.
 - Switch between **Water**, **Crust**, **Plates**, **Elevation**, **Subduction** and **Heat**. Compare the Water shore with the Crust boundary to see the submerged shelf. The Subduction view draws the active section of each front with teeth toward the upper plate. **Material edges** shows the stored region boundaries in the Crust view.
+- In **Crust**, select **Mesh · Relief** to inspect continental ground triangles, including the submerged shelf. **Mesh · Display** traces the finer triangles used for rendering. Zoom in for this view. **Off** hides both overlays. The optional `--mesh` flag starts in Crust with Relief enabled. Neither mesh determines material strength or simulates deformation.
 - Click the sphere to inspect the core's location result and surface pick bound in metres. Near boundaries the inspector offers exact region, edge and junction observations. Use **q₀**, **Shared edge**, **Junction** and **Shelf** for exact probes. In Plates or Subduction, compare **Remote ocean** with **West front** or **East front**. The first shows inherited material with unresolved plate membership. The front centers identify the upper and lower banks and the attached slab. Expand **Front extents** to inspect both closed ends and points just beyond them.
 - **Pin m₀** or **Other markers** opens the separate material reading. The aqua ring marks the fixed location and the amber diamond marks the material pin. Expand **Neighbors and provenance** for edge neighbors, point-only contacts and the records for each incident side. **Hide neighboring region** changes the view while the inspector retains the region's records.
 

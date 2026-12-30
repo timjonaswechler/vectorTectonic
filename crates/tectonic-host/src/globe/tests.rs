@@ -9,6 +9,22 @@ use tectonic_core::{
     },
 };
 
+fn build_meshes(
+    world: &InitialWorld,
+    layer: super::scene::Layer,
+    grid: bool,
+    regions: impl IntoIterator<Item = tectonic_core::geometry::FaceId>,
+) -> [bevy::prelude::Mesh; 2] {
+    let settings = super::scene::ViewSettings {
+        layer,
+        grid,
+        ..Default::default()
+    };
+    let [surface, lines, wire] = super::scene::build_scene(world, settings, regions);
+    assert_eq!(wire.count_vertices(), 0);
+    [surface, lines]
+}
+
 fn direction(xyz: [f64; 3]) -> Direction {
     Direction::from_xyz(xyz).unwrap()
 }
@@ -243,7 +259,7 @@ fn orbit_rays_pick_the_front_of_the_sphere_and_forward_boundary_uncertainty() {
 
 #[test]
 fn layers_and_neighboring_view_rebuilds_preserve_the_same_three_world_reads() {
-    use super::scene::{Layer, build_meshes, visible_faces};
+    use super::scene::{Layer, visible_faces};
 
     let mut session = GlobeSession::cube_fixture(0).unwrap();
     let witnesses = [Witness::Interior, Witness::Edge, Witness::Vertex];
@@ -343,7 +359,7 @@ fn an_uncertain_front_pick_offers_an_exact_core_witness_with_both_banks_and_pola
 fn normal_globe_and_headless_share_vector_witnesses_across_seed_and_view_changes() {
     use super::{
         orbit::{Orbit, sphere_observation},
-        scene::{Layer, build_meshes, visible_faces},
+        scene::{Layer, visible_faces},
     };
     use bevy::prelude::Vec2;
 
@@ -409,7 +425,7 @@ fn normal_globe_and_headless_share_vector_witnesses_across_seed_and_view_changes
 fn vector_layers_paint_submerged_crust_and_draw_only_the_recorded_front() {
     use super::{
         orbit::scene_point,
-        scene::{Layer, build_meshes, visible_faces},
+        scene::{Layer, visible_faces},
     };
     use bevy::{mesh::VertexAttributeValues, prelude::Vec3};
 
@@ -534,7 +550,7 @@ fn vector_layers_paint_submerged_crust_and_draw_only_the_recorded_front() {
 fn only_local_contacts_are_drawn_on_the_inherited_ocean() {
     use super::{
         orbit::scene_point,
-        scene::{Layer, build_meshes, rgb, visible_faces},
+        scene::{Layer, rgb, visible_faces},
     };
     use bevy::{
         mesh::VertexAttributeValues,
@@ -629,7 +645,7 @@ fn only_local_contacts_are_drawn_on_the_inherited_ocean() {
 fn legacy_long_ocean_boundaries_clear_the_surface_between_strip_vertices() {
     use super::{
         orbit::scene_point,
-        scene::{Layer, build_meshes, rgb, visible_faces},
+        scene::{Layer, rgb, visible_faces},
     };
     use bevy::{math::DVec3, mesh::VertexAttributeValues, prelude::Mesh};
     use tectonic_core::{
@@ -792,7 +808,7 @@ fn snapshot_globe_repeats_named_probes_and_preserves_a_failed_live_reload() {
     use super::{
         orbit::{Orbit, sphere_observation},
         probe_report::probes,
-        scene::{Layer, build_meshes, visible_faces},
+        scene::{Layer, visible_faces},
         session::Observation,
     };
     use bevy::prelude::Vec2;
@@ -1038,7 +1054,7 @@ fn collapsed_front_reload_preserves_world_and_both_selections() {
 fn narrow_front_uses_only_finite_geometry_within_its_extent() {
     use super::{
         orbit::scene_point,
-        scene::{Layer, build_meshes, rgb},
+        scene::{Layer, rgb},
     };
     use bevy::{
         mesh::VertexAttributeValues,
@@ -1136,4 +1152,97 @@ fn narrow_front_uses_only_finite_geometry_within_its_extent() {
         nonfinite.is_empty() && overlay_failures.is_empty(),
         "non-finite mesh: {nonfinite:?}. Overlay extends beyond the front: {overlay_failures:?}"
     );
+}
+
+#[test]
+fn continental_mesh_follows_ground_and_display_triangles_only_on_visible_crust() {
+    use super::scene::{
+        ContinentalMesh, Layer, TRIANGLE_EDGE, ViewSettings, build_scene, rgb, visible_faces,
+    };
+    use bevy::{
+        mesh::VertexAttributeValues,
+        prelude::{Mesh, Vec3},
+    };
+
+    fn vertices(mesh: &Mesh) -> &[[f32; 3]] {
+        let Some(VertexAttributeValues::Float32x3(points)) =
+            mesh.attribute(Mesh::ATTRIBUTE_POSITION)
+        else {
+            panic!("missing positions")
+        };
+        points
+    }
+
+    let world = InitialWorld::create(2056).unwrap();
+    let shelf = world
+        .materials()
+        .iter()
+        .find(|m| {
+            m.crust == Crust::Continental
+                && world
+                    .ground_triangles(m.face)
+                    .flatten()
+                    .any(|v| v.height_m < 0.0)
+        })
+        .unwrap()
+        .face;
+    let settings = |triangles| ViewSettings {
+        layer: Layer::Crust,
+        triangles,
+        ..Default::default()
+    };
+    let [base, _, _] = build_scene(&world, settings(ContinentalMesh::Off), [shelf]);
+    let [surface, relief, empty] = build_scene(&world, settings(ContinentalMesh::Relief), [shelf]);
+    assert_eq!(vertices(&surface), vertices(&base));
+    assert_eq!(empty.count_vertices(), 0);
+    let Some(VertexAttributeValues::Float32x4(colors)) = relief.attribute(Mesh::ATTRIBUTE_COLOR)
+    else {
+        panic!("missing line colors")
+    };
+    let endpoints = vertices(&relief)
+        .iter()
+        .zip(colors)
+        .filter(|(_, color)| **color == rgb(TRIANGLE_EDGE).extend(1.).to_array())
+        .map(|(p, _)| Vec3::from_array(*p).normalize())
+        .collect::<Vec<_>>();
+    for v in world.ground_triangles(shelf).flatten() {
+        let [x, y, z] = v.ray;
+        let expected = Vec3::new(x as f32, z as f32, -(y as f32)).normalize();
+        assert!(endpoints.iter().any(|p| p.distance(expected) < 0.0012));
+    }
+
+    let display = settings(ContinentalMesh::Display);
+    let [surface, _, wire] = build_scene(&world, display, [shelf]);
+    assert_eq!(vertices(&surface), vertices(&base));
+    assert_eq!(wire.count_vertices(), surface.count_vertices() * 2);
+    let (facets, remainder) = vertices(&surface).as_chunks::<3>();
+    assert!(remainder.is_empty());
+    let (edges, remainder) = vertices(&wire).as_chunks::<6>();
+    assert!(remainder.is_empty());
+    for (tri, [a, b, c, d, e, f]) in facets.iter().zip(edges) {
+        assert_eq!([a, c, e], [f, b, d]);
+        for v in tri {
+            let lifted = (Vec3::from_array(*v) * 1.0001).to_array();
+            assert!([a, c, e].contains(&&lifted));
+        }
+    }
+
+    let faces = visible_faces(&world, Some(shelf)).collect::<Vec<_>>();
+    let expected = faces
+        .iter()
+        .copied()
+        .filter(|&id| world.material(id).unwrap().crust == Crust::Continental)
+        .map(|id| world.ground_triangles(id).count())
+        .sum::<usize>();
+    let [_, _, wire] = build_scene(&world, display, faces);
+    assert_eq!(wire.count_vertices(), expected * 32 * 32 * 6);
+    let [_, _, wire] = build_scene(
+        &world,
+        ViewSettings {
+            layer: Layer::Water,
+            ..display
+        },
+        [shelf],
+    );
+    assert_eq!(wire.count_vertices(), 0);
 }

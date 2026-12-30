@@ -26,7 +26,7 @@ use tectonic_core::initial_world::InitialWorld;
 use orbit::{FIELD_OF_VIEW, Orbit};
 use panel::PanelState;
 pub(super) use probe_report::inspect;
-use scene::{ViewSettings, build_meshes, visible_faces};
+use scene::{ContinentalMesh, Layer, ViewSettings, build_scene, visible_faces};
 use session::GlobeSession;
 
 #[derive(Component)]
@@ -38,7 +38,12 @@ struct KeyLight;
 #[derive(Component)]
 struct GlobeMesh(usize);
 
-pub(super) fn run(world: InitialWorld, path: Option<&Path>) {
+pub(super) fn run(world: InitialWorld, path: Option<&Path>, show_mesh: bool) {
+    let mut settings = ViewSettings::default();
+    if show_mesh {
+        settings.layer = Layer::Crust;
+        settings.triangles = ContinentalMesh::Relief;
+    }
     let panel = PanelState::new(i64::from(world.report().seed), path);
     let session = GlobeSession::from_world(world);
     let orbit = Orbit::new(session.world().fixed_direction());
@@ -68,7 +73,7 @@ pub(super) fn run(world: InitialWorld, path: Option<&Path>) {
         .add_systems(Update, update_orbit)
         .insert_resource(session)
         .insert_resource(panel)
-        .init_resource::<ViewSettings>()
+        .insert_resource(settings)
         .add_systems(Update, update_meshes)
         .add_systems(EguiPrimaryContextPass, panel::show)
         .run();
@@ -115,12 +120,22 @@ fn setup(
             ..default()
         },
     ));
-    for (index, unlit) in [false, true].into_iter().enumerate() {
+    let [r, g, b] = scene::rgb(scene::TRIANGLE_EDGE).to_array();
+    let wire_color = Color::linear_rgb(r, g, b);
+    for (index, (unlit, base_color)) in [
+        (false, Color::WHITE),
+        (true, Color::WHITE),
+        (true, wire_color),
+    ]
+    .into_iter()
+    .enumerate()
+    {
         commands.spawn((
             GlobeMesh(index),
             Mesh3d::default(),
             MeshMaterial3d(materials.add(StandardMaterial {
                 unlit,
+                base_color,
                 perceptual_roughness: 0.88,
                 reflectance: 0.1,
                 ..default()
@@ -155,18 +170,14 @@ fn update_meshes(
     if *previous == Some(request) {
         return;
     }
-    let [surface, lines] = build_meshes(
-        world,
-        settings.layer,
-        settings.grid,
-        visible_faces(world, settings.hidden),
-    );
-    let lines = if lines.count_vertices() == 0 {
-        Handle::default()
-    } else {
-        meshes.add(lines)
-    };
-    let handles = [meshes.add(surface), lines];
+    let handles =
+        build_scene(world, *settings, visible_faces(world, settings.hidden)).map(|mesh| {
+            if mesh.count_vertices() == 0 {
+                Handle::default()
+            } else {
+                meshes.add(mesh)
+            }
+        });
     for (index, mut mesh) in &mut surfaces {
         mesh.0 = handles[index.0].clone();
     }

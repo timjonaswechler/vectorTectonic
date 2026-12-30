@@ -141,6 +141,7 @@ const CONTINENTAL: u32 = 0x508777;
 const OTHER_CORE: u32 = 0xc3bb84;
 const WEST_CORE: u32 = 0xf0c685;
 const EAST_CORE: u32 = 0xd88760;
+pub(super) const TRIANGLE_EDGE: u32 = 0x142932;
 const UNRESOLVED: u32 = 0x344452;
 const PLATE_P: u32 = 0x588f8a;
 const PLATE_W: u32 = 0x4f699a;
@@ -160,10 +161,19 @@ const WARM: u32 = 0xf7a06e;
 const GRID: u32 = 0x456071;
 const SEA_LEVEL: f32 = INITIAL_LEVEL_M as f32;
 
+#[derive(Clone, Copy, PartialEq, Eq, Default)]
+pub(super) enum ContinentalMesh {
+    #[default]
+    Off,
+    Relief,
+    Display,
+}
+
 #[derive(Resource, Clone, Copy, PartialEq, Eq)]
 pub(super) struct ViewSettings {
     pub layer: Layer,
     pub grid: bool,
+    pub triangles: ContinentalMesh,
     pub hidden: Option<FaceId>,
 }
 
@@ -172,6 +182,7 @@ impl Default for ViewSettings {
         Self {
             layer: Layer::default(),
             grid: false,
+            triangles: ContinentalMesh::Off,
             hidden: None,
         }
     }
@@ -190,18 +201,29 @@ pub(super) fn visible_faces(
 
 /// All meshes are replaceable projections of the initial state. The visible
 /// region list deliberately never enters the selection adapter.
-pub(super) fn build_meshes(
+pub(super) fn build_scene(
     world: &InitialWorld,
-    layer: Layer,
-    grid: bool,
+    settings: ViewSettings,
     regions: impl IntoIterator<Item = FaceId>,
-) -> [Mesh; 2] {
+) -> [Mesh; 3] {
+    let ViewSettings {
+        layer,
+        grid,
+        triangles,
+        ..
+    } = settings;
+    let mut wire = Vec::new();
     let geometry = world.geometry();
     let mut surface = MeshBuilder::default();
     let mut lines = MeshBuilder::default();
     let mut edges = BTreeSet::new();
     for face in regions {
         let material = world.material(face).expect("a view has an inventory face");
+        let overlay = if layer == Layer::Crust && material.crust == Crust::Continental {
+            triangles
+        } else {
+            ContinentalMesh::Off
+        };
         let subdivisions = if world.is_cube_fixture() { 5 } else { 32 };
         for triangle in world.ground_triangles(face) {
             let triangle = triangle.map(|point| {
@@ -211,14 +233,26 @@ pub(super) fn build_meshes(
                     height: point.height_m as f32,
                 }
             });
+            if overlay == ContinentalMesh::Relief {
+                let [a, b, c] = triangle.map(|p| p.ray);
+                for (u, v) in [(a, b), (b, c), (c, a)] {
+                    lines.arc(u, v, 0.0022, TRIANGLE_EDGE, 1.0006);
+                }
+            }
             let mut draw = |triangle, wet| {
                 tessellate(triangle, subdivisions, |triangle| {
-                    surface.triangle(triangle.map(|point| {
+                    let vertices = triangle.map(|point| {
                         (
                             point.ray.normalize(),
                             layer.color(world, material, point, wet),
                         )
-                    }));
+                    });
+                    if overlay == ContinentalMesh::Display {
+                        // Trace the exact rendered facets. A small lift prevents depth fighting.
+                        let [a, b, c] = vertices.map(|(p, _)| (p * 1.0001).to_array());
+                        wire.extend([a, b, b, c, c, a]);
+                    }
+                    surface.triangle(vertices);
                 });
             };
             if layer == Layer::Water {
@@ -320,7 +354,9 @@ pub(super) fn build_meshes(
             ]);
         }
     }
-    [surface.finish(), lines.finish()]
+    let wire = Mesh::new(PrimitiveTopology::LineList, RenderAssetUsages::default())
+        .with_inserted_attribute(Mesh::ATTRIBUTE_POSITION, wire);
+    [surface.finish(), lines.finish(), wire]
 }
 
 #[derive(Clone, Copy)]

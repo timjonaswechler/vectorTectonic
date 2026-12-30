@@ -7,7 +7,7 @@ use egui::{Color32, Frame, Layout, Margin, RichText, Stroke};
 use super::{
     GlobeCamera, inspector,
     orbit::{FIELD_OF_VIEW, Orbit, pick, scene_point},
-    scene::{Layer, ViewSettings},
+    scene::{ContinentalMesh, Layer, ViewSettings},
     session::GlobeSession,
 };
 use tectonic_core::geometry::Direction;
@@ -82,7 +82,7 @@ pub(super) fn show(
         });
     egui::Panel::bottom("layer legend")
         .frame(panel_frame())
-        .show(&mut root, |ui| legend(ui, settings.layer, &session));
+        .show(&mut root, |ui| legend(ui, &settings, &session));
     egui::Panel::right("inspector")
         .exact_size(348.0)
         .resizable(false)
@@ -295,6 +295,25 @@ fn header(
         ui.separator();
         if settings.layer == Layer::Crust {
             ui.checkbox(&mut settings.grid, "Material edges");
+            egui::ComboBox::from_id_salt("continental triangles")
+                .selected_text(match settings.triangles {
+                    ContinentalMesh::Off => "Mesh · Off",
+                    ContinentalMesh::Relief => "Mesh · Relief",
+                    ContinentalMesh::Display => "Mesh · Display",
+                })
+                .show_ui(ui, |ui| {
+                    ui.selectable_value(&mut settings.triangles, ContinentalMesh::Off, "Off");
+                    ui.selectable_value(&mut settings.triangles, ContinentalMesh::Relief, "Relief")
+                        .on_hover_text("Triangles used to interpolate continental ground height.");
+                    ui.selectable_value(
+                        &mut settings.triangles,
+                        ContinentalMesh::Display,
+                        "Display",
+                    )
+                    .on_hover_text(
+                        "Fine triangles used to draw continental crust. Zoom in to inspect.",
+                    );
+                });
         }
         ui.with_layout(Layout::right_to_left(egui::Align::Center), |ui| {
             if ui.button("Reset view").clicked() {
@@ -349,7 +368,8 @@ fn reset_inspector(
     state.last_drag = egui::Vec2::ZERO;
 }
 
-fn legend(ui: &mut egui::Ui, layer: Layer, session: &GlobeSession) {
+fn legend(ui: &mut egui::Ui, settings: &ViewSettings, session: &GlobeSession) {
+    let layer = settings.layer;
     ui.horizontal_wrapped(|ui| {
         ui.label(RichText::new(layer.label()).strong());
         if layer == Layer::Crust {
@@ -361,6 +381,15 @@ fn legend(ui: &mut egui::Ui, layer: Layer, session: &GlobeSession) {
                 .collect::<std::collections::BTreeSet<_>>()
                 .len();
             ui.label(format!("{count} cratons"));
+            match settings.triangles {
+                ContinentalMesh::Off => {}
+                ContinentalMesh::Relief => {
+                    ui.label("Continental relief triangles");
+                }
+                ContinentalMesh::Display => {
+                    ui.label("Display triangles · zoom in");
+                }
+            }
         }
         ui.separator();
         for &(label, hex) in layer.legend(session.world()) {

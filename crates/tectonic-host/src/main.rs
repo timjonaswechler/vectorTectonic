@@ -101,7 +101,7 @@ fn run_headless(world: &InitialWorld) {
     }
 }
 
-const USAGE: &str = "Usage: tectonic-host [--globe | --headless [--inspect | --inspect-reverse]] [SEED [--save FILE] | --load FILE]";
+const USAGE: &str = "Usage: tectonic-host [--globe [--mesh] | --headless [--inspect | --inspect-reverse]] [SEED [--save FILE] | --load FILE]";
 
 enum Source {
     Seed(i64, Option<PathBuf>),
@@ -163,7 +163,12 @@ fn main() -> ExitCode {
         .filter(|option| {
             mode == "--headless" && matches!(*option, "--inspect" | "--inspect-reverse")
         });
-    let args = if inspect.is_some() { &args[1..] } else { args };
+    let show_mesh = mode == "--globe" && args.first().is_some_and(|arg| arg == "--mesh");
+    let args = if inspect.is_some() || show_mesh {
+        &args[1..]
+    } else {
+        args
+    };
     let (world, path) = match parse_source(args).and_then(open) {
         Ok(session) => session,
         Err(error) => {
@@ -176,7 +181,7 @@ fn main() -> ExitCode {
     } else if mode == "--headless" {
         run_headless(&world);
     } else {
-        globe::run(world, path.as_deref());
+        globe::run(world, path.as_deref(), show_mesh);
     }
     ExitCode::SUCCESS
 }
