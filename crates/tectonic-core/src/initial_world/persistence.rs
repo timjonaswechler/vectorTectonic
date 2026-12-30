@@ -106,7 +106,7 @@ impl Records {
             return Err(invalid("profile elevation metadata"));
         }
         let geometry = self.surface.restore().map_err(SnapshotError::Geometry)?;
-        let relief = self.relief.restore(&geometry)?;
+        let mut relief = self.relief.restore(&geometry)?;
         let mut materials = self.materials;
         materials.sort_by_key(|material| material.face);
         for material in &materials {
@@ -180,6 +180,7 @@ impl Records {
                 }
             }
         }
+        relief.build_relief(&materials);
         let water = relief.water_map(self.water_level_m);
         let world = InitialWorld {
             profile,

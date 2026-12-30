@@ -9,6 +9,7 @@ mod chart;
 mod continent;
 mod fronts;
 mod persistence;
+mod relief;
 mod vector;
 mod water;
 
@@ -551,9 +552,7 @@ impl InitialWorld {
                     });
                 (cube, None)
             }
-            Terrain::Vector(terrain) => {
-                (None, self.material(face).map(|_| terrain.triangles(face)))
-            }
+            Terrain::Vector(terrain) => (None, self.material(face).map(|_| terrain.relief(face))),
         };
         cube.into_iter()
             .flatten()

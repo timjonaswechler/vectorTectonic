@@ -184,8 +184,8 @@ pub(super) fn generate(report: SeedReport) -> Result<InitialWorld, InvalidStart>
     )
     .map_err(InvalidStart::Geometry)?;
 
-    let support = VectorTerrain::new(vertices, supports, back);
-    let materials = regions
+    let mut support = VectorTerrain::new(vertices, supports, back);
+    let materials: Vec<_> = regions
         .iter()
         .map(|region| {
             let mut material = inherited_material(&region.face, None);
@@ -196,6 +196,7 @@ pub(super) fn generate(report: SeedReport) -> Result<InitialWorld, InvalidStart>
             material
         })
         .collect();
+    support.build_relief(&materials);
     let markers = regions
         .iter()
         .filter(|region| region.crust == Crust::Continental)
@@ -388,6 +389,7 @@ pub(super) struct VectorTerrain {
     vertices: Vec<GroundVertex>,
     triangles: Vec<[usize; 3]>,
     faces: BTreeMap<FaceId, Range<usize>>,
+    refined: BTreeMap<FaceId, Vec<[GroundVertex; 3]>>,
     exterior: usize,
 }
 
@@ -410,6 +412,7 @@ impl VectorTerrain {
             vertices,
             triangles,
             faces,
+            refined: BTreeMap::new(),
             exterior,
         }
     }
@@ -424,6 +427,28 @@ impl VectorTerrain {
                 .collect(),
             exterior: self.exterior,
         }
+    }
+
+    // Keep source indices stable for water components, marker coordinates and saves.
+    pub(super) fn build_relief(&mut self, materials: &[super::Material]) {
+        for material in materials.iter().filter(|m| m.crust == Crust::Continental) {
+            let face = material.face;
+            let source = &self.triangles[self.faces[&face].clone()];
+            if let Some(mesh) = super::relief::refine(&self.vertices, source) {
+                self.refined.insert(face, mesh);
+            }
+        }
+    }
+
+    pub(super) fn relief(&self, face: FaceId) -> impl Iterator<Item = [GroundVertex; 3]> + '_ {
+        let mesh = self.refined.get(&face);
+        mesh.into_iter()
+            .flatten()
+            .copied()
+            .chain(
+                self.triangles(face)
+                    .take(if mesh.is_some() { 0 } else { usize::MAX }),
+            )
     }
 
     pub(super) fn triangles(&self, face: FaceId) -> impl Iterator<Item = [GroundVertex; 3]> + '_ {

@@ -256,7 +256,7 @@ fn explicit_assignments_in_saved_vector_profiles_round_trip_unchanged() {
 
 #[test]
 fn fronts_have_closed_proper_intervals_and_water_only_moves_the_shore() {
-    for seed in [0, 64, 2056] {
+    for seed in [0, 64, 2056, 1028] {
         let world = InitialWorld::create(seed).unwrap();
         let repeat = InitialWorld::create(seed).unwrap();
         let world = InitialWorld::resume(&world.snapshot().unwrap()).unwrap();
@@ -388,7 +388,7 @@ fn fronts_have_closed_proper_intervals_and_water_only_moves_the_shore() {
 
 #[test]
 fn refining_a_coastal_portion_preserves_all_geological_readings() {
-    for seed in [0, 64, 2056] {
+    for seed in [0, 64, 2056, 1028] {
         let original = InitialWorld::create(seed).unwrap();
         let world = InitialWorld::resume(&original.snapshot().unwrap()).unwrap();
         let g = world.geometry();
@@ -535,7 +535,7 @@ fn refining_a_coastal_portion_preserves_all_geological_readings() {
 
 #[test]
 fn angular_boundary_band_keeps_relief_available_for_both_banks() {
-    for seed in [0, 64, 2056] {
+    for seed in [0, 64, 2056, 1028] {
         let world = InitialWorld::create(seed).unwrap();
         let geometry = world.geometry();
         let edges: BTreeSet<_> = world
@@ -583,7 +583,7 @@ fn angular_boundary_band_keeps_relief_available_for_both_banks() {
 fn the_entire_seeded_inventory_and_s0_date_replay() {
     use tectonic_core::{geometry::Date, initial_world::ReadError};
 
-    for seed in [0, 64, 2056] {
+    for seed in [0, 64, 2056, 1028] {
         let original = InitialWorld::create(seed).unwrap();
         let bytes = original.snapshot().unwrap();
         let restored = InitialWorld::resume(&bytes).unwrap();
