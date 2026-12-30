@@ -410,6 +410,8 @@ Das Vorzeichen einer lokalen Bewegung ist prüfbar, ihre Ursache ist eine eigene
 
 **Prozessannahme** · Wiederholte Verkürzung kann ein Plateau begünstigen. Breite, Dickenänderung, Hebung und Erhalt sind offen. OB und OR unterscheiden kein gesichertes Stadium.
 
+Der [Querschnitt in T5b](#t5b) zeigt, wie beide Kontinentalränder bei derselben Kollision unterschiedlich nachgeben können.
+
 1. Bei Verkürzung, Dehnung oder Scherung die betroffene Zone am Material bestimmen.
 2. Beanspruchungsrichtung, Zeit und mögliche Überprägung hinterlegen.
 3. Bei Ende der Beanspruchung die Aktivität schließen.
@@ -464,6 +466,16 @@ Das Vorzeichen einer lokalen Bewegung ist prüfbar, ihre Ursache ist eine eigene
 ### T5b · Zwei Ränder, Zwischenkörper und Hinterland
 
 **Offen** · Neu · Braucht [T1b](Tektonik.md#t1b) · [T4a](Tektonik.md#t4a) · [W4c](Welt.md#w4c)
+
+![Kontinentkollision im Querschnitt. Links faltet sich die Kruste von A. Rechts schieben sich Teile von B übereinander und unter A.](abbildungen/kontinentkollision.svg)
+
+**[Interaktiver Querschnitt](abbildungen/kontinentkollision.html)** · Eigene Skizze, schematisch und ohne Maßstab. Die Ziffern heben jeweils einen Vorgang hervor.
+
+1. **Faltung** · Die Kruste von A wird kürzer und dicker.
+2. **Überschiebung** · Gesteinspakete von B schieben sich übereinander.
+3. **Unterschiebung** · Tiefere Kruste von B gleitet unter A.
+
+Das Beispiel lässt offen, wie sich die Verkürzung zwischen A und B verteilt. Seitliches Ausweichen aus der Schnittebene ist hier unsichtbar.
 
 **Befund und Grenze** · [TP-12-020](Platten.md#tp-12-020) und [TV-16-06](Folgen.md#tv-16-06) gestalten beide Seiten der Naht. [TR-22-004](Relief.md#tr-22-004) schätzt die Reichweite. [TS-025](Literatur.md#ts-025) beschreibt mehrere Richtungsfamilien, [TS-102](Literatur.md#ts-102) erlaubt schmale Störungen innerhalb breiter Verformung. [TL-11](Pruefung.md#tl-11) belegt starre Einschlüsse als Datenrolle.
 
