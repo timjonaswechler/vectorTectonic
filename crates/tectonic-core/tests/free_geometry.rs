@@ -89,7 +89,14 @@ fn dated_free_polygon_has_its_own_point_and_materials() {
 
 #[test]
 fn the_fault_has_closed_ends_strictly_inside_one_shared_edge() {
-    let world = DemoWorld::sample();
+    let original = DemoWorld::sample();
+    let bytes = original.snapshot().unwrap();
+    let world = DemoWorld::resume(&bytes).unwrap();
+    assert_eq!(world.snapshot().unwrap(), bytes);
+    assert_eq!(world.identity(), original.identity());
+    assert_eq!(world.surface().date(), DATE);
+    assert_eq!(world.surface().radius_m(), 6_371_000.0);
+    assert_eq!(world.point(), original.point());
     let fault = world.fault();
     let edge = EdgeId(205);
     assert_eq!(fault, DemoWorld::sample().fault());
@@ -105,11 +112,15 @@ fn the_fault_has_closed_ends_strictly_inside_one_shared_edge() {
         (Probe::FaultMiddle, 0.475, Some(fault.id)),
         (Probe::FaultEnd, 0.72, Some(fault.id)),
         (Probe::AfterFault, 0.88, None),
-    ] {
+    ]
+    .into_iter()
+    .rev()
+    {
         let query = probe.direction(&world);
         assert!((angle(start, query) - fraction * span).abs() <= 1e-10);
         assert!((angle(query, end) - (1.0 - fraction) * span).abs() <= 1e-10);
         let read = world.read(DATE, query, 0.0).unwrap();
+        assert_eq!(read, original.read(DATE, query, 0.0).unwrap());
         assert_eq!(read.location, Location::Edge(edge));
         assert_eq!(read.regions.len(), 2);
         assert_eq!(read.regions[0].face, LAND);

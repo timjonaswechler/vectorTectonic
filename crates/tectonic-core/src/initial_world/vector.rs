@@ -1,12 +1,19 @@
 //! Seeded geological contours and a piecewise-linear relief field over them.
 
-use std::{collections::BTreeMap, f64::consts::TAU, ops::Range};
+use std::{
+    collections::{BTreeMap, BTreeSet},
+    f64::consts::TAU,
+    ops::Range,
+};
+
+use serde::{Deserialize, Serialize};
 
 use crate::{
-    MaterialId,
+    HistoryId, HistoryIdentity, MaterialId,
     geometry::{
         Direction, Edge, EdgeId, EdgeUse, Face, FaceId, Subdivision, TOLERANCE, Vertex, VertexId,
     },
+    snapshot::SnapshotError,
 };
 
 use super::{
@@ -179,7 +186,7 @@ pub(super) fn generate(report: SeedReport) -> Result<InitialWorld, InvalidStart>
     )
     .map_err(InvalidStart::Geometry)?;
 
-    let support = VectorTerrain::new(relief_vertices(report, rays), supports);
+    let support = VectorTerrain::new(relief_vertices(report, rays), supports, BACK);
     let materials = regions
         .iter()
         .map(|region| {
@@ -278,6 +285,7 @@ pub(super) fn generate(report: SeedReport) -> Result<InitialWorld, InvalidStart>
     });
     let water = support.water_map(INITIAL_LEVEL_M);
     Ok(InitialWorld {
+        identity: HistoryIdentity::root(HistoryId(u64::from(report.seed))),
         report,
         geometry,
         materials,
@@ -337,14 +345,97 @@ fn blend(points: [[f64; 3]; 3], weights: [f64; 3]) -> [f64; 3] {
     std::array::from_fn(|axis| points.iter().zip(weights).map(|(p, w)| p[axis] * w).sum())
 }
 
+#[derive(Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub(super) struct ReliefRecords {
+    vertices: Vec<GroundVertex>,
+    supports: BTreeMap<FaceId, Vec<[usize; 3]>>,
+    exterior: usize,
+}
+
+impl ReliefRecords {
+    pub(super) fn restore(self, surface: &Subdivision) -> Result<VectorTerrain, SnapshotError> {
+        let invalid = SnapshotError::InvalidRecord;
+        let mut points = Vec::new();
+        let mut indices = BTreeMap::new();
+        for (index, vertex) in self.vertices.iter().enumerate() {
+            if !vertex.height_m.is_finite()
+                || !(1e-12..=1e12).contains(&dot(vertex.ray, vertex.ray))
+            {
+                return Err(invalid("relief sample"));
+            }
+            let point = direction_from_ray(vertex.ray).xyz();
+            if indices.insert(point.map(f64::to_bits), index).is_some() {
+                return Err(invalid("duplicate relief direction"));
+            }
+            points.push(point);
+        }
+        let index = |point: Direction| indices.get(&point.xyz().map(f64::to_bits)).copied();
+        let mut used = BTreeSet::new();
+        if self.supports.len() != surface.counts().2 {
+            return Err(invalid("relief coverage of geological faces"));
+        }
+        for (&id, triangles) in &self.supports {
+            let face = surface.face(id).ok_or_else(|| invalid("relief face"))?;
+            let mut directed = BTreeSet::new();
+            for &[a, b, c] in triangles {
+                if [a, b, c].into_iter().any(|i| i >= points.len())
+                    || dot(points[a], cross(points[b], points[c])) <= TOLERANCE
+                    || [(a, b), (b, c), (c, a)]
+                        .into_iter()
+                        .any(|edge| !directed.insert(edge))
+                {
+                    return Err(invalid("relief triangle"));
+                }
+                used.extend([a, b, c]);
+            }
+            // Interior sides cancel in pairs. The remaining oriented sides
+            // must match the independent geological contour, including holes.
+            let boundary: BTreeSet<_> = directed
+                .iter()
+                .copied()
+                .filter(|&(a, b)| !directed.contains(&(b, a)))
+                .collect();
+            let mut contour = BTreeSet::new();
+            for usage in face.loops.iter().flatten() {
+                let edge = surface.edge(usage.edge).unwrap();
+                let start = surface.vertex(edge.start).unwrap().direction;
+                let end = surface.vertex(edge.end).unwrap().direction;
+                let mut a = index(start).ok_or_else(|| invalid("relief contour vertex"))?;
+                for next in edge.via.iter().copied().chain([end]) {
+                    let b = index(next).ok_or_else(|| invalid("relief contour vertex"))?;
+                    contour.insert(if usage.forward { (a, b) } else { (b, a) });
+                    a = b;
+                }
+            }
+            if boundary != contour {
+                return Err(invalid("relief contour mismatch"));
+            }
+        }
+        if !used.contains(&self.exterior) || used.len() != points.len() {
+            return Err(invalid("relief sample ownership or exterior water source"));
+        }
+        Ok(VectorTerrain::new(
+            self.vertices,
+            self.supports,
+            self.exterior,
+        ))
+    }
+}
+
 pub(super) struct VectorTerrain {
     vertices: Vec<GroundVertex>,
     triangles: Vec<[usize; 3]>,
     faces: BTreeMap<FaceId, Range<usize>>,
+    exterior: usize,
 }
 
 impl VectorTerrain {
-    fn new(vertices: Vec<GroundVertex>, supports: BTreeMap<FaceId, Vec<[usize; 3]>>) -> Self {
+    fn new(
+        vertices: Vec<GroundVertex>,
+        supports: BTreeMap<FaceId, Vec<[usize; 3]>>,
+        exterior: usize,
+    ) -> Self {
         let mut triangles = Vec::new();
         let faces = supports
             .into_iter()
@@ -358,6 +449,19 @@ impl VectorTerrain {
             vertices,
             triangles,
             faces,
+            exterior,
+        }
+    }
+
+    pub(super) fn records(&self) -> ReliefRecords {
+        ReliefRecords {
+            vertices: self.vertices.clone(),
+            supports: self
+                .faces
+                .iter()
+                .map(|(&face, range)| (face, self.triangles[range.clone()].to_vec()))
+                .collect(),
+            exterior: self.exterior,
         }
     }
 
@@ -373,7 +477,7 @@ impl VectorTerrain {
         WaterMap::from_triangles(
             &self.triangles,
             |vertex| self.vertices[vertex].height_m,
-            BACK,
+            self.exterior,
             level,
         )
     }
@@ -416,7 +520,7 @@ impl VectorTerrain {
         })
     }
 
-    fn area(&self, face: FaceId) -> f64 {
+    pub(super) fn area(&self, face: FaceId) -> f64 {
         self.triangles(face)
             .map(|points| {
                 let [a, b, c] = points.map(|p| direction_from_ray(p.ray).xyz());
@@ -426,16 +530,27 @@ impl VectorTerrain {
             .sum()
     }
 
+    pub(super) fn reference_position(&self, face: FaceId, [u, v]: [f64; 2]) -> (Direction, f64) {
+        let support = self.triangles(face).next().unwrap();
+        let weights = [1.0 - u - v, u, v];
+        (
+            direction_from_ray(blend(support.map(|p| p.ray), weights)),
+            support
+                .into_iter()
+                .zip(weights)
+                .map(|(p, w)| p.height_m * w)
+                .sum(),
+        )
+    }
+
     fn marker_group(
         &self,
         face: &Face,
         across: Option<FaceId>,
         along: Option<FaceId>,
     ) -> MarkerGroup {
-        let support = self.triangles(face.id).next().unwrap();
         let markers = [[0.25, 0.25], [0.50, 0.25], [0.25, 0.50]].map(|offsets| {
-            let [u, v] = offsets;
-            let weights = [1.0 - u - v, u, v];
+            let (direction, ground_m) = self.reference_position(face.id, offsets);
             Marker {
                 id: MarkerId {
                     portion: face.material,
@@ -443,12 +558,8 @@ impl VectorTerrain {
                 },
                 carrier: face.carrier,
                 offsets,
-                direction: direction_from_ray(blend(support.map(|p| p.ray), weights)),
-                ground_m: support
-                    .into_iter()
-                    .zip(weights)
-                    .map(|(p, w)| p.height_m * w)
-                    .sum(),
+                direction,
+                ground_m,
             }
         });
         let markers = std::array::from_fn(|i| Marker {

@@ -12,8 +12,9 @@ use tectonic_core::{
 use super::{
     orbit::Orbit,
     panel::{AMBER, AQUA, CARD, MUTED, PanelState},
+    probe_report::shelf,
     scene::{Layer, ViewSettings},
-    session::{GlobeSession, Observation, Witness, exact_feature},
+    session::{FRONT_PROBES, GlobeSession, Observation, Witness, exact_feature},
 };
 
 pub(super) fn show(
@@ -29,6 +30,7 @@ pub(super) fn show(
         ui.selectable_value(&mut state.tracked_tab, true, "Pinned marker");
     });
     ui.separator();
+    let mut exact_observation = None;
     ui.horizontal(|ui| {
         for (label, witness) in [
             ("q₀", Witness::Interior),
@@ -48,14 +50,21 @@ pub(super) fn show(
                 state.reset_scroll = true;
             }
         }
+        if ui.button("Shelf").clicked()
+            && let Some(direction) = shelf(session.world())
+        {
+            exact_observation = Some(Observation {
+                direction,
+                uncertainty_m: 0.0,
+            });
+        }
     });
-    let mut front_observation = None;
     if settings.layer == Layer::Subduction {
         ui.horizontal(|ui| {
             for zone in session.world().zones() {
                 if ui.button(format!("{:?} front", zone.id)).clicked() {
                     let middle = zone.segments[zone.segments.len() / 2];
-                    front_observation =
+                    exact_observation =
                         middle
                             .direction(session.world().geometry(), 0.5)
                             .map(|direction| Observation {
@@ -65,6 +74,26 @@ pub(super) fn show(
                 }
             }
         });
+        if !session.world().is_cube_fixture() {
+            ui.collapsing("Front extents", |ui| {
+                for zone in session.world().zones() {
+                    let directions = zone.segments[0]
+                        .probe_directions(session.world().geometry())
+                        .expect("validated vector front");
+                    ui.horizontal_wrapped(|ui| {
+                        ui.label(format!("{:?}", zone.id));
+                        for (label, direction) in FRONT_PROBES.into_iter().zip(directions) {
+                            if ui.small_button(label).clicked() {
+                                exact_observation = Some(Observation {
+                                    direction,
+                                    uncertainty_m: 0.0,
+                                });
+                            }
+                        }
+                    });
+                }
+            });
+        }
     }
     let mut marker_to_pin = None;
     ui.horizontal(|ui| {
@@ -236,7 +265,7 @@ pub(super) fn show(
             None
         })
         .inner;
-    if let Some(observation) = front_observation
+    if let Some(observation) = exact_observation
         .or_else(|| candidate.and_then(|feature| exact_feature(session.world(), feature)))
     {
         state.query_error = session

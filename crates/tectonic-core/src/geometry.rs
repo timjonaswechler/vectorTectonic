@@ -1,5 +1,7 @@
 //! Shared minor great-circle arcs and location queries on a dated sphere.
 
+use serde::{Deserialize, Serialize};
+
 mod arc;
 pub mod calculation;
 pub mod free_demo;
@@ -14,31 +16,34 @@ use arc::{Arc, Node};
 
 use crate::MaterialId;
 
-#[derive(Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd)]
+#[derive(Serialize, Deserialize, Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd)]
 pub struct VertexId(pub u64);
 
-#[derive(Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd)]
+#[derive(Serialize, Deserialize, Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd)]
 pub struct EdgeId(pub u64);
 
-#[derive(Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd)]
+#[derive(Serialize, Deserialize, Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd)]
 pub struct FaceId(pub u64);
 
-#[derive(Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd)]
+#[derive(Serialize, Deserialize, Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd)]
 pub struct PlateId(pub u64);
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(Serialize, Deserialize, Clone, Copy, Debug, Eq, PartialEq)]
+#[serde(deny_unknown_fields)]
 pub struct Date {
     pub elapsed_years: u64,
     pub revision: u64,
 }
 
-#[derive(Clone, Debug)]
+#[derive(Serialize, Deserialize, Clone, Debug)]
+#[serde(deny_unknown_fields)]
 pub struct Vertex {
     pub id: VertexId,
     pub direction: Direction,
 }
 
-#[derive(Clone, Debug)]
+#[derive(Serialize, Deserialize, Clone, Debug)]
+#[serde(deny_unknown_fields)]
 pub struct Edge {
     pub id: EdgeId,
     pub start: VertexId,
@@ -47,7 +52,8 @@ pub struct Edge {
     pub via: Vec<Direction>,
 }
 
-#[derive(Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd)]
+#[derive(Serialize, Deserialize, Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd)]
+#[serde(deny_unknown_fields)]
 pub struct EdgeUse {
     pub edge: EdgeId,
     pub forward: bool,
@@ -62,7 +68,8 @@ impl EdgeUse {
     }
 }
 
-#[derive(Clone, Debug)]
+#[derive(Serialize, Deserialize, Clone, Debug)]
+#[serde(deny_unknown_fields)]
 pub struct Face {
     pub id: FaceId,
     pub material: MaterialId,
@@ -343,7 +350,40 @@ pub struct Subdivision {
     fans: BTreeMap<VertexId, Vec<Sector>>,
 }
 
+/// Authoritative geometry. Restoring it rebuilds arcs, incidence and junction fans.
+#[derive(Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct SurfaceRecords {
+    pub date: Date,
+    pub radius_m: f64,
+    pub vertices: Vec<Vertex>,
+    pub edges: Vec<Edge>,
+    pub faces: Vec<Face>,
+}
+
+impl SurfaceRecords {
+    pub fn restore(self) -> Result<Subdivision, GeometryError> {
+        Subdivision::new(
+            self.date,
+            self.radius_m,
+            self.vertices,
+            self.edges,
+            self.faces,
+        )
+    }
+}
+
 impl Subdivision {
+    pub fn records(&self) -> SurfaceRecords {
+        SurfaceRecords {
+            date: self.date,
+            radius_m: self.radius_m,
+            vertices: self.vertices.values().cloned().collect(),
+            edges: self.edges.values().cloned().collect(),
+            faces: self.faces.values().cloned().collect(),
+        }
+    }
+
     pub fn new(
         date: Date,
         radius_m: f64,

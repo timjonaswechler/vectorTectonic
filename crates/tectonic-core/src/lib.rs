@@ -2,9 +2,35 @@
 
 pub mod geometry;
 pub mod initial_world;
+pub mod snapshot;
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, Debug, Eq, PartialEq)]
 pub struct MaterialId(pub u64);
+
+/// A namespace for geological records, shared by branches with a common origin.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, Debug, Eq, PartialEq)]
+pub struct HistoryId(pub u64);
+
+/// A branch identifier within one history.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, Debug, Eq, PartialEq)]
+pub struct BranchId(pub u64);
+
+/// Qualifies local IDs in a dated read and travels with the saved records.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, Debug, Eq, PartialEq)]
+#[serde(deny_unknown_fields)]
+pub struct HistoryIdentity {
+    pub history: HistoryId,
+    pub branch: BranchId,
+}
+
+impl HistoryIdentity {
+    pub const fn root(history: HistoryId) -> Self {
+        Self {
+            history,
+            branch: BranchId(0),
+        }
+    }
+}
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub struct Reading {

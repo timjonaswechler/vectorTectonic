@@ -1,0 +1,553 @@
+use std::collections::{BTreeMap, BTreeSet};
+
+use serde::{Deserialize, Serialize};
+
+use crate::{
+    HistoryIdentity,
+    geometry::{SurfaceRecords, TOLERANCE},
+    snapshot::{self, SnapshotError},
+};
+
+use super::{
+    AREA_BOUND_M2, Anomaly, Crust, DATE, Direction, E, EventId, FaceId, HEIGHT_BOUND_M,
+    INITIAL_LEVEL_M, InitialWorld, MarkerGroup, Material, P, POSITION_BOUND_M, PROFILE, RADIUS_M,
+    SeedReport, Slab, SlabId, Terrain, UpperSide, W, Zone, ZoneId, chart, vector::ReliefRecords,
+};
+
+const FRAME: &str = "planet-fixed; +X origin; +Y east; +Z north";
+const UNITS: &str = "m, m², Pa, K, radians, elapsed model years";
+
+#[derive(Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Records {
+    identity: HistoryIdentity,
+    frame: String,
+    units: String,
+    // These describe generation for the inspector. Restoration consumes the
+    // records below directly, regardless of the seed value in this report.
+    report: SeedReport,
+    surface: SurfaceRecords,
+    materials: Vec<Material>,
+    relief: ReliefRecords,
+    water_level_m: f64,
+    markers: Vec<MarkerGroup>,
+    observation_face: FaceId,
+    zones: [Zone; 2],
+    slabs: [Slab; 2],
+    anomalies: [Anomaly; 2],
+    events: Vec<EventId>,
+}
+
+impl InitialWorld {
+    /// Capture the validated seeded starting world at its current date.
+    pub fn snapshot(&self) -> Result<Vec<u8>, SnapshotError> {
+        let Terrain::Vector(relief) = &self.terrain else {
+            return Err(SnapshotError::IncompatibleModel);
+        };
+        snapshot::encode(
+            PROFILE,
+            &Records {
+                identity: self.identity,
+                frame: FRAME.into(),
+                units: UNITS.into(),
+                report: self.report,
+                surface: self.geometry.records(),
+                materials: self.materials.clone(),
+                relief: relief.records(),
+                water_level_m: self.water.level_m,
+                markers: self.markers.values().cloned().collect(),
+                observation_face: self.observation_face,
+                zones: self.zones.clone(),
+                slabs: self.slabs,
+                anomalies: self.anomalies,
+                events: self.events().to_vec(),
+            },
+        )
+    }
+
+    /// Restore one complete S0 without invoking the generator.
+    pub fn resume(bytes: &[u8]) -> Result<Self, SnapshotError> {
+        let records: Records = snapshot::decode(PROFILE, bytes)?;
+        records.restore()
+    }
+}
+
+impl Records {
+    fn restore(self) -> Result<InitialWorld, SnapshotError> {
+        let invalid = SnapshotError::InvalidRecord;
+        if self.frame != FRAME || self.units != UNITS {
+            return Err(SnapshotError::IncompatibleModel);
+        }
+        if self.surface.date != DATE
+            || self.surface.radius_m != RADIUS_M
+            || self.water_level_m != INITIAL_LEVEL_M
+            || !self.events.is_empty()
+        {
+            return Err(invalid("S0 date, radius, water datum or history"));
+        }
+        if self.report.deep_floor_m >= 0 || self.report.highland_m <= 0 {
+            return Err(invalid("profile elevation metadata"));
+        }
+        let geometry = self.surface.restore().map_err(SnapshotError::Geometry)?;
+        let relief = self.relief.restore(&geometry)?;
+        let mut materials = self.materials;
+        materials.sort_by_key(|material| material.face);
+        for material in &materials {
+            if geometry.face(material.face).is_none()
+                || !matches!(material.carrier, P | W | E)
+                || material.chart.is_some()
+                || material.predecessor.is_some()
+                || material.surface_exit.is_some()
+                || material.surface_share != 1.0
+                || (material.area_m2 - relief.area(material.face)).abs() > AREA_BOUND_M2
+            {
+                return Err(invalid("material record or relief area"));
+            }
+        }
+        // Verify material ownership before querying any side or marker.
+        let faces: BTreeSet<_> = materials.iter().map(|material| material.face).collect();
+        if faces.len() != materials.len() || faces.len() != geometry.counts().2 {
+            return Err(invalid("material inventory coverage"));
+        }
+        let mut markers = BTreeMap::new();
+        for group in self.markers {
+            if markers.insert(group.face, group).is_some() {
+                return Err(invalid("duplicate marker group"));
+            }
+        }
+        if !markers.contains_key(&self.observation_face)
+            || materials.iter().any(|material| {
+                markers.contains_key(&material.face) != (material.crust == Crust::Continental)
+            })
+            || markers.keys().any(|face| !faces.contains(face))
+        {
+            return Err(invalid("marker group coverage or q₀/m₀ reference"));
+        }
+        for group in markers.values() {
+            let neighbors = geometry.edge_neighbors(group.face).unwrap();
+            let [Some(across), Some(along)] = [group.across, group.along] else {
+                return Err(invalid("adjacent marker group"));
+            };
+            if across == along
+                || [across, along].into_iter().any(|neighbor| {
+                    !markers.contains_key(&neighbor) || !neighbors.contains(&neighbor)
+                })
+            {
+                return Err(invalid("adjacent marker group"));
+            }
+            for (i, marker) in group.markers.iter().enumerate() {
+                let next = group.markers[(i + 1) % 3].direction;
+                let length = chart::distance(marker.direction, next);
+                let [u, v] = marker.offsets;
+                if usize::from(marker.id.ordinal) != i
+                    || !u.is_finite()
+                    || !v.is_finite()
+                    || u < 0.0
+                    || v < 0.0
+                    || u + v > 1.0
+                    || !marker.ground_m.is_finite()
+                    || !group.distances_m[i].is_finite()
+                    || (group.distances_m[i] - length).abs() > POSITION_BOUND_M
+                {
+                    return Err(invalid("marker coordinates or side length"));
+                }
+                let (direction, height) = relief.reference_position(group.face, marker.offsets);
+                if chart::distance(direction, marker.direction) > POSITION_BOUND_M
+                    || (height - marker.ground_m).abs() > HEIGHT_BOUND_M
+                {
+                    return Err(invalid("marker position or height"));
+                }
+            }
+        }
+        let water = relief.water_map(self.water_level_m);
+        let world = InitialWorld {
+            identity: self.identity,
+            report: self.report,
+            terrain: Terrain::Vector(relief),
+            geometry,
+            materials,
+            markers,
+            observation_face: self.observation_face,
+            zones: self.zones,
+            slabs: self.slabs,
+            anomalies: self.anomalies,
+            water,
+        };
+        world.validate().map_err(SnapshotError::InvalidStart)?;
+        world.validate_snapshot_fronts()?;
+        Ok(world)
+    }
+}
+
+impl InitialWorld {
+    fn validate_snapshot_fronts(&self) -> Result<(), SnapshotError> {
+        let invalid = SnapshotError::InvalidRecord;
+        let [west, east] = &self.zones;
+        if (west.id, east.id) != (ZoneId::West, ZoneId::East)
+            || self.slabs.map(|slab| (slab.id, slab.lower_plate))
+                != [(SlabId::West, W), (SlabId::East, E)]
+            || self.anomalies[0].id == self.anomalies[1].id
+        {
+            return Err(invalid("zone, slab or anomaly inventory"));
+        }
+        for (zone, lower) in [west, east].into_iter().zip([W, E]) {
+            if zone.date != DATE
+                || zone.upper_plate != P
+                || zone.lower_plate != lower
+                || zone.segments.is_empty()
+            {
+                return Err(invalid("dated front inventory"));
+            }
+            for &segment in &zone.segments {
+                let edge = self.geometry.edge(segment.traversal.edge).unwrap();
+                let [a, b] = [edge.start, edge.end]
+                    .map(|id| self.geometry.vertex(id).unwrap().direction.xyz());
+                let normal = chart::cross(a, b);
+                let toward_upper = match segment.upper_side {
+                    UpperSide::Left => normal,
+                    UpperSide::Right => normal.map(|x| -x),
+                };
+                let expected = Direction::from_xyz(toward_upper).unwrap();
+                if !edge.via.is_empty()
+                    || chart::distance(expected, segment.lower_to_upper) > TOLERANCE * RADIUS_M
+                {
+                    return Err(invalid("front polarity"));
+                }
+            }
+        }
+        Ok(())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use crate::initial_world::{InvalidStart, Knowledge};
+
+    use super::*;
+
+    #[test]
+    fn loader_uses_the_stored_inventory_when_seed_provenance_disagrees() {
+        let world = InitialWorld::create(0).unwrap();
+        let other = InitialWorld::create(64).unwrap();
+        let mut records: Records = snapshot::decode(PROFILE, &world.snapshot().unwrap()).unwrap();
+        records.report.seed = other.report().seed;
+        records.anomalies[0].excess_k = 37.0;
+        records.materials[0].stored_stress_pa = Knowledge::Known(123.0);
+        let at = world.fixed_direction();
+        let restored = InitialWorld::resume(&snapshot::encode(PROFILE, &records).unwrap()).unwrap();
+        assert_eq!(restored.report().seed, 64);
+        assert_eq!(restored.fixed_direction(), at);
+        assert_ne!(other.fixed_direction(), at);
+        assert_eq!(restored.anomalies()[0].excess_k, 37.0);
+        let sample = &restored.locate(DATE, at, 0.0).unwrap().sectors[0];
+        assert_eq!(sample.material.id, world.tracked_marker().portion);
+        assert_eq!(sample.material.stored_stress_pa, Knowledge::Known(123.0));
+    }
+
+    #[test]
+    fn replay_qualifies_overlapping_local_ids_by_history_and_branch() {
+        use crate::BranchId;
+
+        let root = InitialWorld::create(0).unwrap();
+        let other = InitialWorld::create(64).unwrap();
+        assert_ne!(root.identity().history, other.identity().history);
+        assert_eq!(root.tracked_marker(), other.tracked_marker());
+
+        let bytes = root.snapshot().unwrap();
+        let mut branch: Records = snapshot::decode(PROFILE, &bytes).unwrap();
+        branch.identity.branch = BranchId(7);
+        let branch_id = branch.identity;
+        let branch_bytes = snapshot::encode(PROFILE, &branch).unwrap();
+
+        for (bytes, identity) in [
+            (bytes, root.identity()),
+            (other.snapshot().unwrap(), other.identity()),
+            (branch_bytes, branch_id),
+        ] {
+            let reopened = InitialWorld::resume(&bytes).unwrap();
+            assert_eq!(reopened.identity(), identity);
+            assert_eq!(reopened.snapshot().unwrap(), bytes);
+
+            let at = reopened.fixed_direction();
+            let q = reopened.locate(DATE, at, 0.0).unwrap();
+            let m = reopened.follow(DATE, reopened.tracked_marker()).unwrap();
+            assert_eq!(q.identity, identity);
+            assert_eq!(m.reading.identity, identity);
+            assert_eq!(m.marker.id, root.tracked_marker());
+            assert_eq!(q.sectors[0].material.id, root.tracked_marker().portion);
+            assert_eq!(q.sectors[0].material.carrier, P);
+        }
+
+        let mut incomplete = serde_json::to_value(branch).unwrap();
+        incomplete["identity"]
+            .as_object_mut()
+            .unwrap()
+            .remove("branch");
+        assert!(matches!(
+            InitialWorld::resume(&snapshot::encode(PROFILE, &incomplete).unwrap()),
+            Err(SnapshotError::Records(_))
+        ));
+    }
+
+    #[test]
+    fn rejects_future_formation_including_assumed_dates() {
+        let bytes = InitialWorld::create(0).unwrap().snapshot().unwrap();
+        for formation in [Knowledge::Known(1), Knowledge::Assumed(1)] {
+            let mut records: Records = snapshot::decode(PROFILE, &bytes).unwrap();
+            records.materials[0].formation_year = formation;
+            let bytes = snapshot::encode(PROFILE, &records).unwrap();
+            let error = InitialWorld::resume(&bytes)
+                .err()
+                .expect("future formation accepted");
+            assert!(error.to_string().contains("FutureFormation"));
+        }
+        for formation in [Knowledge::Known(0), Knowledge::Assumed(-1)] {
+            let mut records: Records = snapshot::decode(PROFILE, &bytes).unwrap();
+            records.materials[0].formation_year = formation;
+            let world =
+                InitialWorld::resume(&snapshot::encode(PROFILE, &records).unwrap()).unwrap();
+            assert_eq!(world.materials()[0].formation_year, formation);
+        }
+    }
+
+    #[test]
+    fn rejects_vector_fronts_that_reach_either_edge_vertex() {
+        let bytes = InitialWorld::create(0).unwrap().snapshot().unwrap();
+        for interval in [[0.0, 1.0], [0.0, 0.73], [0.21, 1.0]] {
+            let mut records: Records = snapshot::decode(PROFILE, &bytes).unwrap();
+            records.zones[0].segments[0].interval = interval;
+            let bytes = snapshot::encode(PROFILE, &records).unwrap();
+            let error = InitialWorld::resume(&bytes)
+                .err()
+                .expect("improper vector front accepted");
+            assert!(error.to_string().contains("ImproperFrontExtent"));
+        }
+        let cube = InitialWorld::cube_fixture(0).unwrap();
+        assert!(
+            cube.zones()
+                .iter()
+                .flat_map(|zone| &zone.segments)
+                .any(|segment| segment.interval == [0.0, 1.0])
+        );
+    }
+
+    #[test]
+    fn rejects_vector_fronts_indistinguishable_from_vertices_or_unmarked_arc() {
+        let world = InitialWorld::create(0).unwrap();
+        let geometry = world.geometry();
+        let front = world.zones()[0].segments[0];
+        let edge = front.traversal.edge;
+        let vertex = geometry.minor_arc_point(edge, 0.0).unwrap();
+        let (_, band) = geometry.minor_arc_fraction(edge, vertex).unwrap();
+        let bytes = world.snapshot().unwrap();
+        let mut missed = Vec::new();
+        for interval in [
+            [1e-12, 0.73],
+            [0.21, 0.999999999999],
+            [1.5 * band, 0.73],
+            [0.21, 1.0 - 1.5 * band],
+        ] {
+            let mut records: Records = snapshot::decode(PROFILE, &bytes).unwrap();
+            records.zones[0].segments[0].interval = interval;
+            let file = snapshot::encode(PROFILE, &records).unwrap();
+            let result = InitialWorld::resume(&file);
+            if !matches!(
+                result,
+                Err(SnapshotError::InvalidStart(
+                    InvalidStart::ImproperFrontExtent { .. }
+                ))
+            ) {
+                missed.push(interval);
+            }
+        }
+        assert!(
+            missed.is_empty(),
+            "front intervals accepted or misdiagnosed: {missed:?}"
+        );
+    }
+
+    #[test]
+    fn rejects_marked_front_span_that_cannot_resolve_its_three_probes() {
+        let mut missed = Vec::new();
+        for seed in [0, 64] {
+            let world = InitialWorld::create(seed).unwrap();
+            let original = world.snapshot().unwrap();
+            let edge = world.zones()[0].segments[0].traversal.edge;
+            let vertex = world.geometry().minor_arc_point(edge, 0.0).unwrap();
+            let (_, band) = world.geometry().minor_arc_fraction(edge, vertex).unwrap();
+            for interval in [[0.01, 0.010000000000000002], [0.01, 0.01 + 1.5 * band]] {
+                let mut records: Records = snapshot::decode(PROFILE, &original).unwrap();
+                records.zones[0].segments[0].interval = interval;
+                let file = snapshot::encode(PROFILE, &records).unwrap();
+                if !matches!(
+                    InitialWorld::resume(&file),
+                    Err(SnapshotError::InvalidStart(
+                        InvalidStart::ImproperFrontExtent { .. }
+                    ))
+                ) {
+                    missed.push((seed, interval));
+                }
+            }
+        }
+        assert!(
+            missed.is_empty(),
+            "collapsed marked spans accepted or misdiagnosed: {missed:?}"
+        );
+    }
+
+    #[test]
+    fn replays_front_with_narrow_but_distinguishable_unmarked_gaps() {
+        use crate::geometry::Location;
+
+        for seed in [0, 64] {
+            let world = InitialWorld::create(seed).unwrap();
+            let geometry = world.geometry();
+            let edge = world.zones()[0].segments[0].traversal.edge;
+            let vertex = geometry.minor_arc_point(edge, 0.0).unwrap();
+            let (_, band) = geometry.minor_arc_fraction(edge, vertex).unwrap();
+            // The seeded probes usually step 1e−9 rad beyond the marked portion.
+            // This valid subarc leaves less space and needs the half-gap probes.
+            let gap = 8.0 * band;
+            let original = world.snapshot().unwrap();
+            let mut records: Records = snapshot::decode(PROFILE, &original).unwrap();
+            records.zones[0].segments[0].interval = [gap, 1.0 - gap];
+            let bytes = snapshot::encode(PROFILE, &records).unwrap();
+            let reopened = InitialWorld::resume(&bytes).unwrap();
+            let front = reopened.zones()[0].segments[0];
+            assert_eq!(front.interval, [gap, 1.0 - gap]);
+            let points = front.probe_directions(reopened.geometry()).unwrap();
+            let reverse_points = front
+                .reversed()
+                .probe_directions(reopened.geometry())
+                .unwrap();
+            for ((point, reverse_point), marked) in points
+                .into_iter()
+                .zip(reverse_points.into_iter().rev())
+                .zip([false, true, true, true, false])
+            {
+                assert!(point.angle(reverse_point) <= TOLERANCE);
+                let read = reopened.locate(DATE, point, 0.0).unwrap();
+                assert_eq!(read.location, Location::Edge(edge));
+                assert_eq!(read.sectors.len(), 2);
+                assert_eq!(
+                    read.fronts,
+                    if marked {
+                        vec![(ZoneId::West, front)]
+                    } else {
+                        vec![]
+                    }
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn rejects_unsupported_fields_throughout_nested_vector_records() {
+        let original = InitialWorld::create(0).unwrap().snapshot().unwrap();
+        let baseline: serde_json::Value = snapshot::decode(PROFILE, &original).unwrap();
+        let mut missed = Vec::new();
+        for path in [
+            "/identity",
+            "/report",
+            "/report/warm_faces/0",
+            "/surface",
+            "/surface/date",
+            "/surface/vertices/0",
+            "/surface/edges/0",
+            "/surface/faces/0",
+            "/surface/faces/0/loops/0/0",
+            "/materials/0",
+            "/relief",
+            "/relief/vertices/0",
+            "/markers/0",
+            "/markers/0/markers/0",
+            "/markers/0/markers/0/id",
+            "/zones/0",
+            "/zones/0/segments/0",
+            "/zones/0/segments/0/traversal",
+            "/slabs/0",
+            "/anomalies/0",
+        ] {
+            let mut edited = baseline.clone();
+            edited
+                .pointer_mut(path)
+                .unwrap()
+                .as_object_mut()
+                .unwrap()
+                .insert("velocity_m_per_year".into(), 42.into());
+            let file = snapshot::encode(PROFILE, &edited).unwrap();
+            let result = InitialWorld::resume(&file);
+            if !matches!(
+                result,
+                Err(SnapshotError::Records(error))
+                    if error.to_string().contains("unknown field `velocity_m_per_year`")
+            ) {
+                missed.push(path);
+            }
+        }
+        assert!(
+            missed.is_empty(),
+            "unknown fields accepted or misdiagnosed at {missed:?}"
+        );
+        assert_eq!(
+            InitialWorld::resume(&original).unwrap().snapshot().unwrap(),
+            original
+        );
+    }
+
+    #[test]
+    fn well_formed_envelopes_with_invalid_records_return_errors() {
+        let bytes = InitialWorld::create(0).unwrap().snapshot().unwrap();
+        let records = || snapshot::decode::<Records>(PROFILE, &bytes).unwrap();
+
+        let mut missing_slab = records();
+        missing_slab.zones[0].slab = Some(SlabId::East);
+        assert!(matches!(
+            InitialWorld::resume(&snapshot::encode(PROFILE, &missing_slab).unwrap()),
+            Err(SnapshotError::InvalidStart(InvalidStart::MissingSlab {
+                zone: ZoneId::West,
+                ..
+            }))
+        ));
+
+        let mut missing_edge = records();
+        missing_edge.zones[0].segments[0].traversal.edge.0 = u64::MAX;
+        assert!(matches!(
+            InitialWorld::resume(&snapshot::encode(PROFILE, &missing_edge).unwrap()),
+            Err(SnapshotError::InvalidStart(
+                InvalidStart::InvalidFront { .. }
+            ))
+        ));
+
+        let mut incomplete = records();
+        incomplete.markers.remove(0);
+        assert!(matches!(
+            InitialWorld::resume(&snapshot::encode(PROFILE, &incomplete).unwrap()),
+            Err(SnapshotError::InvalidRecord(_))
+        ));
+        let mut unknown_frame = records();
+        unknown_frame.frame = "local renderer axes".into();
+        assert!(matches!(
+            InitialWorld::resume(&snapshot::encode(PROFILE, &unknown_frame).unwrap()),
+            Err(SnapshotError::IncompatibleModel)
+        ));
+        let mut missing_relief = serde_json::to_value(records()).unwrap();
+        missing_relief["relief"]["supports"]["1000"]
+            .as_array_mut()
+            .unwrap()
+            .pop();
+        assert!(matches!(
+            InitialWorld::resume(&snapshot::encode(PROFILE, &missing_relief).unwrap()),
+            Err(SnapshotError::InvalidRecord(_))
+        ));
+        let mut missing_date = serde_json::to_value(records()).unwrap();
+        missing_date["surface"]
+            .as_object_mut()
+            .unwrap()
+            .remove("date");
+        assert!(matches!(
+            InitialWorld::resume(&snapshot::encode(PROFILE, &missing_date).unwrap()),
+            Err(SnapshotError::Records(_))
+        ));
+    }
+}

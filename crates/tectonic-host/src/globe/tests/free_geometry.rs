@@ -33,14 +33,20 @@ const PROBES: [Probe; 8] = [
 #[test]
 fn both_tessellations_cross_the_shared_contour_at_nonvertices() {
     let world = DemoWorld::sample();
+    let restored = DemoWorld::resume(&world.snapshot().unwrap()).unwrap();
     let surface = world.surface();
     let edge = surface.edge(EdgeId(205)).unwrap();
     let [a, b] = [edge.start, edge.end].map(|id| vector(surface.vertex(id).unwrap().direction));
     let mut crossings = Vec::new();
     for (depth, count) in [(1, 32), (2, 128)] {
         let grid = Tessellation::new(depth);
-        for probe in PROBES {
-            assert!(!grid.cells_at(probe.direction(&world)).is_empty());
+        for probe in PROBES.into_iter().rev() {
+            let point = probe.direction(&world);
+            assert!(!grid.cells_at(point).is_empty());
+            assert_eq!(
+                restored.read(surface.date(), point, 0.0),
+                world.read(surface.date(), point, 0.0)
+            );
         }
         assert_eq!(grid.triangles.len(), count);
         assert_eq!(grid.edges().count(), 3 * count / 2);
@@ -59,6 +65,7 @@ fn both_tessellations_cross_the_shared_contour_at_nonvertices() {
             let query = direction(point);
             assert_eq!(grid.cells_at(query).len(), 2);
             let read = world.read(surface.date(), query, 0.0).unwrap();
+            assert_eq!(restored.read(surface.date(), query, 0.0).unwrap(), read);
             assert_eq!(read.location, Location::Edge(EdgeId(205)));
             let mut faces = [u, v].map(|toward| {
                 let query = direction(point.lerp(toward, 1e-5));
@@ -87,7 +94,8 @@ fn strictly_between(a: DVec3, point: DVec3, b: DVec3) -> bool {
 
 #[test]
 fn fine_interior_edge_changes_cells_but_keeps_geological_material() {
-    let world = DemoWorld::sample();
+    let original = DemoWorld::sample();
+    let world = DemoWorld::resume(&original.snapshot().unwrap()).unwrap();
     let [coarse, fine] = [1, 2].map(Tessellation::new);
     let read = |point| {
         world
@@ -111,6 +119,12 @@ fn fine_interior_edge_changes_cells_but_keeps_geological_material() {
     let normal = a.cross(b).normalize();
     let mut adjacent = Vec::new();
     let expected = read(midpoint);
+    assert_eq!(
+        original
+            .read(world.surface().date(), direction(midpoint), 0.0)
+            .unwrap(),
+        expected
+    );
     assert_eq!(expected.regions[0].material, MaterialId(601));
     assert_eq!(expected.regions[0].neighbors, [FaceId(73)]);
     for side in [-1.0, 1.0] {

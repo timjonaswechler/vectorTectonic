@@ -1,35 +1,41 @@
 use crate::MaterialId;
-use crate::geometry::{Date, Direction, EdgeUse, FaceId, PlateId, Subdivision};
+use crate::geometry::{
+    Date, Direction, EdgeUse, FaceId, Location, PlateId, Subdivision, TOLERANCE,
+};
+
+use serde::{Deserialize, Serialize};
 
 use super::chart::{self, Chart};
 use super::{Crust, DATE, E, InvalidStart, P, SeedReport, W};
 
-#[derive(Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd)]
+#[derive(Serialize, Deserialize, Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd)]
 pub enum ZoneId {
     West,
     East,
 }
 
-#[derive(Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd)]
+#[derive(Serialize, Deserialize, Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd)]
 pub enum SlabId {
     West,
     East,
 }
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(Serialize, Deserialize, Clone, Copy, Debug, Eq, PartialEq)]
+#[serde(deny_unknown_fields)]
 pub struct Slab {
     pub id: SlabId,
     pub lower_plate: PlateId,
     pub date: Date,
 }
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(Serialize, Deserialize, Clone, Copy, Debug, Eq, PartialEq)]
 pub enum UpperSide {
     Left,
     Right,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(Serialize, Deserialize, Clone, Copy, Debug, PartialEq)]
+#[serde(deny_unknown_fields)]
 pub struct FrontSegment {
     pub traversal: EdgeUse,
     /// Closed angular fractions measured in the direction of traversal.
@@ -61,7 +67,44 @@ impl FrontSegment {
             return None;
         }
         let [start, end] = self.interval;
-        let along = start + fraction * (end - start);
+        self.at_edge_fraction(geometry, start + fraction * (end - start))
+    }
+
+    /// Exact directions in Before, Start, Middle, End, After order.
+    /// The outside probes use up to 1e−9 radians and at most half the gap to a vertex.
+    pub fn probe_directions(self, geometry: &Subdivision) -> Option<[Direction; 5]> {
+        const PROBE_OFFSET_RAD: f64 = 1e-9;
+        let edge = self.traversal.edge;
+        let a = geometry.minor_arc_point(edge, 0.0)?;
+        let b = geometry.minor_arc_point(edge, 1.0)?;
+        let offset = PROBE_OFFSET_RAD / a.angle(b);
+        let [start, end] = self.interval;
+        let at = |along| self.at_edge_fraction(geometry, along);
+        Some([
+            at(start - offset.min(start / 2.0))?,
+            at(start)?,
+            at((start + end) / 2.0)?,
+            at(end)?,
+            at(end + offset.min((1.0 - end) / 2.0))?,
+        ])
+    }
+
+    fn has_distinguishable_extent(self, geometry: &Subdivision) -> bool {
+        self.probe_directions(geometry).is_some_and(|points| {
+            let [_, start, middle, end, _] = points;
+            start.angle(middle) > TOLERANCE
+                && middle.angle(end) > TOLERANCE
+                && points
+                    .into_iter()
+                    .zip([false, true, true, true, false])
+                    .all(|(point, marked)| {
+                        geometry.locate(point, 0.0) == Ok(Location::Edge(self.traversal.edge))
+                            && self.contains(geometry, point) == marked
+                    })
+        })
+    }
+
+    fn at_edge_fraction(self, geometry: &Subdivision, along: f64) -> Option<Direction> {
         geometry.minor_arc_point(
             self.traversal.edge,
             if self.traversal.forward {
@@ -101,28 +144,31 @@ impl FrontSegment {
 }
 
 /// A pre-existing active subduction front. Its slab is deep inventory.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
+#[serde(deny_unknown_fields)]
 pub struct Zone {
     pub id: ZoneId,
     pub date: Date,
     pub upper_plate: PlateId,
     pub lower_plate: PlateId,
     pub segments: Vec<FrontSegment>,
+    #[serde(deserialize_with = "crate::snapshot::present_option")]
     pub slab: Option<SlabId>,
 }
 
-#[derive(Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd)]
+#[derive(Serialize, Deserialize, Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd)]
 pub enum AnomalyId {
     West,
     East,
 }
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(Serialize, Deserialize, Clone, Copy, Debug, Eq, PartialEq)]
 pub enum ThermalReference {
     CommonInitialReference,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(Serialize, Deserialize, Clone, Copy, Debug, PartialEq)]
+#[serde(deny_unknown_fields)]
 pub struct Anomaly {
     pub id: AnomalyId,
     pub footprint: FaceId,
@@ -237,14 +283,21 @@ impl super::InitialWorld {
 
             let mut last_end = None;
             for &segment in &zone.segments {
-                let edge = self.geometry.edge(segment.traversal.edge).unwrap();
+                let invalid = || InvalidStart::InvalidFront {
+                    zone: zone.id,
+                    edge: segment.traversal.edge,
+                };
+                let edge = self
+                    .geometry
+                    .edge(segment.traversal.edge)
+                    .ok_or_else(invalid)?;
                 let [left, right] = self
                     .geometry
                     .incidence(edge.id)
                     .unwrap()
                     .map(|use_| self.geometry.face(use_.face).unwrap().material);
-                let upper = self.material_by_id(segment.upper()).unwrap();
-                let lower = self.material_by_id(segment.lower()).unwrap();
+                let upper = self.material_by_id(segment.upper()).ok_or_else(invalid)?;
+                let lower = self.material_by_id(segment.lower()).ok_or_else(invalid)?;
                 if (left, right) != (segment.left, segment.right)
                     || !segment.traversal.forward
                     || !(0.0..segment.interval[1]).contains(&segment.interval[0])
@@ -256,9 +309,13 @@ impl super::InitialWorld {
                     || lower.carrier != zone.lower_plate
                     || lower.crust != Crust::Oceanic
                 {
-                    return Err(InvalidStart::InvalidFront {
+                    return Err(invalid());
+                }
+                if !self.is_cube_fixture() && !segment.has_distinguishable_extent(&self.geometry) {
+                    return Err(InvalidStart::ImproperFrontExtent {
                         zone: zone.id,
                         edge: edge.id,
+                        interval: segment.interval,
                     });
                 }
                 last_end = Some((edge.end, segment.interval[1]));
@@ -271,6 +328,7 @@ impl super::InitialWorld {
                     || !self
                         .material(anomaly.footprint)
                         .is_some_and(|material| material.crust == Crust::Continental)
+                    || !anomaly.excess_k.is_finite()
                     || anomaly.excess_k <= 0.0
             })
         {

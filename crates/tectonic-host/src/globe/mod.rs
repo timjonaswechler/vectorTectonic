@@ -1,6 +1,7 @@
 mod inspector;
 mod orbit;
 mod panel;
+mod probe_report;
 mod scene;
 mod session;
 
@@ -18,10 +19,13 @@ use bevy::{
     window::{WindowPlugin, WindowResizeConstraints},
 };
 use bevy_egui::{EguiGlobalSettings, EguiPlugin, EguiPrimaryContextPass, PrimaryEguiContext};
-use tectonic_core::initial_world::CreationError;
+use std::path::Path;
+
+use tectonic_core::initial_world::InitialWorld;
 
 use orbit::{FIELD_OF_VIEW, Orbit};
 use panel::PanelState;
+pub(super) use probe_report::inspect;
 use scene::{ViewSettings, build_meshes, visible_faces};
 use session::GlobeSession;
 
@@ -34,8 +38,9 @@ struct KeyLight;
 #[derive(Component)]
 struct GlobeMesh(usize);
 
-pub(super) fn run(seed: i64) -> Result<(), CreationError> {
-    let session = GlobeSession::new(seed)?;
+pub(super) fn run(world: InitialWorld, path: Option<&Path>) {
+    let panel = PanelState::new(i64::from(world.report().seed), path);
+    let session = GlobeSession::from_world(world);
     let orbit = Orbit::new(session.world().fixed_direction());
     App::new()
         .insert_resource(orbit)
@@ -62,12 +67,11 @@ pub(super) fn run(seed: i64) -> Result<(), CreationError> {
         .add_systems(Startup, setup)
         .add_systems(Update, update_orbit)
         .insert_resource(session)
-        .insert_resource(PanelState::new(seed))
+        .insert_resource(panel)
         .init_resource::<ViewSettings>()
         .add_systems(Update, update_meshes)
         .add_systems(EguiPrimaryContextPass, panel::show)
         .run();
-    Ok(())
 }
 
 fn setup(
@@ -142,12 +146,12 @@ fn update_orbit(
 fn update_meshes(
     session: Res<GlobeSession>,
     settings: Res<ViewSettings>,
-    mut previous: Local<Option<(u16, ViewSettings)>>,
+    mut previous: Local<Option<(u64, ViewSettings)>>,
     mut meshes: ResMut<Assets<Mesh>>,
     mut surfaces: Query<(&GlobeMesh, &mut Mesh3d)>,
 ) {
     let world = session.world();
-    let request = (world.report().seed, *settings);
+    let request = (session.generation, *settings);
     if *previous == Some(request) {
         return;
     }

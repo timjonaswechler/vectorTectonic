@@ -941,3 +941,148 @@ fn coarsening_keeps_breakpoints_still_needed_by_an_adjacent_cut() {
         assert_eq!(mesh.intervals(lm_use).unwrap().len(), 1);
     }
 }
+
+#[test]
+fn the_dated_strip_reopens_its_surfaces_marker_and_ordered_height_history() {
+    use serde::{Deserialize, Serialize};
+    use tectonic_core::{BranchId, HistoryId, HistoryIdentity, geometry::SurfaceRecords};
+
+    #[derive(Serialize, Deserialize)]
+    struct StripSave<'a> {
+        identity: HistoryIdentity,
+        q: Direction,
+        marker_portion: MaterialId,
+        marker_ordinal: u8,
+        #[serde(borrow)]
+        frames: Vec<StripFrame<'a>>,
+    }
+
+    #[derive(Serialize, Deserialize)]
+    struct StripFrame<'a> {
+        surface: SurfaceRecords,
+        marker_direction: Direction,
+        ground_m: f64,
+        event: Option<&'a str>,
+    }
+
+    let t2 = Date {
+        elapsed_years: 2,
+        revision: 2,
+    };
+    let stations_2 = [0.0, 42_000.0, 63_000.0, 105_000.0];
+    let write = |identity, heights: [(f64, Option<&str>); 3]| {
+        let q = strip_point(41_000.0, 0.0);
+        let frames = [(T0, STATIONS_0), (T1, STATIONS_1), (t2, stations_2)]
+            .into_iter()
+            .zip(heights)
+            .map(|((date, stations), (ground_m, event))| {
+                let surface = strip(stations, false).build(STRIP_RADIUS, date).unwrap();
+                let position = stations[1] + (stations[2] - stations[1]) / 20.0;
+                StripFrame {
+                    surface: surface.records(),
+                    marker_direction: strip_point(position, 0.0),
+                    ground_m,
+                    event,
+                }
+            })
+            .collect();
+        serde_json::to_vec(&StripSave {
+            identity,
+            q,
+            marker_portion: MaterialId(M.0),
+            marker_ordinal: 0,
+            frames,
+        })
+        .unwrap()
+    };
+
+    let origin = HistoryIdentity::root(HistoryId(3 << u16::BITS));
+    let flat = HistoryIdentity {
+        branch: BranchId(1),
+        ..origin
+    };
+    let excursion = [(100.0, None), (130.0, Some("H1")), (100.0, Some("H2"))];
+    let steady = [(100.0, None); 3];
+    let files = [
+        (origin, write(origin, excursion)),
+        (flat, write(flat, steady)),
+    ];
+    let elm = strip(STATIONS_1, false).edge(VertexId(1), J);
+    let expectations = [
+        (T0, Location::Face(M), 0.0),
+        (T1, Location::Edge(elm), 1_025.0),
+        (t2, Location::Face(L), 2_050.0),
+    ];
+    let mut at_t1 = Vec::new();
+    for ((expected_identity, bytes), heights) in files.into_iter().zip([excursion, steady]).rev() {
+        let StripSave {
+            identity,
+            q,
+            marker_portion,
+            marker_ordinal,
+            frames,
+        } = serde_json::from_slice(&bytes).unwrap();
+        assert_eq!(identity, expected_identity);
+        assert_eq!(identity.history, origin.history);
+        assert_eq!((marker_portion, marker_ordinal), (MaterialId(M.0), 0));
+        assert_eq!(
+            frames
+                .iter()
+                .filter_map(|frame| frame.event)
+                .collect::<Vec<_>>(),
+            heights
+                .into_iter()
+                .filter_map(|(_, event)| event)
+                .collect::<Vec<_>>(),
+        );
+
+        for ((frame, (date, at_q, moved_m)), (height, event)) in frames
+            .into_iter()
+            .zip(expectations.clone())
+            .zip(heights)
+            .rev()
+        {
+            let surface = frame.surface.restore().unwrap();
+            assert_eq!(surface.date(), date);
+            assert_eq!(surface.radius_m(), STRIP_RADIUS);
+            assert_eq!(surface.locate(q, 0.0), Ok(at_q));
+            assert_eq!(
+                surface.locate(frame.marker_direction, 0.0),
+                Ok(Location::Face(M))
+            );
+            assert_eq!(surface.face(M).unwrap().material, marker_portion);
+            assert_eq!(surface.face(M).unwrap().carrier, P);
+            assert_eq!(
+                surface.edge_neighbors(M).unwrap(),
+                BTreeSet::from([L, R, N])
+            );
+            let measured = angular_distance(q, frame.marker_direction) * STRIP_RADIUS;
+            assert!((measured - moved_m).abs() <= POSITION_LIMIT_M);
+            assert!((frame.ground_m - height).abs() <= 0.000001);
+            assert_eq!(frame.event, event);
+            if date == T1 {
+                assert_edge(&surface, elm, L, M);
+                let junction = strip_point(41_000.0, 10_000.0);
+                assert_eq!(surface.locate(junction, 0.0), Ok(Location::Vertex(J)));
+                assert_cycle(&fan(&surface, J), &[L, M, N]);
+                at_t1.push((identity, marker_portion, marker_ordinal, frame.ground_m));
+            }
+            eprintln!(
+                "strip history {} branch {}, t{}: m–q {:.9} m, m height {} m, event {:?}",
+                identity.history.0,
+                identity.branch.0,
+                date.revision,
+                measured,
+                frame.ground_m,
+                frame.event
+            );
+        }
+    }
+    assert_eq!(
+        at_t1,
+        [
+            (flat, MaterialId(M.0), 0, 100.0),
+            (origin, MaterialId(M.0), 0, 130.0)
+        ]
+    );
+}

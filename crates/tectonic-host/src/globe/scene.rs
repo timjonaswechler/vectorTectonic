@@ -272,13 +272,29 @@ pub(super) fn build_meshes(
             }
             let [a, b] = [0.0, 1.0]
                 .map(|fraction| scene_point(segment.direction(geometry, fraction).unwrap()));
-            let center = (a + b).normalize();
-            let tangent = (b - a).normalize();
-            let upper = scene_point(segment.lower_to_upper);
+            // The core can resolve arcs whose endpoints coincide in scene coordinates.
+            let chord = b - a;
+            let Some(tangent) = chord.try_normalize() else {
+                continue;
+            };
             lines.arc(a, b, 0.0065, FRONT, 1.002);
+            const TOOTH_HALF_LENGTH: f32 = 0.013;
+            if chord.length() < 2.0 * TOOTH_HALF_LENGTH {
+                continue;
+            }
+            let Some(center) = (a + b).try_normalize() else {
+                continue;
+            };
+            let upper = scene_point(segment.lower_to_upper);
             lines.triangle([
-                ((center - 0.013 * tangent).normalize() * 1.002, rgb(FRONT)),
-                ((center + 0.013 * tangent).normalize() * 1.002, rgb(FRONT)),
+                (
+                    (center - TOOTH_HALF_LENGTH * tangent).normalize() * 1.002,
+                    rgb(FRONT),
+                ),
+                (
+                    (center + TOOTH_HALF_LENGTH * tangent).normalize() * 1.002,
+                    rgb(FRONT),
+                ),
                 ((center + 0.022 * upper).normalize() * 1.002, rgb(FRONT)),
             ]);
         }

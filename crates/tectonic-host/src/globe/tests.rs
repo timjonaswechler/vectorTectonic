@@ -663,3 +663,360 @@ fn long_ocean_boundaries_clear_the_surface_between_strip_vertices() {
         buried.join("\n")
     );
 }
+
+#[test]
+fn snapshot_globe_repeats_named_probes_and_preserves_a_failed_live_reload() {
+    use super::{
+        orbit::{Orbit, sphere_observation},
+        probe_report::probes,
+        scene::{Layer, build_meshes, visible_faces},
+        session::Observation,
+    };
+    use bevy::prelude::Vec2;
+    use tectonic_core::{
+        geometry::calculation::{CutPoint, ErrorInterval},
+        initial_world::{CalculatedWorld, Crust, HEIGHT_BOUND_M, SurfaceWater},
+    };
+
+    let folder = tempfile::tempdir().unwrap();
+    let path = folder.path().join("world.vts");
+    for seed in [0, 64] {
+        let fresh = InitialWorld::create(seed).unwrap();
+        crate::snapshot_file::write(&path, &fresh).unwrap();
+        let mut session = GlobeSession::from_world(fresh);
+        let probe_points = probes(session.world());
+        let q = |direction| Observation {
+            direction,
+            uncertainty_m: 0.0,
+        };
+        let mut expected = Vec::new();
+        for (name, at) in &probe_points {
+            session.select(q(*at)).unwrap();
+            let reading = &session.fixed.as_ref().unwrap().reading;
+            if name == "Shelf" {
+                assert_eq!(reading.sectors[0].material.crust, Crust::Continental);
+                assert!(matches!(reading.sectors[0].water, SurfaceWater::Sea { .. }));
+                assert!((reading.sectors[0].ground_m + 60.0).abs() <= HEIGHT_BOUND_M);
+            } else if name.starts_with("West front") || name.starts_with("East front") {
+                assert_eq!(reading.sectors.len(), 2);
+                assert_eq!(
+                    reading.fronts.is_empty(),
+                    name.ends_with("Before") || name.ends_with("After")
+                );
+            }
+            expected.push(reading.clone());
+        }
+        let marker = session.world().tracked_marker();
+        session.pin(marker).unwrap();
+        let pin = session.pinned.clone();
+        let previous = session.generation;
+        session.load(&path).unwrap();
+        assert_ne!(
+            session.generation, previous,
+            "reloading the same seed must rebuild meshes"
+        );
+        assert!(session.fixed.is_none() && session.pinned.is_none());
+
+        let mut orbit = Orbit::new(session.world().fixed_direction());
+        orbit.rotate(Vec2::new(26.0, -21.0));
+        orbit.zoom(1.0);
+        let transform = orbit.transform();
+        let cursor = sphere_observation(
+            transform.translation.as_dvec3(),
+            transform.forward().as_dvec3(),
+            0.0004,
+            session.world().geometry().radius_m(),
+        )
+        .unwrap();
+        session.select(cursor).unwrap();
+        assert_eq!(
+            session.fixed.as_ref().unwrap().reading,
+            session
+                .world()
+                .locate(DATE, cursor.direction, cursor.uncertainty_m)
+                .unwrap(),
+        );
+        session.pin(marker).unwrap();
+        for ((name, at), baseline) in probe_points.iter().zip(&expected).rev() {
+            session.select(q(*at)).unwrap();
+            assert_eq!(&session.fixed.as_ref().unwrap().reading, baseline, "{name}");
+            assert_eq!(session.pinned, pin);
+            if name == "Shared edge" || name == "Junction" {
+                let hide = session.neighboring_view().unwrap();
+                for layer in [Layer::Subduction, Layer::Water, Layer::Crust] {
+                    let [mesh, _] = build_meshes(
+                        session.world(),
+                        layer,
+                        false,
+                        visible_faces(session.world(), Some(hide)).rev(),
+                    );
+                    assert!(mesh.count_vertices() > 0);
+                    session.select(q(*at)).unwrap();
+                    assert_eq!(&session.fixed.as_ref().unwrap().reading, baseline);
+                    assert_eq!(session.pinned, pin);
+                }
+            }
+        }
+
+        // A newly built calculation mesh changes only local cell ownership.
+        let shelf = expected[probe_points
+            .iter()
+            .position(|(name, _)| name == "Shelf")
+            .unwrap()]
+        .sectors[0]
+            .material
+            .face;
+        let polygon = session.world().geometry().face(shelf).unwrap();
+        let boundary = &polygon.loops[0];
+        let cut = [boundary[0], boundary[2]].map(|usage| CutPoint {
+            edge: usage.edge,
+            fraction: 0.5,
+        });
+        let mut calculated = CalculatedWorld::new(session.world()).unwrap();
+        let check_calculation = |calculated: &CalculatedWorld<'_>| {
+            for ((name, at), baseline) in probe_points.iter().zip(&expected).rev() {
+                assert_eq!(
+                    &calculated.locate(DATE, *at, 0.0).unwrap().reading,
+                    baseline,
+                    "{name}",
+                );
+            }
+            let m = calculated.follow(DATE, marker).unwrap();
+            let pin = pin.as_ref().unwrap();
+            assert_eq!(m.marker, pin.marker);
+            assert_eq!(m.observation.reading, pin.reading);
+        };
+        check_calculation(&calculated);
+        calculated.split(shelf, cut).unwrap();
+        check_calculation(&calculated);
+        calculated
+            .coarsen(
+                shelf,
+                ErrorInterval {
+                    lower: 0.0,
+                    upper: 0.0,
+                },
+                0.0,
+            )
+            .unwrap();
+        check_calculation(&calculated);
+
+        let bytes = std::fs::read(&path).unwrap();
+        let replace_record = |before, after| edit_snapshot_record(&bytes, before, after);
+        let broken = replace_record(r#""slab":"West""#, r#""slab":"East""#);
+        let future = replace_record(
+            r#""formation_year":{"Unknown":"OmittedPrehistory"}"#,
+            r#""formation_year":{"Known":1}"#,
+        );
+        let whole_front = replace_record(r#""interval":[0.21,0.73]"#, r#""interval":[0.0,1.0]"#);
+        let near_start = replace_record(r#""interval":[0.21,0.73]"#, r#""interval":[1e-12,0.73]"#);
+        let near_end = replace_record(
+            r#""interval":[0.21,0.73]"#,
+            r#""interval":[0.21,0.999999999999]"#,
+        );
+        let material_velocity = replace_record(
+            r#""formation_year":"#,
+            r#""velocity_m_per_year":42,"formation_year":"#,
+        );
+        let front_velocity =
+            replace_record(r#""interval":"#, r#""velocity_m_per_year":42,"interval":"#);
+        let mut wrong_version = bytes.clone();
+        wrong_version[b"vectorTectonic ".len()] = b'9';
+        let generation = session.generation;
+        session.select_witness(Witness::Edge).unwrap();
+        let edge = session.fixed.as_ref().unwrap().reading.clone();
+        for (damaged, reason) in [
+            (broken.as_bytes(), "MissingSlab"),
+            (future.as_bytes(), "FutureFormation"),
+            (whole_front.as_bytes(), "ImproperFrontExtent"),
+            (near_start.as_bytes(), "ImproperFrontExtent"),
+            (near_end.as_bytes(), "ImproperFrontExtent"),
+            (
+                material_velocity.as_bytes(),
+                "unknown field `velocity_m_per_year`",
+            ),
+            (
+                front_velocity.as_bytes(),
+                "unknown field `velocity_m_per_year`",
+            ),
+            (wrong_version.as_slice(), "unsupported snapshot version"),
+            (&bytes[..bytes.len() - 13], "checksum mismatch"),
+        ] {
+            std::fs::write(&path, damaged).unwrap();
+            assert!(
+                session
+                    .load(&path)
+                    .unwrap_err()
+                    .to_string()
+                    .contains(reason)
+            );
+            assert_eq!(session.generation, generation);
+            assert_eq!(session.world().snapshot().unwrap(), bytes);
+            assert_eq!(session.fixed.as_ref().unwrap().reading, edge);
+            assert_eq!(session.pinned, pin);
+            session.select_witness(Witness::Edge).unwrap();
+            assert_eq!(session.fixed.as_ref().unwrap().reading, edge);
+        }
+    }
+}
+
+fn edit_snapshot_record(bytes: &[u8], before: &str, after: &str) -> String {
+    let newline = bytes.iter().position(|&byte| byte == b'\n').unwrap();
+    let header = std::str::from_utf8(&bytes[..newline]).unwrap();
+    let (prefix, _) = header.rsplit_once(' ').unwrap();
+    let payload = std::str::from_utf8(&bytes[newline + 1..]).unwrap();
+    let edited = payload.replacen(before, after, 1);
+    assert_ne!(edited, payload);
+    let checksum = crc32fast::hash(edited.as_bytes());
+    format!("{prefix} {checksum:08x}\n{edited}")
+}
+
+#[test]
+fn collapsed_front_reload_preserves_world_and_both_selections() {
+    let folder = tempfile::tempdir().unwrap();
+    let path = folder.path().join("collapsed.vts");
+    let mut accepted = Vec::new();
+    for seed in [0, 64] {
+        let mut session = GlobeSession::new(seed).unwrap();
+        let original = session.world().snapshot().unwrap();
+        session.select_witness(Witness::Edge).unwrap();
+        session.pin(session.world().tracked_marker()).unwrap();
+        let fixed = session.fixed.as_ref().unwrap().reading.clone();
+        let pin = session.pinned.clone();
+        let generation = session.generation;
+        let edited = edit_snapshot_record(
+            &original,
+            r#""interval":[0.21,0.73]"#,
+            r#""interval":[0.01,0.010000000000000002]"#,
+        );
+        std::fs::write(&path, edited).unwrap();
+        match session.load(&path) {
+            Ok(()) => accepted.push(seed),
+            Err(error) => {
+                assert!(error.to_string().contains("ImproperFrontExtent"));
+                assert_eq!(session.generation, generation);
+                assert_eq!(session.world().snapshot().unwrap(), original);
+                assert_eq!(session.fixed.as_ref().unwrap().reading, fixed);
+                assert_eq!(session.pinned, pin);
+            }
+        }
+    }
+    assert!(
+        accepted.is_empty(),
+        "installed collapsed front for seeds {accepted:?}"
+    );
+}
+
+#[test]
+fn narrow_front_uses_only_finite_geometry_within_its_extent() {
+    use super::{
+        orbit::scene_point,
+        scene::{Layer, build_meshes, rgb},
+    };
+    use bevy::{
+        mesh::VertexAttributeValues,
+        prelude::{Mesh, Vec3},
+    };
+    use tectonic_core::{geometry::Location, initial_world::W};
+
+    let mut nonfinite = Vec::new();
+    let mut overlay_failures = Vec::new();
+    for seed in [0, 64] {
+        let original = InitialWorld::create(seed).unwrap().snapshot().unwrap();
+        for (interval, scene_endpoints_coincide) in [
+            (r#""interval":[0.01,0.0100000001]"#, true),
+            (r#""interval":[0.01,0.0105]"#, false),
+        ] {
+            let bytes = edit_snapshot_record(&original, r#""interval":[0.21,0.73]"#, interval);
+            let world = InitialWorld::resume(bytes.as_bytes()).unwrap();
+            let geometry = world.geometry();
+            let zone = &world.zones()[0];
+            let front = zone.segments[0];
+            let [before, start, middle, end, after] = front.probe_directions(geometry).unwrap();
+            assert_ne!(start, middle);
+            assert_ne!(middle, end);
+            let [a, b] = [start, end].map(scene_point);
+            assert_eq!(a == b, scene_endpoints_coincide);
+            if scene_endpoints_coincide {
+                assert_eq!(scene_point(middle), a);
+            }
+            for (at, marked) in [before, start, middle, end, after]
+                .into_iter()
+                .zip([false, true, true, true, false])
+            {
+                let read = world.locate(DATE, at, 0.0).unwrap();
+                assert_eq!(read.location, Location::Edge(front.traversal.edge));
+                assert_eq!(
+                    read.fronts,
+                    if marked {
+                        vec![(zone.id, front)]
+                    } else {
+                        vec![]
+                    }
+                );
+            }
+
+            // Draw the west ocean so the east front cannot supply amber geometry.
+            let west = geometry
+                .incidence(front.traversal.edge)
+                .unwrap()
+                .into_iter()
+                .find(|side| geometry.face(side.face).unwrap().carrier == W)
+                .unwrap()
+                .face;
+            let [_, lines] = build_meshes(&world, Layer::Subduction, false, [west]);
+            let (
+                Some(VertexAttributeValues::Float32x3(positions)),
+                Some(VertexAttributeValues::Float32x3(normals)),
+                Some(VertexAttributeValues::Float32x4(colors)),
+            ) = (
+                lines.attribute(Mesh::ATTRIBUTE_POSITION),
+                lines.attribute(Mesh::ATTRIBUTE_NORMAL),
+                lines.attribute(Mesh::ATTRIBUTE_COLOR),
+            )
+            else {
+                panic!("expected line positions, normals and colors");
+            };
+            assert!(
+                !positions.is_empty(),
+                "the carrier boundary remains visible"
+            );
+            if positions
+                .iter()
+                .chain(normals)
+                .flatten()
+                .any(|value| !value.is_finite())
+            {
+                nonfinite.push((seed, interval));
+                continue;
+            }
+
+            let amber = rgb(0xffc583).extend(1.0).to_array();
+            let outline: Vec<_> = positions
+                .iter()
+                .zip(colors)
+                .filter_map(|(&point, &color)| (color == amber).then_some(Vec3::from_array(point)))
+                .collect();
+            if scene_endpoints_coincide {
+                assert!(outline.is_empty());
+            } else {
+                let a = a.normalize();
+                let b = b.normalize();
+                let along = (b - a).normalize();
+                let extent = a.distance(b);
+                if outline.len() != 6
+                    || outline.into_iter().any(|point| {
+                        let distance = (point.normalize() - a).dot(along);
+                        distance < -1e-6 || distance > extent + 1e-6
+                    })
+                {
+                    overlay_failures.push((seed, interval));
+                }
+            }
+        }
+    }
+    assert!(
+        nonfinite.is_empty() && overlay_failures.is_empty(),
+        "non-finite mesh: {nonfinite:?}. Overlay extends beyond the front: {overlay_failures:?}"
+    );
+}

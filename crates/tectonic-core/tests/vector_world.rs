@@ -4,8 +4,8 @@ use tectonic_core::{
     geometry::calculation::{CellId, CutPoint, ErrorInterval},
     geometry::{Direction, EdgeId, EdgeUse, Location},
     initial_world::{
-        CalculatedWorld, CoreId, Crust, DATE, HEIGHT_BOUND_M, InitialWorld, InvalidStart, P,
-        POSITION_BOUND_M, PROFILE, Reading, SurfaceWater, WaterConnectivity,
+        AREA_BOUND_M2, CalculatedWorld, CoreId, Crust, DATE, HEIGHT_BOUND_M, InitialWorld,
+        InvalidStart, P, POSITION_BOUND_M, PROFILE, Reading, SurfaceWater, WaterConnectivity,
     },
 };
 
@@ -164,6 +164,7 @@ fn fronts_have_closed_proper_intervals_and_water_only_moves_the_shore() {
     for seed in [0, 64] {
         let world = InitialWorld::create(seed).unwrap();
         let repeat = InitialWorld::create(seed).unwrap();
+        let world = InitialWorld::resume(&world.snapshot().unwrap()).unwrap();
         let geometry = world.geometry();
         for zone in world.zones() {
             let [front] = zone.segments.as_slice() else {
@@ -298,7 +299,8 @@ fn fronts_have_closed_proper_intervals_and_water_only_moves_the_shore() {
 #[test]
 fn refining_a_coastal_portion_preserves_all_geological_readings() {
     for seed in [0, 64] {
-        let world = InitialWorld::create(seed).unwrap();
+        let original = InitialWorld::create(seed).unwrap();
+        let world = InitialWorld::resume(&original.snapshot().unwrap()).unwrap();
         let g = world.geometry();
         let rim = *crust_contour(&world).first().unwrap();
         let face = g
@@ -335,13 +337,13 @@ fn refining_a_coastal_portion_preserves_all_geological_readings() {
             g.minor_arc_point(cut[0].edge, 0.5).unwrap(),
             front,
         ];
-        let before = probes.map(|at| read(&world, at));
+        let before = probes.map(|at| read(&original, at));
         assert!(
             before[..3]
                 .iter()
                 .all(|reading| reading.location == Location::Face(face))
         );
-        let original = world.follow(DATE, tracked.id).unwrap();
+        let original = original.follow(DATE, tracked.id).unwrap();
         let mut calculated = CalculatedWorld::new(&world).unwrap();
         let baseline = g.counts();
         let marker_count = world.marker_groups().len() * 3;
@@ -371,7 +373,12 @@ fn refining_a_coastal_portion_preserves_all_geological_readings() {
                 cell.area_m2
             })
             .sum::<f64>();
-        assert!((parent_area - child_area).abs() <= 10.0);
+        let area_error_m2 = (parent_area - child_area).abs();
+        assert!(area_error_m2 <= AREA_BOUND_M2);
+        eprintln!(
+            "seed {seed}: portion {} split area residual {area_error_m2:.9} m²",
+            polygon.material.0
+        );
         let at = |direction| calculated.locate(DATE, direction, 0.0).unwrap().cells;
         assert_eq!(at(seam).len(), 2);
         let [left, right] = sides.map(at);
@@ -452,5 +459,75 @@ fn angular_boundary_band_keeps_relief_available_for_both_banks() {
                 }
             }
         }
+    }
+}
+
+#[test]
+fn the_entire_seeded_inventory_and_s0_date_replay() {
+    use tectonic_core::{geometry::Date, initial_world::ReadError};
+
+    for seed in [0, 64] {
+        let original = InitialWorld::create(seed).unwrap();
+        let bytes = original.snapshot().unwrap();
+        let restored = InitialWorld::resume(&bytes).unwrap();
+        assert_eq!(restored.snapshot().unwrap(), bytes);
+        assert_eq!(restored.geometry().radius_m(), 6_000_000.0);
+        assert_eq!(restored.geometry().date(), DATE);
+        assert_eq!(restored.materials(), original.materials());
+        assert_eq!(restored.marker_groups(), original.marker_groups());
+        assert_eq!(restored.water_connectivity(), original.water_connectivity());
+        assert_eq!(restored.zones(), original.zones());
+        assert_eq!(restored.slabs(), original.slabs());
+        assert_eq!(restored.anomalies(), original.anomalies());
+        assert_eq!(restored.events(), original.events());
+
+        for material in original.materials().iter().rev() {
+            let face = original.geometry().face(material.face).unwrap();
+            let usage = face.loops[0][0];
+            let geometry = original.geometry();
+            let edge = geometry.edge(usage.edge).unwrap();
+            assert_eq!(
+                restored.geometry().incidence(edge.id),
+                geometry.incidence(edge.id)
+            );
+            assert_eq!(
+                restored.geometry().fan(edge.start),
+                geometry.fan(edge.start)
+            );
+            for at in [
+                geometry.vertex(edge.start).unwrap().direction,
+                geometry.minor_arc_point(edge.id, 0.5).unwrap(),
+                face.witness,
+            ] {
+                assert_eq!(read(&restored, at), read(&original, at));
+            }
+        }
+        for group in original.marker_groups().values().rev() {
+            for marker in group.markers.into_iter().rev() {
+                assert_eq!(
+                    restored.follow(DATE, marker.id),
+                    original.follow(DATE, marker.id)
+                );
+            }
+        }
+        let future = Date {
+            elapsed_years: 1,
+            revision: 1,
+        };
+        let error = Err(ReadError::UnavailableDate {
+            requested: future,
+            available: DATE,
+        });
+        assert_eq!(
+            restored.locate(future, restored.fixed_direction(), 0.0),
+            error
+        );
+        assert_eq!(
+            restored.follow(future, restored.tracked_marker()),
+            Err(ReadError::UnavailableDate {
+                requested: future,
+                available: DATE
+            }),
+        );
     }
 }

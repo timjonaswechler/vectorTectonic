@@ -2,9 +2,12 @@
 //! spherical topology. Relief, calculation cells and display triangles can use
 //! separate supports. INITIAL_WORLD.md also describes the projected-cube fixture.
 
+use serde::{Deserialize, Serialize};
+
 mod calculation;
 mod chart;
 mod fronts;
+mod persistence;
 mod vector;
 mod water;
 
@@ -22,14 +25,16 @@ pub use fronts::{
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use crate::MaterialId;
 use crate::geometry::{
     Date, Direction, EdgeId, EdgeUse, FaceId, GeometryError, Location, PlateId, QueryError,
     Subdivision, VertexId,
 };
+use crate::{HistoryId, HistoryIdentity, MaterialId};
 
 pub const PROFILE: &str = "model-c-vector-v1";
 pub const CUBE_PROFILE: &str = "model-c-reference-v1";
+// The vector profile uses the first 65,536 history IDs.
+const CUBE_HISTORY_BASE: u64 = 1 << u16::BITS;
 pub const DATE: Date = Date {
     elapsed_years: 0,
     revision: 0,
@@ -42,7 +47,7 @@ pub const P: PlateId = PlateId(0);
 pub const W: PlateId = PlateId(1);
 pub const E: PlateId = PlateId(2);
 
-#[derive(Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd)]
+#[derive(Serialize, Deserialize, Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd)]
 pub enum Side {
     MinusX,
     PlusX,
@@ -52,7 +57,8 @@ pub enum Side {
     PlusZ,
 }
 
-#[derive(Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd)]
+#[derive(Serialize, Deserialize, Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd)]
+#[serde(deny_unknown_fields)]
 pub struct FaceKey {
     pub side: Side,
     pub i: i8,
@@ -99,49 +105,55 @@ impl FaceKey {
     }
 }
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(Serialize, Deserialize, Clone, Copy, Debug, Eq, PartialEq)]
 pub enum Crust {
     Continental,
     Oceanic,
 }
 
-#[derive(Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd)]
+#[derive(Serialize, Deserialize, Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd)]
 pub enum CoreId {
     West,
     East,
 }
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(Serialize, Deserialize, Clone, Copy, Debug, Eq, PartialEq)]
 pub enum UnknownReason {
     OmittedPrehistory,
     UnspecifiedByProfile,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(Serialize, Deserialize, Clone, Copy, Debug, PartialEq)]
 pub enum Knowledge<T> {
     Known(T),
     Assumed(T),
     Unknown(UnknownReason),
 }
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(Serialize, Deserialize, Clone, Copy, Debug, Eq, PartialEq)]
 pub enum Origin {
     InitialInventory,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(Serialize, Deserialize, Clone, Copy, Debug, PartialEq)]
+#[serde(deny_unknown_fields)]
 pub struct Material {
     pub id: MaterialId,
     pub face: FaceId,
+    #[serde(deserialize_with = "crate::snapshot::present_option")]
     pub chart: Option<FaceKey>,
     pub carrier: PlateId,
     pub crust: Crust,
+    #[serde(deserialize_with = "crate::snapshot::present_option")]
     pub core: Option<CoreId>,
     pub potential_weakness: bool,
+    #[serde(deserialize_with = "empty_s0_cover")]
     pub cover: &'static [MaterialId],
     pub origin: Origin,
+    #[serde(deserialize_with = "crate::snapshot::present_option")]
     pub predecessor: Option<MaterialId>,
     pub surface_share: f64,
+    #[serde(deserialize_with = "crate::snapshot::present_option")]
     pub surface_exit: Option<Date>,
     pub formation_year: Knowledge<i64>,
     pub prior_strain: Knowledge<f64>,
@@ -150,14 +162,24 @@ pub struct Material {
     pub area_m2: f64,
 }
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+// S0 has no cover layers. Preserve the explicit field in the snapshot.
+fn empty_s0_cover<'de, D: serde::Deserializer<'de>>(
+    input: D,
+) -> Result<&'static [MaterialId], D::Error> {
+    <[MaterialId; 0]>::deserialize(input)?;
+    Ok(&[])
+}
+
+#[derive(Serialize, Deserialize, Clone, Copy, Debug, Eq, PartialEq)]
+#[serde(deny_unknown_fields)]
 pub struct MarkerId {
     pub portion: MaterialId,
     /// Zero-based index in the reference triangle.
     pub ordinal: u8,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(Serialize, Deserialize, Clone, Copy, Debug, PartialEq)]
+#[serde(deny_unknown_fields)]
 pub struct Marker {
     pub id: MarkerId,
     pub carrier: PlateId,
@@ -167,25 +189,30 @@ pub struct Marker {
     pub ground_m: f64,
 }
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
+#[serde(deny_unknown_fields)]
 pub struct MarkerGroup {
     pub face: FaceId,
     pub markers: [Marker; 3],
     /// In order 0→1, 1→2, 2→0. The ordered triangle is counterclockwise from outside.
     pub distances_m: [f64; 3],
     /// Corresponding groups in the local cross-region and along-region directions.
+    #[serde(deserialize_with = "crate::snapshot::present_option")]
     pub across: Option<FaceId>,
+    #[serde(deserialize_with = "crate::snapshot::present_option")]
     pub along: Option<FaceId>,
 }
 
 /// Seed and inherited starting parameters. Chart coordinates here are specific
 /// to the projected-cube fixture. The vector profile has its own stored geometry.
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(Serialize, Deserialize, Clone, Copy, Debug, Eq, PartialEq)]
+#[serde(deny_unknown_fields)]
 pub struct SeedReport {
     pub seed: u16,
     pub quarter_turns: u8,
     pub shoulder_y: [i8; 2],
     pub core_extension: [bool; 2],
+    #[serde(deserialize_with = "crate::snapshot::present_option")]
     pub weak_face: Option<FaceKey>,
     pub front_start_z: [i8; 2],
     pub warm_faces: [FaceKey; 2],
@@ -229,21 +256,43 @@ pub struct CreationError {
 pub enum InvalidStart {
     SeedOutOfRange,
     Geometry(GeometryError),
-    CoverageCounts { observed: (usize, usize, usize) },
-    SurfaceArea { observed_m2: f64, expected_m2: f64 },
+    CoverageCounts {
+        observed: (usize, usize, usize),
+    },
+    SurfaceArea {
+        observed_m2: f64,
+        expected_m2: f64,
+    },
     DisconnectedCarrier(PlateId),
     InvalidInventory(FaceId),
+    FutureFormation {
+        material: MaterialId,
+        formation_year: i64,
+    },
     MissingInterveningMaterial(FaceId),
     InvalidCore(CoreId),
     InvalidMarker(MarkerId),
-    MissingSlab { zone: ZoneId, edges: Vec<EdgeId> },
-    InvalidFront { zone: ZoneId, edge: EdgeId },
+    MissingSlab {
+        zone: ZoneId,
+        edges: Vec<EdgeId>,
+    },
+    InvalidFront {
+        zone: ZoneId,
+        edge: EdgeId,
+    },
+    ImproperFrontExtent {
+        zone: ZoneId,
+        edge: EdgeId,
+        interval: [f64; 2],
+    },
     InvalidAnomalies,
-    WaterConnectivity { observed: WaterConnectivity },
+    WaterConnectivity {
+        observed: WaterConnectivity,
+    },
     InvalidDryMaterial(FaceId),
 }
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(Serialize, Deserialize, Clone, Copy, Debug, Eq, PartialEq)]
 pub struct EventId(pub u64);
 
 #[derive(Clone, Debug, PartialEq)]
@@ -262,6 +311,7 @@ pub struct Sample {
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct Reading {
+    pub identity: HistoryIdentity,
     pub date: Date,
     pub direction: Direction,
     pub water_level_m: f64,
@@ -301,7 +351,8 @@ pub enum ReadError {
     UnknownMarker(MarkerId),
 }
 
-#[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(Serialize, Deserialize, Clone, Copy, Debug, PartialEq)]
+#[serde(deny_unknown_fields)]
 pub struct GroundVertex {
     /// Original support ray before normalization. Interpolate here before
     /// projecting onto the sphere, for both relief sampling and drawing.
@@ -318,6 +369,7 @@ enum Terrain {
 }
 
 pub struct InitialWorld {
+    identity: HistoryIdentity,
     report: SeedReport,
     terrain: Terrain,
     geometry: Subdivision,
@@ -383,6 +435,7 @@ impl InitialWorld {
         let anomalies = fronts::anomalies(report);
         let water = WaterMap::new(&heights, INITIAL_LEVEL_M);
         let mut world = Self {
+            identity: HistoryIdentity::root(HistoryId(CUBE_HISTORY_BASE + u64::from(report.seed))),
             report,
             geometry,
             materials,
@@ -424,6 +477,10 @@ impl InitialWorld {
             reason,
         })?;
         Ok(self)
+    }
+
+    pub fn identity(&self) -> HistoryIdentity {
+        self.identity
     }
 
     pub fn report(&self) -> SeedReport {
@@ -605,6 +662,7 @@ impl InitialWorld {
             })
             .collect();
         Reading {
+            identity: self.identity,
             fronts,
             date,
             water_level_m: water.level_m,
@@ -708,7 +766,17 @@ impl InitialWorld {
             return Err(InvalidStart::CoverageCounts { observed: counts });
         }
         let mut ids = BTreeSet::new();
+        let elapsed_years = self.geometry.date().elapsed_years;
         for material in &self.materials {
+            if let Knowledge::Known(formation_year) | Knowledge::Assumed(formation_year) =
+                material.formation_year
+                && u64::try_from(formation_year).is_ok_and(|year| year > elapsed_years)
+            {
+                return Err(InvalidStart::FutureFormation {
+                    material: material.id,
+                    formation_year,
+                });
+            }
             let valid = self.geometry.face(material.face).is_some_and(|face| {
                 material.id == face.material && material.carrier == face.carrier
             }) && ids.insert(material.id.0)

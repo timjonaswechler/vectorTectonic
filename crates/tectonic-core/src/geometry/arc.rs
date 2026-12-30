@@ -1,6 +1,8 @@
 use std::f64::consts::{FRAC_PI_2, PI};
 use std::ops::{Add, Mul, Sub};
 
+use serde::{Deserialize, Deserializer, Serialize, Serializer};
+
 use super::{EdgeId, VertexId};
 
 // An angular roundoff band (~13 micrometres on the strip sphere). Endpoints and
@@ -66,6 +68,24 @@ impl Mul<f64> for Vector {
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Direction(pub(super) Vector);
 
+impl Serialize for Direction {
+    fn serialize<S: Serializer>(&self, output: S) -> Result<S::Ok, S::Error> {
+        self.xyz().serialize(output)
+    }
+}
+
+impl<'de> Deserialize<'de> for Direction {
+    fn deserialize<D: Deserializer<'de>>(input: D) -> Result<Self, D::Error> {
+        let vector = Vector(<[f64; 3]>::deserialize(input)?);
+        if (vector.norm() - 1.0).abs() <= 8.0 * f64::EPSILON {
+            // Preserve the stored components bit for bit.
+            Ok(Self(vector))
+        } else {
+            Err(serde::de::Error::custom("expected a finite unit direction"))
+        }
+    }
+}
+
 impl Direction {
     pub fn from_xyz(xyz: [f64; 3]) -> Option<Self> {
         Vector(xyz).unit().map(Self)
@@ -93,7 +113,7 @@ impl Direction {
         self.0.0
     }
 
-    pub(super) fn angle(self, other: Self) -> f64 {
+    pub(crate) fn angle(self, other: Self) -> f64 {
         // The chord formula retains small separations and is also stable near antipodes.
         2.0 * (self.0 - other.0).norm().atan2((self.0 + other.0).norm())
     }

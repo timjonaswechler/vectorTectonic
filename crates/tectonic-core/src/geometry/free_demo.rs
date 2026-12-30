@@ -1,13 +1,18 @@
 //! A frozen spherical example with a shared contour, a partial fault and a point.
 
+use serde::{Deserialize, Serialize};
+
 use std::f64::consts::PI;
 
 use super::{
     Date, Direction, Edge, EdgeId, EdgeUse, Face, FaceId, Feature, Location, PlateId, QueryError,
-    Subdivision, TOLERANCE, Vertex, VertexId,
+    Subdivision, SurfaceRecords, TOLERANCE, Vertex, VertexId,
     arc::{Arc, Node},
 };
-use crate::MaterialId;
+use crate::{
+    HistoryId, HistoryIdentity, MaterialId,
+    snapshot::{self, SnapshotError},
+};
 
 const DATE: Date = Date {
     elapsed_years: 1200,
@@ -26,13 +31,14 @@ const CONTOUR: [[f64; 2]; 7] = [
 pub const REGION: FaceId = FaceId(41);
 pub const EXTERIOR: FaceId = FaceId(73);
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(Serialize, Deserialize, Clone, Copy, Debug, Eq, PartialEq)]
 pub struct FaultId(pub u64);
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(Serialize, Deserialize, Clone, Copy, Debug, Eq, PartialEq)]
 pub struct PointId(pub u64);
 
-#[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(Serialize, Deserialize, Clone, Copy, Debug, PartialEq)]
+#[serde(deny_unknown_fields)]
 pub struct Fault {
     pub id: FaultId,
     pub edge: EdgeId,
@@ -47,7 +53,8 @@ impl Fault {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(Serialize, Deserialize, Clone, Copy, Debug, PartialEq)]
+#[serde(deny_unknown_fields)]
 pub struct Point {
     pub id: PointId,
     pub direction: Direction,
@@ -62,6 +69,7 @@ pub struct Region {
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct Reading {
+    pub identity: HistoryIdentity,
     pub date: Date,
     pub location: Location,
     pub regions: Vec<Region>,
@@ -76,7 +84,20 @@ pub enum ReadError {
     InvalidQuery(QueryError),
 }
 
+const MODEL: &str = "free-geometry-fixture-v1";
+const IDENTITY: HistoryIdentity = HistoryIdentity::root(HistoryId(2 << u16::BITS));
+
+#[derive(Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Records {
+    identity: HistoryIdentity,
+    surface: SurfaceRecords,
+    fault: Fault,
+    point: Point,
+}
+
 pub struct DemoWorld {
+    identity: HistoryIdentity,
     surface: Subdivision,
     fault: Fault,
     fault_arc: Arc,
@@ -131,6 +152,7 @@ impl DemoWorld {
         let fractions = [0.23, 0.72];
         let ends = fractions.map(|f| contour_position(&surface, edge, f));
         Self {
+            identity: IDENTITY,
             surface,
             fault: Fault {
                 id: FaultId(701),
@@ -145,6 +167,61 @@ impl DemoWorld {
                 direction: degrees([-12.0, 9.0]),
             },
         }
+    }
+
+    pub fn snapshot(&self) -> Result<Vec<u8>, SnapshotError> {
+        snapshot::encode(
+            MODEL,
+            &Records {
+                identity: self.identity,
+                surface: self.surface.records(),
+                fault: self.fault,
+                point: self.point,
+            },
+        )
+    }
+
+    pub fn resume(bytes: &[u8]) -> Result<Self, SnapshotError> {
+        let Records {
+            identity,
+            surface,
+            fault,
+            point,
+        } = snapshot::decode(MODEL, bytes)?;
+        let surface = surface.restore().map_err(SnapshotError::Geometry)?;
+        let invalid = SnapshotError::InvalidRecord;
+        let [start, end] = fault.fractions;
+        if !(0.0 < start && start < end && end < 1.0) {
+            return Err(invalid("fault interval"));
+        }
+        for (fraction, endpoint) in fault.fractions.into_iter().zip(fault.ends) {
+            if surface
+                .minor_arc_point(fault.edge, fraction)
+                .is_none_or(|expected| expected.angle(endpoint) > TOLERANCE)
+            {
+                return Err(invalid("fault endpoint or contour reference"));
+            }
+        }
+        if !matches!(surface.locate(point.direction, 0.0), Ok(Location::Face(_))) {
+            return Err(invalid("interior point"));
+        }
+        let fault_arc = Arc::new(
+            fault.edge,
+            [Node::Support(fault.edge, 0), Node::Support(fault.edge, 1)],
+            fault.ends,
+        )
+        .ok_or_else(|| invalid("fault arc"))?;
+        Ok(Self {
+            identity,
+            surface,
+            fault,
+            fault_arc,
+            point,
+        })
+    }
+
+    pub fn identity(&self) -> HistoryIdentity {
+        self.identity
     }
 
     pub fn surface(&self) -> &Subdivision {
@@ -212,6 +289,7 @@ impl DemoWorld {
 
         let reach = (uncertainty_m / self.surface.radius_m()).min(PI) + TOLERANCE;
         Ok(Reading {
+            identity: self.identity,
             date,
             location,
             regions,
@@ -264,4 +342,37 @@ fn contour_position(surface: &Subdivision, edge: EdgeId, fraction: f64) -> Direc
     let start_weight = ((1.0 - fraction) * angle).sin() / angle.sin();
     let end_weight = (fraction * angle).sin() / angle.sin();
     Direction::from_xyz((a.0 * start_weight + b.0 * end_weight).0).expect("minor arc")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn rejects_unknown_fields_in_free_geometry_features() {
+        let bytes = DemoWorld::sample().snapshot().unwrap();
+        let baseline: serde_json::Value = snapshot::decode(MODEL, &bytes).unwrap();
+        let mut missed = Vec::new();
+        for key in ["fault", "point"] {
+            let mut edited = baseline.clone();
+            edited[key]
+                .as_object_mut()
+                .unwrap()
+                .insert("velocity_m_per_year".into(), 42.into());
+            let bytes = snapshot::encode(MODEL, &edited).unwrap();
+            if !matches!(DemoWorld::resume(&bytes), Err(SnapshotError::Records(error))
+                if error.to_string().contains("unknown field `velocity_m_per_year`"))
+            {
+                missed.push(key);
+            }
+        }
+        assert!(
+            missed.is_empty(),
+            "unknown fields accepted or misdiagnosed in {missed:?}"
+        );
+        assert_eq!(
+            DemoWorld::resume(&bytes).unwrap().snapshot().unwrap(),
+            bytes
+        );
+    }
 }

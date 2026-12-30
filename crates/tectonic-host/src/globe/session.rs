@@ -1,3 +1,5 @@
+use std::{error::Error, path::Path};
+
 use bevy::prelude::Resource;
 use tectonic_core::{
     geometry::{Direction, FaceId, Feature},
@@ -17,6 +19,8 @@ pub(super) struct Observation {
     pub uncertainty_m: f64,
 }
 
+pub(super) const FRONT_PROBES: [&str; 5] = ["Before", "Start", "Middle", "End", "After"];
+
 pub(super) struct FixedLocation {
     pub observation: Observation,
     pub reading: Reading,
@@ -27,9 +31,11 @@ pub(super) struct GlobeSession {
     world: InitialWorld,
     pub fixed: Option<FixedLocation>,
     pub pinned: Option<Followed>,
+    pub generation: u64,
 }
 
 impl GlobeSession {
+    #[cfg(test)]
     pub fn new(seed: i64) -> Result<Self, CreationError> {
         Ok(Self::from_world(InitialWorld::create(seed)?))
     }
@@ -39,22 +45,35 @@ impl GlobeSession {
         Ok(Self::from_world(InitialWorld::cube_fixture(seed)?))
     }
 
-    fn from_world(world: InitialWorld) -> Self {
+    pub fn from_world(world: InitialWorld) -> Self {
         Self {
             world,
             fixed: None,
             pinned: None,
+            generation: 0,
         }
     }
 
     pub fn replace(&mut self, seed: i64) -> Result<(), CreationError> {
         #[cfg(test)]
         if self.world.is_cube_fixture() {
-            *self = Self::cube_fixture(seed)?;
+            self.install(InitialWorld::cube_fixture(seed)?);
             return Ok(());
         }
-        *self = Self::new(seed)?;
+        self.install(InitialWorld::create(seed)?);
         Ok(())
+    }
+
+    pub fn load(&mut self, path: &Path) -> Result<(), Box<dyn Error>> {
+        self.install(crate::snapshot_file::read(path)?);
+        Ok(())
+    }
+
+    fn install(&mut self, world: InitialWorld) {
+        self.world = world;
+        self.fixed = None;
+        self.pinned = None;
+        self.generation = self.generation.wrapping_add(1);
     }
 
     pub fn world(&self) -> &InitialWorld {

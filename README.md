@@ -15,19 +15,31 @@ The viewer opens the paused world at t₀ with seed 0 by default. Enter a whole 
 
 - Drag to rotate and scroll or use **+** and **−** to zoom. **Reset view** restores the starting camera. **Center** aims it at the active selection.
 - Switch between **Water**, **Crust**, **Plates**, **Elevation**, **Subduction** and **Heat**. Compare the Water shore with the Crust boundary to see the submerged shelf. The Subduction view draws the active section of each front with teeth toward the upper plate. **Material edges** shows the stored region boundaries in the Crust view.
-- Click the sphere to inspect the core's location result and surface pick bound in metres. Near boundaries the inspector offers exact region, edge and junction observations. Use **q₀**, **Shared edge** and **Junction** for exact probes. On Subduction, use **West front** or **East front** for the center of the active section.
+- Click the sphere to inspect the core's location result and surface pick bound in metres. Near boundaries the inspector offers exact region, edge and junction observations. Use **q₀**, **Shared edge**, **Junction** and **Shelf** for exact probes. In Subduction, use **West front** or **East front** for the center of the active section. Expand **Front extents** to inspect both closed ends and points just beyond them.
 - **Pin m₀** or **Other markers** opens the separate material reading. The aqua ring marks the fixed location and the amber diamond marks the material pin. Expand **Neighbors and provenance** for edge neighbors, point-only contacts and the records for each incident side. **Hide neighboring region** changes the view while the inspector retains the region's records.
 
 The core owns spherical contours, material IDs, heights and dated observations. The view tessellates them for display and uses the reference sphere for picking. The [starting-world profile](INITIAL_WORLD.md#the-seeded-vector-profile) explains the seed variation, water and numerical checks.
+
+## Save and reopen a starting world
+
+Enter a local path in **Snapshot file** and choose **Save** or **Load**. A successful load clears both selections and rebuilds the view. If loading fails, the current world and selections remain usable and the header shows the error.
+
+```sh
+cargo run --locked -p tectonic-host -- --globe 64 --save /tmp/seed-64.vts
+cargo run --locked -p tectonic-host -- --globe --load /tmp/seed-64.vts
+```
+
+With `--save` the host writes the file before opening the window. `--load` opens the file with no seed input. The [validation report](SNAPSHOT_VALIDATION.md) records the cases, tolerances and limits.
 
 ## Run without a window
 
 ```sh
 cargo run --locked -p tectonic-host -- --headless 0
-cargo run --locked -p tectonic-host -- --headless 64
+cargo run --locked -p tectonic-host -- --headless 64 --save /tmp/seed-64.vts
+cargo run --locked -p tectonic-host -- --headless --load /tmp/seed-64.vts
 ```
 
-The headless mode generates the same seeded world and prints the exact q₀ and m₀ reads through the core. Run the existing hand-built two-material fixture with no arguments.
+Headless mode prints the exact q₀ and m₀ reads through the core. Put `--inspect` or `--inspect-reverse` after `--headless` for the full set of named observations in either visit order. Run the existing hand-built two-material fixture with no arguments.
 
 ```sh
 cargo run --locked -p tectonic-host
@@ -37,7 +49,7 @@ cargo run --locked -p tectonic-host
 
 The [free geometry checks](crates/tectonic-host/src/globe/tests/free_geometry.rs) cover an irregular polygon, a partial fault and an independent point. The [projected-cube checks](crates/tectonic-core/tests/initial_world.rs) reproduce the [worked example](INITIAL_WORLD.md#a-generated-case-worked-by-hand). Both run in the test suite without opening a window.
 
-[tectonic-core](crates/tectonic-core/src/lib.rs) owns the fixture, material IDs, elapsed model years, revision and read operation. The first command should print only the core package. The second runs its [headless test](crates/tectonic-core/tests/fixture.rs) independently.
+[tectonic-core](crates/tectonic-core/src/lib.rs) owns the fixture, material IDs, elapsed model years, revision and read operation. The dependency tree contains the core and its serialization and checksum dependencies. The second command runs the core tests without Bevy, including the dated snapshot and headless fixture checks.
 
 ```sh
 cargo tree --locked -p tectonic-core --edges all

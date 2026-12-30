@@ -1,3 +1,5 @@
+use std::path::Path;
+
 use bevy::{camera::Viewport, prelude::*, window::PrimaryWindow};
 use bevy_egui::{EguiContexts, egui};
 use egui::{Color32, Frame, Layout, Margin, RichText, Stroke};
@@ -23,6 +25,8 @@ const ERROR: Color32 = Color32::from_rgb(255, 153, 149);
 pub(super) struct PanelState {
     seed_input: String,
     seed_error: Option<String>,
+    snapshot_path: String,
+    snapshot_status: Option<Result<&'static str, String>>,
     pub query_error: Option<String>,
     pub tracked_tab: bool,
     pub reset_scroll: bool,
@@ -31,10 +35,15 @@ pub(super) struct PanelState {
 }
 
 impl PanelState {
-    pub fn new(seed: i64) -> Self {
+    pub fn new(seed: i64, path: Option<&Path>) -> Self {
         Self {
             seed_input: seed.to_string(),
             seed_error: None,
+            snapshot_path: path.map_or_else(
+                || "world.vts".into(),
+                |path| path.to_string_lossy().into_owned(),
+            ),
+            snapshot_status: None,
             query_error: None,
             tracked_tab: false,
             reset_scroll: false,
@@ -233,6 +242,43 @@ fn header(
             }
         });
     });
+    ui.horizontal(|ui| {
+        ui.label("Snapshot file");
+        let input = ui.add(
+            egui::TextEdit::singleline(&mut state.snapshot_path)
+                .desired_width(260.0)
+                .hint_text("Path to a .vts file"),
+        );
+        if input.changed() {
+            state.snapshot_status = None;
+        }
+        let path = Path::new(&state.snapshot_path);
+        if ui.button("Save").clicked() {
+            state.snapshot_status = Some(
+                crate::snapshot_file::write(path, session.world())
+                    .map(|()| "Snapshot saved")
+                    .map_err(|error| error.to_string()),
+            );
+        }
+        if ui.button("Load").clicked() {
+            state.snapshot_status = Some(match session.load(path) {
+                Ok(()) => {
+                    reset_inspector(session, orbit, settings, state);
+                    Ok("Snapshot loaded")
+                }
+                Err(error) => Err(error.to_string()),
+            });
+        }
+        match &state.snapshot_status {
+            Some(Ok(message)) => {
+                ui.label(RichText::new(*message).color(AQUA));
+            }
+            Some(Err(message)) => {
+                ui.label(RichText::new(message).color(ERROR));
+            }
+            None => {}
+        }
+    });
     ui.add_space(11.0);
     ui.horizontal(|ui| {
         for layer in Layer::ALL {
@@ -283,12 +329,24 @@ fn generate_seed(
         });
         return;
     }
+    reset_inspector(session, orbit, settings, state);
+    state.snapshot_status = None;
+}
+
+fn reset_inspector(
+    session: &GlobeSession,
+    orbit: &mut Orbit,
+    settings: &mut ViewSettings,
+    state: &mut PanelState,
+) {
     *orbit = Orbit::new(session.world().fixed_direction());
     settings.hidden = None;
-    *state = PanelState {
-        styled: true,
-        ..PanelState::new(seed)
-    };
+    state.seed_input = session.world().report().seed.to_string();
+    state.seed_error = None;
+    state.query_error = None;
+    state.tracked_tab = false;
+    state.reset_scroll = true;
+    state.last_drag = egui::Vec2::ZERO;
 }
 
 fn legend(ui: &mut egui::Ui, layer: Layer, session: &GlobeSession) {
