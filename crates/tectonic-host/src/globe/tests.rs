@@ -1,3 +1,4 @@
+mod camera;
 mod free_geometry;
 
 use super::session::{GlobeSession, Observation, Witness};
@@ -8,6 +9,22 @@ use tectonic_core::{
         POSITION_BOUND_M, Reading, SurfaceWater, UnknownReason,
     },
 };
+
+fn build_scene(
+    world: &InitialWorld,
+    settings: super::scene::ViewSettings,
+    regions: impl IntoIterator<Item = tectonic_core::geometry::FaceId>,
+) -> [bevy::prelude::Mesh; 3] {
+    let eye = super::orbit::Orbit::new(world.fixed_direction())
+        .transform()
+        .translation;
+    super::scene::build_scene(
+        world,
+        settings,
+        regions,
+        super::scene::DisplayDetail::new(eye, 800, super::orbit::FIELD_OF_VIEW),
+    )
+}
 
 fn build_meshes(
     world: &InitialWorld,
@@ -20,7 +37,7 @@ fn build_meshes(
         grid,
         ..Default::default()
     };
-    let [surface, lines, wire] = super::scene::build_scene(world, settings, regions);
+    let [surface, lines, wire] = build_scene(world, settings, regions);
     assert_eq!(wire.count_vertices(), 0);
     [surface, lines]
 }
@@ -287,7 +304,12 @@ fn layers_and_neighboring_view_rebuilds_preserve_the_same_three_world_reads() {
         assert!(!visible.contains(&hidden));
         let [mesh, _] = build_meshes(session.world(), layer, true, visible.into_iter().rev());
         if layer == Layer::Crust {
-            assert_eq!(mesh.count_vertices(), initial_count - 150);
+            assert_eq!(
+                mesh.count_vertices(),
+                initial_count
+                    - build_meshes(session.world(), Layer::Crust, true, [hidden])[0]
+                        .count_vertices()
+            );
         }
         assert!(mesh.count_vertices() > 0);
         for (witness, expected) in witnesses.iter().zip(&expected).rev() {
@@ -1156,9 +1178,7 @@ fn narrow_front_uses_only_finite_geometry_within_its_extent() {
 
 #[test]
 fn continental_mesh_follows_ground_and_display_triangles_only_on_visible_crust() {
-    use super::scene::{
-        ContinentalMesh, Layer, TRIANGLE_EDGE, ViewSettings, build_scene, rgb, visible_faces,
-    };
+    use super::scene::{ContinentalMesh, Layer, TRIANGLE_EDGE, ViewSettings, rgb, visible_faces};
     use bevy::{
         mesh::VertexAttributeValues,
         prelude::{Mesh, Vec3},
@@ -1228,14 +1248,14 @@ fn continental_mesh_follows_ground_and_display_triangles_only_on_visible_crust()
     }
 
     let faces = visible_faces(&world, Some(shelf)).collect::<Vec<_>>();
-    let expected = faces
+    let continental = faces
         .iter()
         .copied()
         .filter(|&id| world.material(id).unwrap().crust == Crust::Continental)
-        .map(|id| world.ground_triangles(id).count())
-        .sum::<usize>();
+        .collect::<Vec<_>>();
+    let [expected, _, _] = build_scene(&world, settings(ContinentalMesh::Off), continental);
     let [_, _, wire] = build_scene(&world, display, faces);
-    assert_eq!(wire.count_vertices(), expected * 32 * 32 * 6);
+    assert_eq!(wire.count_vertices(), expected.count_vertices() * 2);
     let [_, _, wire] = build_scene(
         &world,
         ViewSettings {

@@ -26,7 +26,7 @@ use tectonic_core::initial_world::InitialWorld;
 use orbit::{FIELD_OF_VIEW, Orbit};
 use panel::PanelState;
 pub(super) use probe_report::inspect;
-use scene::{ContinentalMesh, Layer, ViewSettings, build_scene, visible_faces};
+use scene::{ContinentalMesh, DisplayDetail, Layer, ViewSettings, build_scene, visible_faces};
 use session::GlobeSession;
 
 #[derive(Component)]
@@ -74,7 +74,7 @@ pub(super) fn run(world: InitialWorld, path: Option<&Path>, show_mesh: bool) {
         .insert_resource(session)
         .insert_resource(panel)
         .insert_resource(settings)
-        .add_systems(Update, update_meshes)
+        .add_systems(Update, update_meshes.after(update_orbit))
         .add_systems(EguiPrimaryContextPass, panel::show)
         .run();
 }
@@ -161,23 +161,38 @@ fn update_orbit(
 fn update_meshes(
     session: Res<GlobeSession>,
     settings: Res<ViewSettings>,
-    mut previous: Local<Option<(u64, ViewSettings)>>,
+    camera: Single<(&Camera, &Transform, &Projection), With<GlobeCamera>>,
+    mut previous: Local<Option<(u64, ViewSettings, DisplayDetail)>>,
     mut meshes: ResMut<Assets<Mesh>>,
     mut surfaces: Query<(&GlobeMesh, &mut Mesh3d)>,
 ) {
     let world = session.world();
-    let request = (session.generation, *settings);
+    let (camera, transform, projection) = *camera;
+    let (Some(size), Projection::Perspective(lens)) = (camera.physical_viewport_size(), projection)
+    else {
+        return;
+    };
+    if size.min_element() == 0 {
+        return;
+    }
+    let detail = DisplayDetail::new(transform.translation, size.y, lens.fov);
+    let request = (session.generation, *settings, detail);
     if *previous == Some(request) {
         return;
     }
-    let handles =
-        build_scene(world, *settings, visible_faces(world, settings.hidden)).map(|mesh| {
-            if mesh.count_vertices() == 0 {
-                Handle::default()
-            } else {
-                meshes.add(mesh)
-            }
-        });
+    let handles = build_scene(
+        world,
+        *settings,
+        visible_faces(world, settings.hidden),
+        detail,
+    )
+    .map(|mesh| {
+        if mesh.count_vertices() == 0 {
+            Handle::default()
+        } else {
+            meshes.add(mesh)
+        }
+    });
     for (index, mut mesh) in &mut surfaces {
         mesh.0 = handles[index.0].clone();
     }

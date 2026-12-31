@@ -205,6 +205,7 @@ pub(super) fn build_scene(
     world: &InitialWorld,
     settings: ViewSettings,
     regions: impl IntoIterator<Item = FaceId>,
+    detail: DisplayDetail,
 ) -> [Mesh; 3] {
     let ViewSettings {
         layer,
@@ -224,7 +225,6 @@ pub(super) fn build_scene(
         } else {
             ContinentalMesh::Off
         };
-        let subdivisions = if world.is_cube_fixture() { 5 } else { 32 };
         for triangle in world.ground_triangles(face) {
             let triangle = triangle.map(|point| {
                 let [x, y, z] = point.ray;
@@ -240,7 +240,7 @@ pub(super) fn build_scene(
                 }
             }
             let mut draw = |triangle, wet| {
-                tessellate(triangle, subdivisions, |triangle| {
+                detail.tessellate(triangle, &mut |triangle| {
                     let vertices = triangle.map(|point| {
                         (
                             point.ray.normalize(),
@@ -374,28 +374,93 @@ impl Vertex {
     }
 }
 
-fn tessellate([a, b, c]: [Vertex; 3], subdivisions: u32, mut triangle: impl FnMut([Vertex; 3])) {
-    let at = |i, j| {
-        let u = i as f32 / subdivisions as f32;
-        let v = j as f32 / subdivisions as f32;
-        Vertex {
-            ray: a.ray + u * (b.ray - a.ray) + v * (c.ray - a.ray),
-            height: a.height + u * (b.height - a.height) + v * (c.height - a.height),
+/// The orbit looks at the origin. Bucket the eye so small drags reuse meshes.
+/// Each bucket includes an allowance for the full range of camera positions.
+#[derive(Clone, Copy, PartialEq)]
+pub(super) struct DisplayDetail {
+    axis: Vec3,
+    distance: f32,
+    focal_px: f32,
+}
+
+impl DisplayDetail {
+    pub fn new(eye: Vec3, height: u32, vertical_fov: f32) -> Self {
+        let eye = (eye * 16.).round() / 16.;
+        Self {
+            axis: eye.normalize(),
+            distance: eye.length(),
+            focal_px: height as f32 * 0.5 / (vertical_fov * 0.5).tan(),
         }
-    };
-    for i in 0..subdivisions {
-        for j in 0..subdivisions - i {
-            let row = at(i + 1, j);
-            let col = at(i, j + 1);
-            triangle([at(i, j), row, col]);
-            if i + j + 1 < subdivisions {
-                triangle([row, at(i + 1, j + 1), col]);
+    }
+
+    fn split(self, a: Vec3, b: Vec3) -> bool {
+        // The spherical arc lies within sagitta of the chord. Radial projection
+        // moves a point by at most focal * distance * sagitta / min_depth².
+        // Eye rounding moves the eye by < .055 and the unit axis by < .04
+        // over the orbit's distance range [1.55, 9].
+        let sagitta = 1. - (a + b).length() * 0.5;
+        let nearest = self.axis.dot(a).max(self.axis.dot(b)) + sagitta;
+        let depth = (self.distance - nearest - 0.1).max(0.55);
+        self.focal_px * (self.distance + 0.055) * sagitta > 0.49 * depth * depth
+    }
+
+    // Only the two endpoints decide whether to split an edge. Adjacent faces
+    // therefore produce identical sequences even with different third vertices.
+    fn tessellate(self, mut t: [Vertex; 3], emit: &mut impl FnMut([Vertex; 3])) {
+        let [a, b, c] = t.map(|p| p.ray.normalize());
+        let mut split = [self.split(a, b), self.split(b, c), self.split(c, a)];
+        if !split.contains(&true) {
+            emit(t);
+            return;
+        }
+        if split.contains(&false) {
+            while !split[0] || split[2] {
+                t.rotate_left(1);
+                split.rotate_left(1);
             }
+        }
+        let [a, b, c] = t;
+        // Interpolate on the support plane before normalizing for display.
+        let mid = |a: Vertex, b: Vertex| Vertex {
+            ray: (a.ray + b.ray) * 0.5,
+            height: (a.height + b.height) * 0.5,
+        };
+        let ab = mid(a, b);
+        let mut draw = |child| self.tessellate(child, emit);
+        if !split[1] {
+            draw([a, ab, c]);
+            draw([ab, b, c]);
+            return;
+        }
+        let bc = mid(b, c);
+        draw([ab, b, bc]);
+        if split[2] {
+            let ca = mid(c, a);
+            draw([a, ab, ca]);
+            draw([ca, bc, c]);
+            draw([ab, bc, ca]);
+        } else if a.ray.normalize().dot(bc.ray.normalize())
+            >= ab.ray.normalize().dot(c.ray.normalize())
+        {
+            draw([a, ab, bc]);
+            draw([a, bc, c]);
+        } else {
+            draw([a, ab, c]);
+            draw([ab, bc, c]);
         }
     }
 }
 
 fn sea_level_intersection(from: Vertex, to: Vertex) -> Vertex {
+    // Always interpolate uphill, including on the opposite incident side.
+    let (from, to) = if from.height < to.height {
+        (from, to)
+    } else {
+        (to, from)
+    };
+    if to.height == SEA_LEVEL {
+        return to;
+    }
     let mut crossing = from.lerp(to, (SEA_LEVEL - from.height) / (to.height - from.height));
     crossing.height = SEA_LEVEL;
     crossing
@@ -411,7 +476,9 @@ fn clip_at_sea_level([a, b, c]: [Vertex; 3], wet: bool) -> ([Vertex; 4], usize) 
             result[count] = from;
             count += 1;
         }
-        if inside(from) != inside(to) {
+        if inside(from) != inside(to)
+            && (wet || (from.height != SEA_LEVEL && to.height != SEA_LEVEL))
+        {
             result[count] = sea_level_intersection(from, to);
             count += 1;
         }
