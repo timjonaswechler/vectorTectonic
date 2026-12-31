@@ -21,7 +21,6 @@ use super::{
     P, RADIUS_M, SeedReport, Terrain, UNRESOLVED_OCEAN,
     chart::{cross, distance, dot},
     continent::{Continent, triangulate},
-    fronts::{Anomaly, AnomalyId, ThermalReference},
     inherited_material,
     water::{INITIAL_LEVEL_M, WaterMap},
 };
@@ -216,18 +215,11 @@ pub(super) fn generate(report: SeedReport) -> Result<InitialWorld, InvalidStart>
         .collect();
 
     let (zones, slabs) = super::fronts::inherited(&geometry, report.seed)?;
-    let anomalies = std::array::from_fn(|i| Anomaly {
-        id: [AnomalyId::West, AnomalyId::East][i],
-        footprint: MARGINS[i],
-        date: DATE,
-        reference: ThermalReference::CommonInitialReference,
-        excess_k: 20.0,
-    });
     let water = support.water_map(INITIAL_LEVEL_M);
     Ok(InitialWorld {
         profile: super::PROFILE,
         identity: HistoryIdentity::root(HistoryId(
-            super::FRONT_HISTORY_BASE + u64::from(report.seed),
+            super::THERMAL_HISTORY_BASE + u64::from(report.seed),
         )),
         report,
         geometry,
@@ -235,7 +227,8 @@ pub(super) fn generate(report: SeedReport) -> Result<InitialWorld, InvalidStart>
         markers,
         zones,
         slabs,
-        anomalies,
+        anomalies: Vec::new(),
+        thermal: Some(super::ThermalField::generate(report.seed)),
         water,
         terrain: Terrain::Vector(support),
         observation_face: INTERIOR,

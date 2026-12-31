@@ -148,10 +148,8 @@ fn independent_vector_inventory_replays_for_both_seeds_and_changes_intrinsic_sha
                 }
             }
         }
-        for anomaly in world.anomalies() {
-            let at = g.face(anomaly.footprint).unwrap().witness;
-            assert_eq!(read(&world, at).sectors[0].anomaly, Some(*anomaly));
-        }
+        assert_eq!(world.thermal_field(), repeat.thermal_field());
+        assert!(world.thermal_field().is_some());
         contour_lengths(&world)
     });
     assert_ne!(
@@ -170,7 +168,7 @@ const UNKNOWN: PlateMembership =
 fn the_ocean_has_material_without_a_global_plate_or_a_far_side_seam() {
     for seed in [2056, 0, 64] {
         let w = InitialWorld::create(seed).unwrap();
-        assert_eq!(w.identity().history.0, 458752 + seed as u64);
+        assert_eq!(w.identity().history.0, 524288 + seed as u64);
         for m in w.materials() {
             let expected = match m.crust {
                 Crust::Continental => PlateMembership::Known(P),
@@ -750,7 +748,12 @@ fn original_inherited_records_keep_their_coverage_and_history() {
         assert_eq!(old.snapshot().unwrap(), bytes);
         let new = InitialWorld::create(i64::from(old.report().seed)).unwrap();
         assert_eq!(old.materials(), new.materials());
-        assert_eq!(old.anomalies(), new.anomalies());
+        assert_eq!(old.anomalies().len(), 2);
+        for a in old.anomalies() {
+            let at = old.geometry().face(a.footprint).unwrap().witness;
+            assert_eq!(read(&old, at).sectors[0].anomaly, Some(*a));
+        }
+        assert!(new.anomalies().is_empty());
         assert_eq!(old.zones().len(), 2);
         for zone in old.zones() {
             let segment = zone.segments[0];

@@ -380,7 +380,11 @@ impl super::InitialWorld {
     pub(super) fn validate_fronts(&self) -> Result<(), InvalidStart> {
         let variable = matches!(
             self.profile,
-            super::PROFILE | super::HARMONIC_PROFILE | super::Y_PROFILE | super::CORNER_PROFILE
+            super::PROFILE
+                | super::FRONT_PROFILE
+                | super::HARMONIC_PROFILE
+                | super::Y_PROFILE
+                | super::CORNER_PROFILE
         );
         if variable && (self.zones.is_empty() || self.slabs.len() != self.zones.len()) {
             return Err(InvalidStart::InvalidFrontInventory);
@@ -527,19 +531,6 @@ impl super::InitialWorld {
                 }
                 last_end = Some((end, segment.interval[1]));
             }
-        }
-        let [west, east] = self.anomalies;
-        if west.footprint == east.footprint
-            || self.anomalies.iter().any(|anomaly| {
-                anomaly.date != DATE
-                    || !self
-                        .material(anomaly.footprint)
-                        .is_some_and(|material| material.crust == Crust::Continental)
-                    || !anomaly.excess_k.is_finite()
-                    || anomaly.excess_k <= 0.0
-            })
-        {
-            return Err(InvalidStart::InvalidAnomalies);
         }
         Ok(())
     }

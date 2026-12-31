@@ -281,6 +281,17 @@ pub(super) fn show(
     }
 }
 
+pub(super) fn heat_description(heat: f64) -> String {
+    let label = if heat > 0. {
+        "Warm"
+    } else if heat < 0. {
+        "Cool"
+    } else {
+        "Neutral"
+    };
+    format!("{label} · {heat:+.5} relative to common initial reference (dimensionless)")
+}
+
 fn read(
     ui: &mut egui::Ui,
     world: &InitialWorld,
@@ -321,6 +332,9 @@ fn read(
             reading.water_level_m
         ),
     );
+    if let Some(heat) = reading.relative_heat {
+        value(ui, "Relative heat", heat_description(heat));
+    }
     if let Location::Uncertain {
         candidates, reason, ..
     } = &reading.location
@@ -490,11 +504,13 @@ fn sample_card(ui: &mut egui::Ui, world: &InitialWorld, side: &Sample, label: &s
             }
             value(ui, "Solid", format!("{:+.2} m", side.ground_m));
             value(ui, "Water", water(side.water));
-            value(
-                ui,
-                "Heat",
-                format!("{:+.0} K above common initial reference", side.excess_k),
-            );
+            if let Some(k) = side.excess_k {
+                value(
+                    ui,
+                    "Heat",
+                    format!("{k:+} K above common initial reference"),
+                );
+            }
             if let Some(anomaly) = side.anomaly {
                 value(ui, "Anomaly", format!("{:?}", anomaly.id));
             }

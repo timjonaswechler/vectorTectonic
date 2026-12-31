@@ -10,6 +10,8 @@ mod continent;
 mod fronts;
 mod persistence;
 mod relief;
+mod thermal;
+pub use thermal::ThermalField;
 mod vector;
 mod water;
 
@@ -34,7 +36,9 @@ use crate::geometry::{
 };
 use crate::{HistoryId, HistoryIdentity, MaterialId};
 
-pub const PROFILE: &str = "model-c-vector-v7";
+pub const PROFILE: &str = "model-c-vector-v8";
+const THERMAL_HISTORY_BASE: u64 = 8 << u16::BITS;
+const FRONT_PROFILE: &str = "model-c-vector-v7";
 const HARMONIC_PROFILE: &str = "model-c-vector-v6";
 const Y_PROFILE: &str = "model-c-vector-v5";
 const CORNER_PROFILE: &str = "model-c-vector-v4";
@@ -324,7 +328,8 @@ pub struct Sample {
     pub vertex_only_neighbors: BTreeSet<FaceId>,
     pub ground_m: f64,
     pub anomaly: Option<Anomaly>,
-    pub excess_k: f64,
+    /// Only legacy profiles assign kelvin excess by material sector.
+    pub excess_k: Option<f64>,
     pub water: SurfaceWater,
     pub last_event: Option<EventId>,
 }
@@ -339,6 +344,8 @@ pub struct Reading {
     /// One interior, left and right of the stored edge, or a cyclic vertex fan.
     /// An uncertain pick has no certified sectors.
     pub sectors: Vec<Sample>,
+    /// Dimensionless, shared across every incident sector, even for an uncertain pick.
+    pub relative_heat: Option<f64>,
     pub fronts: Vec<FrontContact>,
 }
 
@@ -399,7 +406,8 @@ pub struct InitialWorld {
     observation_face: FaceId,
     zones: Vec<Zone>,
     slabs: Vec<Slab>,
-    anomalies: [Anomaly; 2],
+    anomalies: Vec<Anomaly>,
+    thermal: Option<ThermalField>,
     water: WaterMap,
 }
 
@@ -463,7 +471,8 @@ impl InitialWorld {
             materials,
             zones: zones.into(),
             slabs: slabs.into(),
-            anomalies,
+            anomalies: anomalies.into(),
+            thermal: None,
             water,
             terrain: Terrain::Cube { chart, heights },
             markers: BTreeMap::new(),
@@ -595,7 +604,12 @@ impl InitialWorld {
         &self.slabs
     }
 
-    pub fn anomalies(&self) -> &[Anomaly; 2] {
+    pub fn thermal_field(&self) -> Option<&ThermalField> {
+        self.thermal.as_ref()
+    }
+
+    /// Legacy kelvin footprints. Empty for continuous fields.
+    pub fn anomalies(&self) -> &[Anomaly] {
         &self.anomalies
     }
 
@@ -666,6 +680,7 @@ impl InitialWorld {
             .collect();
         Reading {
             identity: self.identity,
+            relative_heat: self.thermal.as_ref().map(|field| field.sample(direction)),
             fronts,
             date,
             water_level_m: water.level_m,
@@ -724,7 +739,10 @@ impl InitialWorld {
         Sample {
             water: surface_water,
             anomaly,
-            excess_k: anomaly.map_or(0.0, |anomaly| anomaly.excess_k),
+            excess_k: self
+                .thermal
+                .is_none()
+                .then(|| anomaly.map_or(0.0, |a| a.excess_k)),
             material,
             edge_use,
             edge_neighbors: self.geometry.edge_neighbors(face).unwrap(),
@@ -782,11 +800,13 @@ impl InitialWorld {
             }
             let valid_carrier = match (self.profile, material.crust) {
                 (
-                    PROFILE | HARMONIC_PROFILE | Y_PROFILE | CORNER_PROFILE | INHERITED_PROFILE,
+                    PROFILE | FRONT_PROFILE | HARMONIC_PROFILE | Y_PROFILE | CORNER_PROFILE
+                    | INHERITED_PROFILE,
                     Crust::Continental,
                 ) => material.carrier == PlateMembership::Known(P),
                 (
-                    PROFILE | HARMONIC_PROFILE | Y_PROFILE | CORNER_PROFILE | INHERITED_PROFILE,
+                    PROFILE | FRONT_PROFILE | HARMONIC_PROFILE | Y_PROFILE | CORNER_PROFILE
+                    | INHERITED_PROFILE,
                     Crust::Oceanic,
                 ) => material.carrier == UNRESOLVED_OCEAN,
                 _ => matches!(material.carrier, PlateMembership::Known(P | W | E)),
@@ -819,7 +839,12 @@ impl InitialWorld {
         }
         let required: &[PlateId] = if matches!(
             self.profile,
-            PROFILE | HARMONIC_PROFILE | Y_PROFILE | CORNER_PROFILE | INHERITED_PROFILE
+            PROFILE
+                | FRONT_PROFILE
+                | HARMONIC_PROFILE
+                | Y_PROFILE
+                | CORNER_PROFILE
+                | INHERITED_PROFILE
         ) {
             &[P]
         } else {
@@ -838,6 +863,7 @@ impl InitialWorld {
             if matches!(
                 self.profile,
                 PROFILE
+                    | FRONT_PROFILE
                     | HARMONIC_PROFILE
                     | Y_PROFILE
                     | CORNER_PROFILE
@@ -895,6 +921,7 @@ impl InitialWorld {
             }
         }
         self.validate_fronts()?;
+        self.validate_heat()?;
         self.validate_water()?;
         for group in self.markers.values() {
             let [a, b, c] = group.markers.map(|marker| marker.direction.xyz());

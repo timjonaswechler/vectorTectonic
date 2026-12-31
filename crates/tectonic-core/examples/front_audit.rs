@@ -22,6 +22,16 @@ fn unchanged(bytes: &[u8]) -> serde_json::Value {
     for field in ["identity", "zones", "slabs"] {
         record.as_object_mut().unwrap().remove(field).unwrap();
     }
+    if record.get("thermal").is_some() {
+        assert_eq!(record["anomalies"], serde_json::json!([]));
+        record.as_object_mut().unwrap().remove("thermal");
+    } else {
+        for (i, face) in [1001, 1002].into_iter().enumerate() {
+            assert_eq!(record["anomalies"][i]["footprint"], face);
+            assert_eq!(record["anomalies"][i]["excess_k"], 20.);
+        }
+    }
+    record.as_object_mut().unwrap().remove("anomalies").unwrap();
     record
 }
 fn inspect(world: &InitialWorld) {

@@ -35,8 +35,21 @@ struct Records {
     observation_face: FaceId,
     zones: Vec<Zone>,
     slabs: Vec<Slab>,
-    anomalies: [Anomaly; 2],
+    anomalies: Vec<Anomaly>,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "read_field"
+    )]
+    thermal: Option<super::ThermalField>,
     events: Vec<EventId>,
+}
+
+// An absent key is a legacy save. Explicit null is never a field.
+fn read_field<'de, D: serde::Deserializer<'de>>(
+    d: D,
+) -> Result<Option<super::ThermalField>, D::Error> {
+    super::ThermalField::deserialize(d).map(Some)
 }
 
 impl InitialWorld {
@@ -60,7 +73,8 @@ impl InitialWorld {
                 observation_face: self.observation_face,
                 zones: self.zones.clone(),
                 slabs: self.slabs.clone(),
-                anomalies: self.anomalies,
+                anomalies: self.anomalies.clone(),
+                thermal: self.thermal.clone(),
                 events: self.events().to_vec(),
             },
         )
@@ -70,6 +84,7 @@ impl InitialWorld {
     pub fn resume(bytes: &[u8]) -> Result<Self, SnapshotError> {
         for profile in [
             PROFILE,
+            super::FRONT_PROFILE,
             super::HARMONIC_PROFILE,
             super::Y_PROFILE,
             super::CORNER_PROFILE,
@@ -95,7 +110,8 @@ impl Records {
         // The envelope model label is outside the payload checksum. Keep
         // old plate assignments and geometry in their original namespace.
         let base = match profile {
-            PROFILE => super::FRONT_HISTORY_BASE,
+            PROFILE => super::THERMAL_HISTORY_BASE,
+            super::FRONT_PROFILE => super::FRONT_HISTORY_BASE,
             super::HARMONIC_PROFILE => super::HARMONIC_HISTORY_BASE,
             super::Y_PROFILE => super::Y_HISTORY_BASE,
             super::CORNER_PROFILE => super::CORNER_HISTORY_BASE,
@@ -206,6 +222,7 @@ impl Records {
             zones: self.zones,
             slabs: self.slabs,
             anomalies: self.anomalies,
+            thermal: self.thermal,
             water,
         };
         world.validate().map_err(SnapshotError::InvalidStart)?;
@@ -217,13 +234,14 @@ impl Records {
 impl InitialWorld {
     fn validate_snapshot_fronts(&self) -> Result<(), SnapshotError> {
         let invalid = SnapshotError::InvalidRecord;
-        if self.anomalies[0].id == self.anomalies[1].id {
-            return Err(invalid("anomaly inventory"));
-        }
         // The variable profile checks inventory, polarity and conflicts in validate_fronts.
         if matches!(
             self.profile,
-            PROFILE | super::HARMONIC_PROFILE | super::Y_PROFILE | super::CORNER_PROFILE
+            PROFILE
+                | super::FRONT_PROFILE
+                | super::HARMONIC_PROFILE
+                | super::Y_PROFILE
+                | super::CORNER_PROFILE
         ) {
             return Ok(());
         }
@@ -289,6 +307,7 @@ mod tests {
         let bytes = InitialWorld::create(0).unwrap().snapshot().unwrap();
         let original = String::from_utf8(bytes).unwrap();
         for profile in [
+            super::super::FRONT_PROFILE,
             super::super::HARMONIC_PROFILE,
             super::super::Y_PROFILE,
             super::super::CORNER_PROFILE,
@@ -384,17 +403,41 @@ mod tests {
         let other = InitialWorld::create(64).unwrap();
         let mut records: Records = snapshot::decode(PROFILE, &world.snapshot().unwrap()).unwrap();
         records.report.seed = other.report().seed;
-        records.anomalies[0].excess_k = 37.0;
+        let field = records.thermal.clone();
         records.materials[0].stored_stress_pa = Knowledge::Known(123.0);
         let at = world.fixed_direction();
         let restored = InitialWorld::resume(&snapshot::encode(PROFILE, &records).unwrap()).unwrap();
         assert_eq!(restored.report().seed, 64);
         assert_eq!(restored.fixed_direction(), at);
         assert_ne!(other.fixed_direction(), at);
-        assert_eq!(restored.anomalies()[0].excess_k, 37.0);
+        assert_eq!(restored.thermal, field);
         let sample = &restored.locate(DATE, at, 0.0).unwrap().sectors[0];
         assert_eq!(sample.material.id, world.tracked_marker().portion);
         assert_eq!(sample.material.stored_stress_pa, Knowledge::Known(123.0));
+    }
+
+    #[test]
+    fn legacy_inventory_preserves_nondefault_kelvin_and_rejects_unknown_fields() {
+        let profile = super::super::HARMONIC_PROFILE;
+        let mut r: Records =
+            snapshot::decode(profile, include_bytes!("../../tests/data/vector-v6-0.vts")).unwrap();
+        r.report.seed = 64;
+        r.anomalies[0].excess_k = 37.;
+        let w = InitialWorld::resume(&snapshot::encode(profile, &r).unwrap()).unwrap();
+        let at = w
+            .geometry()
+            .face(w.anomalies()[0].footprint)
+            .unwrap()
+            .witness;
+        assert_eq!(
+            w.locate(DATE, at, 0.).unwrap().sectors[0].excess_k,
+            Some(37.)
+        );
+        let mut edited = serde_json::to_value(r).unwrap();
+        edited["anomalies"][0]["velocity_m_per_year"] = 42.into();
+        assert!(
+            matches!(InitialWorld::resume(&snapshot::encode(profile,&edited).unwrap()),Err(SnapshotError::Records(error)) if error.to_string().contains("unknown field `velocity_m_per_year`"))
+        );
     }
 
     #[test]
@@ -629,7 +672,8 @@ mod tests {
             "/zones/0/segments/0",
             "/zones/0/segments/0/traversal",
             "/slabs/0",
-            "/anomalies/0",
+            "/thermal",
+            "/thermal/waves/0",
         ] {
             let mut edited = baseline.clone();
             edited

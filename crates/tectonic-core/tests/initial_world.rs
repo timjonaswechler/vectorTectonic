@@ -162,11 +162,15 @@ fn b_joins_oriented_edges_cyclic_sectors_and_existing_fronts_after_rotation() {
         let world = InitialWorld::cube_fixture(seed).unwrap();
         assert_eq!(world.materials(), base.materials());
         assert_eq!(
-            world.anomalies().map(|anomaly| (
-                anomaly.id,
-                world.material(anomaly.footprint).unwrap().chart.unwrap(),
-                anomaly.excess_k
-            )),
+            world
+                .anomalies()
+                .iter()
+                .map(|anomaly| (
+                    anomaly.id,
+                    world.material(anomaly.footprint).unwrap().chart.unwrap(),
+                    anomaly.excess_k
+                ))
+                .collect::<Vec<_>>(),
             [
                 (AnomalyId::West, f(-3, -1), 20.0),
                 (AnomalyId::East, f(1, -1), 20.0)
@@ -175,7 +179,7 @@ fn b_joins_oriented_edges_cyclic_sectors_and_existing_fronts_after_rotation() {
         let locate = |point| world.locate(T0, rotated(seed, point), 0.0).unwrap();
         let q = locate([24.0, 2.0, 1.0]);
         assert_eq!(q.location, Location::Face(f(0, 0).face_id().unwrap()));
-        assert_eq!(q.sectors[0].excess_k, 0.0);
+        assert_eq!(q.sectors[0].excess_k.unwrap(), 0.0);
         at(world.fixed_direction(), rotated(seed, [24.0, 2.0, 1.0]));
         at(
             world
@@ -201,11 +205,11 @@ fn b_joins_oriented_edges_cyclic_sectors_and_existing_fronts_after_rotation() {
         };
         let [left, right] = edge.oriented_edge(forward).unwrap();
         assert_eq!(
-            (left.material.chart.unwrap(), left.excess_k),
+            (left.material.chart.unwrap(), left.excess_k.unwrap()),
             (f(0, -1), 0.0)
         );
         assert_eq!(
-            (right.material.chart.unwrap(), right.excess_k),
+            (right.material.chart.unwrap(), right.excess_k.unwrap()),
             (f(1, -1), 20.0)
         );
         assert_eq!(edge.oriented_edge(forward.twin()), Some([right, left]));
@@ -218,7 +222,7 @@ fn b_joins_oriented_edges_cyclic_sectors_and_existing_fronts_after_rotation() {
         let sectors: Vec<_> = vertex
             .sectors
             .iter()
-            .map(|s| (s.material.chart.unwrap(), s.excess_k))
+            .map(|s| (s.material.chart.unwrap(), s.excess_k.unwrap()))
             .collect();
         let expected = [
             (f(0, -1), 0.0),
@@ -577,7 +581,7 @@ fn generated_reads_use_the_changed_mesh_and_original_height_support() {
         baseline[1]
             .sectors
             .iter()
-            .map(|side| side.excess_k)
+            .map(|side| side.excess_k.unwrap())
             .collect::<Vec<_>>(),
         vec![0.0, 20.0]
     );
@@ -586,7 +590,7 @@ fn generated_reads_use_the_changed_mesh_and_original_height_support() {
         baseline[2]
             .sectors
             .iter()
-            .filter(|side| side.excess_k == 20.0)
+            .filter(|side| side.excess_k.unwrap() == 20.0)
             .count(),
         1
     );

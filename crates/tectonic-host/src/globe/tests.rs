@@ -114,7 +114,7 @@ fn seed_zero_witnesses_and_pin_match_the_worked_example_and_headless_reads() {
                 );
                 let side = &reading.sectors[0];
                 assert_eq!(side.material.core, None);
-                assert_eq!(side.excess_k, 0.0);
+                assert_eq!(side.excess_k.unwrap(), 0.0);
                 assert_eq!(
                     side.edge_neighbors,
                     [face(-1, 0), face(1, 0), face(0, -1), face(0, 1)]
@@ -139,7 +139,7 @@ fn seed_zero_witnesses_and_pin_match_the_worked_example_and_headless_reads() {
                     reading
                         .sectors
                         .iter()
-                        .map(|side| side.excess_k)
+                        .map(|side| side.excess_k.unwrap())
                         .collect::<Vec<_>>(),
                     [0.0, 20.0]
                 );
@@ -149,7 +149,7 @@ fn seed_zero_witnesses_and_pin_match_the_worked_example_and_headless_reads() {
                         forward: false,
                     })
                     .unwrap();
-                assert_eq!(reversed.map(|side| side.excess_k), [20.0, 0.0]);
+                assert_eq!(reversed.map(|side| side.excess_k.unwrap()), [20.0, 0.0]);
             }
             Witness::Vertex => {
                 assert_eq!(
@@ -164,8 +164,8 @@ fn seed_zero_witnesses_and_pin_match_the_worked_example_and_headless_reads() {
                     reading
                         .sectors
                         .iter()
-                        .filter(|side| side.excess_k != 0.0)
-                        .map(|side| (side.material.chart.unwrap(), side.excess_k))
+                        .filter(|side| side.excess_k.unwrap() != 0.0)
+                        .map(|side| (side.material.chart.unwrap(), side.excess_k.unwrap()))
                         .collect::<Vec<_>>(),
                     [(face(1, -1), 20.0)]
                 );
@@ -1290,4 +1290,110 @@ fn continental_mesh_follows_ground_and_display_triangles_only_on_visible_crust()
         [shelf],
     );
     assert_eq!(wire.count_vertices(), 0);
+}
+
+#[test]
+fn signed_heat_mesh_picks_and_inspector_follow_the_saved_field() {
+    use super::{
+        inspector::heat_description,
+        orbit::{FIELD_OF_VIEW, scene_point, sphere_observation},
+        scene::{self, DisplayDetail, Layer, ViewSettings, heat_color, visible_faces},
+    };
+    use bevy::{
+        mesh::VertexAttributeValues,
+        prelude::{Mesh, Vec3},
+    };
+    let folder = tempfile::tempdir().unwrap();
+    let path = folder.path().join("thermal.vts");
+    let mut session = GlobeSession::new(0).unwrap();
+    crate::snapshot_file::write(&path, session.world()).unwrap();
+    let original = InitialWorld::create(0).unwrap();
+    let field = original.thermal_field().unwrap();
+    let equator: Vec<_> = (0..360)
+        .map(|lon| {
+            let (s, c) = f64::from(lon).to_radians().sin_cos();
+            direction([c, s, 0.])
+        })
+        .collect();
+    let mut sizes = Vec::new();
+    for (eye, height) in [(Vec3::X * 2., 800), (-Vec3::X * 9., 480)] {
+        let w = session.world();
+        let [mesh, _, _] = scene::build_scene(
+            w,
+            ViewSettings {
+                layer: Layer::Heat,
+                ..Default::default()
+            },
+            visible_faces(w, None),
+            DisplayDetail::new(eye, height, FIELD_OF_VIEW),
+        );
+        let Some(VertexAttributeValues::Float32x3(points)) =
+            mesh.attribute(Mesh::ATTRIBUTE_POSITION)
+        else {
+            panic!()
+        };
+        let Some(VertexAttributeValues::Float32x4(colors)) = mesh.attribute(Mesh::ATTRIBUTE_COLOR)
+        else {
+            panic!()
+        };
+        assert_eq!(points.len(), colors.len());
+        assert!(!points.is_empty());
+        sizes.push(points.len());
+        let expected =
+            |p: Vec3| heat_color(field.sample(direction([p.x as f64, -(p.z as f64), p.y as f64])));
+        let mut worst = 0_f32;
+        for (tri, rgb) in points.chunks_exact(3).zip(colors.chunks_exact(3)) {
+            let mut center = Vec3::ZERO;
+            let mut average = Vec3::ZERO;
+            for (&p, &[r, g, b, a]) in tri.iter().zip(rgb) {
+                assert_eq!(a, 1.);
+                let p = Vec3::from_array(p);
+                let color = Vec3::new(r, g, b);
+                assert!((color - expected(p)).abs().max_element() <= 1e-5);
+                center += p;
+                average += color / 3.;
+            }
+            worst = worst.max((average - expected(center)).abs().max_element());
+        }
+        eprintln!(
+            "{} heat vertices, worst centroid error {worst}",
+            points.len()
+        );
+        assert!(worst <= 0.025);
+        for (sign, name) in [(1., "Warm"), (-1., "Cool")] {
+            let target = *equator
+                .iter()
+                .max_by(|&&a, &&b| (sign * field.sample(a)).total_cmp(&(sign * field.sample(b))))
+                .unwrap();
+            let at = scene_point(target).as_dvec3();
+            let eye = at * eye.length() as f64;
+            let pick = sphere_observation(
+                eye,
+                -eye.normalize(),
+                0.0004,
+                original.geometry().radius_m(),
+            )
+            .unwrap();
+            session.select(pick).unwrap();
+            let reading = &session.fixed.as_ref().unwrap().reading;
+            assert_eq!(
+                reading,
+                &original
+                    .locate(DATE, pick.direction, pick.uncertainty_m)
+                    .unwrap()
+            );
+            let x = reading.relative_heat.unwrap();
+            assert!((x - field.sample(target)).abs() <= 1e-5);
+            let text = heat_description(x);
+            assert!(
+                text.contains(name)
+                    && text.contains(&format!("{x:+.5}"))
+                    && text.contains("dimensionless")
+            );
+            assert!((heat_color(x).x - heat_color(x).z) * sign as f32 > 0.);
+        }
+        session.replace(64).unwrap();
+        session.load(&path).unwrap();
+    }
+    assert_ne!(sizes[0], sizes[1]);
 }

@@ -2,7 +2,7 @@ use std::collections::BTreeSet;
 
 use bevy::{asset::RenderAssetUsages, mesh::PrimitiveTopology, prelude::*};
 use tectonic_core::{
-    geometry::{FaceId, PlateMembership},
+    geometry::{Direction, FaceId, PlateMembership},
     initial_world::{CoreId, Crust, E, INITIAL_LEVEL_M, InitialWorld, LowerBank, Material, W},
 };
 
@@ -77,6 +77,11 @@ impl Layer {
                 ("Different carriers", PLATE_EDGE),
                 ("Active front · teeth on upper side", FRONT),
             ],
+            Self::Heat if world.thermal_field().is_some() => &[
+                ("Cool · negative", 0x3271fa),
+                ("Reference · 0", 0xbcbcbc),
+                ("Warm · positive", 0xfa7132),
+            ],
             Self::Heat => &[("0 K excess", NO_HEAT), ("+20 K excess", WARM)],
         }
     }
@@ -121,6 +126,12 @@ impl Layer {
             } else {
                 OCEANIC
             }),
+            Self::Heat if world.thermal_field().is_some() => {
+                let field = world.thermal_field().unwrap();
+                let p = point.ray.as_dvec3();
+                let at = Direction::from_xyz([p.x, -p.z, p.y]).expect("finite surface ray");
+                heat_color(field.sample(at))
+            }
             Self::Heat => rgb(
                 if world
                     .anomalies()
@@ -134,6 +145,12 @@ impl Layer {
             ),
         }
     }
+}
+
+// Smooth diverging transfer in linear RGB. Preserve the sign around neutral.
+pub(super) fn heat_color(value: f64) -> Vec3 {
+    let t = (3.0 * value).tanh() as f32;
+    Vec3::new(0.5 + 0.47 * t, 0.5 - 0.34 * t * t, 0.5 - 0.47 * t)
 }
 
 const OCEANIC: u32 = 0x264757;
@@ -213,6 +230,8 @@ pub(super) fn build_scene(
         triangles,
         ..
     } = settings;
+    let mut detail = detail;
+    detail.thermal = layer == Layer::Heat && world.thermal_field().is_some();
     let mut wire = Vec::new();
     let geometry = world.geometry();
     let mut surface = MeshBuilder::default();
@@ -381,12 +400,14 @@ pub(super) struct DisplayDetail {
     axis: Vec3,
     distance: f32,
     focal_px: f32,
+    thermal: bool,
 }
 
 impl DisplayDetail {
     pub fn new(eye: Vec3, height: u32, vertical_fov: f32) -> Self {
         let eye = (eye * 16.).round() / 16.;
         Self {
+            thermal: false,
             axis: eye.normalize(),
             distance: eye.length(),
             focal_px: height as f32 * 0.5 / (vertical_fov * 0.5).tan(),
@@ -401,7 +422,9 @@ impl DisplayDetail {
         let sagitta = 1. - (a + b).length() * 0.5;
         let nearest = self.axis.dot(a).max(self.axis.dot(b)) + sagitta;
         let depth = (self.distance - nearest - 0.1).max(0.55);
-        self.focal_px * (self.distance + 0.055) * sagitta > 0.49 * depth * depth
+        // Keep interpolation accurate even on the far hemisphere.
+        (self.thermal && sagitta > 0.0004)
+            || self.focal_px * (self.distance + 0.055) * sagitta > 0.49 * depth * depth
     }
 
     // Only the two endpoints decide whether to split an edge. Adjacent faces
