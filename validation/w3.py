@@ -6,6 +6,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import tempfile
+import sys
 
 root = Path.cwd()
 base = "20df09ebb359b0cc6e4702647beb149413170797"
@@ -46,6 +47,10 @@ with tempfile.TemporaryDirectory() as tmp:
     shutil.copytree("crates", folder / "crates")
     tests = folder / host / "tests"
     shutil.copy("validation/w3.rs", tests / "w3.rs")
+    integrated = sys.argv[1:] == ["--w1"]
+    if integrated:
+        with (tests / "w3.rs").open("a") as out:
+            out.write(Path("validation/w1.rs").read_text())
     (tests / "uniform").mkdir()
     (tests / "uniform/scene.rs").write_bytes(subprocess.check_output(
         ["git", "show", f"{base}:{host}/src/globe/scene.rs"]))
@@ -69,3 +74,5 @@ with tempfile.TemporaryDirectory() as tmp:
         assert b["crust"] < a["crust"] and b["water"] < a["water"]
     evidence = run(exe, "replay", tmp)
     assert sum(r["continental"] for r in evidence) == 81640
+    if integrated:
+        run(exe, "integrated", tmp)
