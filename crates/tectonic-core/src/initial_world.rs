@@ -34,7 +34,15 @@ use crate::geometry::{
 };
 use crate::{HistoryId, HistoryIdentity, MaterialId};
 
-pub const PROFILE: &str = "model-c-vector-v3";
+pub const PROFILE: &str = "model-c-vector-v7";
+const HARMONIC_PROFILE: &str = "model-c-vector-v6";
+const Y_PROFILE: &str = "model-c-vector-v5";
+const CORNER_PROFILE: &str = "model-c-vector-v4";
+const INHERITED_PROFILE: &str = "model-c-vector-v3";
+const CORNER_HISTORY_BASE: u64 = 4 << u16::BITS;
+const Y_HISTORY_BASE: u64 = 5 << u16::BITS;
+const HARMONIC_HISTORY_BASE: u64 = 6 << u16::BITS;
+const FRONT_HISTORY_BASE: u64 = 7 << u16::BITS;
 const CONTINENT_PROFILE: &str = "model-c-vector-v2";
 const LEGACY_PROFILE: &str = "model-c-vector-v1";
 pub const CUBE_PROFILE: &str = "model-c-reference-v1";
@@ -296,6 +304,7 @@ pub enum InvalidStart {
         edge: EdgeId,
         interval: [f64; 2],
     },
+    InvalidFrontInventory,
     InvalidAnomalies,
     WaterConnectivity {
         observed: WaterConnectivity,
@@ -388,8 +397,8 @@ pub struct InitialWorld {
     materials: Vec<Material>,
     markers: BTreeMap<FaceId, MarkerGroup>,
     observation_face: FaceId,
-    zones: [Zone; 2],
-    slabs: [Slab; 2],
+    zones: Vec<Zone>,
+    slabs: Vec<Slab>,
     anomalies: [Anomaly; 2],
     water: WaterMap,
 }
@@ -452,8 +461,8 @@ impl InitialWorld {
             report,
             geometry,
             materials,
-            zones,
-            slabs,
+            zones: zones.into(),
+            slabs: slabs.into(),
             anomalies,
             water,
             terrain: Terrain::Cube { chart, heights },
@@ -578,11 +587,11 @@ impl InitialWorld {
         self.markers[&self.observation_face].markers[0].id
     }
 
-    pub fn zones(&self) -> &[Zone; 2] {
+    pub fn zones(&self) -> &[Zone] {
         &self.zones
     }
 
-    pub fn slabs(&self) -> &[Slab; 2] {
+    pub fn slabs(&self) -> &[Slab] {
         &self.slabs
     }
 
@@ -653,20 +662,7 @@ impl InitialWorld {
         let fronts = self
             .zones
             .iter()
-            .flat_map(|zone| {
-                zone.segments.iter().copied().filter_map(|segment| {
-                    let touches = match location {
-                        Location::Edge(edge) => segment.traversal.edge == edge,
-                        Location::Vertex(vertex) => {
-                            let edge = self.geometry.edge(segment.traversal.edge).unwrap();
-                            edge.start == vertex || edge.end == vertex
-                        }
-                        _ => false,
-                    };
-                    (touches && segment.contains(&self.geometry, direction))
-                        .then(|| zone.contact(segment))
-                })
-            })
+            .filter_map(|zone| zone.contact_at(&self.geometry, &location, direction))
             .collect();
         Reading {
             identity: self.identity,
@@ -785,8 +781,14 @@ impl InitialWorld {
                 });
             }
             let valid_carrier = match (self.profile, material.crust) {
-                (PROFILE, Crust::Continental) => material.carrier == PlateMembership::Known(P),
-                (PROFILE, Crust::Oceanic) => material.carrier == UNRESOLVED_OCEAN,
+                (
+                    PROFILE | HARMONIC_PROFILE | Y_PROFILE | CORNER_PROFILE | INHERITED_PROFILE,
+                    Crust::Continental,
+                ) => material.carrier == PlateMembership::Known(P),
+                (
+                    PROFILE | HARMONIC_PROFILE | Y_PROFILE | CORNER_PROFILE | INHERITED_PROFILE,
+                    Crust::Oceanic,
+                ) => material.carrier == UNRESOLVED_OCEAN,
                 _ => matches!(material.carrier, PlateMembership::Known(P | W | E)),
             };
             let valid = valid_carrier
@@ -815,7 +817,10 @@ impl InitialWorld {
                 expected_m2,
             });
         }
-        let required: &[PlateId] = if self.profile == PROFILE {
+        let required: &[PlateId] = if matches!(
+            self.profile,
+            PROFILE | HARMONIC_PROFILE | Y_PROFILE | CORNER_PROFILE | INHERITED_PROFILE
+        ) {
             &[P]
         } else {
             &[P, W, E]
@@ -830,7 +835,15 @@ impl InitialWorld {
         cores.extend(self.materials.iter().filter_map(|m| m.core));
         for core in cores {
             let belongs = |material: &Material| material.core == Some(core);
-            if matches!(self.profile, PROFILE | CONTINENT_PROFILE) {
+            if matches!(
+                self.profile,
+                PROFILE
+                    | HARMONIC_PROFILE
+                    | Y_PROFILE
+                    | CORNER_PROFILE
+                    | INHERITED_PROFILE
+                    | CONTINENT_PROFILE
+            ) {
                 let mut pieces = self.materials.iter().filter(|m| belongs(m));
                 let Some(piece) = pieces.next() else {
                     return Err(InvalidStart::InvalidCore(core));

@@ -170,7 +170,7 @@ const UNKNOWN: PlateMembership =
 fn the_ocean_has_material_without_a_global_plate_or_a_far_side_seam() {
     for seed in [2056, 0, 64] {
         let w = InitialWorld::create(seed).unwrap();
-        assert_eq!(w.identity().history.0, 196608 + seed as u64);
+        assert_eq!(w.identity().history.0, 458752 + seed as u64);
         for m in w.materials() {
             let expected = match m.crust {
                 Crust::Continental => PlateMembership::Known(P),
@@ -179,9 +179,18 @@ fn the_ocean_has_material_without_a_global_plate_or_a_far_side_seam() {
             assert_eq!(m.carrier, expected);
             assert_eq!(w.geometry().face(m.face).unwrap().carrier, expected);
         }
-        let [west, east] = w.zones().each_ref().map(|z| z.lower_bank);
-        assert_ne!(west, east);
-        assert_eq!(west.membership().same_plate(east.membership()), None);
+        assert!(!w.zones().is_empty());
+        for (i, zone) in w.zones().iter().enumerate() {
+            for other in &w.zones()[..i] {
+                assert_ne!(zone.lower_bank, other.lower_bank);
+                assert_eq!(
+                    zone.lower_bank
+                        .membership()
+                        .same_plate(other.lower_bank.membership()),
+                    None
+                );
+            }
+        }
         let remote = [[-1., 0., 0.], [-1., 0.4, 0.1], [-1., -0.5, 0.1]];
         for ray in remote {
             let reading = read(&w, direction(ray));
@@ -262,57 +271,52 @@ fn fronts_have_closed_proper_intervals_and_water_only_moves_the_shore() {
         let world = InitialWorld::resume(&world.snapshot().unwrap()).unwrap();
         let geometry = world.geometry();
         for zone in world.zones() {
-            let [front] = zone.segments.as_slice() else {
-                panic!("expected one proper subarc")
-            };
-            let edge = front.traversal.edge;
-            let angular_length = angular_distance(
-                geometry.minor_arc_point(edge, 0.0).unwrap(),
-                geometry.minor_arc_point(edge, 1.0).unwrap(),
-            );
-            let [start, end] = front.interval;
-            assert!(0.0 < start && start < end && end < 1.0);
-            let beyond = 1e-9 / angular_length;
-            let mut banks = None;
-            for (fraction, expected) in [
-                (0.1, false),
-                (start - beyond, false),
-                (start, true),
-                ((start + end) / 2.0, true),
-                (end, true),
-                (end + beyond, false),
-                (0.9, false),
-            ] {
-                let at = geometry.minor_arc_point(edge, fraction).unwrap();
+            let raised = world.compare_water_level(120.).unwrap();
+            let points = zone.probe_directions(geometry).unwrap();
+            for (at, marked) in points.into_iter().zip([false, true, true, true, false]) {
                 let reading = read(&world, at);
                 assert_eq!(reading, read(&repeat, at));
-                assert_eq!(reading.location, Location::Edge(edge));
-                assert_eq!(reading.fronts.len(), usize::from(expected));
-                let observed: Vec<_> = reading
-                    .sectors
-                    .iter()
-                    .map(|side| {
-                        (
-                            side.material.id,
-                            side.material.carrier,
-                            side.edge_neighbors.clone(),
-                        )
-                    })
-                    .collect();
-                assert_eq!(observed.len(), 2);
-                assert_eq!([observed[0].0, observed[1].0], [front.left, front.right]);
-                assert!(observed.iter().all(|(_, plate, _)| *plate == UNKNOWN));
-                if expected {
+                assert_eq!(reading.fronts, raised.locate(DATE, at, 0.).unwrap().fronts);
+                assert_eq!(reading.fronts.len(), usize::from(marked));
+                assert_eq!(reading.sectors.len(), 2);
+                assert!(
+                    reading
+                        .sectors
+                        .iter()
+                        .all(|side| side.material.carrier == UNKNOWN)
+                );
+                if marked {
                     let contact = reading.fronts[0];
                     assert_eq!(contact.zone, zone.id);
-                    assert_eq!(contact.segment, *front);
                     assert_eq!(contact.upper_plate, P);
                     assert_eq!(contact.lower_bank, LowerBank::Local { zone: zone.id });
-                    assert!(world.slabs().iter().any(
-                        |slab| slab.id == contact.slab && slab.lower_bank == contact.lower_bank
-                    ));
+                    assert!(
+                        world
+                            .slabs()
+                            .iter()
+                            .any(|s| s.id == contact.slab && s.lower_bank == contact.lower_bank)
+                    );
                 }
-                assert_eq!(banks.get_or_insert(observed.clone()), &observed);
+            }
+            for (i, &front) in zone.segments.iter().enumerate() {
+                assert_eq!(front.interval[0] == 0., i != 0);
+                assert_eq!(front.interval[1] == 1., i + 1 != zone.segments.len());
+                let middle = read(&world, front.direction(geometry, 0.5).unwrap());
+                assert_eq!(middle.location, Location::Edge(front.traversal.edge));
+                assert_eq!(middle.fronts[0].segment, front);
+                let mut ids = [middle.sectors[0].material.id, middle.sectors[1].material.id];
+                if !front.traversal.forward {
+                    ids.reverse();
+                }
+                assert_eq!(ids, [front.left, front.right]);
+                for f in [0., 1.] {
+                    let at = front.direction(geometry, f).unwrap();
+                    let reading = read(&world, at);
+                    assert_eq!(reading.fronts.len(), 1);
+                    assert_eq!(reading.fronts[0].zone, zone.id);
+                    assert_eq!(reading.fronts[0].slab, zone.slab.unwrap());
+                    assert_eq!(reading.fronts, raised.locate(DATE, at, 0.).unwrap().fronts);
+                }
             }
         }
 
@@ -428,20 +432,22 @@ fn refining_a_coastal_portion_preserves_all_geological_readings() {
             direction([-1., 0.4, 0.1]),
         ];
         for zone in world.zones() {
-            let front = zone.segments[0];
-            let points = front.probe_directions(g).unwrap();
-            probes.extend(points);
-            // Probe interiors on both banks as well as the exact shared arc.
-            for (sign, portion) in [(-1., front.lower()), (1., front.upper())] {
-                let at = direction(std::array::from_fn(|i| {
-                    points[2].xyz()[i] + sign * 1e-6 * front.lower_to_upper.xyz()[i]
-                }));
-                let bank = read(&original, at);
-                assert!(bank.fronts.is_empty());
-                assert_eq!(bank.sectors.len(), 1);
-                assert_eq!(bank.sectors[0].material.id, portion);
-                assert_eq!(bank.sectors[0].material.carrier, UNKNOWN);
-                probes.push(at);
+            probes.extend(zone.probe_directions(g).unwrap());
+            for &front in &zone.segments {
+                let points = front.probe_directions(g).unwrap();
+                probes.extend(points);
+                // Probe interiors on both banks as well as the exact shared arc.
+                for (sign, portion) in [(-1., front.lower()), (1., front.upper())] {
+                    let at = direction(std::array::from_fn(|i| {
+                        points[2].xyz()[i] + sign * 1e-6 * front.lower_to_upper.xyz()[i]
+                    }));
+                    let bank = read(&original, at);
+                    assert!(bank.fronts.is_empty());
+                    assert_eq!(bank.sectors.len(), 1);
+                    assert_eq!(bank.sectors[0].material.id, portion);
+                    assert_eq!(bank.sectors[0].material.carrier, UNKNOWN);
+                    probes.push(at);
+                }
             }
         }
         let before: Vec<_> = probes.iter().map(|&at| read(&original, at)).collect();
@@ -726,5 +732,101 @@ fn tapered_shelves_restore_with_positive_triangle_areas() {
         let bytes = world.snapshot().unwrap();
         let loaded = InitialWorld::resume(&bytes).unwrap();
         assert_eq!(loaded.materials(), world.materials());
+    }
+}
+
+#[test]
+fn original_inherited_records_keep_their_coverage_and_history() {
+    for bytes in [
+        include_bytes!("data/vector-v3-0.vts").as_slice(),
+        include_bytes!("data/vector-v3-64.vts").as_slice(),
+    ] {
+        let old = InitialWorld::resume(bytes).unwrap();
+        assert_eq!(old.profile(), "model-c-vector-v3");
+        assert_eq!(
+            old.identity().history.0,
+            196608 + u64::from(old.report().seed)
+        );
+        assert_eq!(old.snapshot().unwrap(), bytes);
+        let new = InitialWorld::create(i64::from(old.report().seed)).unwrap();
+        assert_eq!(old.materials(), new.materials());
+        assert_eq!(old.anomalies(), new.anomalies());
+        assert_eq!(old.zones().len(), 2);
+        for zone in old.zones() {
+            let segment = zone.segments[0];
+            assert_eq!(segment.interval, [0.21, 0.73]);
+            for (f, marked) in [
+                (0.1, false),
+                (0.21, true),
+                (0.47, true),
+                (0.73, true),
+                (0.9, false),
+            ] {
+                let q = read(
+                    &old,
+                    old.geometry()
+                        .minor_arc_point(segment.traversal.edge, f)
+                        .unwrap(),
+                );
+                assert_eq!(q.fronts.len(), usize::from(marked));
+                assert!(q.sectors.iter().all(|s| s.material.carrier == UNKNOWN));
+            }
+        }
+    }
+}
+
+#[test]
+fn corner_based_front_snapshot_keeps_its_original_traversal() {
+    let bytes = include_bytes!("data/vector-v4-0.vts");
+    let world = InitialWorld::resume(bytes).unwrap();
+    assert_eq!(world.profile(), "model-c-vector-v4");
+    assert_eq!(world.identity().history.0, 262144);
+    assert_eq!(world.snapshot().unwrap(), bytes.as_slice());
+    for zone in world.zones() {
+        for (point, marked) in zone
+            .probe_directions(world.geometry())
+            .unwrap()
+            .into_iter()
+            .zip([false, true, true, true, false])
+        {
+            assert_eq!(read(&world, point).fronts.len(), usize::from(marked));
+        }
+    }
+}
+
+#[test]
+fn y_based_front_snapshot_keeps_its_original_traversal() {
+    let bytes = include_bytes!("data/vector-v5-0.vts");
+    let world = InitialWorld::resume(bytes).unwrap();
+    assert_eq!(world.profile(), "model-c-vector-v5");
+    assert_eq!(world.identity().history.0, 327680);
+    assert_eq!(world.snapshot().unwrap(), bytes.as_slice());
+    for zone in world.zones() {
+        for (point, marked) in zone
+            .probe_directions(world.geometry())
+            .unwrap()
+            .into_iter()
+            .zip([false, true, true, true, false])
+        {
+            assert_eq!(read(&world, point).fronts.len(), usize::from(marked));
+        }
+    }
+}
+#[test]
+fn strongest_harmonic_snapshot_keeps_its_original_traversal() {
+    let bytes = include_bytes!("data/vector-v6-0.vts");
+    let world = InitialWorld::resume(bytes).unwrap();
+    assert_eq!(world.profile(), "model-c-vector-v6");
+    assert_eq!(world.identity().history.0, 393216);
+    assert_eq!(world.snapshot().unwrap(), bytes.as_slice());
+    for zone in world.zones() {
+        for (point, marked) in zone
+            .probe_directions(world.geometry())
+            .unwrap()
+            .into_iter()
+            .zip([false, true, true, true, false])
+        {
+            assert_eq!(read(&world, point).fronts.len(), usize::from(marked));
+        }
     }
 }

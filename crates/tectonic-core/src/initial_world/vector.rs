@@ -17,9 +17,8 @@ use crate::{
 };
 
 use super::{
-    CoreId, Crust, DATE, FrontSegment, GroundVertex, InitialWorld, InvalidStart, LowerBank, Marker,
-    MarkerGroup, MarkerId, P, RADIUS_M, SeedReport, Slab, SlabId, Terrain, UNRESOLVED_OCEAN,
-    UpperSide, Zone, ZoneId,
+    CoreId, Crust, DATE, GroundVertex, InitialWorld, InvalidStart, Marker, MarkerGroup, MarkerId,
+    P, RADIUS_M, SeedReport, Terrain, UNRESOLVED_OCEAN,
     chart::{cross, distance, dot},
     continent::{Continent, triangulate},
     fronts::{Anomaly, AnomalyId, ThermalReference},
@@ -216,63 +215,7 @@ pub(super) fn generate(report: SeedReport) -> Result<InitialWorld, InvalidStart>
         })
         .collect();
 
-    let layout = [
-        (
-            ZoneId::West,
-            SlabId::West,
-            6 + usize::from(report.seed & (1 << 8) != 0),
-        ),
-        (
-            ZoneId::East,
-            SlabId::East,
-            1 + usize::from(report.seed & (1 << 9) != 0),
-        ),
-    ];
-    let zones = layout.map(|(id, slab, i)| {
-        let edge = edges[&[apron_rim[i], apron_rim[i + 1]]];
-        let [left, right] = geometry
-            .incidence(edge)
-            .unwrap()
-            .map(|side| geometry.face(side.face).unwrap());
-        let contact = geometry.edge(edge).unwrap();
-        let [a, b] =
-            [contact.start, contact.end].map(|id| geometry.vertex(id).unwrap().direction.xyz());
-        let normal = cross(a, b);
-        let upper_side = if left.id == APRON {
-            UpperSide::Left
-        } else {
-            UpperSide::Right
-        };
-        let toward_upper = if upper_side == UpperSide::Left {
-            normal
-        } else {
-            normal.map(|v| -v)
-        };
-        let segment = FrontSegment {
-            traversal: EdgeUse {
-                edge,
-                forward: true,
-            },
-            interval: [0.21, 0.73],
-            left: left.material,
-            right: right.material,
-            upper_side,
-            lower_to_upper: direction_from_ray(toward_upper),
-        };
-        Zone {
-            id,
-            date: DATE,
-            upper_plate: P,
-            lower_bank: LowerBank::Local { zone: id },
-            segments: vec![segment],
-            slab: Some(slab),
-        }
-    });
-    let slabs = layout.map(|(zone, id, _)| Slab {
-        id,
-        lower_bank: LowerBank::Local { zone },
-        date: DATE,
-    });
+    let (zones, slabs) = super::fronts::inherited(&geometry, report.seed)?;
     let anomalies = std::array::from_fn(|i| Anomaly {
         id: [AnomalyId::West, AnomalyId::East][i],
         footprint: MARGINS[i],
@@ -284,7 +227,7 @@ pub(super) fn generate(report: SeedReport) -> Result<InitialWorld, InvalidStart>
     Ok(InitialWorld {
         profile: super::PROFILE,
         identity: HistoryIdentity::root(HistoryId(
-            super::INHERITED_HISTORY_BASE + u64::from(report.seed),
+            super::FRONT_HISTORY_BASE + u64::from(report.seed),
         )),
         report,
         geometry,

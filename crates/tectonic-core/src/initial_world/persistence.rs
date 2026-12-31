@@ -33,8 +33,8 @@ struct Records {
     water_level_m: f64,
     markers: Vec<MarkerGroup>,
     observation_face: FaceId,
-    zones: [Zone; 2],
-    slabs: [Slab; 2],
+    zones: Vec<Zone>,
+    slabs: Vec<Slab>,
     anomalies: [Anomaly; 2],
     events: Vec<EventId>,
 }
@@ -59,7 +59,7 @@ impl InitialWorld {
                 markers: self.markers.values().cloned().collect(),
                 observation_face: self.observation_face,
                 zones: self.zones.clone(),
-                slabs: self.slabs,
+                slabs: self.slabs.clone(),
                 anomalies: self.anomalies,
                 events: self.events().to_vec(),
             },
@@ -68,7 +68,15 @@ impl InitialWorld {
 
     /// Restore one complete S0 without invoking the generator.
     pub fn resume(bytes: &[u8]) -> Result<Self, SnapshotError> {
-        for profile in [PROFILE, super::CONTINENT_PROFILE, super::LEGACY_PROFILE] {
+        for profile in [
+            PROFILE,
+            super::HARMONIC_PROFILE,
+            super::Y_PROFILE,
+            super::CORNER_PROFILE,
+            super::INHERITED_PROFILE,
+            super::CONTINENT_PROFILE,
+            super::LEGACY_PROFILE,
+        ] {
             match snapshot::decode::<Records>(profile, bytes) {
                 Err(SnapshotError::IncompatibleModel) => continue,
                 result => return result?.restore(profile),
@@ -87,7 +95,11 @@ impl Records {
         // The envelope model label is outside the payload checksum. Keep
         // old plate assignments and geometry in their original namespace.
         let base = match profile {
-            PROFILE => super::INHERITED_HISTORY_BASE,
+            PROFILE => super::FRONT_HISTORY_BASE,
+            super::HARMONIC_PROFILE => super::HARMONIC_HISTORY_BASE,
+            super::Y_PROFILE => super::Y_HISTORY_BASE,
+            super::CORNER_PROFILE => super::CORNER_HISTORY_BASE,
+            super::INHERITED_PROFILE => super::INHERITED_HISTORY_BASE,
             super::CONTINENT_PROFILE => super::CONTINENT_HISTORY_BASE,
             super::LEGACY_PROFILE => 0,
             _ => return Err(SnapshotError::IncompatibleModel),
@@ -205,10 +217,22 @@ impl Records {
 impl InitialWorld {
     fn validate_snapshot_fronts(&self) -> Result<(), SnapshotError> {
         let invalid = SnapshotError::InvalidRecord;
-        let [west, east] = &self.zones;
+        if self.anomalies[0].id == self.anomalies[1].id {
+            return Err(invalid("anomaly inventory"));
+        }
+        // The variable profile checks inventory, polarity and conflicts in validate_fronts.
+        if matches!(
+            self.profile,
+            PROFILE | super::HARMONIC_PROFILE | super::Y_PROFILE | super::CORNER_PROFILE
+        ) {
+            return Ok(());
+        }
+        let [west, east] = self.zones.as_slice() else {
+            return Err(invalid("legacy zone inventory"));
+        };
         if (west.id, east.id) != (ZoneId::West, ZoneId::East)
-            || self.slabs.map(|slab| slab.id) != [SlabId::West, SlabId::East]
-            || self.anomalies[0].id == self.anomalies[1].id
+            || self.slabs.iter().map(|slab| slab.id).collect::<Vec<_>>()
+                != [SlabId::West, SlabId::East]
             || west.segments.iter().any(|a| {
                 east.segments.iter().any(|b| {
                     a.traversal == b.traversal
@@ -220,7 +244,7 @@ impl InitialWorld {
             return Err(invalid("zone, slab or anomaly inventory"));
         }
         for (zone, lower, slab) in [(west, W, SlabId::West), (east, E, SlabId::East)] {
-            let bank = if self.profile == PROFILE {
+            let bank = if self.profile == super::INHERITED_PROFILE {
                 LowerBank::Local { zone: zone.id }
             } else {
                 LowerBank::Global(lower)
@@ -265,6 +289,10 @@ mod tests {
         let bytes = InitialWorld::create(0).unwrap().snapshot().unwrap();
         let original = String::from_utf8(bytes).unwrap();
         for profile in [
+            super::super::HARMONIC_PROFILE,
+            super::super::Y_PROFILE,
+            super::super::CORNER_PROFILE,
+            super::super::INHERITED_PROFILE,
             super::super::LEGACY_PROFILE,
             super::super::CONTINENT_PROFILE,
         ] {
@@ -440,6 +468,8 @@ mod tests {
         let bytes = InitialWorld::create(0).unwrap().snapshot().unwrap();
         for interval in [[0.0, 1.0], [0.0, 0.73], [0.21, 1.0]] {
             let mut records: Records = snapshot::decode(PROFILE, &bytes).unwrap();
+            // Exercise a physical tip even when the generated first leg continues.
+            records.zones[0].segments.truncate(1);
             records.zones[0].segments[0].interval = interval;
             let bytes = snapshot::encode(PROFILE, &records).unwrap();
             let error = InitialWorld::resume(&bytes)
@@ -473,6 +503,8 @@ mod tests {
             [0.21, 1.0 - 1.5 * band],
         ] {
             let mut records: Records = snapshot::decode(PROFILE, &bytes).unwrap();
+            // Exercise a physical tip even when the generated first leg continues.
+            records.zones[0].segments.truncate(1);
             records.zones[0].segments[0].interval = interval;
             let file = snapshot::encode(PROFILE, &records).unwrap();
             let result = InitialWorld::resume(&file);
@@ -502,6 +534,8 @@ mod tests {
             let (_, band) = world.geometry().minor_arc_fraction(edge, vertex).unwrap();
             for interval in [[0.01, 0.010000000000000002], [0.01, 0.01 + 1.5 * band]] {
                 let mut records: Records = snapshot::decode(PROFILE, &original).unwrap();
+                // Exercise a physical tip even when the generated first leg continues.
+                records.zones[0].segments.truncate(1);
                 records.zones[0].segments[0].interval = interval;
                 let file = snapshot::encode(PROFILE, &records).unwrap();
                 if !matches!(
@@ -535,6 +569,10 @@ mod tests {
             let gap = 8.0 * band;
             let original = world.snapshot().unwrap();
             let mut records: Records = snapshot::decode(PROFILE, &original).unwrap();
+            // Isolate the same single-arc control regardless of generated joins.
+            records.zones.truncate(1);
+            records.slabs.truncate(1);
+            records.zones[0].segments.truncate(1);
             records.zones[0].segments[0].interval = [gap, 1.0 - gap];
             let bytes = snapshot::encode(PROFILE, &records).unwrap();
             let reopened = InitialWorld::resume(&bytes).unwrap();
@@ -630,7 +668,7 @@ mod tests {
         assert!(matches!(
             InitialWorld::resume(&snapshot::encode(PROFILE, &missing_slab).unwrap()),
             Err(SnapshotError::InvalidStart(InvalidStart::MissingSlab {
-                zone: ZoneId::West,
+                zone: ZoneId::Inherited(0),
                 ..
             }))
         ));
@@ -674,5 +712,82 @@ mod tests {
             InitialWorld::resume(&snapshot::encode(PROFILE, &missing_date).unwrap()),
             Err(SnapshotError::Records(_))
         ));
+    }
+
+    #[test]
+    fn variable_records_reject_gaps_retracing_wrong_polarity_and_absent_inventory() {
+        let bytes = InitialWorld::create(0).unwrap().snapshot().unwrap();
+        let original = || snapshot::decode::<Records>(PROFILE, &bytes).unwrap();
+        let reject =
+            |r| assert!(InitialWorld::resume(&snapshot::encode(PROFILE, &r).unwrap()).is_err());
+        let mut r = original();
+        r.zones.clear();
+        r.slabs.clear();
+        reject(r);
+        let mut r = original();
+        r.slabs.pop();
+        reject(r);
+        let mut r = original();
+        r.zones[0].segments.clear();
+        reject(r);
+        let mut r = original();
+        r.zones[0].date.revision += 1;
+        reject(r);
+        let mut r = original();
+        r.zones[0].segments[0].lower_to_upper = Direction::from_xyz([-1., 0., 0.]).unwrap();
+        reject(r);
+        let mut r = original();
+        r.zones[1].segments = r.zones[0]
+            .segments
+            .iter()
+            .rev()
+            .map(|s| s.reversed())
+            .collect();
+        reject(r);
+        let mut r = original();
+        for z in &mut r.zones {
+            z.segments = z.segments.iter().rev().map(|s| s.reversed()).collect();
+        }
+        let world = InitialWorld::resume(&snapshot::encode(PROFILE, &r).unwrap()).unwrap();
+        for z in world.zones() {
+            let q = z.probe_directions(world.geometry()).unwrap();
+            for (p, marked) in q.into_iter().zip([false, true, true, true, false]) {
+                assert_eq!(
+                    world.locate(DATE, p, 0.).unwrap().fronts.len(),
+                    usize::from(marked)
+                );
+            }
+        }
+        let mut r = original();
+        let z = r.zones.iter_mut().find(|z| z.segments.len() > 1).unwrap();
+        z.segments[1].interval[0] = 0.001;
+        reject(r);
+    }
+
+    #[test]
+    fn legacy_vertex_and_gap_controls_still_fail_at_both_tips() {
+        let profile = super::super::INHERITED_PROFILE;
+        for bytes in [
+            include_bytes!("../../tests/data/vector-v3-0.vts").as_slice(),
+            include_bytes!("../../tests/data/vector-v3-64.vts").as_slice(),
+        ] {
+            for interval in [
+                [0., 1.],
+                [0., 0.73],
+                [0.21, 1.],
+                [1e-12, 0.73],
+                [0.21, 0.999999999999],
+                [0.01, 0.010000000000000002],
+            ] {
+                let mut records: Records = snapshot::decode(profile, bytes).unwrap();
+                records.zones[0].segments[0].interval = interval;
+                assert!(matches!(
+                    InitialWorld::resume(&snapshot::encode(profile, &records).unwrap()),
+                    Err(SnapshotError::InvalidStart(
+                        InvalidStart::ImproperFrontExtent { .. }
+                    ))
+                ));
+            }
+        }
     }
 }

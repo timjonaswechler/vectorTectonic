@@ -20,7 +20,7 @@ pub(super) fn probes(world: &InitialWorld) -> Vec<(String, Direction)> {
         points.push(("Shelf".into(), at));
     }
     for zone in world.zones() {
-        let directions = zone.segments[0]
+        let directions = zone
             .probe_directions(world.geometry())
             .expect("validated vector front");
         for (name, direction) in FRONT_PROBES.into_iter().zip(directions) {

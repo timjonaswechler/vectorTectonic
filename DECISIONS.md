@@ -136,3 +136,15 @@ This log records choices the project owner has confirmed. Open questions belong 
 **Effect.** Carry inherited properties with the material. Query resistance independently of display triangles. The model still needs a loading regime, units and a constitutive law. Report missing values as unknown. The [existing starting profile](INITIAL_WORLD.md#inherited-weakness-at-the-starting-date) contains a provisional flag and cannot yet supply this field.
 
 **Check.** At fixed temperature compare different compositions and then vary prior damage within a single material. Repeat the same samples after changing only the display mesh. Preserve physical differences and the [unloaded control](#e-007). A gradient alone cannot initiate motion or draw a future rupture.
+
+## E-013
+
+**Using inherited fronts in the starting-world prototype** · Accepted 2026-12-31 · **Active**
+
+**Decision.** Accept the observed millimetre-scale uncertainty in inherited front positions for the starting-world prototype. Use its recorded fronts as the reference for the independent [thermal layer](INITIAL_HEAT.md). Track the loss of contact under cyclic reindexing separately in [BUG-02](https://github.com/users/timjonaswechler/projects/3/views/2?pane=issue&itemId=364188233).
+
+**Reason.** Changing the first vertex of a closed boundary moved a tip by about 2.95 mm at a radius of 6000 km in a synthetic example. Two original tip queries lost their contact. The 257 generated worlds passed the existing checks. Thermal samples can be verified against fixed geometry while the contact defect remains open.
+
+**Effect.** This exception applies only to the observed positional uncertainty. Keep the existing geometric tolerances and report the failed contact check separately. A contact used for motion still needs evidence that its identity survives a change in vertex order.
+
+**Check.** Vary only the thermal state and preserve each front, its endpoints, banks and slab links. During integration, repeat the cyclic reindexing cases and report the contact results independently of thermal coverage.

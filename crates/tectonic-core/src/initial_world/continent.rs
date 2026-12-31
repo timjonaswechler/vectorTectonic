@@ -20,14 +20,14 @@ pub(super) struct Continent {
     pub apron_rim: Ring,
 }
 
-struct Draw(u32);
+pub(super) struct Draw(pub(super) u32);
 impl Draw {
-    fn unit(&mut self) -> f64 {
+    pub(super) fn unit(&mut self) -> f64 {
         self.0 = self.0.wrapping_mul(1_664_525).wrapping_add(1_013_904_223);
         f64::from(self.0 >> 8) / 16_777_216.0
     }
 
-    fn between(&mut self, a: f64, b: f64) -> f64 {
+    pub(super) fn between(&mut self, a: f64, b: f64) -> f64 {
         a + (b - a) * self.unit()
     }
 }

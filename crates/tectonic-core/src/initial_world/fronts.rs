@@ -1,7 +1,11 @@
+mod inherited;
+#[cfg(test)]
+mod tests;
 use crate::MaterialId;
 use crate::geometry::{
     Date, Direction, EdgeUse, FaceId, Location, PlateId, PlateMembership, Subdivision, TOLERANCE,
 };
+pub(super) use inherited::inherited;
 
 use serde::{Deserialize, Serialize};
 
@@ -12,12 +16,14 @@ use super::{Crust, DATE, E, InvalidStart, P, SeedReport, W};
 pub enum ZoneId {
     West,
     East,
+    Inherited(u16),
 }
 
 #[derive(Serialize, Deserialize, Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd)]
 pub enum SlabId {
     West,
     East,
+    Inherited(u16),
 }
 
 /// A local lower bank is scoped to its front. Two such references say
@@ -113,7 +119,12 @@ impl FrontSegment {
         ])
     }
 
-    fn has_distinguishable_extent(self, geometry: &Subdivision) -> bool {
+    fn has_distinguishable_extent(self, geometry: &Subdivision, first: bool, last: bool) -> bool {
+        // A join must use the exact common vertex. Merely falling inside
+        // its angular comparison band could conceal a gap between legs.
+        if (!first && self.interval[0] != 0.) || (!last && self.interval[1] != 1.) {
+            return false;
+        }
         self.probe_directions(geometry).is_some_and(|points| {
             let [_, start, middle, end, _] = points;
             start.angle(middle) > TOLERANCE
@@ -121,7 +132,12 @@ impl FrontSegment {
                 && points
                     .into_iter()
                     .zip([false, true, true, true, false])
-                    .all(|(point, marked)| {
+                    .enumerate()
+                    .all(|(index, (point, marked))| {
+                        if (!first && index <= 1) || (!last && index >= 3) {
+                            return matches!(geometry.locate(point, 0.), Ok(Location::Vertex(_)))
+                                && self.contains(geometry, point);
+                        }
                         geometry.locate(point, 0.0) == Ok(Location::Edge(self.traversal.edge))
                             && self.contains(geometry, point) == marked
                     })
@@ -194,6 +210,56 @@ pub struct FrontContact {
 }
 
 impl Zone {
+    /// Outside probes belong to the two physical tips. The middle is
+    /// measured halfway along the entire curve, including bends.
+    pub fn probe_directions(&self, g: &Subdivision) -> Option<[Direction; 5]> {
+        if let [only] = self.segments.as_slice() {
+            return only.probe_directions(g);
+        }
+        let [before, start, ..] = self.segments.first()?.probe_directions(g)?;
+        let [.., end, after] = self.segments.last()?.probe_directions(g)?;
+        let mut remaining = self
+            .segments
+            .iter()
+            .map(|&s| inherited::length(g, s))
+            .sum::<f64>()
+            / 2.;
+        for &s in &self.segments {
+            let length = inherited::length(g, s);
+            if remaining <= length {
+                return Some([
+                    before,
+                    start,
+                    s.direction(g, remaining / length)?,
+                    end,
+                    after,
+                ]);
+            }
+            remaining -= length;
+        }
+        None
+    }
+
+    // Resolve a join once, using the incoming leg in traversal order.
+    pub(super) fn contact_at(
+        &self,
+        g: &Subdivision,
+        location: &Location,
+        p: Direction,
+    ) -> Option<FrontContact> {
+        self.segments.iter().copied().find_map(|s| {
+            let touches = match *location {
+                Location::Edge(e) => s.traversal.edge == e,
+                Location::Vertex(v) => {
+                    let edge = g.edge(s.traversal.edge)?;
+                    edge.start == v || edge.end == v
+                }
+                _ => false,
+            };
+            (touches && s.contains(g, p)).then(|| self.contact(s))
+        })
+    }
+
     pub(super) fn contact(&self, segment: FrontSegment) -> FrontContact {
         FrontContact {
             zone: self.id,
@@ -312,6 +378,15 @@ pub(super) fn fronts(
 
 impl super::InitialWorld {
     pub(super) fn validate_fronts(&self) -> Result<(), InvalidStart> {
+        let variable = matches!(
+            self.profile,
+            super::PROFILE | super::HARMONIC_PROFILE | super::Y_PROFILE | super::CORNER_PROFILE
+        );
+        if variable && (self.zones.is_empty() || self.slabs.len() != self.zones.len()) {
+            return Err(InvalidStart::InvalidFrontInventory);
+        }
+        let mut ids = std::collections::BTreeSet::new();
+        let mut occupied = Vec::<FrontSegment>::new();
         for zone in &self.zones {
             let edges = zone
                 .segments
@@ -330,8 +405,21 @@ impl super::InitialWorld {
                 });
             }
 
+            if variable {
+                let ZoneId::Inherited(index) = zone.id else {
+                    return Err(InvalidStart::InvalidFrontInventory);
+                };
+                if !ids.insert(index)
+                    || zone.slab != Some(SlabId::Inherited(index))
+                    || zone.date != DATE
+                    || zone.lower_bank != (LowerBank::Local { zone: zone.id })
+                    || zone.segments.is_empty()
+                {
+                    return Err(InvalidStart::InvalidFrontInventory);
+                }
+            }
             let mut last_end = None;
-            for &segment in &zone.segments {
+            for (i, &segment) in zone.segments.iter().enumerate() {
                 let invalid = || InvalidStart::InvalidFront {
                     zone: zone.id,
                     edge: segment.traversal.edge,
@@ -340,11 +428,17 @@ impl super::InitialWorld {
                     .geometry
                     .edge(segment.traversal.edge)
                     .ok_or_else(invalid)?;
-                let [left, right] = self
+                let [mut left, mut right] = self
                     .geometry
                     .incidence(edge.id)
                     .unwrap()
                     .map(|use_| self.geometry.face(use_.face).unwrap().material);
+                let (start, end) = if segment.traversal.forward {
+                    (edge.start, edge.end)
+                } else {
+                    std::mem::swap(&mut left, &mut right);
+                    (edge.end, edge.start)
+                };
                 let upper = self.material_by_id(segment.upper()).ok_or_else(invalid)?;
                 let lower = self.material_by_id(segment.lower()).ok_or_else(invalid)?;
                 let valid_banks = match zone.lower_bank {
@@ -360,26 +454,78 @@ impl super::InitialWorld {
                     }
                 };
                 if (left, right) != (segment.left, segment.right)
-                    || !segment.traversal.forward
+                    || (!variable && !segment.traversal.forward)
                     || !(0.0..segment.interval[1]).contains(&segment.interval[0])
                     || segment.interval[1] > 1.0
                     || last_end.is_some_and(|(last, fraction)| {
-                        last != edge.start || fraction != 1.0 || segment.interval[0] != 0.0
+                        last != start || fraction != 1.0 || segment.interval[0] != 0.0
                     })
+                    || (variable
+                        && (upper.crust != Crust::Oceanic
+                            || !edge.via.is_empty()
+                            || segment.upper_side != zone.segments[0].upper_side
+                            || (i > 0 && self.geometry.fan(start).unwrap().len() != 2)))
                     || !valid_banks
                     || lower.carrier != zone.lower_bank.membership()
                     || lower.crust != Crust::Oceanic
                 {
                     return Err(invalid());
                 }
-                if !self.is_cube_fixture() && !segment.has_distinguishable_extent(&self.geometry) {
+                if !self.is_cube_fixture()
+                    && !segment.has_distinguishable_extent(
+                        &self.geometry,
+                        !variable || i == 0,
+                        !variable || i + 1 == zone.segments.len(),
+                    )
+                {
                     return Err(InvalidStart::ImproperFrontExtent {
                         zone: zone.id,
                         edge: edge.id,
                         interval: segment.interval,
                     });
                 }
-                last_end = Some((edge.end, segment.interval[1]));
+                if variable {
+                    let canonical = if segment.upper_side == UpperSide::Left {
+                        segment
+                    } else {
+                        segment.reversed()
+                    };
+                    let expected =
+                        inherited::leg(&self.geometry, canonical.traversal).ok_or_else(invalid)?;
+                    if canonical.lower_to_upper.angle(expected.lower_to_upper) > TOLERANCE {
+                        return Err(invalid());
+                    }
+                    // Keep even the outside probes off every other marked interval.
+                    let [before, _, _, _, after] = canonical
+                        .probe_directions(&self.geometry)
+                        .ok_or_else(invalid)?;
+                    for &other in &occupied {
+                        if other.traversal.edge != edge.id {
+                            continue;
+                        }
+                        let [a, _, _, _, b] =
+                            other.probe_directions(&self.geometry).ok_or_else(invalid)?;
+                        // Even a positive gap must separate the closed
+                        // comparison bands, or one read could claim both.
+                        let (_, band) = self
+                            .geometry
+                            .minor_arc_fraction(edge.id, before)
+                            .ok_or_else(invalid)?;
+                        if (canonical.interval[0] <= other.interval[1] + 2. * band
+                            && other.interval[0] <= canonical.interval[1] + 2. * band)
+                            || [before, after]
+                                .iter()
+                                .any(|&p| other.contains(&self.geometry, p))
+                            || [a, b]
+                                .iter()
+                                .any(|&p| canonical.contains(&self.geometry, p))
+                        {
+                            return Err(invalid());
+                        }
+                    }
+                    occupied.push(canonical);
+                }
+                last_end = Some((end, segment.interval[1]));
             }
         }
         let [west, east] = self.anomalies;

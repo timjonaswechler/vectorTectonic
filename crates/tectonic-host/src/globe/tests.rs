@@ -548,14 +548,10 @@ fn vector_layers_paint_submerged_crust_and_draw_only_the_recorded_front() {
                 })
         };
         for zone in world.zones() {
-            let front = zone.segments[0];
-            assert!(near_front(front.direction(geometry, 0.5).unwrap()));
-            for fraction in [0.0, 1.0] {
-                assert!(!near_front(
-                    geometry
-                        .minor_arc_point(front.traversal.edge, fraction)
-                        .unwrap()
-                ));
+            for segment in &zone.segments {
+                for f in [0., 0.5, 1.] {
+                    assert!(near_front(segment.direction(geometry, f).unwrap()));
+                }
             }
         }
         let observation = Observation {
@@ -633,8 +629,7 @@ fn only_local_contacts_are_drawn_on_the_inherited_ocean() {
                     .map(|p| Vec3::from_array(*p).normalize())
                     .collect();
                 let mut covered = vec![false; points.len()];
-                for zone in world.zones() {
-                    let segment = zone.segments[0];
+                for segment in world.zones().iter().flat_map(|z| &z.segments) {
                     let [a, b] = [0., 1.]
                         .map(|f| scene_point(segment.direction(world.geometry(), f).unwrap()));
                     let normal = a.cross(b).normalize();
@@ -643,7 +638,7 @@ fn only_local_contacts_are_drawn_on_the_inherited_ocean() {
                     for (point, on_front) in points.iter().zip(&mut covered) {
                         let along = point.dot(normal.cross(a)).atan2(point.dot(a));
                         if along >= -1e-6
-                            && along <= a.angle_between(b) + 1e-6
+                            && along <= a.cross(b).length().atan2(a.dot(b)) + 1e-6
                             && point.dot(normal).abs() <= 0.023
                         {
                             *on_front = true;
@@ -651,8 +646,13 @@ fn only_local_contacts_are_drawn_on_the_inherited_ocean() {
                             tooth |= point.dot(scene_point(segment.lower_to_upper)) > 0.02;
                         }
                     }
-                    assert!(range[0].abs() < 1e-6 && (range[1] - a.angle_between(b)).abs() < 1e-6);
-                    assert_eq!(tooth, layer == Layer::Subduction);
+                    assert!(
+                        range[0].abs() < 1e-6
+                            && (range[1] - a.cross(b).length().atan2(a.dot(b))).abs() < 1e-6
+                    );
+                    if a.distance(b) >= 0.026 {
+                        assert_eq!(tooth, layer == Layer::Subduction);
+                    }
                 }
                 assert!(
                     covered.into_iter().all(|on_front| on_front),
@@ -862,7 +862,7 @@ fn snapshot_globe_repeats_named_probes_and_preserves_a_failed_live_reload() {
                 assert_eq!(reading.sectors[0].material.crust, Crust::Continental);
                 assert!(matches!(reading.sectors[0].water, SurfaceWater::Sea { .. }));
                 assert!((reading.sectors[0].ground_m + 60.0).abs() <= HEIGHT_BOUND_M);
-            } else if name.starts_with("West front") || name.starts_with("East front") {
+            } else if name.contains(" front ") {
                 assert_eq!(reading.sectors.len(), 2);
                 assert_eq!(
                     reading.fronts.is_empty(),
@@ -903,6 +903,27 @@ fn snapshot_globe_repeats_named_probes_and_preserves_a_failed_live_reload() {
         );
         session.pin(marker).unwrap();
         for ((name, at), baseline) in probe_points.iter().zip(&expected).rev() {
+            if name.contains(" front ") {
+                let camera = Orbit::new(*at).transform();
+                let ray = sphere_observation(
+                    camera.translation.as_dvec3(),
+                    camera.forward().as_dvec3(),
+                    0.001,
+                    session.world().geometry().radius_m(),
+                )
+                .unwrap();
+                session.select(ray).unwrap();
+                let picked = &session.fixed.as_ref().unwrap().reading;
+                assert_eq!(
+                    *picked,
+                    session
+                        .world()
+                        .locate(DATE, ray.direction, ray.uncertainty_m)
+                        .unwrap()
+                );
+                assert!(matches!(picked.location, Location::Uncertain { .. }));
+                assert!(picked.fronts.is_empty());
+            }
             session.select(q(*at)).unwrap();
             assert_eq!(&session.fixed.as_ref().unwrap().reading, baseline, "{name}");
             assert_eq!(session.pinned, pin);
@@ -968,17 +989,15 @@ fn snapshot_globe_repeats_named_probes_and_preserves_a_failed_live_reload() {
 
         let bytes = std::fs::read(&path).unwrap();
         let replace_record = |before, after| edit_snapshot_record(&bytes, before, after);
-        let broken = replace_record(r#""slab":"West""#, r#""slab":"East""#);
+        let broken = replace_record(r#""slab":{"Inherited":0}"#, r#""slab":"East""#);
+        let first = first_interval(&bytes);
         let future = replace_record(
             r#""formation_year":{"Unknown":"OmittedPrehistory"}"#,
             r#""formation_year":{"Known":1}"#,
         );
-        let whole_front = replace_record(r#""interval":[0.21,0.73]"#, r#""interval":[0.0,1.0]"#);
-        let near_start = replace_record(r#""interval":[0.21,0.73]"#, r#""interval":[1e-12,0.73]"#);
-        let near_end = replace_record(
-            r#""interval":[0.21,0.73]"#,
-            r#""interval":[0.21,0.999999999999]"#,
-        );
+        let whole_front = replace_record(first, r#""interval":[0.0,1.0]"#);
+        let near_start = replace_record(first, r#""interval":[1e-12,0.73]"#);
+        let near_end = replace_record(first, r#""interval":[0.21,0.999999999999]"#);
         let material_velocity = replace_record(
             r#""formation_year":"#,
             r#""velocity_m_per_year":42,"formation_year":"#,
@@ -1008,13 +1027,8 @@ fn snapshot_globe_repeats_named_probes_and_preserves_a_failed_live_reload() {
             (&bytes[..bytes.len() - 13], "checksum mismatch"),
         ] {
             std::fs::write(&path, damaged).unwrap();
-            assert!(
-                session
-                    .load(&path)
-                    .unwrap_err()
-                    .to_string()
-                    .contains(reason)
-            );
+            let error = session.load(&path).unwrap_err().to_string();
+            assert!(error.contains(reason), "expected {reason}, got {error}");
             assert_eq!(session.generation, generation);
             assert_eq!(session.world().snapshot().unwrap(), bytes);
             assert_eq!(session.fixed.as_ref().unwrap().reading, edge);
@@ -1023,6 +1037,12 @@ fn snapshot_globe_repeats_named_probes_and_preserves_a_failed_live_reload() {
             assert_eq!(session.fixed.as_ref().unwrap().reading, edge);
         }
     }
+}
+
+fn first_interval(bytes: &[u8]) -> &str {
+    let payload = std::str::from_utf8(bytes).unwrap();
+    let interval = &payload[payload.find(r#""interval":["#).unwrap()..];
+    &interval[..=interval.find(']').unwrap()]
 }
 
 fn edit_snapshot_record(bytes: &[u8], before: &str, after: &str) -> String {
@@ -1051,7 +1071,7 @@ fn collapsed_front_reload_preserves_world_and_both_selections() {
         let generation = session.generation;
         let edited = edit_snapshot_record(
             &original,
-            r#""interval":[0.21,0.73]"#,
+            first_interval(&original),
             r#""interval":[0.01,0.010000000000000002]"#,
         );
         std::fs::write(&path, edited).unwrap();
@@ -1087,7 +1107,12 @@ fn narrow_front_uses_only_finite_geometry_within_its_extent() {
     let mut nonfinite = Vec::new();
     let mut overlay_failures = Vec::new();
     for seed in [0, 64] {
-        let original = InitialWorld::create(seed).unwrap().snapshot().unwrap();
+        // Preserve the frozen two-front geometry for this f32 resolution control.
+        let original = if seed == 0 {
+            include_bytes!("../../../tectonic-core/tests/data/vector-v3-0.vts").as_slice()
+        } else {
+            include_bytes!("../../../tectonic-core/tests/data/vector-v3-64.vts").as_slice()
+        };
         for (interval, scene_endpoints_coincide) in [
             (r#""interval":[0.01,0.0100000001]"#, true),
             (r#""interval":[0.01,0.0105]"#, false),

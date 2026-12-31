@@ -69,12 +69,10 @@ pub(super) fn show(
             }
             for zone in session.world().zones() {
                 if ui.button(format!("{:?} front", zone.id)).clicked() {
-                    let middle = zone.segments[zone.segments.len() / 2];
                     exact_observation =
-                        middle
-                            .direction(session.world().geometry(), 0.5)
-                            .map(|direction| Observation {
-                                direction,
+                        zone.probe_directions(session.world().geometry())
+                            .map(|points| Observation {
+                                direction: points[2],
                                 uncertainty_m: 0.0,
                             });
                 }
@@ -83,7 +81,7 @@ pub(super) fn show(
         if !session.world().is_cube_fixture() {
             ui.collapsing("Front extents", |ui| {
                 for zone in session.world().zones() {
-                    let directions = zone.segments[0]
+                    let directions = zone
                         .probe_directions(session.world().geometry())
                         .expect("validated vector front");
                     ui.horizontal_wrapped(|ui| {

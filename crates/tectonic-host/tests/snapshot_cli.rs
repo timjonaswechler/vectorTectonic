@@ -25,14 +25,18 @@ fn fresh_processes_replay_the_same_named_probes_in_reverse_order() {
         assert_eq!(fresh.next(), restored.next());
         let fresh: Vec<_> = fresh.collect();
         let restored: Vec<_> = restored.collect();
-        assert_eq!(fresh.len(), 16);
+        let world =
+            tectonic_core::initial_world::InitialWorld::resume(&std::fs::read(&file).unwrap())
+                .unwrap();
+        assert_eq!(fresh.len(), 6 + 5 * world.zones().len());
         let remote = fresh
             .iter()
             .find(|line| line.starts_with("Remote ocean:"))
             .unwrap();
         assert!(remote.contains("Unresolved(InheritedOceanBoundariesUnrecorded)"));
         assert!(remote.contains("origin: InitialInventory"));
-        for zone in ["West", "East"] {
+        for z in world.zones() {
+            let zone = format!("{:?}", z.id);
             let at = |name| {
                 fresh
                     .iter()

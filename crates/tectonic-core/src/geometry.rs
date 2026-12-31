@@ -67,6 +67,7 @@ pub struct Date {
 #[serde(deny_unknown_fields)]
 pub struct Vertex {
     pub id: VertexId,
+    #[serde(with = "arc::vertex_direction")]
     pub direction: Direction,
 }
 
@@ -238,19 +239,22 @@ impl Arrangement {
                         segment,
                     },
                 )?;
-                for other in &arcs {
-                    if arc.conflicts(other) {
-                        return Err(GeometryError::ArcConflict {
-                            first: other.edge,
-                            second: edge.id,
-                        });
-                    }
-                }
                 arcs.push(arc);
                 last = next;
             }
             ranges.insert(edge.id, start..arcs.len());
             used.extend([edge.start, edge.end]);
+        }
+        Arc::share_support(&mut arcs);
+        for (i, arc) in arcs.iter().enumerate() {
+            for other in &arcs[..i] {
+                if arc.conflicts(other) {
+                    return Err(GeometryError::ArcConflict {
+                        first: other.edge,
+                        second: arc.edge,
+                    });
+                }
+            }
         }
         if let Some(id) = vertices.keys().find(|id| !used.contains(id)) {
             return Err(GeometryError::UnusedVertex(*id));
@@ -673,13 +677,13 @@ impl Subdivision {
         if !edge.via.is_empty() || !(0.0..=1.0).contains(&fraction) {
             return None;
         }
-        let a = self.vertex(edge.start)?.direction;
-        let b = self.vertex(edge.end)?.direction;
-        if fraction == 0.0 || fraction == 1.0 {
-            return Some(if fraction == 0.0 { a } else { b });
-        }
-        let (sine, cosine) = (a.angle(b) * fraction).sin_cos();
-        (a.0 * cosine + a.tangent(b)? * sine).unit().map(Direction)
+        Some(self.arrangement.arcs[self.arrangement.edges[&id].start].point(fraction))
+    }
+
+    /// Left of the stored traversal, using the plane used by location queries.
+    pub(crate) fn minor_arc_normal(&self, id: EdgeId) -> Option<Direction> {
+        let range = self.arrangement.edges.get(&id)?;
+        (range.len() == 1).then(|| self.arrangement.arcs[range.start].left())
     }
 
     /// Fraction and endpoint comparison band for a direction already on this arc.

@@ -62,21 +62,15 @@ impl Topology {
             };
             fractions.sort_by(f64::total_cmp);
             fractions.dedup();
-            let a = vertices[&edge.start].direction;
-            let b = vertices[&edge.end].direction;
-            let length = a.angle(b);
-            let tangent = a.tangent(b).expect("a validated minor arc");
             let mut start = (0.0, edge.start);
             let mut segments = Vec::new();
             for f in fractions.into_iter().chain([1.0]) {
                 let end = if f == 1.0 {
                     edge.end
                 } else {
-                    let (sine, cosine) = (length * f).sin_cos();
-                    let direction = (a.0 * cosine + tangent * sine)
-                        .unit()
-                        .map(Direction)
-                        .expect("an interior point on a validated minor arc");
+                    let direction = base
+                        .minor_arc_point(edge.id, f)
+                        .expect("a validated minor arc");
                     let id = VertexId(vertex_ids.next().unwrap());
                     vertices.insert(id, Vertex { id, direction });
                     inserted_vertices.insert(id, edge.id);
@@ -173,7 +167,10 @@ impl Topology {
                     let start = start_end(&edges[&usage.edge], *usage).0;
                     sum + vertices[&start].direction.0
                 });
-                let witness = sum.unit().map(Direction).ok_or(MeshError::InvalidCut(id))?;
+                let witness = sum
+                    .unit()
+                    .map(Direction::plain)
+                    .ok_or(MeshError::InvalidCut(id))?;
                 let raw_id = FaceId(face_ids.next().unwrap());
                 cells.insert(raw_id, cell);
                 faces.push(Face {
@@ -328,7 +325,7 @@ pub(super) fn area(surface: &Subdivision, face: FaceId) -> f64 {
     let witness = face.witness.0;
     let angle = surface.arrangement.solid_angle(
         &surface.boundaries[&face.id].uses,
-        AngleProbe::Direction(Direction(witness * -1.0)),
+        AngleProbe::Direction(Direction::plain(witness * -1.0)),
     );
     angle.rem_euclid(std::f64::consts::TAU * 2.0) * surface.radius_m().powi(2)
 }
