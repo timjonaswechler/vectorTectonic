@@ -22,6 +22,7 @@ fn unchanged(bytes: &[u8]) -> serde_json::Value {
     for field in ["identity", "zones", "slabs"] {
         record.as_object_mut().unwrap().remove(field).unwrap();
     }
+    record.as_object_mut().unwrap().remove("properties");
     if record.get("thermal").is_some() {
         assert_eq!(record["anomalies"], serde_json::json!([]));
         record.as_object_mut().unwrap().remove("thermal");

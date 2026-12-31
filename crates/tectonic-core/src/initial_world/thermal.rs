@@ -59,6 +59,17 @@ impl ThermalField {
             && self.waves.iter().all(|w| (0.0..TAU).contains(&w.phase))
     }
 
+    #[cfg(test)]
+    pub(super) fn cancel_modes(&mut self) {
+        for pair in self.waves.chunks_exact_mut(2) {
+            pair[0].phase = 0.;
+            pair[1] = Wave {
+                axis: Direction::from_xyz(pair[0].axis.xyz().map(|x| -x)).unwrap(),
+                phase: 0.,
+            };
+        }
+    }
+
     pub fn date(&self) -> Date {
         self.date
     }
@@ -79,7 +90,7 @@ impl ThermalField {
 use super::{Crust, InvalidStart};
 impl super::InitialWorld {
     pub(super) fn validate_heat(&self) -> Result<(), InvalidStart> {
-        if self.profile == super::PROFILE {
+        if matches!(self.profile, super::PROFILE | super::THERMAL_PROFILE) {
             return if self.anomalies.is_empty()
                 && self
                     .thermal
@@ -192,13 +203,7 @@ mod tests {
 
         // Opposite modes at phase zero cancel identically.
         let zero = w.thermal.as_mut().unwrap();
-        for pair in zero.waves.chunks_exact_mut(2) {
-            pair[0].phase = 0.;
-            pair[1] = Wave {
-                axis: Direction::from_xyz(pair[0].axis.xyz().map(|x| -x)).unwrap(),
-                phase: 0.,
-            };
-        }
+        zero.cancel_modes();
         let copy = InitialWorld::resume(&w.snapshot().unwrap()).unwrap();
         for at in points {
             assert!(

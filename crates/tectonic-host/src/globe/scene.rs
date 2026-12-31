@@ -17,16 +17,18 @@ pub(super) enum Layer {
     Water,
     Subduction,
     Heat,
+    Weakness,
 }
 
 impl Layer {
-    pub const ALL: [Self; 6] = [
+    pub const ALL: [Self; 7] = [
         Self::Water,
         Self::Crust,
         Self::Plates,
         Self::Elevation,
         Self::Subduction,
         Self::Heat,
+        Self::Weakness,
     ];
 
     pub fn label(self) -> &'static str {
@@ -37,6 +39,7 @@ impl Layer {
             Self::Water => "Water",
             Self::Subduction => "Subduction",
             Self::Heat => "Heat",
+            Self::Weakness => "Weakness",
         }
     }
 
@@ -82,6 +85,11 @@ impl Layer {
                 ("Reference · 0", 0xbcbcbc),
                 ("Warm · positive", 0xfa7132),
             ],
+            Self::Weakness => &[
+                ("Relative 0 · stronger", STRONG),
+                ("Relative 1 · weaker", WEAK),
+                ("Unknown", UNRESOLVED),
+            ],
             Self::Heat => &[("0 K excess", NO_HEAT), ("+20 K excess", WARM)],
         }
     }
@@ -126,6 +134,11 @@ impl Layer {
             } else {
                 OCEANIC
             }),
+            Self::Weakness => {
+                let p = point.ray.as_dvec3();
+                let at = Direction::from_xyz([p.x, -p.z, p.y]).expect("finite surface ray");
+                weakness_color(world.weakness(material.id, at).relative)
+            }
             Self::Heat if world.thermal_field().is_some() => {
                 let field = world.thermal_field().unwrap();
                 let p = point.ray.as_dvec3();
@@ -151,6 +164,15 @@ impl Layer {
 pub(super) fn heat_color(value: f64) -> Vec3 {
     let t = (3.0 * value).tanh() as f32;
     Vec3::new(0.5 + 0.47 * t, 0.5 - 0.34 * t * t, 0.5 - 0.47 * t)
+}
+
+const STRONG: u32 = 0x302457;
+const WEAK: u32 = 0xffdb55;
+pub(super) fn weakness_color(value: Option<f64>) -> Vec3 {
+    value.map_or_else(
+        || rgb(UNRESOLVED),
+        |x| rgb(STRONG).lerp(rgb(WEAK), x as f32),
+    )
 }
 
 const OCEANIC: u32 = 0x264757;
@@ -231,7 +253,8 @@ pub(super) fn build_scene(
         ..
     } = settings;
     let mut detail = detail;
-    detail.thermal = layer == Layer::Heat && world.thermal_field().is_some();
+    detail.gradient =
+        layer == Layer::Weakness || (layer == Layer::Heat && world.thermal_field().is_some());
     let mut wire = Vec::new();
     let geometry = world.geometry();
     let mut surface = MeshBuilder::default();
@@ -400,14 +423,14 @@ pub(super) struct DisplayDetail {
     axis: Vec3,
     distance: f32,
     focal_px: f32,
-    thermal: bool,
+    gradient: bool,
 }
 
 impl DisplayDetail {
     pub fn new(eye: Vec3, height: u32, vertical_fov: f32) -> Self {
         let eye = (eye * 16.).round() / 16.;
         Self {
-            thermal: false,
+            gradient: false,
             axis: eye.normalize(),
             distance: eye.length(),
             focal_px: height as f32 * 0.5 / (vertical_fov * 0.5).tan(),
@@ -423,7 +446,7 @@ impl DisplayDetail {
         let nearest = self.axis.dot(a).max(self.axis.dot(b)) + sagitta;
         let depth = (self.distance - nearest - 0.1).max(0.55);
         // Keep interpolation accurate even on the far hemisphere.
-        (self.thermal && sagitta > 0.0004)
+        (self.gradient && sagitta > 0.0004)
             || self.focal_px * (self.distance + 0.055) * sagitta > 0.49 * depth * depth
     }
 

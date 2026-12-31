@@ -1397,3 +1397,108 @@ fn signed_heat_mesh_picks_and_inspector_follow_the_saved_field() {
     }
     assert_ne!(sizes[0], sizes[1]);
 }
+
+#[test]
+fn material_weakness_mesh_picks_and_inspector() {
+    use super::{
+        inspector::weakness_description,
+        orbit::{FIELD_OF_VIEW, scene_point, sphere_observation},
+        scene::{self, DisplayDetail, Layer, ViewSettings, weakness_color},
+    };
+    use bevy::{
+        mesh::VertexAttributeValues,
+        prelude::{Mesh, Vec3},
+    };
+    use tectonic_core::geometry::FaceId;
+    let folder = tempfile::tempdir().unwrap();
+    let path = folder.path().join("material.vts");
+    let mut session = GlobeSession::new(0).unwrap();
+    crate::snapshot_file::write(&path, session.world()).unwrap();
+    let original = InitialWorld::create(0).unwrap();
+    let mut sizes = Vec::new();
+    for (eye, height) in [(Vec3::X * 2., 800), (-Vec3::X * 9., 480)] {
+        let w = session.world();
+        let mut count = 0;
+        let mut worst = 0_f32;
+        for m in w.materials() {
+            let [mesh, _, _] = scene::build_scene(
+                w,
+                ViewSettings {
+                    layer: Layer::Weakness,
+                    ..Default::default()
+                },
+                [m.face],
+                DisplayDetail::new(eye, height, FIELD_OF_VIEW),
+            );
+            let Some(VertexAttributeValues::Float32x3(points)) =
+                mesh.attribute(Mesh::ATTRIBUTE_POSITION)
+            else {
+                panic!()
+            };
+            let Some(VertexAttributeValues::Float32x4(colors)) =
+                mesh.attribute(Mesh::ATTRIBUTE_COLOR)
+            else {
+                panic!()
+            };
+            assert_eq!(points.len(), colors.len());
+            assert!(!points.is_empty());
+            count += points.len();
+            let expected = |p: Vec3| {
+                let at = direction([p.x as f64, -(p.z as f64), p.y as f64]);
+                let value = original.weakness(m.id, at).relative.unwrap();
+                weakness_color(Some(value))
+            };
+            for (tri, rgb) in points.chunks_exact(3).zip(colors.chunks_exact(3)) {
+                let mut center = Vec3::ZERO;
+                let mut average = Vec3::ZERO;
+                for (&p, &[r, g, b, a]) in tri.iter().zip(rgb) {
+                    assert_eq!(a, 1.);
+                    let p = Vec3::from_array(p);
+                    let color = Vec3::new(r, g, b);
+                    assert!((color - expected(p)).abs().max_element() <= 1e-5);
+                    center += p;
+                    average += color / 3.;
+                }
+                worst = worst.max((average - expected(center)).abs().max_element());
+            }
+        }
+        sizes.push(count);
+        eprintln!("{count} weakness vertices, worst centroid error {worst}");
+        assert!(worst <= 0.025);
+        let mut picked = Vec::new();
+        for face in [FaceId(1000), FaceId(1003)] {
+            for m in &original.marker_groups()[&face].markers[..2] {
+                let eye = scene_point(m.direction).as_dvec3() * eye.length() as f64;
+                let pick = sphere_observation(
+                    eye,
+                    -eye.normalize(),
+                    0.0004,
+                    original.geometry().radius_m(),
+                )
+                .unwrap();
+                session.select(pick).unwrap();
+                let side = &session.fixed.as_ref().unwrap().reading.sectors[0];
+                assert_eq!(side.material.face, face);
+                let x = side.weakness.relative.unwrap();
+                let reference = original.locate(DATE, m.direction, 0.).unwrap().sectors[0].weakness;
+                assert!((x - reference.relative.unwrap()).abs() <= 1e-5);
+                let label = weakness_description(side);
+                assert!(
+                    label.contains(&format!("{x:.5}"))
+                        && label.contains("assumed felsic")
+                        && label.contains(if face == FaceId(1000) {
+                            "diffuse damage"
+                        } else {
+                            "intact"
+                        })
+                );
+                picked.push(weakness_color(Some(x)));
+            }
+        }
+        assert!(picked[0].distance(picked[1]) > 0.01);
+        assert!(picked[1].distance(picked[2]) > 0.1);
+        session.replace(64).unwrap();
+        session.load(&path).unwrap();
+    }
+    assert_ne!(sizes[0], sizes[1]);
+}

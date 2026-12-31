@@ -219,10 +219,16 @@ pub(super) fn generate(report: SeedReport) -> Result<InitialWorld, InvalidStart>
     Ok(InitialWorld {
         profile: super::PROFILE,
         identity: HistoryIdentity::root(HistoryId(
-            super::THERMAL_HISTORY_BASE + u64::from(report.seed),
+            super::MATERIAL_HISTORY_BASE + u64::from(report.seed),
         )),
         report,
         geometry,
+        properties: Some(
+            materials
+                .iter()
+                .map(super::MaterialProperties::assume)
+                .collect(),
+        ),
         materials,
         markers,
         zones,

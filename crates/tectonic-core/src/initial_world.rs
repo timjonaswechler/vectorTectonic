@@ -10,6 +10,8 @@ mod continent;
 mod fronts;
 mod persistence;
 mod relief;
+mod weakness;
+pub use weakness::{Composition, Inheritance, MaterialProperties, Weakness};
 mod thermal;
 pub use thermal::ThermalField;
 mod vector;
@@ -36,7 +38,9 @@ use crate::geometry::{
 };
 use crate::{HistoryId, HistoryIdentity, MaterialId};
 
-pub const PROFILE: &str = "model-c-vector-v8";
+pub const PROFILE: &str = "model-c-vector-v9";
+const MATERIAL_HISTORY_BASE: u64 = 9 << u16::BITS;
+const THERMAL_PROFILE: &str = "model-c-vector-v8";
 const THERMAL_HISTORY_BASE: u64 = 8 << u16::BITS;
 const FRONT_PROFILE: &str = "model-c-vector-v7";
 const HARMONIC_PROFILE: &str = "model-c-vector-v6";
@@ -321,6 +325,7 @@ pub struct EventId(pub u64);
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct Sample {
+    pub weakness: Weakness,
     pub material: Material,
     /// The directed use bounding this incident sector, where applicable.
     pub edge_use: Option<EdgeUse>,
@@ -407,6 +412,7 @@ pub struct InitialWorld {
     zones: Vec<Zone>,
     slabs: Vec<Slab>,
     anomalies: Vec<Anomaly>,
+    properties: Option<Vec<MaterialProperties>>,
     thermal: Option<ThermalField>,
     water: WaterMap,
 }
@@ -472,6 +478,7 @@ impl InitialWorld {
             zones: zones.into(),
             slabs: slabs.into(),
             anomalies: anomalies.into(),
+            properties: None,
             thermal: None,
             water,
             terrain: Terrain::Cube { chart, heights },
@@ -737,6 +744,7 @@ impl InitialWorld {
             }
         };
         Sample {
+            weakness: self.weakness(material.id, direction),
             water: surface_water,
             anomaly,
             excess_k: self
@@ -800,13 +808,13 @@ impl InitialWorld {
             }
             let valid_carrier = match (self.profile, material.crust) {
                 (
-                    PROFILE | FRONT_PROFILE | HARMONIC_PROFILE | Y_PROFILE | CORNER_PROFILE
-                    | INHERITED_PROFILE,
+                    PROFILE | THERMAL_PROFILE | FRONT_PROFILE | HARMONIC_PROFILE | Y_PROFILE
+                    | CORNER_PROFILE | INHERITED_PROFILE,
                     Crust::Continental,
                 ) => material.carrier == PlateMembership::Known(P),
                 (
-                    PROFILE | FRONT_PROFILE | HARMONIC_PROFILE | Y_PROFILE | CORNER_PROFILE
-                    | INHERITED_PROFILE,
+                    PROFILE | THERMAL_PROFILE | FRONT_PROFILE | HARMONIC_PROFILE | Y_PROFILE
+                    | CORNER_PROFILE | INHERITED_PROFILE,
                     Crust::Oceanic,
                 ) => material.carrier == UNRESOLVED_OCEAN,
                 _ => matches!(material.carrier, PlateMembership::Known(P | W | E)),
@@ -840,6 +848,7 @@ impl InitialWorld {
         let required: &[PlateId] = if matches!(
             self.profile,
             PROFILE
+                | THERMAL_PROFILE
                 | FRONT_PROFILE
                 | HARMONIC_PROFILE
                 | Y_PROFILE
@@ -863,6 +872,7 @@ impl InitialWorld {
             if matches!(
                 self.profile,
                 PROFILE
+                    | THERMAL_PROFILE
                     | FRONT_PROFILE
                     | HARMONIC_PROFILE
                     | Y_PROFILE

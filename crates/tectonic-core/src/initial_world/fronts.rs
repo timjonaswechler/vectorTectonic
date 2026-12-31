@@ -381,6 +381,7 @@ impl super::InitialWorld {
         let variable = matches!(
             self.profile,
             super::PROFILE
+                | super::THERMAL_PROFILE
                 | super::FRONT_PROFILE
                 | super::HARMONIC_PROFILE
                 | super::Y_PROFILE

@@ -281,6 +281,34 @@ pub(super) fn show(
     }
 }
 
+pub(super) fn weakness_description(side: &Sample) -> String {
+    use tectonic_core::initial_world::{Composition, Inheritance};
+    fn source<T>(input: Knowledge<T>, name: impl FnOnce(T) -> &'static str) -> String {
+        match input {
+            Knowledge::Known(x) => format!("known {}", name(x)),
+            Knowledge::Assumed(x) => format!("assumed {}", name(x)),
+            Knowledge::Unknown(_) => "unknown".into(),
+        }
+    }
+    let w = side.weakness;
+    let composition = source(w.inputs.composition, |c| match c {
+        Composition::Mafic => "mafic",
+        Composition::Felsic => "felsic",
+    });
+    let history = source(w.inputs.inheritance, |h| match h {
+        Inheritance::Intact => "intact",
+        Inheritance::Diffuse { .. } => "diffuse damage",
+        Inheritance::CollisionBelt { healed: false, .. } => "old collision belt",
+        Inheritance::CollisionBelt { healed: true, .. } => "healed collision belt",
+    });
+    let number = |x: Option<f64>| x.map_or_else(|| "unknown".to_owned(), |v| format!("{v:.5}"));
+    format!(
+        "{} (dimensionless) · composition {composition} · {history} · damage {}",
+        number(w.relative),
+        number(w.damage)
+    )
+}
+
 pub(super) fn heat_description(heat: f64) -> String {
     let label = if heat > 0. {
         "Warm"
@@ -499,6 +527,7 @@ fn sample_card(ui: &mut egui::Ui, world: &InitialWorld, side: &Sample, label: &s
                     },
                 );
             }
+            value(ui, "Relative weakness", weakness_description(side));
             if material.potential_weakness {
                 ui.label(RichText::new("Provisional flag · strength unknown").color(AMBER));
             }

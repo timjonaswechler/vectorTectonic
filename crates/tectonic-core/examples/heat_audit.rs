@@ -12,6 +12,7 @@ fn records(bytes: &[u8]) -> serde_json::Value {
     let map = r.as_object_mut().unwrap();
     map.remove("anomalies").unwrap();
     map.remove("thermal");
+    map.remove("properties");
     map["identity"]
         .as_object_mut()
         .unwrap()
@@ -36,7 +37,7 @@ fn main() {
         assert!(v7.thermal_field().is_none());
         let w = InitialWorld::create(seed).unwrap();
         assert_eq!(w.profile(), PROFILE);
-        assert_eq!(w.identity().history.0, v7.identity().history.0 + 65536);
+        assert_eq!(w.identity().history.0, v7.identity().history.0 + 2 * 65536);
         assert_eq!(w.zones(), v7.zones());
         assert_eq!(w.slabs(), v7.slabs());
         assert_eq!(w.materials(), v7.materials());

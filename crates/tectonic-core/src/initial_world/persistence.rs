@@ -42,14 +42,20 @@ struct Records {
         deserialize_with = "read_field"
     )]
     thermal: Option<super::ThermalField>,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "read_field"
+    )]
+    properties: Option<Vec<super::MaterialProperties>>,
     events: Vec<EventId>,
 }
 
 // An absent key is a legacy save. Explicit null is never a field.
-fn read_field<'de, D: serde::Deserializer<'de>>(
+fn read_field<'de, T: Deserialize<'de>, D: serde::Deserializer<'de>>(
     d: D,
-) -> Result<Option<super::ThermalField>, D::Error> {
-    super::ThermalField::deserialize(d).map(Some)
+) -> Result<Option<T>, D::Error> {
+    T::deserialize(d).map(Some)
 }
 
 impl InitialWorld {
@@ -75,6 +81,7 @@ impl InitialWorld {
                 slabs: self.slabs.clone(),
                 anomalies: self.anomalies.clone(),
                 thermal: self.thermal.clone(),
+                properties: self.properties.clone(),
                 events: self.events().to_vec(),
             },
         )
@@ -84,6 +91,7 @@ impl InitialWorld {
     pub fn resume(bytes: &[u8]) -> Result<Self, SnapshotError> {
         for profile in [
             PROFILE,
+            super::THERMAL_PROFILE,
             super::FRONT_PROFILE,
             super::HARMONIC_PROFILE,
             super::Y_PROFILE,
@@ -110,7 +118,8 @@ impl Records {
         // The envelope model label is outside the payload checksum. Keep
         // old plate assignments and geometry in their original namespace.
         let base = match profile {
-            PROFILE => super::THERMAL_HISTORY_BASE,
+            PROFILE => super::MATERIAL_HISTORY_BASE,
+            super::THERMAL_PROFILE => super::THERMAL_HISTORY_BASE,
             super::FRONT_PROFILE => super::FRONT_HISTORY_BASE,
             super::HARMONIC_PROFILE => super::HARMONIC_HISTORY_BASE,
             super::Y_PROFILE => super::Y_HISTORY_BASE,
@@ -152,6 +161,16 @@ impl Records {
         let faces: BTreeSet<_> = materials.iter().map(|material| material.face).collect();
         if faces.len() != materials.len() || faces.len() != geometry.counts().2 {
             return Err(invalid("material inventory coverage"));
+        }
+        if (profile == PROFILE) != self.properties.is_some()
+            || self.properties.as_ref().is_some_and(|records| {
+                records.len() != materials.len()
+                    || materials
+                        .iter()
+                        .any(|m| records.iter().filter(|r| r.portion == m.id).count() != 1)
+            })
+        {
+            return Err(invalid("material properties or portion coverage"));
         }
         let mut markers = BTreeMap::new();
         for group in self.markers {
@@ -223,6 +242,7 @@ impl Records {
             slabs: self.slabs,
             anomalies: self.anomalies,
             thermal: self.thermal,
+            properties: self.properties,
             water,
         };
         world.validate().map_err(SnapshotError::InvalidStart)?;
@@ -238,6 +258,7 @@ impl InitialWorld {
         if matches!(
             self.profile,
             PROFILE
+                | super::THERMAL_PROFILE
                 | super::FRONT_PROFILE
                 | super::HARMONIC_PROFILE
                 | super::Y_PROFILE
@@ -307,6 +328,7 @@ mod tests {
         let bytes = InitialWorld::create(0).unwrap().snapshot().unwrap();
         let original = String::from_utf8(bytes).unwrap();
         for profile in [
+            super::super::THERMAL_PROFILE,
             super::super::FRONT_PROFILE,
             super::super::HARMONIC_PROFILE,
             super::super::Y_PROFILE,

@@ -168,7 +168,7 @@ const UNKNOWN: PlateMembership =
 fn the_ocean_has_material_without_a_global_plate_or_a_far_side_seam() {
     for seed in [2056, 0, 64] {
         let w = InitialWorld::create(seed).unwrap();
-        assert_eq!(w.identity().history.0, 524288 + seed as u64);
+        assert_eq!(w.identity().history.0, 589824 + seed as u64);
         for m in w.materials() {
             let expected = match m.crust {
                 Crust::Continental => PlateMembership::Known(P),
