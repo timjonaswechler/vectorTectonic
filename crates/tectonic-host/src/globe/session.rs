@@ -1,4 +1,4 @@
-use std::{error::Error, path::Path};
+use std::{error::Error, path::Path, sync::Arc};
 
 use bevy::prelude::Resource;
 use tectonic_core::{
@@ -28,7 +28,7 @@ pub(super) struct FixedLocation {
 
 #[derive(Resource)]
 pub(super) struct GlobeSession {
-    world: InitialWorld,
+    world: Arc<InitialWorld>,
     pub fixed: Option<FixedLocation>,
     pub pinned: Option<Followed>,
     pub generation: u64,
@@ -47,7 +47,7 @@ impl GlobeSession {
 
     pub fn from_world(world: InitialWorld) -> Self {
         Self {
-            world,
+            world: Arc::new(world),
             fixed: None,
             pinned: None,
             generation: 0,
@@ -70,7 +70,7 @@ impl GlobeSession {
     }
 
     fn install(&mut self, world: InitialWorld) {
-        self.world = world;
+        self.world = Arc::new(world);
         self.fixed = None;
         self.pinned = None;
         self.generation = self.generation.wrapping_add(1);
@@ -78,6 +78,10 @@ impl GlobeSession {
 
     pub fn world(&self) -> &InitialWorld {
         &self.world
+    }
+
+    pub fn shared_world(&self) -> Arc<InitialWorld> {
+        Arc::clone(&self.world)
     }
 
     pub fn select(&mut self, observation: Observation) -> Result<(), ReadError> {

@@ -7,7 +7,7 @@ use egui::{Color32, Frame, Layout, Margin, RichText, Stroke};
 use super::{
     GlobeCamera, inspector,
     orbit::{FIELD_OF_VIEW, Orbit, pick, scene_point},
-    scene::{ContinentalMesh, Layer, ViewSettings},
+    scene::{ContinentalMesh, Layer, ViewSettings, weakness_color},
     session::GlobeSession,
 };
 use tectonic_core::geometry::Direction;
@@ -82,7 +82,9 @@ pub(super) fn show(
         });
     egui::Panel::bottom("layer legend")
         .frame(panel_frame())
-        .show(&mut root, |ui| legend(ui, &settings, &session));
+        .show(&mut root, |ui| {
+            legend(ui, &settings, &session, state.tracked_tab)
+        });
     egui::Panel::right("inspector")
         .exact_size(348.0)
         .resizable(false)
@@ -368,7 +370,55 @@ fn reset_inspector(
     state.last_drag = egui::Vec2::ZERO;
 }
 
-fn legend(ui: &mut egui::Ui, settings: &ViewSettings, session: &GlobeSession) {
+fn weakness_scale(ui: &mut egui::Ui, session: &GlobeSession, tracked: bool) {
+    ui.label("Stronger");
+    let (rect, _) = ui.allocate_exact_size(egui::vec2(260., 34.), egui::Sense::hover());
+    let bar = egui::Rect::from_min_size(rect.min + egui::vec2(12., 3.), egui::vec2(236., 10.));
+    let paint = ui.painter();
+    let mut ramp = egui::Mesh::default();
+    for i in 0..=64 {
+        let value = i as f64 / 64.;
+        let [r, g, b] = weakness_color(Some(value)).to_array();
+        let color = Color32::from(egui::Rgba::from_rgb(r, g, b));
+        let x = bar.left() + bar.width() * value as f32;
+        ramp.colored_vertex(egui::pos2(x, bar.top()), color);
+        ramp.colored_vertex(egui::pos2(x, bar.bottom()), color);
+        if i > 0 {
+            let j = 2 * i;
+            ramp.add_triangle(j - 2, j - 1, j);
+            ramp.add_triangle(j, j - 1, j + 1);
+        }
+    }
+    paint.add(ramp);
+    for (i, label) in ["0", "0.25", "0.5", "0.75", "1"].iter().enumerate() {
+        paint.text(
+            egui::pos2(bar.left() + bar.width() * (i as f32 / 4.), rect.bottom()),
+            egui::Align2::CENTER_BOTTOM,
+            label,
+            egui::FontId::proportional(12.),
+            TEXT,
+        );
+    }
+    ui.label("Weaker");
+    let reading = if tracked {
+        session.pinned.as_ref().map(|pin| &pin.reading)
+    } else {
+        session.fixed.as_ref().map(|fixed| &fixed.reading)
+    };
+    if let Some(reading) = reading {
+        // A shared edge can have a different reading on each side.
+        for value in reading.sectors.iter().filter_map(|s| s.weakness.relative) {
+            let x = bar.left() + bar.width() * value as f32;
+            for stroke in [Stroke::new(4., PANEL), Stroke::new(2., Color32::WHITE)] {
+                ui.painter().vline(x, bar.y_range().expand(2.), stroke);
+            }
+            ui.monospace(format!("{value:.3}"));
+        }
+    }
+    ui.separator();
+}
+
+fn legend(ui: &mut egui::Ui, settings: &ViewSettings, session: &GlobeSession, tracked: bool) {
     let layer = settings.layer;
     ui.horizontal_wrapped(|ui| {
         ui.label(RichText::new(layer.label()).strong());
@@ -392,6 +442,9 @@ fn legend(ui: &mut egui::Ui, settings: &ViewSettings, session: &GlobeSession) {
             }
         }
         ui.separator();
+        if layer == Layer::Weakness {
+            weakness_scale(ui, session, tracked);
+        }
         for &(label, hex) in layer.legend(session.world()) {
             let fill = Color32::from_rgb((hex >> 16) as u8, (hex >> 8) as u8, hex as u8);
             let (square, _) = ui.allocate_exact_size(egui::vec2(11.0, 11.0), egui::Sense::hover());

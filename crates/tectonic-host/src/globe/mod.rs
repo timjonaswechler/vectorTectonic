@@ -16,6 +16,7 @@ use bevy::{
         render_resource::BlendState,
         view::{DebandDither, Tonemapping},
     },
+    tasks::{AsyncComputeTaskPool, Task, futures::check_ready},
     window::{WindowPlugin, WindowResizeConstraints},
 };
 use bevy_egui::{EguiGlobalSettings, EguiPlugin, EguiPrimaryContextPass, PrimaryEguiContext};
@@ -74,7 +75,7 @@ pub(super) fn run(world: InitialWorld, path: Option<&Path>, show_mesh: bool) {
         .insert_resource(session)
         .insert_resource(panel)
         .insert_resource(settings)
-        .add_systems(Update, update_meshes.after(update_orbit))
+        .add_systems(Update, (update_meshes.after(update_orbit), update_lighting))
         .add_systems(EguiPrimaryContextPass, panel::show)
         .run();
 }
@@ -158,11 +159,34 @@ fn update_orbit(
     **light = Transform::from_translation(offset).looking_at(Vec3::ZERO, Vec3::Y);
 }
 
+// Scalar colors must match the legend even near the limb of the globe.
+fn update_lighting(
+    settings: Res<ViewSettings>,
+    surfaces: Query<(&GlobeMesh, &MeshMaterial3d<StandardMaterial>)>,
+    mut materials: ResMut<Assets<StandardMaterial>>,
+) {
+    let unlit = matches!(settings.layer, Layer::Heat | Layer::Weakness);
+    for (index, handle) in &surfaces {
+        if index.0 == 0 && materials.get(handle.id()).is_some_and(|m| m.unlit != unlit) {
+            materials.get_mut(handle.id()).unwrap().unlit = unlit;
+        }
+    }
+}
+
+type SceneKey = (u64, ViewSettings, DisplayDetail);
+
+#[derive(Default)]
+struct SceneCache {
+    shown: Option<SceneKey>,
+    requested: Option<SceneKey>,
+    pending: Option<(SceneKey, Task<[Mesh; 3]>)>,
+}
+
 fn update_meshes(
     session: Res<GlobeSession>,
     settings: Res<ViewSettings>,
     camera: Single<(&Camera, &Transform, &Projection), With<GlobeCamera>>,
-    mut previous: Local<Option<(u64, ViewSettings, DisplayDetail)>>,
+    mut cache: Local<SceneCache>,
     mut meshes: ResMut<Assets<Mesh>>,
     mut surfaces: Query<(&GlobeMesh, &mut Mesh3d)>,
 ) {
@@ -175,26 +199,66 @@ fn update_meshes(
     if size.min_element() == 0 {
         return;
     }
-    let detail = DisplayDetail::new(transform.translation, size.y, lens.fov);
-    let request = (session.generation, *settings, detail);
-    if *previous == Some(request) {
+    let view = *settings;
+    let field = view.layer.has_gradient(world);
+    let mut detail = DisplayDetail::new(transform.translation, size.y, lens.fov);
+    if field {
+        detail = detail.for_field();
+    }
+    let request = (session.generation, view, detail);
+    let stable = cache.requested.replace(request) == Some(request);
+    let ready = cache
+        .pending
+        .as_mut()
+        .and_then(|(_, task)| check_ready(task));
+    if let Some(scene) = ready {
+        let (key, _) = cache.pending.take().unwrap();
+        if key == request {
+            install_meshes(scene, &mut meshes, &mut surfaces);
+            cache.shown = Some(key);
+            return;
+        }
+    }
+    if cache.shown == Some(request) {
         return;
     }
-    let handles = build_scene(
-        world,
-        *settings,
-        visible_faces(world, settings.hidden),
-        detail,
-    )
-    .map(|mesh| {
+    if field {
+        if cache
+            .shown
+            .is_some_and(|(generation, old, _)| generation == session.generation && old == view)
+        {
+            // While orbiting, keep the same field on screen. Only refine
+            // a settled view, with at most one background build in flight.
+            if stable && cache.pending.is_none() {
+                let world = session.shared_world();
+                let task = AsyncComputeTaskPool::get().spawn(async move {
+                    build_scene(&world, view, visible_faces(&world, view.hidden), detail)
+                });
+                cache.pending = Some((request, task));
+            }
+            return;
+        }
+        // A new world, layer or visibility change needs the correct data now.
+        detail = DisplayDetail::FIELD_BASE;
+    }
+    let scene = build_scene(world, view, visible_faces(world, view.hidden), detail);
+    install_meshes(scene, &mut meshes, &mut surfaces);
+    cache.shown = Some((session.generation, view, detail));
+}
+
+fn install_meshes(
+    scene: [Mesh; 3],
+    meshes: &mut Assets<Mesh>,
+    surfaces: &mut Query<(&GlobeMesh, &mut Mesh3d)>,
+) {
+    let handles = scene.map(|mesh| {
         if mesh.count_vertices() == 0 {
             Handle::default()
         } else {
             meshes.add(mesh)
         }
     });
-    for (index, mut mesh) in &mut surfaces {
+    for (index, mut mesh) in surfaces {
         mesh.0 = handles[index.0].clone();
     }
-    *previous = Some(request);
 }

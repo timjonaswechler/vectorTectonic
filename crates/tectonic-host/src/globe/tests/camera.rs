@@ -251,3 +251,116 @@ fn bevy_rebuilds_only_when_projection_detail_changes() {
     assert!(frame(limb, 1600).1 > rotated.1);
     assert_eq!(initial.1, frame(home, 800).1);
 }
+
+#[test]
+fn scalar_views_reuse_meshes_while_orbiting_and_refine_afterwards() {
+    use super::super::update_lighting;
+    use bevy::tasks::{AsyncComputeTaskPool, TaskPool};
+    use std::time::{Duration, Instant};
+
+    AsyncComputeTaskPool::get_or_init(TaskPool::new);
+    let mut app = App::new();
+    let session = GlobeSession::new(2056).unwrap();
+    let mut orbit = Orbit::new(session.world().fixed_direction());
+    app.insert_resource(session)
+        .init_resource::<ViewSettings>()
+        .init_resource::<Assets<Mesh>>()
+        .init_resource::<Assets<StandardMaterial>>()
+        .add_systems(Update, (update_meshes, update_lighting));
+    let camera = app
+        .world_mut()
+        .spawn((
+            GlobeCamera,
+            Camera {
+                viewport: Some(bevy::camera::Viewport {
+                    physical_size: UVec2::new(2480, 1600),
+                    ..default()
+                }),
+                ..default()
+            },
+            Projection::Perspective(PerspectiveProjection {
+                fov: FIELD_OF_VIEW,
+                ..default()
+            }),
+        ))
+        .id();
+    let material = app
+        .world_mut()
+        .resource_mut::<Assets<StandardMaterial>>()
+        .add(StandardMaterial::default());
+    let globe = app
+        .world_mut()
+        .spawn((
+            GlobeMesh(0),
+            Mesh3d::default(),
+            MeshMaterial3d(material.clone()),
+        ))
+        .id();
+    let frame = |app: &mut App, layer, orbit: &Orbit| {
+        app.world_mut().resource_mut::<ViewSettings>().layer = layer;
+        app.world_mut().entity_mut(camera).insert(orbit.transform());
+        app.update();
+        let m = app
+            .world()
+            .resource::<Assets<StandardMaterial>>()
+            .get(&material)
+            .unwrap();
+        assert_eq!(m.unlit, matches!(layer, Layer::Heat | Layer::Weakness));
+        let handle = &app.world().get::<Mesh3d>(globe).unwrap().0;
+        (
+            handle.id(),
+            app.world()
+                .resource::<Assets<Mesh>>()
+                .get(handle)
+                .unwrap()
+                .count_vertices(),
+        )
+    };
+    let heat = frame(&mut app, Layer::Heat, &orbit);
+    for _ in 0..16 {
+        orbit.rotate(Vec2::new(10., 1.));
+        assert_eq!(frame(&mut app, Layer::Heat, &orbit), heat);
+    }
+    orbit.zoom(10.);
+    assert_eq!(frame(&mut app, Layer::Heat, &orbit), heat);
+    assert_eq!(frame(&mut app, Layer::Heat, &orbit), heat);
+    // Switch with a Heat job in flight. Its result must never replace Weakness.
+    let weak = frame(&mut app, Layer::Weakness, &orbit);
+    assert_ne!(weak.0, heat.0);
+    for _ in 0..16 {
+        orbit.rotate(Vec2::new(10., 1.));
+        assert_eq!(frame(&mut app, Layer::Weakness, &orbit), weak);
+    }
+    let deadline = Instant::now() + Duration::from_secs(15);
+    loop {
+        let current = frame(&mut app, Layer::Weakness, &orbit);
+        if current.0 != weak.0 {
+            assert!(current.1 > weak.1);
+            let world = app.world().resource::<GlobeSession>().world();
+            let [reference, _, _] = build_scene(
+                world,
+                *app.world().resource::<ViewSettings>(),
+                visible_faces(world, None),
+                DisplayDetail::new(orbit.transform().translation, 1600, FIELD_OF_VIEW),
+            );
+            let actual = app
+                .world()
+                .resource::<Assets<Mesh>>()
+                .get(current.0)
+                .unwrap();
+            assert_eq!(points(actual), points(&reference));
+            let colors = |mesh: &Mesh| match mesh.attribute(Mesh::ATTRIBUTE_COLOR).unwrap() {
+                VertexAttributeValues::Float32x4(colors) => colors.clone(),
+                _ => panic!(),
+            };
+            assert_eq!(colors(actual), colors(&reference));
+            break;
+        }
+        assert!(
+            Instant::now() < deadline,
+            "field refinement never completed"
+        );
+        std::thread::sleep(Duration::from_millis(5));
+    }
+    frame(&mut app, Layer::Crust, &orbit);
+}

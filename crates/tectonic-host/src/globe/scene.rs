@@ -3,7 +3,10 @@ use std::collections::BTreeSet;
 use bevy::{asset::RenderAssetUsages, mesh::PrimitiveTopology, prelude::*};
 use tectonic_core::{
     geometry::{Direction, FaceId, PlateMembership},
-    initial_world::{CoreId, Crust, E, INITIAL_LEVEL_M, InitialWorld, LowerBank, Material, W},
+    initial_world::{
+        CoreId, Crust, E, INITIAL_LEVEL_M, Inheritance, InitialWorld, Knowledge, LowerBank,
+        Material, W,
+    },
 };
 
 use super::orbit::scene_point;
@@ -21,6 +24,10 @@ pub(super) enum Layer {
 }
 
 impl Layer {
+    pub fn has_gradient(self, world: &InitialWorld) -> bool {
+        self == Self::Weakness || (self == Self::Heat && world.thermal_field().is_some())
+    }
+
     pub const ALL: [Self; 7] = [
         Self::Water,
         Self::Crust,
@@ -85,11 +92,7 @@ impl Layer {
                 ("Reference · 0", 0xbcbcbc),
                 ("Warm · positive", 0xfa7132),
             ],
-            Self::Weakness => &[
-                ("Relative 0 · stronger", STRONG),
-                ("Relative 1 · weaker", WEAK),
-                ("Unknown", UNRESOLVED),
-            ],
+            Self::Weakness => &[("Unknown", UNRESOLVED)],
             Self::Heat => &[("0 K excess", NO_HEAT), ("+20 K excess", WARM)],
         }
     }
@@ -166,13 +169,16 @@ pub(super) fn heat_color(value: f64) -> Vec3 {
     Vec3::new(0.5 + 0.47 * t, 0.5 - 0.34 * t * t, 0.5 - 0.47 * t)
 }
 
-const STRONG: u32 = 0x302457;
-const WEAK: u32 = 0xffdb55;
 pub(super) fn weakness_color(value: Option<f64>) -> Vec3 {
-    value.map_or_else(
-        || rgb(UNRESOLVED),
-        |x| rgb(STRONG).lerp(rgb(WEAK), x as f32),
-    )
+    // Fixed scale across worlds. Separate the common 0.3–0.8 readings by
+    // hue as well as brightness, without inventing material thresholds.
+    const STOPS: [u32; 5] = [0x161e55, 0x305bc4, 0x14c6b1, 0xffad39, 0xe22553];
+    let Some(value) = value else {
+        return rgb(UNRESOLVED);
+    };
+    let t = value.clamp(0., 1.) as f32 * 4.;
+    let i = (t as usize).min(3);
+    rgb(STOPS[i]).lerp(rgb(STOPS[i + 1]), t - i as f32)
 }
 
 const OCEANIC: u32 = 0x264757;
@@ -253,10 +259,26 @@ pub(super) fn build_scene(
         ..
     } = settings;
     let mut detail = detail;
-    detail.gradient =
-        layer == Layer::Weakness || (layer == Layer::Heat && world.thermal_field().is_some());
+    detail.gradient = layer.has_gradient(world);
     let mut wire = Vec::new();
     let geometry = world.geometry();
+    // Narrow damage profiles can cross several colors inside one facet.
+    // Use the same split predicate on both sides of every material seam.
+    let mut belts = Vec::new();
+    if layer == Layer::Weakness {
+        for material in world.materials() {
+            let at = geometry.face(material.face).unwrap().witness;
+            if let Knowledge::Known(state) | Knowledge::Assumed(state) =
+                world.weakness(material.id, at).inputs.inheritance
+                && let Inheritance::CollisionBelt {
+                    normal,
+                    healed: false,
+                } = state
+            {
+                belts.push(scene_point(normal));
+            }
+        }
+    }
     let mut surface = MeshBuilder::default();
     let mut lines = MeshBuilder::default();
     let mut edges = BTreeSet::new();
@@ -282,7 +304,7 @@ pub(super) fn build_scene(
                 }
             }
             let mut draw = |triangle, wet| {
-                detail.tessellate(triangle, &mut |triangle| {
+                detail.tessellate(triangle, &belts, &mut |triangle| {
                     let vertices = triangle.map(|point| {
                         (
                             point.ray.normalize(),
@@ -427,6 +449,30 @@ pub(super) struct DisplayDetail {
 }
 
 impl DisplayDetail {
+    const FIELD_SAGITTA: f32 = 0.0004;
+    // The full sphere at field interpolation resolution, independent of the camera.
+    pub const FIELD_BASE: Self = Self {
+        axis: Vec3::X,
+        distance: 1.55,
+        focal_px: 0.,
+        gradient: true,
+    };
+
+    pub fn for_field(self) -> Self {
+        // For every edge short enough to pass the gradient check, bound
+        // nearest by 1 + sagitta. If even this edge passes, every orbit
+        // orientation gives exactly the same mesh.
+        let depth = (self.distance - 1. - Self::FIELD_SAGITTA - 0.1).max(0.55);
+        if self.focal_px * (self.distance + 0.055) * Self::FIELD_SAGITTA <= 0.49 * depth * depth {
+            Self::FIELD_BASE
+        } else {
+            Self {
+                gradient: true,
+                ..self
+            }
+        }
+    }
+
     pub fn new(eye: Vec3, height: u32, vertical_fov: f32) -> Self {
         let eye = (eye * 16.).round() / 16.;
         Self {
@@ -437,7 +483,7 @@ impl DisplayDetail {
         }
     }
 
-    fn split(self, a: Vec3, b: Vec3) -> bool {
+    fn split(self, a: Vec3, b: Vec3, belts: &[Vec3]) -> bool {
         // The spherical arc lies within sagitta of the chord. Radial projection
         // moves a point by at most focal * distance * sagitta / min_depth².
         // Eye rounding moves the eye by < .055 and the unit axis by < .04
@@ -446,15 +492,22 @@ impl DisplayDetail {
         let nearest = self.axis.dot(a).max(self.axis.dot(b)) + sagitta;
         let depth = (self.distance - nearest - 0.1).max(0.55);
         // Keep interpolation accurate even on the far hemisphere.
-        (self.gradient && sagitta > 0.0004)
+        (self.gradient && sagitta > Self::FIELD_SAGITTA)
             || self.focal_px * (self.distance + 0.055) * sagitta > 0.49 * depth * depth
+            // At the field resolution the half chord is below 0.029.
+            // Cover the profile's 0.2 half-width plus this margin.
+            || belts.iter().any(|n| n.dot((a+b)*0.5).abs() <= 0.23 && n.dot(a-b).abs() > 0.008)
     }
 
     // Only the two endpoints decide whether to split an edge. Adjacent faces
     // therefore produce identical sequences even with different third vertices.
-    fn tessellate(self, mut t: [Vertex; 3], emit: &mut impl FnMut([Vertex; 3])) {
+    fn tessellate(self, mut t: [Vertex; 3], belts: &[Vec3], emit: &mut impl FnMut([Vertex; 3])) {
         let [a, b, c] = t.map(|p| p.ray.normalize());
-        let mut split = [self.split(a, b), self.split(b, c), self.split(c, a)];
+        let mut split = [
+            self.split(a, b, belts),
+            self.split(b, c, belts),
+            self.split(c, a, belts),
+        ];
         if !split.contains(&true) {
             emit(t);
             return;
@@ -472,7 +525,7 @@ impl DisplayDetail {
             height: (a.height + b.height) * 0.5,
         };
         let ab = mid(a, b);
-        let mut draw = |child| self.tessellate(child, emit);
+        let mut draw = |child| self.tessellate(child, belts, emit);
         if !split[1] {
             draw([a, ab, c]);
             draw([ab, b, c]);
@@ -598,4 +651,40 @@ impl MeshBuilder {
 pub(super) fn rgb(hex: u32) -> Vec3 {
     let color = Color::srgb_u8((hex >> 16) as u8, (hex >> 8) as u8, hex as u8).to_linear();
     Vec3::new(color.red, color.green, color.blue)
+}
+
+#[test]
+fn narrow_weakness_band_preserves_color_between_samples() {
+    use tectonic_core::{
+        MaterialId,
+        initial_world::{Composition, MaterialProperties},
+    };
+    let axis = Direction::from_xyz([0., 0., 1.]).unwrap();
+    let properties = MaterialProperties {
+        portion: MaterialId(1),
+        composition: Knowledge::Assumed(Composition::Mafic),
+        inheritance: Knowledge::Assumed(Inheritance::CollisionBelt {
+            normal: axis,
+            healed: false,
+        }),
+    };
+    let color = |p: Vec3| {
+        let d = Direction::from_xyz([p.x as f64, -p.z as f64, p.y as f64]).unwrap();
+        weakness_color(properties.sample(d).relative)
+    };
+    let detail = DisplayDetail::FIELD_BASE;
+    let mut worst = 0_f32;
+    for i in 0..21 {
+        let y = i as f32 * 0.01;
+        let tri = [(y, 0.), (y + 0.045, 0.), (y + 0.024, 0.02)].map(|(h, z)| Vertex {
+            ray: Vec3::new(1., h, z).normalize(),
+            height: 0.,
+        });
+        detail.tessellate(tri, &[scene_point(axis)], &mut |[a, b, c]| {
+            let interpolated = (color(a.ray) + color(b.ray) + color(c.ray)) / 3.;
+            let expected = color(a.ray + b.ray + c.ray);
+            worst = worst.max((interpolated - expected).abs().max_element());
+        });
+    }
+    assert!(worst <= 0.025, "centroid channel error {worst}");
 }
