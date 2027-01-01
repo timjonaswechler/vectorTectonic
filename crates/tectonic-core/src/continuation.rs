@@ -4,6 +4,8 @@
 //! loads, upward positive datum, model years and exact integer arithmetic.
 //! The two transverse strains are each minus half the axial component.
 
+pub mod frozen;
+
 use crate::{
     HistoryIdentity, MaterialId,
     snapshot::{self, SnapshotError},

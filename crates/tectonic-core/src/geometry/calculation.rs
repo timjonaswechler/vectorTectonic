@@ -118,6 +118,7 @@ pub struct Change {
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum MeshError {
     InvalidLimits,
+    UnknownDistribution(CellId),
     UnknownFace(FaceId),
     AlreadySplit(FaceId),
     NotSplit(FaceId),
@@ -165,7 +166,30 @@ pub struct CalculationMesh<'a> {
     changes: Vec<Change>,
 }
 
+/// A total alone does not determine the stock in either child.
+pub enum Distribution {
+    Uniform(CellStock),
+    TotalOnly(CellStock),
+}
+
 impl<'a> CalculationMesh<'a> {
+    /// Refuse exact redistribution when a support lacks a density law.
+    pub fn from_distributions(
+        base: &'a Subdivision,
+        limits: Limits,
+        markers: Vec<CalculationMarker>,
+        stocks: impl IntoIterator<Item = Distribution>,
+    ) -> Result<Self, MeshError> {
+        let uniform = stocks
+            .into_iter()
+            .map(|stock| match stock {
+                Distribution::Uniform(record) => Ok(record),
+                Distribution::TotalOnly(record) => Err(MeshError::UnknownDistribution(record.cell)),
+            })
+            .collect::<Result<Vec<_>, _>>()?;
+        Self::new(base, limits, markers, uniform)
+    }
+
     /// Start with one calculation cell per geological face. The stock input declares
     /// uniform kg per area on these root supports. Omit unrecorded stocks.
     pub fn new(

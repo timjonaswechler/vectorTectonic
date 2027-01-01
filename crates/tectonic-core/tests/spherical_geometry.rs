@@ -632,6 +632,16 @@ fn calculation_cut_on_frozen_strip_preserves_coverage_and_each_stock() {
         stock_kg: KG,
         share: SHARE,
     };
+    use tectonic_core::geometry::calculation::Distribution;
+    assert!(matches!(
+        CalculationMesh::from_distributions(
+            &geology,
+            limits,
+            vec![m],
+            [Distribution::Uniform(l), Distribution::TotalOnly(mid)]
+        ),
+        Err(MeshError::UnknownDistribution(CellId::Root(M)))
+    ));
     let mut mesh = CalculationMesh::new(&geology, limits, vec![m], vec![l, mid]).unwrap();
     let cut = [lm, mr].map(|edge| CutPoint {
         edge,
@@ -652,6 +662,7 @@ fn calculation_cut_on_frozen_strip_preserves_coverage_and_each_stock() {
     let preserved = |mesh: &CalculationMesh<'_>| {
         assert_eq!(mesh.date(), T1);
         assert_eq!(geology.counts(), (8, 10, 4));
+        assert_eq!(geology.edge_neighbors(M), Some(BTreeSet::from([L, R, N])));
         assert_eq!(mesh.locate(q, 0.0).unwrap().geology, Location::Edge(lm));
         assert_eq!(mesh.locate(j, 0.0).unwrap().geology, Location::Vertex(J));
         assert_cycle(&fan(&geology, J), &[L, M, N]);
@@ -810,6 +821,21 @@ fn calculation_cut_on_frozen_strip_preserves_coverage_and_each_stock() {
         mesh.coarsen(M, flat, 1.0, &[smaller, larger]),
         Err(MeshError::Stock(north))
     );
+    for bad in [
+        [fine[1], fine[1]],
+        [
+            CellStock {
+                layer: 1,
+                ..fine[0]
+            },
+            fine[1],
+        ],
+    ] {
+        assert!(matches!(
+            mesh.coarsen(M, flat, 1.0, &bad),
+            Err(MeshError::Stock(_))
+        ));
+    }
     let wrong_origin = CellStock {
         origin: l.origin,
         ..fine[0]
@@ -847,6 +873,10 @@ fn calculation_cut_on_frozen_strip_preserves_coverage_and_each_stock() {
         assert_eq!(contribution.source, source.cell);
         assert_eq!(contribution.destination, CellStock { kg: 40.0, ..mid });
     }
+    area(
+        merge_record.overlaps.iter().map(|o| o.area_m2).sum(),
+        observed_area(20_500.0),
+    );
     assert_eq!(mesh.counts(), (8, 10, 4));
     assert_eq!(mesh.stock(), &[l, mid]);
     for edge in [lm, mr] {
@@ -1085,4 +1115,199 @@ fn the_dated_strip_reopens_its_surfaces_marker_and_ordered_height_history() {
             (origin, MaterialId(M.0), 0, 130.0)
         ]
     );
+}
+
+#[test]
+fn frozen_peak_retains_both_histories_across_rotated_cuts_and_neighbor_changes() {
+    use tectonic_core::{
+        HistoryId, HistoryIdentity,
+        continuation::{Continuation, Participant, frozen::FrozenStrip},
+        geometry::calculation::{CalculationMarker, CellId, CutPoint, MeshError},
+        initial_world::MarkerId,
+    };
+    let mut history = Continuation::new(HistoryIdentity::root(HistoryId(48)));
+    assert!(history.advance() && history.advance());
+    let saved = history.encode().unwrap();
+    let mut direct = history.clone();
+    assert!(direct.advance() && direct.advance());
+    let date = Date {
+        elapsed_years: 1000,
+        revision: 2,
+    };
+    for rotation in [0., FRAC_PI_2] {
+        let mut input = strip([0., 40_160., 60_240., 100_400.], false);
+        let point = |x, y| rotate_z(strip_point(x, y), rotation);
+        input.transform(|d| rotate_z(d, rotation));
+        let [west, lm, mr, east] = [0, 1, 2, 3].map(|i| input.edge(VertexId(i), VertexId(i + 4)));
+        let base = input.build(STRIP_RADIUS, date).unwrap();
+        let cut = |a, b, f| {
+            [
+                CutPoint {
+                    edge: a,
+                    fraction: f,
+                },
+                CutPoint {
+                    edge: b,
+                    fraction: 1. - f,
+                },
+            ]
+        };
+        let marker = CalculationMarker {
+            id: MarkerId {
+                portion: MaterialId(1),
+                ordinal: 0,
+            },
+            position: point(50_200., 2500.),
+        };
+        // Identical phase, geometry, marker and stocks cannot justify
+        // silently exchanging the two profile neighbors.
+        assert!(matches!(
+            FrozenStrip::new(&base, &history, M, marker, cut(mr, lm, 0.5)),
+            Err(MeshError::UnsupportedSupport(M))
+        ));
+        let mut foreign = strip([0., 40_160., 60_240., 100_400.], false);
+        foreign.transform(|d| rotate_z(d, rotation));
+        foreign
+            .faces
+            .iter_mut()
+            .find(|f| f.id == R)
+            .unwrap()
+            .material = MaterialId(42);
+        let foreign = foreign.build(STRIP_RADIUS, date).unwrap();
+        assert!(matches!(
+            FrozenStrip::new(&foreign, &history, M, marker, cut(lm, mr, 0.5)),
+            Err(MeshError::UnsupportedSupport(M))
+        ));
+        let mut strip = FrozenStrip::new(&base, &history, M, marker, cut(lm, mr, 0.5)).unwrap();
+        let sites = [marker.position, point(50_200., -2500.)];
+        let original = sites.map(|p| strip.read(0, p).unwrap()[0].column.clone());
+        assert_eq!(original[0].marker_um, 50_200_000_000);
+        assert_eq!(original[0].solid_um, 231_000_000);
+        assert_eq!(original[1].solid_um, 240_000_000);
+        let check = |strip: &FrozenStrip<'_>| {
+            let mesh = strip.mesh();
+            let revision = mesh.changes().len();
+            assert_eq!(mesh.date(), date);
+            assert_eq!(base.edge_neighbors(M), Some(BTreeSet::from([L, R, N])));
+            assert_eq!(mesh.markers().count(), 1);
+            let (m, owner) = mesh.markers().next().unwrap();
+            assert_eq!(m, marker);
+            assert!(mesh.locate(m.position, 0.).unwrap().cells.contains(&owner));
+            assert!(strip.max_tensor_error(revision).unwrap() <= 1e-15);
+            for (p, expected) in sites.into_iter().zip(&original) {
+                let read = strip.read(revision, p).unwrap();
+                assert_eq!(read.len(), 1);
+                assert_eq!(&read[0].column, expected);
+                assert_eq!(mesh.locate(p, 0.).unwrap().geology, Location::Face(M));
+            }
+            assert_eq!(strip.read(revision, point(50_200., 0.)).unwrap().len(), 2);
+            assert_eq!(strip.source().identity(), history.identity());
+            assert_eq!(strip.source().encode().unwrap(), saved);
+            assert_eq!(
+                strip.source().read(500, Participant::Tension),
+                direct.read(500, Participant::Tension)
+            );
+        };
+        check(&strip);
+        for f in [0.5, 0.25, 0.75, 0.5] {
+            strip.refine(L, cut(west, lm, 0.4), 0.17).unwrap();
+            check(&strip);
+            strip.refine(R, cut(mr, east, 0.4), -0.31).unwrap();
+            check(&strip);
+            let children = strip.refine(M, cut(lm, mr, f), PI / 4.).unwrap();
+            check(&strip);
+            let mesh = strip.mesh();
+            let revision = mesh.changes().len();
+            for edge in [lm, mr] {
+                let usage = EdgeUse {
+                    edge,
+                    forward: true,
+                };
+                let forward = mesh.intervals(usage).unwrap();
+                assert_eq!(forward.len(), 3);
+                for (a, b) in forward
+                    .iter()
+                    .zip(mesh.intervals(usage.twin()).unwrap().iter().rev())
+                {
+                    assert_eq!(a.cells, [b.cells[1], b.cells[0]]);
+                    assert_eq!(a.directions, [b.directions[1], b.directions[0]]);
+                }
+            }
+            let loaded = strip.read(revision, marker.position).unwrap()[0];
+            assert!((loaded.stress_over_e.xy + 0.001).abs() < 1e-15);
+            assert!((loaded.elastic.xy + 0.0015).abs() < 1e-15);
+            assert!((loaded.plastic.xx - 0.0005).abs() < 1e-15);
+            assert_eq!(loaded.plastic.rr, -0.001);
+            assert_eq!(
+                (loaded.column.plastic_ppm, loaded.column.accumulated_ppm),
+                (2000, 2000)
+            );
+            let fine = mesh.stock().to_vec();
+            assert_eq!(fine.len(), 2);
+            for entry in &fine {
+                assert!(children.contains(&entry.cell));
+                assert!((entry.kg - 40.).abs() + 1e-7 <= 0.0005);
+            }
+            let journal = mesh.changes().to_owned();
+            let mut bad = fine.clone();
+            bad[0].kg = 39.;
+            bad[1].kg = 41.;
+            assert!(matches!(strip.merge(M, &bad, 0.), Err(MeshError::Stock(_))));
+            assert_eq!(
+                strip.merge(M, &fine, f64::NAN),
+                Err(MeshError::InvalidResolutionEvidence)
+            );
+            assert_eq!(strip.mesh().changes(), journal);
+            assert_eq!(strip.mesh().stock(), fine);
+            assert!(strip.read(revision + 1, marker.position).is_none());
+            check(&strip);
+            strip.merge(M, &fine, 0.73).unwrap();
+            check(&strip);
+            for face in [L, R] {
+                strip.merge(face, &[], 0.).unwrap();
+                check(&strip);
+            }
+            assert_eq!(strip.mesh().counts(), (8, 10, 4));
+            assert_eq!(strip.mesh().stock()[0].kg, 80.);
+            for p in sites {
+                assert_eq!(strip.mesh().locate(p, 0.).unwrap().cells, [CellId::Root(M)]);
+            }
+            let merged = &strip.mesh().changes()[revision];
+            assert_eq!(merged.overlaps.map(|o| o.source), children);
+            assert!(
+                merged
+                    .overlaps
+                    .iter()
+                    .all(|o| o.destination == CellId::Root(M))
+            );
+        }
+        // Late reads after all changes, including every intermediate frame.
+        for revision in (0..=strip.mesh().changes().len()).rev() {
+            let [loaded, quiet] = sites.map(|p| strip.read(revision, p).unwrap()[0]);
+            for year in [2000, 1250, 1500, 1000] {
+                let mut expected = direct.read(year, Participant::Tension).unwrap();
+                expected.supports.clear();
+                assert_eq!(loaded.unload(year).unwrap(), expected);
+                assert_eq!(quiet.unload(year).unwrap(), original[1]);
+            }
+            assert_eq!(loaded.unload(2000).unwrap().solid_um, 235_500_000);
+            assert_eq!(quiet.unload(2000).unwrap().solid_um, 240_000_000);
+        }
+        // Disposable triangle fans sampled on the original M boundary.
+        let mut triangles = Vec::new();
+        for segments in [1, 8, 2] {
+            triangles.clear();
+            for side in &base.face(M).unwrap().loops[0] {
+                let sample = |i| {
+                    base.minor_arc_point(side.edge, i as f64 / segments as f64)
+                        .unwrap()
+                };
+                for i in 0..segments {
+                    triangles.push([point(50_200., 0.), sample(i), sample(i + 1)]);
+                }
+            }
+            assert_eq!(triangles.len(), 4 * segments);
+            check(&strip);
+        }
+    }
 }
