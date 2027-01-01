@@ -688,3 +688,98 @@ fn rate_and_distortion_limits_bracket_the_exact_ramp() {
     r.distortion_limit = 0.004_f64.next_down();
     assert!(synthetic(l, r, &d).ordered.is_none());
 }
+
+#[test]
+fn driver_strip_rejects_duplicate_transfer_and_unclosed_reactions() {
+    use tectonic_core::drivers::{Pair, strip};
+    let (mut l, mut r, mut d) = control();
+    for (t, local, far, expected) in [
+        (-6., 0., 12., 12.),
+        (-6., 12., 0., 0.),
+        (6., 0., -12., -12.),
+    ] {
+        l.traction_pa = Known(t);
+        l.before_n = Known(local);
+        l.behind_n = Known(far);
+        r.peak_creep_per_s = Known(if expected == 0. { 0. } else { 1e-7 });
+        let pair = strip(l, r, &d).unwrap();
+        assert_eq!(
+            pair.applied,
+            Pair::Distributed {
+                upper_pa: [t, 0., 0.],
+                lower_pa: [-t, 0., 0.]
+            }
+        );
+        assert_eq!(pair.cut.force_n, expected);
+        assert_eq!((pair.cut.global_n, pair.cut.global_nm), (0., 0.));
+        let edge = Loads {
+            transfer: Transfer::Edge {
+                force_n: 2. * t,
+                moment_nm: 0.,
+            },
+            ..l
+        };
+        let equivalent = strip(edge, r, &d).unwrap();
+        assert_eq!(equivalent.cut, pair.cut);
+        assert_eq!(
+            equivalent.applied,
+            Pair::Edge {
+                upper_n: [2. * t, 0., 0.],
+                lower_n: [-2. * t, 0., 0.]
+            }
+        );
+        assert!(
+            strip(
+                Loads {
+                    transfer: Transfer::Edge {
+                        force_n: 4. * t,
+                        moment_nm: 0.
+                    },
+                    ..l
+                },
+                r,
+                &d
+            )
+            .is_err()
+        );
+        assert!(
+            strip(
+                Loads {
+                    basal_n: Known(2. * t),
+                    ..l
+                },
+                r,
+                &d
+            )
+            .is_err()
+        );
+        assert!(
+            strip(
+                Loads {
+                    behind_n: Unknown,
+                    ..l
+                },
+                r,
+                &d
+            )
+            .is_err()
+        );
+        // Equal intake permits all three inland signs, invariant under translation.
+        for u in [0, 19] {
+            let [lower, trench, near, inside] = [40 + u; 4];
+            assert_eq!((lower - trench, inside - near), (0, 0));
+            for (inland, separation) in [(10, 0), (15, 5), (5, -5)] {
+                let [lower, trench, near, inside] = [40, 10, 10, inland].map(|v| v + u);
+                assert_eq!((lower - trench, inside - near), (30, separation));
+                assert_eq!(strip(l, r, &d).unwrap().cut, pair.cut);
+            }
+        }
+    }
+    assert!(
+        strip(Loads { offset_m: 3., ..l }, r, &d)
+            .unwrap_err()
+            .contains(&"moment balance")
+    );
+    d.basis = Basis::ObservedOutcome;
+    assert!(strip(l, r, &d).is_err());
+}
