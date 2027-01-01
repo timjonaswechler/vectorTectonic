@@ -148,3 +148,31 @@ This log records choices the project owner has confirmed. Open questions belong 
 **Effect.** This exception applies only to the observed positional uncertainty. Keep the existing geometric tolerances and report the failed contact check separately. A contact used for motion still needs evidence that its identity survives a change in vertex order.
 
 **Check.** Vary only the thermal state and preserve each front, its endpoints, banks and slab links. During integration, repeat the cyclic reindexing cases and report the contact results independently of thermal coverage.
+
+## E-014
+
+**Geometry and load transfer of a descending slab** · Accepted 2027-01-01 · **Active** · [DEC-15](https://github.com/users/timjonaswechler/projects/3/views/1?pane=issue&itemId=365535158)
+
+**Decision.** Represent the descending slab as a geological vector object with its own geometry at depth, material history and dated connection to the lower plate. In option C of the [interactive cross-section](docs/decisions/dec-15.html), geometry and coupling determine where the distributed load in B can act. Keep A, the concentrated edge load, as a comparison. Count each physical load once.
+
+**Reason.** Two load distributions can give the same total force beyond the contact zone while transmitting different forces inside it. The [regional deformation check](#e-006) needs that distinction.
+
+**Effect.** Resolve the spatial transfer for cuts inside the zone. Outside it, an equivalent edge load must preserve both force and moment. Unknown coupling or traction leaves the dependent response unresolved. The choice sets no force, dip, detachment rule or numerical method. The letters in this drawing are independent of the [TECH-04 driver switches](TECTONIC_DRIVERS.md#matched-comparison).
+
+**Check.** Open the HTML file locally in a browser. In the flat example, move the cut from before the yellow zone to its midpoint and then beyond it. A gives 12 N throughout. B gives 0, 6 and 12 N. Switch to the steeper geometry at the original midpoint. The cut is now beyond the zone. The example assumes uniform horizontal transfer and omits torque. It cannot establish a calibrated load.
+
+[![Cross-section at the middle of the contact zone. The edge load gives 12 N and distributed transfer gives 6 N.](docs/decisions/dec-15.svg)](docs/decisions/dec-15.html)
+
+## E-015
+
+**Material response and time in the first controlled comparison** · Accepted 2027-01-01 · **Active** · [DEC-16](https://github.com/users/timjonaswechler/projects/3/views/1?pane=issue&itemId=365535177)
+
+**Decision.** Start with rate-independent elastoplasticity with hardening. Compare it with a purely elastic control at the same ordered load stages. Keep creep separate as a demonstration of sensitivity to duration.
+
+**Reason.** Loading and unloading reveal how much deformation recovers and how much remains. Two different histories can leave the same final height. A single observation after release cannot distinguish them.
+
+**Effect.** Track elastic recovery, signed plastic strain and accumulated plastic strain separately. Ordered stages suffice for this comparison. A dated world response still requires a justified conversion to physical time. Revisit creep once duration, temperature, pressure and material parameters are supported in the applicable range. The decision selects no solver and supplies no world calibration.
+
+**Check.** Open the [interactive material comparison](docs/decisions/dec-16.html) locally in a browser. In tension at 1× duration the three samples start at 240 m and finish at 240, 235.50 and 237.75 m. Switch to 2×. The elastoplastic and creep examples now both finish at 235.50 m. At peak load they were at 231 and 237.75 m respectively. Only the creep curve changes with duration. The creep rate is illustrative.
+
+[![Tension after release at 1× duration. The elastic sample recovers fully. The elastoplastic and creep examples retain 4.50 m and 2.25 m of subsidence.](docs/decisions/dec-16.svg)](docs/decisions/dec-16.html)

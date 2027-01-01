@@ -37,6 +37,8 @@ Use recorded [subarcs](INITIAL_FRONTS.md), banks, links and both tips unchanged 
 
 ## Proposed causal paths
 
+[E-014](DECISIONS.md#e-014) records the choice to track slab geometry at depth and resolve the location of load transfer. Use the [interactive cross-section](docs/decisions/dec-15.html) to compare a concentrated load with distributed contact at the same cut. The example does not assign forces to seed 64.
+
 ```text
 density excess + gravity + connected slab geometry
     ↓ downward force, projected through the attached part

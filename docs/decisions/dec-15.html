@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DEC-15 · Kraftübertragung an einer Subduktionszone</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:var(--foreground,#202932);font-family:var(--font-sans,system-ui,sans-serif);font-size:14px;line-height:1.45}
+main{max-width:900px;margin:auto}
+p{margin:0}
+.pick{display:flex;align-items:center;gap:8px;justify-content:space-between;margin:12px 0 8px;flex-wrap:wrap}
+.choose{display:flex;padding:3px;gap:3px;background:var(--secondary,#edf1f4);border-radius:10px}
+button{color:inherit;font:inherit;font-size:13px;font-weight:550;padding:6px 12px;border:1px solid transparent;border-radius:8px;cursor:pointer;background:transparent}
+button[aria-pressed=true]{background:var(--card,#fff);border-color:var(--border,#d6dde4);box-shadow:0 1px 3px #00162d18}
+button:hover{border-color:var(--ring,#3c8a9b)}
+button:focus-visible,svg:focus-visible{outline:2px solid var(--ring,#007875);outline-offset:2px}
+b,strong{font-weight:650}
+.lead{margin:0 0 10px}
+.badge{display:inline-grid;place-items:center;min-width:22px;height:22px;font-size:13px;font-weight:750;border-radius:6px;color:#05353a;background:#83e5d7;margin-right:6px}
+.note{font-size:12px;opacity:.76;line-height:1.5;margin:10px 0 1px}
+.result{font-size:14px;line-height:1.5}
+#panel{background:#101f30;border-radius:var(--radius,14px);overflow:hidden}
+svg{display:block;width:100%;user-select:none;touch-action:pan-y;cursor:ew-resize}
+svg text{font-family:var(--font-sans,system-ui,sans-serif)}
+.check{display:flex;align-items:center;gap:7px;cursor:pointer;font-size:13px;font-weight:550;margin-top:8px}.check input{width:16px;height:16px;margin:0;accent-color:#178d86}.divide{height:1px;background:var(--border,#d6dde4);margin:14px 0}
+#explain{margin-top:5px}
+@media(max-width:500px){
+button{font-size:12px;padding:7px 9px}
+.pick{gap:6px}
+#position{width:100%}#position button{flex:1}
+#shape{margin:2px 0}
+body,.result{font-size:13px}
+}
+</style></head>
+<body><main>
+<p class="lead">Stell dir vor, am Kontinent ziehen insgesamt <b>12 N</b> nach links. Wie groß ist die Zugkraft an der <b>Messstelle</b>?</p>
+<div id="panel"><svg id="fig" xmlns="http://www.w3.org/2000/svg" role="slider" aria-label="Messstelle im Kontinent verschieben" aria-valuemin="0" aria-valuemax="100" tabindex="0"></svg></div>
+<div class="pick"><strong>Messstelle verschieben</strong><div id="position" class="choose" role="group" aria-label="Messstelle">
+<button data-loc="0">Vor der Zone</button><button data-loc="1" aria-pressed="true">Mittendrin</button><button data-loc="2">Dahinter</button>
+</div></div>
+<p class="result" id="readout" aria-live="polite"></p>
+<div class="divide"></div>
+<div class="pick"><strong><span class="badge">C</span>Die Platte als Vektorobjekt</strong><div class="choose" id="shape" role="group" aria-label="Verlauf der abtauchenden Platte">
+<button data-flat="1" aria-pressed="true">Flacher</button><button data-flat="0" aria-pressed="false">Steiler</button></div></div>
+<p id="explain">Variante C beschreibt die blaue Platte als Vektorobjekt mit eigenem Verlauf in der Tiefe und eigener Materialgeschichte. Aus Form und Kopplung ergibt sich die gelbe Zone für B. A bleibt der Vergleich. <b>Wechsle die Neigung</b> und beobachte B.</p>
+<label class="check"><input type="checkbox" id="nodes" checked>Stützpunkte der blauen Platte zeigen</label>
+<p class="note">Vereinfachtes Rechenbeispiel für DEC-15. Die 12 N und beide Plattenformen sind frei gewählt. Bei B verteilen sie sich gleichmäßig über die horizontale Breite der gelben Zone. Die Gegenkraft wirkt rechts. Die Pfeile zeigen die Kraftrichtung. Ihre Anzahl und Länge sind schematisch. Die Rechnung berücksichtigt nur horizontale Kräfte und lässt Drehmomente und Verformung offen.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id), fig=$('fig'), dark='#0f1e2d', aqua='#68f3de', yellow='#ffc059', white='#f1f7fc';
+let flat=true,u=.49,drag=false,box;
+const clamp=(v,l,h)=>Math.max(l,Math.min(v,h));
+const number=n=>n.toLocaleString('de-DE',{maximumFractionDigits:1});
+function draw(){
+ const w=Math.max(270,Math.round($('panel').getBoundingClientRect().width)), small=w<505, fs=small?11.2:13.6;
+ const h=small?215:246, total=h+194;
+ const x=k=>k*w, edge=x(.19), start=.27, end=flat?.71:.46, x0=x(start),x1=x(end), mx=x(u), y0=95,y1=h-81, phi=(y1-y0)/(x1-x0);
+ // The trial uses uniform horizontal load per projected width.
+ const share=clamp((u-start)/(end-start),0,1), value=12*share;
+ box={w}; fig.style.height=total+'px';fig.setAttribute('viewBox','0 0 '+w+' '+total);
+ fig.setAttribute('aria-valuenow',Math.round((u-.207)*100/.663));fig.setAttribute('aria-valuetext','A 12 Newton, B '+number(value)+' Newton');
+ let s='';
+ const txt=(a,b,t,c=white,size=fs,anchor='start',wt=550,extra='')=>s+=`<text x="${a}" y="${b}" font-weight="${wt}" font-size="${size}" text-anchor="${anchor}" fill="${c}" ${extra}>${t}</text>`;
+ const path=(d,fill='none',stroke='none',sw=1,extra='')=>s+=`<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round" ${extra}/>`;
+ const line=(a,b,c,d,color,sw=1,extra='')=>path(`M${a} ${b}L${c} ${d}`,'none',color,sw,extra);
+ const rect=(a,b,c,d,fill,r=0,extra='')=>s+=`<rect x="${a}" y="${b}" width="${c}" height="${d}" fill="${fill}" rx="${r}" ${extra}/>`;
+ const dot=(a,b,r,c,extra='')=>s+=`<circle cx="${a}" cy="${b}" r="${r}" fill="${c}" ${extra}/>`;
+ function arrow(a,b,y,c,sw=2.5,l=6){
+  const k=Math.sign(b-a);
+  line(a,y,b-k*l*.6,y,c,sw);
+  path(`M${b} ${y}l${-k*l} ${-l*.61}v${l*1.22}Z`,c)
+ }
+ s+=`<defs>
+ <linearGradient id="ocean" x2="0" y2="1"><stop stop-color="#237fa6"/><stop offset="1" stop-color="#143f68"/></linearGradient>
+ <linearGradient id="mantle" x1="0" x2=".2" y1="0" y2="1"><stop stop-color="#52384a"/><stop offset="1" stop-color="#322938"/></linearGradient>
+ <linearGradient id="slab" x1="0" x2=".8" y1="0" y2=".6"><stop stop-color="#327da6"/><stop offset="1" stop-color="#225788"/></linearGradient>
+ <linearGradient id="land" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#c89360"/><stop offset=".6" stop-color="#936040"/><stop offset="1" stop-color="#754632"/></linearGradient>
+ <pattern id="rock" width="17" height="13" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r=".8" fill="#ffeac4" opacity=".24"/><circle cx="12" cy="9" r="1" fill="#23140b" opacity=".18"/></pattern>
+ <clipPath id="geo"><rect width="${w}" height="${h}"/></clipPath>
+ </defs><g clip-path="url(#geo)">`;
+ rect(0,0,w,h,'#122537');
+ rect(0,86,w,h-86,'url(#mantle)');
+ rect(0,51,x(.32),40,'url(#ocean)');
+ for(let i=0;i<4;i++)line(0,51+i*5,x(.25)-i*9,51+i*5,'#85def6',1,`opacity="${.8-i*.2}"`);
+ const boundary=`M-3 72 Q${x(.13)} 71 ${edge} 82 L${x0} ${y0} L${x1} ${y1} C${x1+x(.08)} ${y1+phi*x(.08)} ${x1+x(.13)} ${h-18} ${x1+x(.19)} ${h+34}`;
+ path(boundary+' L-3 '+(h+40)+'Z','url(#mantle)');
+ for(let i=0;i<4;i++)path(`M0 ${h-58+i*19} Q${x(.22)} ${h-75+i*19} ${x(.38)} ${h-46+i*19} T${w} ${h-62+i*19}`,'none','#a17282',1,'opacity=".17"');
+ const slabpath=boundary+` l${-x(.095)} 10 C${x1+x(.05)} ${h-10} ${x1+x(.026)} ${y1+30+phi*x(.04)} ${x1-x(.022)} ${y1+30} L${x(.25)} 125 Q${x(.15)} 100 -3 101 Z`;
+ path(slabpath,'url(#slab)','#73b8de',1.3);
+ path(boundary,'none','#8fd3e9',5);
+ path(boundary,'none','#4584ac',1.1,'transform="translate(0 10)"');
+ const ground=[[.19,82],[.225,61],[.255,49],[.295,46],[.321,39],[.344,43],[.37,36],[.389,40],[.43,43],[.48,43],[.54,39],[.57,41],[.62,42],[.67,40],[.71,44],[.77,42],[.82,44],[.86,39],[.92,42],[1.01,40]];
+ const surface=ground.map(([q,b],i)=>(i?'L':'M')+x(q)+' '+b).join(' ');
+ const land=surface+` L${w+3} ${y1-6} C${x(.89)} ${y1-14} ${x1+x(.11)} ${y1+5} ${x1} ${y1} L${x0} ${y0} L${edge} 82Z`;
+ path(land,'url(#land)');path(land,'url(#rock)');
+ path(surface+` L${w+3} 60 C${x(.75)} 73 ${x(.48)} 49 ${x(.31)} 66 L${edge} 82Z`,'#deb67a');
+ path(surface,'none','#ffe1a0',2);
+ line(x0,y0,x1,y1,yellow,9,'opacity=".23"');
+ line(x0,y0,x1,y1,yellow,4);
+ dot(x0,y0,4.2,yellow);dot(x1,y1,4.2,yellow);
+ const cursor=(top,bot)=>{
+  line(mx,top,mx,bot,'#052434',4.5,'opacity=".58"');
+  line(mx,top,mx,bot,aqua,2.1,'stroke-dasharray="5 4"');
+ };
+ cursor(28,h);
+ const halo='paint-order="stroke" stroke="#132438" stroke-width="3" stroke-linejoin="round"';
+ txt(12,40,'Ozean','#9ad9ef',fs);
+ if (u<.55 || !small && u<.588) txt(x(.76),24,'Kontinent',white,fs+1,'middle',650);
+ else txt(x(.355),24,'Kontinent',white,fs+1,'middle',650);
+ txt(x(u>.65?.46:.795),71,'Oberplatte','#fff3d8',fs+.6,'middle',670,'paint-order="stroke" stroke="#815334" stroke-width="3"');
+ const mid=(x0+x1)/2;
+ const cx=u>.65?x(.51):u>.5?x(.39):x(.61);
+ line(mid,(y1+y0)/2,cx,102,yellow,1.3);
+ txt(cx,98,'Kontakt',yellow,fs,'middle',710,halo);
+ const slabX=x(.25),slabY=110;
+ line(x(.14),h-48,slabX,slabY,'#99dafa',1.3);dot(slabX,slabY,3,'#b1e6ff');
+ txt(12,h-30,'Abtauchende Platte','#b1e6ff',fs,'start',620,halo);
+ txt(w-13,h-13,'Mantel','#e6bbca',fs-1,'end',500,halo);
+ if ($('nodes').checked){
+ const node=(a,b)=>{dot(a,b,small?3.1:3.7,'#102637','stroke="#c1ecff" stroke-width="1.6"')};
+ path(slabpath,'none','#a0e1fc',1.25,'stroke-dasharray="4 4"');
+ for(const [xx,yy] of [[.055*w,72.51],[edge,82],[x0,y0],[mid,(y0+y1)/2],[x1,y1],[x1-x(.022),y1+30],[x(.25),125],[x(.07),102.1]] )node(xx,yy);
+ }
+ s+='</g>';
+ rect(0,h,w,194,dark);
+ const tw=small?80:106,tl=clamp(mx-tw/2,4,w-tw-4);
+ rect(tl,5,tw,23,aqua,6);txt(tl+tw/2,21,'↔ Messstelle',dark,small?10.7:13,'middle',730);
+ path(`M${mx-5} 27h10l-5 5Z`,aqua);
+ for(let i=0;i<2;i++){
+  const y=h+24+i*87,ay=y+33;
+  line(0,y-24,w,y-24,'#354658');
+  rect(13,y-14,21,21,'#ffd18a',5);txt(23.5,y+1,i?'B':'A',dark,13,'middle',800);
+  txt(42,y+1,i?'Verteilt über die Zone':'Nur am Rand',white,small?12.4:15,'start',640);
+  txt(w-14,y+1,number(i?value:12)+' N Zug',aqua,small?13:15,'end',720);
+  rect(edge,ay-12,x(.89)-edge,24,'#39495b',3);
+  rect(edge,ay-12,mx-edge,24,'#657689',2,'opacity=".55"');
+  if(i){
+   rect(x0,ay-12,x1-x0,24,'#ffd079',2,'opacity=".19"');
+   const n=small?(flat?5:3):(flat?7:4);
+   for(let j=0;j<n;j++){
+    const step=(x1-x0)/n,a=x0+step*(j+.5),l=Math.min(step*.72,33);
+    arrow(a+l/2,a-l/2,ay,yellow,2.5,Math.min(7,l*.48))
+   }
+   line(x0,ay+15,x1,ay+15,yellow,2);
+  }else{
+   arrow(edge,x(.04),ay,yellow,3.8,10);
+   dot(edge,ay,4.2,yellow)
+  }
+  arrow(x(.89),w-10,ay,'#d7e4f2',3,8);
+  cursor(ay-19,ay+19);dot(mx,ay,4.2,aqua,'stroke="#102231" stroke-width="1.5"')
+ }
+ txt(14,total-12,'←  Last auf die Oberplatte',yellow,small?10.8:12.5,'start',620);
+ txt(w-14,total-12,'Gegenkraft  →','#d7e4f2',small?10.8:12.5,'end',620);
+ fig.innerHTML=s;
+ const words=share<=0?'In B greift die Last erst weiter rechts an. An der Messstelle gibt es deshalb noch keinen Zug.':share>=1?'Die gesamte Kontaktzone liegt links der Messstelle. A und B liefern hier dieselbe Zugkraft, obwohl die Kraft an unterschiedlichen Orten angreift.':`In B liegen ${number(share*100)} % der Kontaktbreite links der Messstelle. Dort greifen ${number(value)} der 12 N an. In A wirken schon am Rand alle 12 N.`;
+ $('readout').textContent=words;
+ document.querySelectorAll('[data-loc]').forEach((el,i)=>el.setAttribute('aria-pressed',Math.abs(u-[.23,(start+end)/2,.81][i])<.0001));
+ document.querySelectorAll('[data-flat]').forEach(el=>el.setAttribute('aria-pressed',Number(el.dataset.flat)===+flat));
+}
+function move(v){u=clamp(v,.207,.87);draw()}
+function seek(e){const r=fig.getBoundingClientRect();move((e.clientX-r.left)/r.width)}
+fig.onpointerdown=e=>{drag=true;fig.setPointerCapture(e.pointerId);seek(e)};
+fig.onpointermove=e=>{if(drag)seek(e)};
+fig.onlostpointercapture=fig.onpointercancel=fig.onpointerup=()=>drag=false;
+fig.onkeydown=e=>{
+ if(['ArrowRight','ArrowLeft','Home','End'].includes(e.key)){e.preventDefault();move(e.key==='End'?.87:e.key==='Home'?.207:u+(e.key==='ArrowRight'?.01:-.01))}
+};
+document.querySelectorAll('[data-loc]').forEach(el=>el.onclick=()=>move([.23,flat?.49:.365,.81][+el.dataset.loc]));
+document.querySelectorAll('[data-flat]').forEach(el=>el.onclick=()=>{flat=!!Number(el.dataset.flat);draw()});
+$('nodes').onchange=draw;
+draw();
+new ResizeObserver(()=>{if(Math.round($('panel').getBoundingClientRect().width)!==box.w)draw()}).observe($('panel'));
+</script></body></html>

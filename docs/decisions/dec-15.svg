@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="440" viewBox="0 0 720 440" font-family="system-ui, sans-serif">
+<title>DEC-15 · Kraftübertragung in der Mitte der Kontaktzone</title>
+<defs>
+ <linearGradient id="ocean" x2="0" y2="1">
+<stop stop-color="#237fa6"/>
+<stop offset="1" stop-color="#143f68"/>
+</linearGradient>
+ <linearGradient id="mantle" x1="0" x2=".2" y1="0" y2="1">
+<stop stop-color="#52384a"/>
+<stop offset="1" stop-color="#322938"/>
+</linearGradient>
+ <linearGradient id="slab" x1="0" x2=".8" y1="0" y2=".6">
+<stop stop-color="#327da6"/>
+<stop offset="1" stop-color="#225788"/>
+</linearGradient>
+ <linearGradient id="land" x1="0" x2="0" y1="0" y2="1">
+<stop stop-color="#c89360"/>
+<stop offset=".6" stop-color="#936040"/>
+<stop offset="1" stop-color="#754632"/>
+</linearGradient>
+ <pattern id="rock" width="17" height="13" patternUnits="userSpaceOnUse">
+<circle cx="3" cy="3" r=".8" fill="#ffeac4" opacity=".24"/>
+<circle cx="12" cy="9" r="1" fill="#23140b" opacity=".18"/>
+</pattern>
+ <clipPath id="geo">
+<rect width="720" height="246"/>
+</clipPath>
+ </defs>
+<g clip-path="url(#geo)">
+<rect x="0" y="0" width="720" height="246" fill="#122537" rx="0" />
+<rect x="0" y="86" width="720" height="160" fill="url(#mantle)" rx="0" />
+<rect x="0" y="51" width="230.4" height="40" fill="url(#ocean)" rx="0" />
+<path d="M0 51L180 51" fill="none" stroke="#85def6" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.8"/>
+<path d="M0 56L171 56" fill="none" stroke="#85def6" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.6000000000000001"/>
+<path d="M0 61L162 61" fill="none" stroke="#85def6" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.4"/>
+<path d="M0 66L153 66" fill="none" stroke="#85def6" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.19999999999999996"/>
+<path d="M-3 72 Q93.60000000000001 71 136.8 82 L194.4 95 L511.2 165 C568.8 177.72727272727272 604.8 228 648 280 L-3 286Z" fill="url(#mantle)" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M0 188 Q158.4 171 273.6 200 T720 184" fill="none" stroke="#a17282" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity=".17"/>
+<path d="M0 207 Q158.4 190 273.6 219 T720 203" fill="none" stroke="#a17282" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity=".17"/>
+<path d="M0 226 Q158.4 209 273.6 238 T720 222" fill="none" stroke="#a17282" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity=".17"/>
+<path d="M0 245 Q158.4 228 273.6 257 T720 241" fill="none" stroke="#a17282" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity=".17"/>
+<path d="M-3 72 Q93.60000000000001 71 136.8 82 L194.4 95 L511.2 165 C568.8 177.72727272727272 604.8 228 648 280 l-68.4 10 C547.2 236 529.92 201.36363636363637 495.36 195 L180 125 Q108 100 -3 101 Z" fill="url(#slab)" stroke="#73b8de" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-3 72 Q93.60000000000001 71 136.8 82 L194.4 95 L511.2 165 C568.8 177.72727272727272 604.8 228 648 280" fill="none" stroke="#8fd3e9" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-3 72 Q93.60000000000001 71 136.8 82 L194.4 95 L511.2 165 C568.8 177.72727272727272 604.8 228 648 280" fill="none" stroke="#4584ac" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" transform="translate(0 10)"/>
+<path d="M136.8 82 L162 61 L183.6 49 L212.39999999999998 46 L231.12 39 L247.67999999999998 43 L266.4 36 L280.08 40 L309.6 43 L345.59999999999997 43 L388.8 39 L410.4 41 L446.4 42 L482.40000000000003 40 L511.2 44 L554.4 42 L590.4 44 L619.2 39 L662.4 42 L727.2 40 L723 159 C640.8 151 590.4 170 511.2 165 L194.4 95 L136.8 82Z" fill="url(#land)" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M136.8 82 L162 61 L183.6 49 L212.39999999999998 46 L231.12 39 L247.67999999999998 43 L266.4 36 L280.08 40 L309.6 43 L345.59999999999997 43 L388.8 39 L410.4 41 L446.4 42 L482.40000000000003 40 L511.2 44 L554.4 42 L590.4 44 L619.2 39 L662.4 42 L727.2 40 L723 159 C640.8 151 590.4 170 511.2 165 L194.4 95 L136.8 82Z" fill="url(#rock)" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M136.8 82 L162 61 L183.6 49 L212.39999999999998 46 L231.12 39 L247.67999999999998 43 L266.4 36 L280.08 40 L309.6 43 L345.59999999999997 43 L388.8 39 L410.4 41 L446.4 42 L482.40000000000003 40 L511.2 44 L554.4 42 L590.4 44 L619.2 39 L662.4 42 L727.2 40 L723 60 C540 73 345.59999999999997 49 223.2 66 L136.8 82Z" fill="#deb67a" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M136.8 82 L162 61 L183.6 49 L212.39999999999998 46 L231.12 39 L247.67999999999998 43 L266.4 36 L280.08 40 L309.6 43 L345.59999999999997 43 L388.8 39 L410.4 41 L446.4 42 L482.40000000000003 40 L511.2 44 L554.4 42 L590.4 44 L619.2 39 L662.4 42 L727.2 40" fill="none" stroke="#ffe1a0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M194.4 95L511.2 165" fill="none" stroke="#ffc059" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" opacity=".23"/>
+<path d="M194.4 95L511.2 165" fill="none" stroke="#ffc059" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="194.4" cy="95" r="4.2" fill="#ffc059" />
+<circle cx="511.2" cy="165" r="4.2" fill="#ffc059" />
+<path d="M352.8 28L352.8 246" fill="none" stroke="#052434" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" opacity=".58"/>
+<path d="M352.8 28L352.8 246" fill="none" stroke="#68f3de" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4"/>
+<text x="12" y="40" font-weight="550" font-size="13.6" text-anchor="start" fill="#9ad9ef" >Ozean</text>
+<text x="547.2" y="24" font-weight="650" font-size="14.6" text-anchor="middle" fill="#f1f7fc" >Kontinent</text>
+<text x="572.4" y="71" font-weight="670" font-size="14.2" text-anchor="middle" fill="#fff3d8" paint-order="stroke" stroke="#815334" stroke-width="3">Oberplatte</text>
+<path d="M352.8 130L439.2 102" fill="none" stroke="#ffc059" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" />
+<text x="439.2" y="98" font-weight="710" font-size="13.6" text-anchor="middle" fill="#ffc059" paint-order="stroke" stroke="#132438" stroke-width="3" stroke-linejoin="round">Kontakt</text>
+<path d="M100.80000000000001 198L180 110" fill="none" stroke="#99dafa" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="180" cy="110" r="3" fill="#b1e6ff" />
+<text x="12" y="216" font-weight="620" font-size="13.6" text-anchor="start" fill="#b1e6ff" paint-order="stroke" stroke="#132438" stroke-width="3" stroke-linejoin="round">Abtauchende Platte</text>
+<text x="707" y="233" font-weight="500" font-size="12.6" text-anchor="end" fill="#e6bbca" paint-order="stroke" stroke="#132438" stroke-width="3" stroke-linejoin="round">Mantel</text>
+<path d="M-3 72 Q93.60000000000001 71 136.8 82 L194.4 95 L511.2 165 C568.8 177.72727272727272 604.8 228 648 280 l-68.4 10 C547.2 236 529.92 201.36363636363637 495.36 195 L180 125 Q108 100 -3 101 Z" fill="none" stroke="#a0e1fc" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4"/>
+<circle cx="39.6" cy="72.51" r="3.7" fill="#102637" stroke="#c1ecff" stroke-width="1.6"/>
+<circle cx="136.8" cy="82" r="3.7" fill="#102637" stroke="#c1ecff" stroke-width="1.6"/>
+<circle cx="194.4" cy="95" r="3.7" fill="#102637" stroke="#c1ecff" stroke-width="1.6"/>
+<circle cx="352.8" cy="130" r="3.7" fill="#102637" stroke="#c1ecff" stroke-width="1.6"/>
+<circle cx="511.2" cy="165" r="3.7" fill="#102637" stroke="#c1ecff" stroke-width="1.6"/>
+<circle cx="495.36" cy="195" r="3.7" fill="#102637" stroke="#c1ecff" stroke-width="1.6"/>
+<circle cx="180" cy="125" r="3.7" fill="#102637" stroke="#c1ecff" stroke-width="1.6"/>
+<circle cx="50.400000000000006" cy="102.1" r="3.7" fill="#102637" stroke="#c1ecff" stroke-width="1.6"/>
+</g>
+<rect x="0" y="246" width="720" height="194" fill="#0f1e2d" rx="0" />
+<rect x="299.8" y="5" width="106" height="23" fill="#68f3de" rx="6" />
+<text x="352.8" y="21" font-weight="730" font-size="13" text-anchor="middle" fill="#0f1e2d" >Messstelle</text>
+<path d="M347.8 27h10l-5 5Z" fill="#68f3de" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M0 246L720 246" fill="none" stroke="#354658" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="13" y="256" width="21" height="21" fill="#ffd18a" rx="5" />
+<text x="23.5" y="271" font-weight="800" font-size="13" text-anchor="middle" fill="#0f1e2d" >A</text>
+<text x="42" y="271" font-weight="640" font-size="15" text-anchor="start" fill="#f1f7fc" >Nur am Rand</text>
+<text x="706" y="271" font-weight="720" font-size="15" text-anchor="end" fill="#68f3de" >12 N Zug</text>
+<rect x="136.8" y="291" width="503.99999999999994" height="24" fill="#39495b" rx="3" />
+<rect x="136.8" y="291" width="216" height="24" fill="#657689" rx="2" opacity=".55"/>
+<path d="M136.8 303L34.8 303" fill="none" stroke="#ffc059" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M28.8 303l10 -6.1v12.2Z" fill="#ffc059" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="136.8" cy="303" r="4.2" fill="#ffc059" />
+<path d="M640.8 303L705.2 303" fill="none" stroke="#d7e4f2" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M710 303l-8 -4.88v9.76Z" fill="#d7e4f2" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M352.8 284L352.8 322" fill="none" stroke="#052434" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" opacity=".58"/>
+<path d="M352.8 284L352.8 322" fill="none" stroke="#68f3de" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4"/>
+<circle cx="352.8" cy="303" r="4.2" fill="#68f3de" stroke="#102231" stroke-width="1.5"/>
+<path d="M0 333L720 333" fill="none" stroke="#354658" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="13" y="343" width="21" height="21" fill="#ffd18a" rx="5" />
+<text x="23.5" y="358" font-weight="800" font-size="13" text-anchor="middle" fill="#0f1e2d" >B</text>
+<text x="42" y="358" font-weight="640" font-size="15" text-anchor="start" fill="#f1f7fc" >Verteilt über die Zone</text>
+<text x="706" y="358" font-weight="720" font-size="15" text-anchor="end" fill="#68f3de" >6 N Zug</text>
+<rect x="136.8" y="378" width="503.99999999999994" height="24" fill="#39495b" rx="3" />
+<rect x="136.8" y="378" width="216" height="24" fill="#657689" rx="2" opacity=".55"/>
+<rect x="194.4" y="378" width="316.79999999999995" height="24" fill="#ffd079" rx="2" opacity=".19"/>
+<path d="M233.32114285714286 390L204.936 390" fill="none" stroke="#ffc059" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M200.73600000000002 390l7 -4.27v8.54Z" fill="#ffc059" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M278.5782857142857 390L250.19314285714285 390" fill="none" stroke="#ffc059" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M245.99314285714286 390l7 -4.27v8.54Z" fill="#ffc059" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M323.83542857142857 390L295.4502857142857 390" fill="none" stroke="#ffc059" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M291.2502857142857 390l7 -4.27v8.54Z" fill="#ffc059" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M369.0925714285714 390L340.7074285714285 390" fill="none" stroke="#ffc059" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M336.50742857142853 390l7 -4.27v8.54Z" fill="#ffc059" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M414.34971428571424 390L385.9645714285714 390" fill="none" stroke="#ffc059" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M381.7645714285714 390l7 -4.27v8.54Z" fill="#ffc059" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M459.6068571428571 390L431.22171428571426 390" fill="none" stroke="#ffc059" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M427.02171428571427 390l7 -4.27v8.54Z" fill="#ffc059" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M504.864 390L476.4788571428571 390" fill="none" stroke="#ffc059" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M472.27885714285713 390l7 -4.27v8.54Z" fill="#ffc059" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M194.4 405L511.2 405" fill="none" stroke="#ffc059" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M640.8 390L705.2 390" fill="none" stroke="#d7e4f2" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M710 390l-8 -4.88v9.76Z" fill="#d7e4f2" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M352.8 371L352.8 409" fill="none" stroke="#052434" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" opacity=".58"/>
+<path d="M352.8 371L352.8 409" fill="none" stroke="#68f3de" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4"/>
+<circle cx="352.8" cy="390" r="4.2" fill="#68f3de" stroke="#102231" stroke-width="1.5"/>
+<text x="14" y="428" font-weight="620" font-size="12.5" text-anchor="start" fill="#ffc059" >←  Last auf die Oberplatte</text>
+<text x="706" y="428" font-weight="620" font-size="12.5" text-anchor="end" fill="#d7e4f2" >Gegenkraft  →</text>
+</svg>

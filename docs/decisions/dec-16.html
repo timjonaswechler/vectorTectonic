@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DEC-16 · Was bleibt nach der Entlastung?</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:var(--foreground,#152635);font:14px/1.45 var(--font-sans,system-ui,sans-serif)}
+main{max-width:920px;margin:auto}
+p{margin:0}
+.controls,.group,.transport,.switch,.key{display:flex;align-items:center}
+.controls{justify-content:space-between;margin:12px 0;gap:8px;flex-wrap:wrap}
+.group{gap:9px;font-weight:600}
+.switch{background:var(--secondary,#edf1f5);border-radius:10px;padding:3px;gap:2px}
+button,input{cursor:pointer;font:inherit;color:inherit}
+button{border:1px solid transparent;border-radius:8px;padding:6px 12px;background:transparent;font-size:13px;font-weight:600}
+button[aria-pressed=true]{background:var(--card,#fff);border-color:var(--border,#cad5df);box-shadow:0 1px 3px #01112422}
+button:hover{border-color:var(--ring,#188990)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--ring,#178f86);outline-offset:2px}
+#lab{background:#102030;color:#f0f7ff;border-radius:var(--radius,14px);padding:16px;--ice:#9fb6ca;font-variant-numeric:tabular-nums}
+#lab svg{display:block;width:100%;user-select:none;overflow:visible}
+#topline,.between{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px;color:#c0d2df}
+#topline{padding-bottom:12px;border-bottom:1px solid #324556}
+#phase{font-weight:620;color:white;font-size:14px}
+#level{display:inline-flex;align-items:center;gap:8px}
+#meter{background:#405467;height:6px;width:62px;border-radius:3px;overflow:hidden}
+#meter i{height:100%;display:block;background:#f6fafc}
+.samples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;gap:2px;padding:14px 0 11px}
+.sample{min-width:0}
+.key{justify-content:center;gap:6px;color:var(--c);font-weight:650;font-size:14px}
+.key:before{content:"";height:8px;width:8px;background:var(--c);border-radius:100%}
+.rock{height:125px}
+.value{font-size:21px;line-height:1.15;letter-spacing:-.03em;font-weight:650}
+.delta{font-size:13px;color:var(--c);margin-top:4px}
+.between{border-top:1px solid #334455;padding-top:12px}
+#curve{height:158px;touch-action:pan-y;cursor:ew-resize}
+.transport{gap:14px;margin-top:8px}
+#play{background:#e2eef7;color:#102030;white-space:nowrap;min-width:112px}
+#play:hover{background:#fff}
+.timeline{flex:1;min-width:0}
+input[type=range]{display:block;width:100%;margin:0;height:20px;accent-color:#cfe3f1}
+#stages{display:flex;justify-content:space-between;position:relative}
+#stages button{padding:1px 0;color:#b9cfdf;font-weight:500;font-size:12px}
+#stages button:nth-child(2){position:absolute;left:50%;transform:translateX(-50%)}
+#stages button.active{color:#fff;font-weight:700}
+#stages button:hover{border-color:transparent;text-decoration:underline}
+.explain{margin:12px 0 8px;line-height:1.5}
+small,.small{font-size:12px;line-height:1.45}
+.small{opacity:.76}
+details{margin-top:12px;border-top:1px solid var(--border,#d9e3eb);padding-top:10px}
+summary{font-size:13px;font-weight:600;cursor:pointer}
+details p{font-size:13px;margin-top:8px}
+@media(max-width:550px){
+body{font-size:13px}
+#lab{padding:12px}
+.group{gap:5px;font-size:12px}
+.switch{gap:0;padding:2px}
+button{font-size:12px;padding:6px 9px}
+.key{font-size:11.5px;gap:0;letter-spacing:-.2px}
+.key:before{display:none}
+.rock{height:95px}
+.value{font-size:16px}
+.delta{font-size:11px}
+#phase{font-size:12px}
+#meter{width:37px}
+#topline,.between,#stages button{font-size:11px}
+#curve{height:146px}
+#play{min-width:34px;padding:7px}
+#play span{display:none}
+.transport{gap:9px}
+}
+@media(max-width:380px){
+.group{flex-direction:column;align-items:start}
+.controls{gap:4px}
+.key{font-size:10.8px}
+.value{font-size:14px}
+#meter{display:none}
+}
+</style>
+</head>
+<body><main>
+<p>Drei Krustenstücke, alle auf <b>240 m</b>. Wir erhöhen die Last und nehmen sie wieder weg. <b>Was bleibt?</b></p>
+<div class="controls">
+<div class="group">Belastung<div class="switch" role="group" aria-label="Belastungsrichtung">
+<button data-dir="1" aria-pressed="true">Zug</button><button data-dir="-1" aria-pressed="false">Druck</button></div></div>
+<div class="group">Dauer<div class="switch" role="group" aria-label="Dauer des gesamten Versuchs">
+<button data-time="0.5" aria-pressed="false">½×</button><button data-time="1" aria-pressed="true">1×</button><button data-time="2" aria-pressed="false">2×</button></div></div>
+</div>
+<section id="lab" aria-label="Vergleich der drei Materialmodelle">
+<div id="topline"><span id="phase"></span><span id="level"><span id="load"></span><span id="meter"><i></i></span></span></div>
+<div class="samples" id="samples"></div>
+<div class="between"><b>Bodenhöhe in m</b><span>Gleiche Ausgangshöhe · 240 m</span></div>
+<svg id="curve" role="img" aria-label="Bodenhöhe der drei Proben im Verlauf der Belastung und Entlastung"></svg>
+<div class="transport">
+<button id="play" aria-label="Abspielen">▶ <span>Abspielen</span></button>
+<div class="timeline">
+<input id="progress" type="range" min="0" max="1000" value="1000" step="1" aria-label="Zeitpunkt des Versuchs">
+<div id="stages"><button data-p="0">Start</button><button data-p="0.5">Höchstlast</button><button data-p="1">Entlastet</button></div>
+</div>
+</div>
+</section>
+<p class="explain" id="message" aria-live="polite"></p>
+<p class="small">Die gestrichelten Umrisse zeigen die Ausgangsform. Die Formänderung ist stark überzeichnet. 1× ist die Vergleichsdauer im Rechenversuch. Die Kriechrate ist frei gewählt. Die Dauer in geologischen Jahren bleibt offen.</p>
+<details><summary>Wie wird gerechnet?</summary>
+<p>Die Spannung steigt linear bis zur Hälfte des Versuchs und fällt dann auf null. Für alle drei Proben gilt am Maximum |σ|/E = 0,002. Druck kehrt die Richtung der Verformung um.</p>
+<p><b>Elastisch.</b> Die Dehnung folgt der Spannung und geht bei Entlastung auf null zurück.</p>
+<p><b>Elastoplastisch.</b> Bis zur halben Höchstlast ist der Verlauf elastisch. Oberhalb der Fließgrenze kommt bleibende Verformung hinzu. Mit Verfestigung K/E = 0,5 bleiben hier 0,2 % Längenänderung zurück.</p>
+<p><b>Kriechen.</b> Die Verformungsrate ist in diesem Beispiel proportional zur Spannung. Für reines stationäres Kriechen mit n = 1 wählen wir bei 1× einen Endbetrag von 0,1 % (bτ = 0,001). Bei gleicher Höchstspannung und konstanten Materialbedingungen führt die doppelte Dauer zur doppelten Kriechdehnung.</p>
+<p><b>Höhe.</b> Für die trockene, 30 km dicke Schicht mit sofortigem lokalem Ausgleich gilt z = 240 m − 2250 m × Dehnung. Es gibt keine Wasserlast. Grundlage sind die Vergleichsfälle aus RES-04. Die drei Ansätze werden getrennt gerechnet.</p>
+</details>
+</main>
+<script>
+const byId=id=>document.getElementById(id);
+const colors=['#68e5d7','#ffc36a','#c5a6ff'];
+const labels=['Elastisch','Elastoplastisch','Kriechen'];
+const fmt=(n,d=2)=>n.toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d});
+const clamp=t=>Math.max(0,Math.min(1,t));
+let duration=1, direction=1, phase=1, frame=null, dragging=false;
+const stress=p=>2*Math.min(p,1-p);
+function strains(p) {
+ const elastic=.002*stress(p);
+ const retained=Math.max(0,.002*Math.min(2*p,1)-.001)/.5;
+ const creep=.001*duration*(p<=.5 ? 2*p*p : 1-2*(1-p)**2);
+ return [elastic,elastic+retained,creep].map(e=>direction*e);
+}
+const height=e=>240-2250*e;
+const samples=byId('samples');
+samples.innerHTML=labels.map((label,i)=>`<div class="sample" style="--c:${colors[i]}">
+ <div class="key">${label}</div><svg class="rock" viewBox="0 0 200 122" aria-hidden="true"></svg>
+ <div class="value"></div><div class="delta"></div></div>`).join('');
+const cards=[...samples.children];
+const path=(d,fill,stroke='none',width=1,extra='')=>`<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${width}" stroke-linejoin="round" ${extra}/>`;
+const dot=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+function sample(e,i,p){
+ // Exaggerated deformation of the same cutaway, with transverse contraction.
+ const f=e*100, w=108*(1+f), h=64*(1-f/2), dx=22*(1-f/2),dy=14*(1-f/2);
+ const x=100-(w+dx)/2,y=69-(h-dy)/2+f*10;
+ const shape=(x,y,w,h,dx,dy)=>`M${x} ${y}l${dx} -${dy}h${w}v${h}l-${dx} ${dy}h-${w}Z`;
+ const outline=shape(35,44,108,64,22,14);
+ let g=path(outline,'#213448');
+ const palette=['#d9b178','#bc8152','#84543e','#ad6746','#714436'];
+ const bands=[0,.18,.42,.55,.77,1];
+ function edge(k){
+  return [0,.08,.19,.28,.39,.52,.67,.78,.9,1].map((t,j)=>[x+w*t,y+h*(bands[k]+(k===0||k===5?0:Math.sin(7*t+k*.47)*.034+Math.cos(14*t+k*.5)*.021))]);
+ }
+ for(let k=0;k<5;k++){
+  const a=edge(k),b=edge(k+1);
+  const corners=[...a,...b.slice().reverse()];
+  g+=path('M'+corners.map(v=>v.join(' ')).join('L')+'Z',palette[k],palette[k],.7);
+  const X=x+w,ya=a.at(-1)[1],yb=b.at(-1)[1];
+  g+=path(`M${X} ${ya}l${dx} -${dy}V${yb-dy}L${X} ${yb}Z`,palette[k],palette[k],.5);
+ }
+ g+=path(`M${x+w} ${y}l${dx} -${dy}v${h}l-${dx} ${dy}Z`,'#180f19','none',0,'opacity=".36"');
+ for(let k=1;k<=28;k++)g+=dot(x+w*((37*k)%97)/97,y+h*(.07+.88*((k*21)%79)/79),k%3?.72:1,'#452e2c70');
+ g+=path(`M${x} ${y}l${dx} -${dy}h${w}l-${dx} ${dy}Z`,'#edcf98','#ffe4ba',.75);
+ for(let j=1;j<5;j++)g+=path(`M${x+j*w/5} ${y}l${dx} -${dy}`,'none','#a6724866');
+ g+=path(`M${x} ${y}h${w}l${dx} -${dy}`,'none',colors[i],3.2);
+ g+=path(outline,'none','#f0f6ff',1.45,'stroke-dasharray="4 4" opacity=".8"');
+ const a=stress(p);
+ if(a>.001){
+  for(const side of [-1,1]){
+   const b=side*direction,L=a*39+6,px=100+side*9+(direction<0?side*L:0),py=8;
+   g+=path(`M${px} ${py}h${b*L}`,'none',colors[i],2.7);
+   g+=path(`M${px+b*(L+3)} ${py}l${-b*7} -4v8Z`,colors[i]);
+  }
+ }
+ return g;
+}
+const curve=byId('curve'), progress=byId('progress');
+let graph=null;
+function chart(){
+ const w=curve.clientWidth,h=curve.clientHeight,l=32,r=w-9;
+ const mapY=e=>direction===1 ? 17+e/.004*(h-35) : h-17+e/.004*(h-35);
+ const X=p=>l+(r-l)*p;
+ curve.setAttribute('viewBox',`0 0 ${w} ${h}`);
+ let g='';
+ for(let j=0;j<=4;j++){
+  const e=direction*.001*j, y=mapY(e);
+  g+=path(`M${l} ${y}H${r}`,'none',j?'#2a4052':'#647787',1,j?'':'stroke-dasharray="4 4"');
+  if(j%2===0)g+=`<text x="0" y="${y+4}" fill="#b9cddd" font-size="${w<450?10:11}">${fmt(height(e),j===2?1:0)}</text>`;
+ }
+ g+=path(`M${X(.5)} 10V${h-9}`,'none','#526175',1,'stroke-dasharray="3 4"');
+ for(const i of [1,2,0]){
+  let d='';
+  for(let j=0;j<=120;j++)d+=(j?'L':'M')+X(j/120).toFixed(2)+' '+mapY(strains(j/120)[i]).toFixed(2);
+  g+=path(d,'none',colors[i],i===1?3.5:2.6,i===0?'stroke-dasharray="6 4"':'');
+ }
+ curve.innerHTML=g+'<g id="cursor"></g>';
+ graph={l,r,h,X,mapY};
+}
+function draw(){
+ const e=strains(phase);
+ const level=Number((stress(phase)*100).toFixed(1));
+ byId('phase').textContent=phase===0?'Ausgangszustand':phase===1?'Vollständig entlastet':phase===.5?'Höchstlast':phase<.5?'Last nimmt zu':'Last nimmt ab';
+ byId('load').textContent=(direction===1?'Zug':'Druck')+' · '+level.toLocaleString('de-DE')+' %';
+ byId('meter').firstElementChild.style.width=level+'%';
+ progress.value=phase*1000;
+ progress.setAttribute('aria-valuetext',`${Math.round(phase*100)} Prozent der Versuchsdauer, ${level} Prozent der Höchstlast`);
+ const {h,X,mapY}=graph;
+ let marker=path(`M${X(phase)} 6V${h-5}`,'none','#cddcea',1.25);
+ for(let i=0;i<3;i++){
+  const sampleCard=cards[i];
+  sampleCard.querySelector('.rock').innerHTML=sample(e[i],i,phase);
+  sampleCard.querySelector('.value').textContent=fmt(height(e[i]))+' m';
+  sampleCard.querySelector('.delta').textContent=(Math.abs(e[i])<1e-10?'±':direction===1?'−':'+')+fmt(Math.abs(e[i])*2250)+' m';
+  marker+=dot(X(phase),mapY(e[i]),6-i,'#102030')+dot(X(phase),mapY(e[i]),5-i,colors[i]);
+ }
+ byId('cursor').innerHTML=marker;
+ document.querySelectorAll('[data-p]').forEach(b=>b.classList.toggle('active',+b.dataset.p===phase));
+ document.querySelectorAll('[data-dir]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.dir===direction));
+ document.querySelectorAll('[data-time]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.time===duration));
+ const end=direction===1?'abgesunken':'angehoben';
+ let msg;
+ if(phase===0)msg='Alle drei Proben beginnen gleich. Starte den Versuch oder ziehe den Regler zur Höchstlast.';
+ else if(phase<=.25)msg='Die ersten beiden Proben reagieren noch gleich. Beim Kriechen zählt bereits, wie lange die Last wirkt.';
+ else if(phase<.5)msg='Die mittlere Probe hat ihre Fließgrenze überschritten. Ein Teil der Verformung bleibt jetzt bestehen.';
+ else if(phase===.5)msg='Die Last ist am größten. Gehe weiter zur Entlastung und beobachte, welche Probe ihre ursprüngliche Form zurückerhält.';
+ else if(phase<1)msg='Die Last lässt nach. Die ersten beiden Proben erholen sich elastisch. Die dritte verformt sich weiter, solange die Last in dieselbe Richtung wirkt.';
+ else if(duration===2)msg=`<b>Gleiche Endhöhe, andere Geschichte.</b> Die mittlere und die rechte Probe sind beide um 4,50 m ${end}. Die mittlere hat sich teilweise erholt. Die rechte hat sich bis zum Schluss weiter verformt.`;
+ else msg=`<b>Die Last ist weg.</b> Die erste Probe ist wieder auf Ausgangshöhe. Die mittlere bleibt um 4,50 m ${end}, die rechte um ${fmt(2.25*duration)} m. Probiere jetzt <b>2× Dauer</b>.`;
+ byId('message').innerHTML=msg;
+}
+function stop(){
+ if(frame!==null)cancelAnimationFrame(frame);
+ frame=null;
+ byId('play').innerHTML='▶ <span>Abspielen</span>';
+ byId('play').setAttribute('aria-label','Abspielen');
+}
+function jump(t){
+ stop();phase=Math.round(clamp(t)*1000)/1000;draw();
+}
+byId('play').onclick=()=>{
+ if(frame!==null){stop();return}
+ if(phase===1)phase=0;
+ const start=performance.now(),from=phase;
+ byId('play').innerHTML='Ⅱ <span>Pause</span>';
+ byId('play').setAttribute('aria-label','Pause');
+ function tick(now){
+  phase=Math.round(clamp(from+(now-start)/(7000*duration))*1000)/1000;
+  draw();
+  if(phase===1)stop();else frame=requestAnimationFrame(tick);
+ }
+ frame=requestAnimationFrame(tick);
+};
+progress.oninput=()=>jump(+progress.value/1000);
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>jump(+b.dataset.p));
+document.querySelectorAll('[data-dir],[data-time]').forEach(b=>b.onclick=()=>{
+ stop();
+ if(b.dataset.dir)direction=+b.dataset.dir;
+ else duration=+b.dataset.time;
+ chart();draw();
+});
+function scrub(event){
+ const x=event.clientX-curve.getBoundingClientRect().left;
+ jump((x-graph.l)/(graph.r-graph.l));
+}
+curve.onpointerdown=e=>{dragging=true;curve.setPointerCapture(e.pointerId);scrub(e)};
+curve.onpointermove=e=>{if(dragging)scrub(e)};
+curve.onpointerup=curve.onpointercancel=curve.onlostpointercapture=()=>dragging=false;
+chart();draw();
+new ResizeObserver(()=>{chart();draw()}).observe(curve);
+</script>
+</body></html>

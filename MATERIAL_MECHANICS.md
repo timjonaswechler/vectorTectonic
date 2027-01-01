@@ -2,7 +2,9 @@
 
 [Drivers](TECTONIC_DRIVERS.md#exchange-with-tech-05) · [Geometry](SPHERICAL_GEOMETRY.md#transfer-rules) · [Starting evidence](validation/W1.md) · [Acceptance](weltenbau/vertiefung/synthese/Roadmap.md#abnahme-verformung)
 
-**Recommendation for TECH-05.** Test a quasi-static spherical membrane with displacement finite elements and a material record independent of the elements. Resolve the local elastic response and a rate-independent plastic remainder first. Compare solid height at every observation using a separate column balance. This is a proposed short-path experiment. It can ask which part of a loaded strip recovers. It cannot yet predict geological rates, a rift width or a rupture.
+**First controlled comparison · [E-015](DECISIONS.md#e-015).** Compare rate-independent elastoplasticity with hardening against a purely elastic control. Observe both peak load and release. In the [interactive example](docs/decisions/dec-16.html), doubling the duration changes only the separate creep example. Keep creep out of the first material response pending physical time and material evidence.
+
+**Recommendation for TECH-05.** Test a quasi-static spherical membrane with displacement finite elements and a material record independent of the elements. Compare solid height at every observation using a separate column balance. This is a proposed short-path experiment. It can ask which part of a loaded strip recovers. It cannot yet predict geological rates, a rift width or a rupture.
 
 ## What we have at year zero
 
