@@ -192,6 +192,11 @@ impl Direction {
         self.0.0
     }
 
+    /// Original endpoints retained by an interior minor-arc sample.
+    pub(crate) fn sampled_endpoints(self) -> Option<[Self; 2]> {
+        self.1.map(|ends| ends.map(Self::plain))
+    }
+
     pub(crate) fn angle(self, other: Self) -> f64 {
         // The chord formula retains small separations and is also stable near antipodes.
         2.0 * (self.0 - other.0).norm().atan2((self.0 + other.0).norm())

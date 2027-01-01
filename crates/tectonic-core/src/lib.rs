@@ -1,6 +1,7 @@
 //! Engine-independent geological state and queries.
 
 pub mod geometry;
+pub mod history;
 pub mod initial_world;
 pub mod inventory;
 pub mod snapshot;
