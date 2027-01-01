@@ -4112,6 +4112,7 @@ dependencies = [
  "serde",
  "serde_json",
  "spade",
+ "tempfile",
 ]
 
 [[package]]

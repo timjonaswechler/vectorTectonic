@@ -2,6 +2,7 @@
 
 pub mod geometry;
 pub mod initial_world;
+pub mod inventory;
 pub mod snapshot;
 
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, Debug, Eq, PartialEq)]
