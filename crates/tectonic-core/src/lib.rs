@@ -5,6 +5,7 @@ pub mod geometry;
 pub mod history;
 pub mod initial_world;
 pub mod inventory;
+pub mod preflight;
 pub mod snapshot;
 
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, Debug, Eq, PartialEq)]
