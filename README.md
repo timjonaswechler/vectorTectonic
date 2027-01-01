@@ -71,6 +71,7 @@ The [viewer](crates/tectonic-host/src/globe/mod.rs) uses Bevy 0.20.1 and Egui. I
 - [Project goal and sources](weltenbau/README.md)
 - [Research overview](weltenbau/vertiefung/synthese/README.md)
 - [Tectonic driving forces and matched controls](TECTONIC_DRIVERS.md)
+- [Material mechanics, unloading and immediate relief](MATERIAL_MECHANICS.md)
 - [Feature catalog](weltenbau/vertiefung/synthese/Katalog.md)
 - [Proposed roadmap and acceptance checks](weltenbau/vertiefung/synthese/Roadmap.md)
 
