@@ -21,6 +21,14 @@ fn support(split: bool, bend: bool) -> Subdivision {
 }
 
 fn loop_geometry(points: Vec<Direction>, at: impl Fn(f64, f64) -> Direction) -> Subdivision {
+    oriented_loop(points, at, false)
+}
+
+fn oriented_loop(
+    points: Vec<Direction>,
+    at: impl Fn(f64, f64) -> Direction,
+    reversed: bool,
+) -> Subdivision {
     let n = points.len() as u64;
     let vertices = points
         .into_iter()
@@ -44,6 +52,12 @@ fn loop_geometry(points: Vec<Direction>, at: impl Fn(f64, f64) -> Direction) -> 
             forward: true,
         })
         .collect();
+    // Keep the apron on the same physical side when edge storage reverses.
+    let ring = if reversed {
+        ring.into_iter().rev().map(EdgeUse::twin).collect()
+    } else {
+        ring
+    };
     let faces = vec![
         Face {
             id: crate::initial_world::vector::APRON,
@@ -653,6 +667,156 @@ fn sampling_before_a_bend_preserves_neighbors_tips_and_bank_normals() {
             }
             if seed == 2 {
                 assert!(checked_short);
+            }
+        }
+    }
+}
+
+#[test]
+fn inherited_contacts_survive_every_loop_origin_and_orientation() {
+    for seed in [0, 2] {
+        let long = seed == 0;
+        let points = vec![
+            tilted(-10., 1163. * 1e-9),
+            tilted(0., 0.),
+            tilted(0.00001, 0.),
+            if long {
+                tilted(179.999999, 0.)
+            } else {
+                tilted(30., 0.)
+            },
+            if long {
+                tilted(90., 30.)
+            } else {
+                tilted(15., 25.)
+            },
+        ];
+        let build = |points, reversed| {
+            let mut w = fixed(false, false, 6., 18.);
+            w.geometry = oriented_loop(
+                points,
+                |x, y| {
+                    if long {
+                        tilted(90., if y > 0. { 10. } else { -30. })
+                    } else {
+                        tilted(x, y)
+                    }
+                },
+                reversed,
+            );
+            (w.zones, w.slabs) = inherited(&w.geometry, seed).unwrap();
+            w.validate_fronts().unwrap();
+            w
+        };
+        let original = build(points.clone(), false);
+        assert_eq!(original.zones.len(), if long { 2 } else { 1 });
+        if !long {
+            assert!(
+                original.zones[0]
+                    .segments
+                    .iter()
+                    .any(|s| s.traversal.edge == EdgeId(1))
+            );
+        }
+        for reversed in [false, true] {
+            let mut order = points.clone();
+            if reversed {
+                order.reverse();
+            }
+            for offset in 0..order.len() {
+                let mut w = build(order.clone(), reversed);
+                order.rotate_left(1);
+                for restored in [false, true] {
+                    if restored {
+                        let bytes = serde_json::to_vec(&(w.geometry.records(), &w.zones, &w.slabs))
+                            .unwrap();
+                        let (records, zones, slabs): (
+                            crate::geometry::SurfaceRecords,
+                            Vec<Zone>,
+                            Vec<Slab>,
+                        ) = serde_json::from_slice(&bytes).unwrap();
+                        w.geometry = records.restore().unwrap();
+                        w.zones = zones;
+                        w.slabs = slabs;
+                        w.validate_fronts().unwrap();
+                    }
+                    let case = format!(
+                        "seed={seed} reversed={reversed} offset={offset} restored={restored}"
+                    );
+                    check_original_contacts(&original, &w, &case);
+                }
+            }
+        }
+    }
+}
+
+fn check_original_contacts(
+    original: &crate::initial_world::InitialWorld,
+    w: &crate::initial_world::InitialWorld,
+    case: &str,
+) {
+    const LIMIT: f64 = 2e-12;
+    let contacts = |w: &crate::initial_world::InitialWorld, p: Direction| {
+        let location = w.geometry.locate(p, 0.).unwrap();
+        w.zones
+            .iter()
+            .filter_map(|z| z.contact_at(&w.geometry, &location, p))
+            .collect::<Vec<_>>()
+    };
+    assert_eq!(original.slabs, w.slabs);
+    assert_eq!(original.zones.len(), w.zones.len());
+    for (z, t) in original.zones.iter().zip(&w.zones) {
+        assert_eq!(
+            (z.id, z.date, z.upper_plate, z.lower_bank, z.slab),
+            (t.id, t.date, t.upper_plate, t.lower_bank, t.slab)
+        );
+        let [before, start, _, end, after] = z.probe_directions(&original.geometry).unwrap();
+        let [_, a, _, b, _] = t.probe_directions(&w.geometry).unwrap();
+        assert!(start.angle(a) <= LIMIT && end.angle(b) <= LIMIT, "{case}");
+        for p in [before, after] {
+            assert!(
+                contacts(original, p).is_empty() && contacts(w, p).is_empty(),
+                "{case}"
+            );
+        }
+        let check = |p| {
+            let [expected]: [FrontContact; 1] = contacts(original, p).try_into().unwrap();
+            let [hit]: [FrontContact; 1] = contacts(w, p).try_into().expect(case);
+            let identity = |h: FrontContact| {
+                (
+                    h.zone,
+                    h.upper_plate,
+                    h.lower_bank,
+                    h.slab,
+                    h.segment.upper(),
+                    h.segment.lower(),
+                )
+            };
+            assert_eq!(expected.zone, z.id);
+            assert_eq!(identity(expected), identity(hit), "{case}");
+            assert!(
+                expected
+                    .segment
+                    .lower_to_upper
+                    .angle(hit.segment.lower_to_upper)
+                    <= LIMIT,
+                "{case}"
+            );
+        };
+        check(start);
+        check(end);
+        for s in &z.segments {
+            let p = s.direction(&original.geometry, 0.5).unwrap();
+            check(p);
+            let normal = s.lower_to_upper.xyz();
+            for delta in [-1e-10, 1e-10] {
+                let off =
+                    Direction::from_xyz(std::array::from_fn(|i| p.xyz()[i] + delta * normal[i]))
+                        .unwrap();
+                assert!(
+                    contacts(original, off).is_empty() && contacts(w, off).is_empty(),
+                    "{case}"
+                );
             }
         }
     }

@@ -380,9 +380,10 @@ impl Arc {
             let a = opposite(i, u);
             let b = arcs[i].ends[u].0;
             let c = opposite(j, v);
-            // A scalar triple product avoids dividing by either short
-            // chord. This only finds candidates. Certify the entire run below.
-            if a.cross(b).dot(c).abs() <= 16. * f64::EPSILON {
+            // Center both chords at the shared vertex. Swapping the
+            // incident edges now only negates the cross product, even
+            // at the rounding boundary. Certify the entire run below.
+            if (a - b).cross(c - b).dot(b).abs() <= 16. * f64::EPSILON {
                 links[i][u] = Some((j, v));
                 links[j][v] = Some((i, u));
             }
