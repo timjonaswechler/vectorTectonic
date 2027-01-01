@@ -5,6 +5,7 @@ use serde::{Deserialize, Serialize};
 mod arc;
 pub mod calculation;
 pub mod free_demo;
+pub mod strain;
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::f64::consts::{PI, TAU};

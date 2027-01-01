@@ -2,6 +2,7 @@
 //! Neither result authorizes world integration. No physical world calibration,
 //! approved evolution rules or justified world D manifest exist yet.
 pub mod contract;
+pub mod strip;
 use crate::{
     HistoryIdentity, MaterialId,
     geometry::Date,
@@ -376,6 +377,10 @@ impl Response {
 /// Check the synthetic manifest without stepping or mutating a history.
 /// Empty issues means only that this control is complete.
 pub fn synthetic(loads: Loads, r: Response, d: &Contract) -> Report {
+    check_control(loads, r, d, true)
+}
+
+fn check_control(loads: Loads, r: Response, d: &Contract, include_creep: bool) -> Report {
     let mut report = Report::default();
     let issues = &mut report.issues;
     d.check(issues);
@@ -441,6 +446,9 @@ pub fn synthetic(loads: Loads, r: Response, d: &Contract) -> Report {
             || !d.strain.covers_input(ceiling(&envelope.strain_error))
         {
             issues.push("response uncertainty exceeds registration");
+        }
+        if !include_creep {
+            return report;
         }
         report.creep_remainder = r.creep(&envelope, horizon);
         if report.creep_remainder.is_none() {
