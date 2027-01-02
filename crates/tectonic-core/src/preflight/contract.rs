@@ -2,7 +2,7 @@
 //! is an input to registration. All distances in metres, all times in years.
 use super::{nonnegative, positive};
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(serde::Serialize, Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Basis {
     SyntheticPrior,
     GeometryFixture,
@@ -11,7 +11,7 @@ pub enum Basis {
     Unjustified,
 }
 
-#[derive(Clone, Copy, Debug)]
+#[derive(serde::Serialize, Clone, Copy, Debug)]
 pub struct Errors {
     pub input: f64,
     pub model: f64,
@@ -46,7 +46,7 @@ pub(super) fn upper_sum(a: f64, b: f64) -> f64 {
     if tail > 0. { sum.next_up() } else { sum }
 }
 
-#[derive(Clone, Copy, Debug)]
+#[derive(serde::Serialize, Clone, Copy, Debug)]
 pub struct Contrast {
     pub minimum: f64,
     /// Independent absolute bounds for both operands of each comparison.
@@ -74,7 +74,7 @@ impl Contrast {
     }
 }
 
-#[derive(Clone, Copy, Debug)]
+#[derive(serde::Serialize, Clone, Copy, Debug)]
 pub struct Balance {
     pub limit: f64,
     pub uncertainty: [f64; 2],
@@ -91,7 +91,7 @@ impl Balance {
     }
 }
 
-#[derive(Clone, Copy, Debug)]
+#[derive(serde::Serialize, Clone, Copy, Debug)]
 pub struct Caps {
     pub horizon_years: f64,
     pub step_years: f64,
@@ -103,7 +103,7 @@ pub struct Caps {
     pub event_groups: u64,
 }
 
-#[derive(Clone, Debug)]
+#[derive(serde::Serialize, Clone, Debug)]
 pub struct Contract {
     pub basis: Basis,
     pub justification: String,
