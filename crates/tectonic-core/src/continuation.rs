@@ -61,7 +61,7 @@ pub enum Participant {
 
 const ORDER: [Participant; 2] = [Participant::Tension, Participant::Compression];
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Ord, PartialOrd, Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Phase {
     Elastic,
     Hardening,
@@ -346,7 +346,7 @@ impl Continuation {
         self.advance_in(ORDER)
     }
 
-    fn advance_in(&mut self, order: [Participant; 2]) -> bool {
+    pub(crate) fn advance_in(&mut self, order: [Participant; 2]) -> bool {
         let Some(next) = self.live().successor(&self.0.model, order) else {
             return false;
         };

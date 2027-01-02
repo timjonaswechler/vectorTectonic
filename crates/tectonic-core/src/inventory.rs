@@ -91,15 +91,36 @@ pub enum Rejection {
 }
 
 #[derive(Clone, Debug, Eq, PartialEq, Serialize)]
-struct History {
+pub(crate) struct History {
     identity: HistoryIdentity,
-    states: Vec<State>,
+    pub(crate) states: Vec<State>,
     next_material: u64,
     pending_years: VecDeque<u64>,
 }
 
 impl History {
-    fn stage(&mut self, claims: &[Claim]) -> Result<(), Rejection> {
+    pub(crate) fn new(identity: HistoryIdentity) -> Self {
+        Self {
+            identity,
+            states: vec![State {
+                date: Date {
+                    elapsed_years: 0,
+                    revision: 0,
+                },
+                event: None,
+                patches: vec![Patch {
+                    material: MaterialId(0),
+                    source: None,
+                    span: Span { start: 0, end: 100 },
+                    deep: false,
+                }],
+            }],
+            next_material: 1,
+            pending_years: [1, 2].into(),
+        }
+    }
+
+    pub(crate) fn stage(&mut self, claims: &[Claim]) -> Result<(), Rejection> {
         let elapsed_years = self
             .pending_years
             .pop_front()
@@ -184,24 +205,7 @@ impl Inventory {
         if path.file_name().is_none() {
             return Err(io::Error::other("expected checkpoint file name"));
         }
-        let live = History {
-            identity,
-            states: vec![State {
-                date: Date {
-                    elapsed_years: 0,
-                    revision: 0,
-                },
-                event: None,
-                patches: vec![Patch {
-                    material: MaterialId(0),
-                    source: None,
-                    span: Span { start: 0, end: 100 },
-                    deep: false,
-                }],
-            }],
-            next_material: 1,
-            pending_years: [1, 2].into(),
-        };
+        let live = History::new(identity);
         live.checkpoint(&path)?.persist_noclobber(&path)?;
         Ok(Self { live, path })
     }

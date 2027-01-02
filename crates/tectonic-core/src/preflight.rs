@@ -78,7 +78,7 @@ impl Term {
 
 /// Both participants must identify the same dated, tension-positive SI strip.
 /// x is inland, y transverse. Forces act along x, moments about z.
-#[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(serde::Serialize, Clone, Copy, Debug, PartialEq)]
 pub struct Section {
     pub identity: HistoryIdentity,
     pub date: Date,

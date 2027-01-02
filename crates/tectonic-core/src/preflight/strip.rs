@@ -5,7 +5,7 @@ use super::{Contract, Exact, Loads, Response, Section, check_control, exact, rea
 use crate::{MaterialId, geometry::PlateId};
 use num_traits::{Signed, Zero};
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(serde::Serialize, Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Law {
     ElasticControl,
     Hardening,
@@ -13,7 +13,7 @@ pub enum Law {
 
 /// Provenance for Y0. The optional matched trial uses two hypothetical
 /// compositions with fixed structure. No mineral ordering is implied.
-#[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(serde::Serialize, Clone, Copy, Debug, PartialEq)]
 pub enum Strength {
     Specified,
     Trial {
@@ -22,7 +22,7 @@ pub enum Strength {
     },
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(serde::Serialize, Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Composition {
     A,
     B,
@@ -55,7 +55,7 @@ impl Strength {
 
 /// The central support is section.material. The same homogeneous solution
 /// applies in the two bonded flanks. Keep their incidence in reference order.
-#[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(serde::Serialize, Clone, Copy, Debug, PartialEq)]
 pub struct Support {
     pub section: Section,
     pub carrier: PlateId,
@@ -65,13 +65,13 @@ pub struct Support {
 
 /// Piecewise linear force history, normalized to the balanced reference cut.
 /// The sign may reverse. Each turning point must be present in the input.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(serde::Serialize, Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Stage {
     pub year: u64,
     pub per_mille: i16,
 }
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, Clone, Debug, PartialEq)]
 pub struct Record {
     pub support: Support,
     pub stage: Stage,
