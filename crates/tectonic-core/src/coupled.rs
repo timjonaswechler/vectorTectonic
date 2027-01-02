@@ -3,6 +3,7 @@
 //! and one switched strip. The inventory fixture keeps its own date labels.
 //! The fixed schema identifies the prescribed inputs in control.rs, SI
 //! units, axial frame, triangular load, fixed thermal sample and no feedback.
+pub mod adaptive;
 pub mod control;
 pub mod events;
 
@@ -278,6 +279,7 @@ pub struct Run {
     stock: History,
     frames: Vec<Frame>,
     groups: Vec<Group>,
+    adaptive: Option<(adaptive::Policy, adaptive::Ledger)>,
 }
 
 fn claim(id: u64, start: u8, end: u8, destination: Destination) -> Claim {
@@ -304,8 +306,25 @@ impl Run {
             stock: History::new(HistoryIdentity::root(HistoryId(15))),
             frames: vec![Frame { year: 0, records }],
             groups: vec![],
+            adaptive: None,
         })
     }
+    pub fn adaptive(branch: Branch, policy: adaptive::Policy) -> Result<Self, Stop> {
+        let caps = control::control().2.caps;
+        if policy.cells > caps.cells || policy.retries > caps.retries {
+            return Err(Stop::Limit);
+        }
+        let mut run = Self::new(branch)?;
+        let mut ledger = adaptive::Ledger::default();
+        policy.check(&mut ledger, &run.frames[0], false)?;
+        run.adaptive = Some((policy, ledger));
+        Ok(run)
+    }
+
+    pub fn ledger(&self) -> Option<&adaptive::Ledger> {
+        self.adaptive.as_ref().map(|(_, log)| log)
+    }
+
     pub fn frames(&self) -> &[Frame] {
         &self.frames
     }
@@ -396,24 +415,30 @@ impl Run {
             }
             let group = first(&pending)?;
             let end = group.as_ref().map_or(target, |(w, _)| w.low);
-            let mut dates = Vec::new();
-            let mut t = from;
-            while t < end {
-                t = (t + step).min(end);
-                dates.push(t);
-                if self.frames.len() + dates.len() - 1 > d.caps.accepted_steps as usize {
-                    return Err(Stop::Limit);
-                }
+            let dates = if let Some((policy, log)) = &mut self.adaptive {
+                policy.dates(log, from, end, target, step, before)?
+            } else {
+                (from..end)
+                    .step_by(step as usize)
+                    .map(|t| (t + step).min(end))
+                    .collect()
+            };
+            if self.frames.len() + dates.len() - 1 > d.caps.accepted_steps as usize {
+                return Err(Stop::Limit);
             }
             let mut columns = [Vec::new(), Vec::new(), Vec::new()];
             for i in [order[0] as usize, order[1] as usize, 2] {
                 columns[i] = bodies[i].segment(&d, from, &dates)?;
             }
             for (j, year) in dates.into_iter().enumerate() {
-                self.frames.push(Frame {
+                let frame = Frame {
                     year,
                     records: std::array::from_fn(|i| columns[i][j].clone()),
-                });
+                };
+                if let Some((policy, log)) = &mut self.adaptive {
+                    policy.check(log, &frame, trial.reverse)?;
+                }
+                self.frames.push(frame);
             }
             // Detect a missed or spurious trigger independently of the
             // bracket prediction. On a continuous event the physical fields
@@ -467,6 +492,26 @@ impl Run {
     }
 
     pub fn encode(&self) -> Result<Vec<u8>, Stop> {
+        if let Some((policy, log)) = &self.adaptive {
+            return snapshot::encode(
+                adaptive::KIND,
+                &(
+                    self.branch,
+                    self.pair.live().revision,
+                    policy,
+                    self.pair.checkpoints(),
+                    &self.stock,
+                    &self.frames[0],
+                    self.frames
+                        .iter()
+                        .map(adaptive::compact)
+                        .collect::<Vec<_>>(),
+                    &self.groups,
+                    log,
+                ),
+            )
+            .map_err(|_| Stop::Storage);
+        }
         snapshot::encode(
             KIND,
             &(
@@ -485,12 +530,28 @@ impl Run {
     /// record, parent, ID and input cursor to match before returning it.
     pub fn restore(bytes: &[u8]) -> Result<Self, Stop> {
         use serde::de::IgnoredAny as Skip;
-        let (branch, n, _, _, _, _): (Branch, u32, Skip, Skip, Skip, Skip) =
-            snapshot::decode(KIND, bytes).map_err(|_| Stop::Storage)?;
+        let (mut run, n) =
+            match snapshot::decode::<(Branch, u32, Skip, Skip, Skip, Skip)>(KIND, bytes) {
+                Ok((branch, n, ..)) => (Self::new(branch)?, n),
+                Err(snapshot::SnapshotError::IncompatibleModel) => {
+                    let (branch, n, policy, ..): (
+                        Branch,
+                        u32,
+                        adaptive::Policy,
+                        Skip,
+                        Skip,
+                        Skip,
+                        Skip,
+                        Skip,
+                        Skip,
+                    ) = snapshot::decode(adaptive::KIND, bytes).map_err(|_| Stop::Storage)?;
+                    (Self::adaptive(branch, policy)?, n)
+                }
+                Err(_) => return Err(Stop::Storage),
+            };
         if n > 4 {
             return Err(Stop::Invariant);
         }
-        let mut run = Self::new(branch)?;
         for _ in 0..n {
             run.stage(Trial::default())?
         }
